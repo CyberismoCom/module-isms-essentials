@@ -36,4 +36,4 @@ For each critical supplier, check that:
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Set the date of the review in the *Last reviewed* field. Mark the review as *Passed* when the critical suppliers have security requirements and a current assessment, or the changes are recorded as tasks. Otherwise, mark it as *Failed*.
+Mark the review as *Passed* when the critical suppliers have security requirements and a current assessment, or the changes are recorded as tasks. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

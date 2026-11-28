@@ -28,4 +28,4 @@ This review covers the AI tools in the register "AI tools" of the home, and the 
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Set the date of the review in the *Last reviewed* field. Mark the review as *Passed* when the register is up to date and the actions are recorded. Otherwise, mark it as *Failed*.
+Mark the review as *Passed* when the register is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

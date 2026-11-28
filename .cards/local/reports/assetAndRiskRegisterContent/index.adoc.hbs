@@ -21,7 +21,7 @@ Record the AI features of one service as one AI asset, for example one card for 
 
 NOTE: If an AI feature is part of a service that is already in an asset register, add the AI asset here too, and link it to the service.
 
-The control "Manage the AI tools in use" is in the control register. The yearly review of the AI tools is in this register. Create it with the button in the control.
+The control "Manage the AI tools in use" is in the control register. The yearly review of the AI tools is in this register. The control shows the review, or the button that creates it.
 
 {{#report}}
   "name": "base/reports/childrenTable"
@@ -38,14 +38,13 @@ An asset is anything that has value to the organisation and needs protection. Th
 The subregisters can have more subregisters, if needed.
 
 {{#report}}
-  "name": "ismsa/reports/subregisters"
+  "name": "ismsa/reports/subregisters",
+  "directOnly": true
 {{/report}}
 
 == Control and process
 
-The control "Manage the assets of the organisation" is in the control register. The asset management process is in the process register. Create the process with the button in the control.
-
-== Assets by owner
+The control "Manage the assets of the organisation" is in the control register. The asset management process is in the process register. The control shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/assetsByOwner"
@@ -150,14 +149,13 @@ The main purpose of asset management is to give the primary assets enough protec
 This register holds the information security risks of the organisation. Risk management finds the most important risks, so that the organisation can treat them first. Set the acceptable risk level of the organisation in the *Acceptable risk level* field.
 
 {{#report}}
-  "name": "ismsa/reports/subregisters"
+  "name": "ismsa/reports/subregisters",
+  "directOnly": true
 {{/report}}
 
 == Control and process
 
-The control "Manage information security risks" is in the control register. The risk management process is in the process register. Create the process with the button in the control.
-
-== Overview
+The control "Manage information security risks" is in the control register. The risk management process is in the process register. The control shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/riskOverview"

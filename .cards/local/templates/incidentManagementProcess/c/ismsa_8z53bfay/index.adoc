@@ -6,14 +6,13 @@ A practised incident management process keeps a security event from growing into
 
 == Roles and responsibilities
 
-The central security roles are assigned in the central security role assignments of this home. Each role has a deputy.
+The central security roles are assigned in the central security role assignments of this home. Each role has a deputy, and the role assignments name the deputies.
 
-[cols="1,1,3"]
+[cols="1,3"]
 |===
-| Role | Deputy | Responsibilities
+| Role | Responsibilities
 
 | Incident response lead
-| #TODO: Name the deputy#
 a|
 * Receives and analyses the reported security events.
 * Records the incidents and the near misses in the incident register.
@@ -22,14 +21,12 @@ a|
 * Escalates high-severity incidents to the management.
 
 | External communications responsible
-| Incident response lead
 a|
 * Sends the notifications to the authorities, within the deadlines below.
 * Gives the public statements about the incident, if they are needed.
 * Communicates with the customers and the users about the incident, if needed.
 
 | Security lead
-| #TODO: Name the deputy#
 a|
 * Reports the high-severity incidents to the management.
 * Makes sure that the lessons learned lead to changes.

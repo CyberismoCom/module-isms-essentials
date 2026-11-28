@@ -1,11 +1,12 @@
 {{#each results}}
 {{#if this.any}}
-[cols="4,1,6"]
+[cols="4,2,1,5"]
 |===
-| Requirement | Assessment | Why it is open
+| Requirement | Register | Assessment | Why it is open
 
 {{#each this.requirements}}
 | xref:{{this.key}}.adoc[{{this.title}}]
+| xref:{{this.registerKey}}.adoc[{{this.register}}]
 | {{this.assessment}}
 a| {{this.explanation}}.
 {{#each this.missing}}

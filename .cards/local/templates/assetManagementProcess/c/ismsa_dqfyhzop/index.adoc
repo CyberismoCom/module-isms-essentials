@@ -18,13 +18,13 @@ locations and utilities, organisational infrastructure (e.g. policies, procedure
 |Role |Person |Responsibilities
 
 |Business Process Owner
-|Defined in Roles and Responsibilities document
+|The owner of each business process in the primary assets of the asset register
 a|
 * Ensures critical assets with their dependencies are identified and recorded in the asset register
 
 |Asset Owner  |Defined for each asset in the asset register
 a|
-* Determines the value of an asset to the organization.
+* Determines the value of an asset to the organisation.
 
 * Ensures assets are sufficiently protected regardless of their location by identifying and mitigating information security risks related to asset
 
@@ -155,18 +155,6 @@ Other controls related to asset management, but not directly covered in this doc
 
 * link:https://www.enisa.europa.eu/publications/2023-interoperable-eu-rm-toolbox/eu-rm-toolbox-library-02-assets-mappings.xlsx[https://www.enisa.europa.eu/publications/2023-interoperable-eu-rm-toolbox/eu-rm-toolbox-library-02-assets-mappings.xlsx]
 
-
-== Version history
-
-[cols="1,1,3"]
-|===============
-|Version | Date | Changes/Author
-
-| 1.0
-| #TODO <add date>#
-| First version created by #N.N#
-
-|===============
 
 == Reviews
 

@@ -4,4 +4,4 @@ Runs the security operations of the IT and the cloud services of the organisatio
 
 *Competence:* System administration and security operations.
 
-Set the person in the role in the *Assignee* field, and the deputy in the *Deputy* field. The deputy does the work of the role when the assignee is away. The 24-hour deadlines of NIS2 and the CRA apply on every day of the year.
+Set the person in the role in the *Assignee* field, and the deputy in the *Deputy* field. The deputy does the work of the role when the assignee is away.

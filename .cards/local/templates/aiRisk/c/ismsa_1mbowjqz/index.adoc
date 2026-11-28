@@ -11,7 +11,7 @@ This risk is linked to the AI tool under which it was created. See linked assets
 
 === Threat
 
-#TODO# Describe the threat. The list has the typical threats of AI tools. Keep the threats that apply to this tool, and delete the others. One risk card can cover all threats of one tool. Create a separate risk for a threat that needs its own analysis or treatment.
+#TODO: Describe the threat. The list has the typical threats of AI tools. Keep the threats that apply to this tool, and delete the others. One risk card can cover all threats of one tool. Create a separate risk for a threat that needs its own analysis or treatment.#
 
 * *Confidential information leaks in prompts.* People give the tool information that it must not get, for example customer information, personal data, source code, or credentials.
 * *The supplier uses the data for training.* The prompts, files, or results are used to train AI models, and the information can show up for other customers.
@@ -24,7 +24,7 @@ This risk is linked to the AI tool under which it was created. See linked assets
 
 === Potential vulnerabilities
 
-#TODO# Describe potential vulnerabilities
+#TODO: Describe potential vulnerabilities#
 
 . #Vulnerability 1#
 . #Vulnerability 2#
@@ -32,7 +32,7 @@ This risk is linked to the AI tool under which it was created. See linked assets
 
 === Consequences
 
-#TODO# Describe potential consequences.
+#TODO: Describe potential consequences.#
 
 * #Consequence 1#
 * #Consequence 2#
@@ -42,11 +42,11 @@ This risk is linked to the AI tool under which it was created. See linked assets
 
 === Existing controls
 
-#TODO# Describe possible existing controls. Add links if applicable.
+#TODO: Describe possible existing controls. Add links if applicable.#
 
 === Justification for initial risk level
 
-#TODO# Add justifications for the initial likelihood and the initial impact.
+#TODO: Add justifications for the initial likelihood and the initial impact.#
 
 == Risk treatment
 
@@ -69,7 +69,7 @@ This risk is linked to the AI tool under which it was created. See linked assets
 
 === Justification for the residual risk
 
-#TODO# Add justifications for the residual likelihood and the residual impact.
+#TODO: Add justifications for the residual likelihood and the residual impact.#
 
 == Risk monitoring
 

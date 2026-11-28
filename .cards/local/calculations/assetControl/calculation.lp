@@ -45,7 +45,7 @@ policyCheckFailure(Asset, "ISMS", "'Security updates' is a required field", "'Se
     not ismsa_disableAssetControl(Asset),
     not field(Asset, "ismsa/fieldTypes/assetUpdates", _).
 
-policyCheckFailure(Asset, "ISMS", "'Backup(s)' is a required field", "'Backup(s)' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
+policyCheckFailure(Asset, "ISMS", "'Backups' is a required field", "'Backups' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
     not ismsa_disableAssetControl(Asset),
     base_projectCardType(Asset, "ismsa/cardTypes/assetInformationSystem"),
     not field(Asset, "ismsa/fieldTypes/assetBackups", _).
@@ -85,7 +85,7 @@ policyCheckFailure(Asset, "ISMS", "'Access control' is a required field", "'Acce
     base_projectCardType(Asset, "ismsa/cardTypes/assetDevice"),
     not field(Asset, "ismsa/fieldTypes/assetAccessControl", _).
 
-policyCheckFailure(Asset, "ISMS", "'Backup(s)' is a required field", "'Backup(s)' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
+policyCheckFailure(Asset, "ISMS", "'Backups' is a required field", "'Backups' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
     not ismsa_disableAssetControl(Asset),
     base_projectCardType(Asset, "ismsa/cardTypes/assetDevice"),
     not field(Asset, "ismsa/fieldTypes/assetBackups", _).

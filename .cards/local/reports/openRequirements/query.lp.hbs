@@ -1,4 +1,4 @@
-select("title").
+select("title";"rank").
 
 % The assessed compliance requirements of the home that are in scope and not OK yet. For each
 % one, the planned controls that are not in the home, and the library that brings each of them
@@ -67,5 +67,23 @@ resultField(result, "anyRequirement", "yes", "shortText") :-
     base_projectCardType(Requirement, CardType),
     ismsa_closestHome(Requirement, Home).
 
-order(2, "requirements", 1, "title", "ASC").
+% Each requirement shows its register, for example the NIS2 requirements. The requirements are
+% in the order of the tree: by register, and then by their rank in the register.
+
+resultField(Requirement, "register", Title, "shortText") :-
+    ismsa_orOpen(Requirement, _),
+    parent(Requirement, Register),
+    field(Register, "title", Title).
+
+resultField(Requirement, "registerKey", Register, "shortText") :-
+    ismsa_orOpen(Requirement, _),
+    parent(Requirement, Register).
+
+resultField(Requirement, "registerRank", Rank, "shortText") :-
+    ismsa_orOpen(Requirement, _),
+    parent(Requirement, Register),
+    field(Register, "rank", Rank).
+
+order(2, "requirements", 1, "registerRank", "ASC").
+order(2, "requirements", 2, "rank", "ASC").
 order(3, "missing", 1, "controlTitle", "ASC").
