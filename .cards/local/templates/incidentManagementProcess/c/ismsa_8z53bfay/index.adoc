@@ -72,12 +72,10 @@ Anyone who sees a security event reports it to the incident response lead with t
 | #TODO#
 |===
 
-The incident response lead records each incident in the incident register with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The incident card has two times:
+The incident response lead records each incident in the incident register with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The description of the incident has two times:
 
 * *Detected at*: when the organisation first became aware of the event.
 * *Reportable at*: when the incident response lead decided that the incident must be reported. The reporting deadlines start from this time.
-
-Until the incident card has fields for these times, record them in the description of the incident.
 
 === Step 2: Analyse the event
 

@@ -14,7 +14,7 @@ ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_follow-changes-in-reg
 ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_protect-records", "notApplicable", "The control has been marked out of scope", 0).
 ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_assign-central-security-roles", "open", "The control has not been scoped yet", 0).
 ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_receive-security-issue-notifications", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "notStarted", "The control is in scope, but no evidence has been linked yet", 1).
+ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "inProgress", "The control is in scope, but some of its planned evidence is missing", 1).
 ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_assign-central-security-roles", "ok", "The control is in scope and there is valid evidence", 1).
 ismsa_expectCentral("ismsa_test_cc_no-home", "ismsa_control_receive-security-issue-notifications", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
 

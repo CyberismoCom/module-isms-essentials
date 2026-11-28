@@ -9,3 +9,9 @@
 == Related content
 
 #TODO# Add links to related reports and other content
+
+== Tasks
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}

@@ -68,7 +68,8 @@ link(Evidence, Control, "ismsa/linkTypes/evidences") :-
     ismsa_closestHome(Evidence, Home).
 
 % A central control misses evidence also when some, but not all, of its planned evidence is
-% linked. The rule in ismsa/calculations/internalControl covers the case of no links at all.
+% linked. The assessment is then "In progress". The rule in ismsa/calculations/internalControl
+% covers the case of no links at all, where the assessment is "Not started".
 
 ismsa_internalControlMissingEvidence(Control) :-
     ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),

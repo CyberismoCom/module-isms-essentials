@@ -85,7 +85,7 @@ How sensitive the *asset* is, is recorded in *Criticality of confidentiality*.
 
 Additionally, information/Data and Information systems are classified at least against the following aspect:
 
-* *Contains personal information*: Sensitive, Regular, None
+* *Data categories*: for example Personal data, Sensitive personal data, Credentials, and Operational data
 
 Additional attributes can be specified in the asset register for each asset type as needed.
 
