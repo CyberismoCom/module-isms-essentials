@@ -21,8 +21,11 @@
 % - L6 has a title and an owner, but no scope description, no answers, and no libraries.
 % - L7 has all libraries, but no scope description.
 % - L8 answers "no" to NIS2 and the CRA, so no question has a recommended answer.
+% - L5 has a library, but no scope description, one open question, and two library parts that
+%   are not added.
 
 ismsa_fuHome("L1", ismsa_g04dsanv).
+ismsa_fuHome("L5", ismsa_qu1v00mj).
 ismsa_fuHome("L6", ismsa_ny30dov7).
 ismsa_fuHome("L7", ismsa_tunfxhm0).
 ismsa_fuHome("L8", ismsa_chi8jp44).
@@ -48,6 +51,43 @@ result(("FAIL home should not be set up", Id)) :-
     ismsa_fuHome(Id, Home),
     not ismsa_fuExpectSetUp(Id),
     ismsa_homeSetUp(Home).
+
+% The view of the home card (2026-11-29). A home without content shows the set-up. A home that
+% is set up or has a library shows the dashboard, and it does not go back to the set-up: its
+% open set-up steps show as a notice above the dashboard.
+%
+% ismsa_fuExpectView(HomeId, View): setUp, dashboard, or notice (the dashboard with the notice)
+
+ismsa_fuExpectView("L1", dashboard).
+ismsa_fuExpectView("L8", dashboard).
+ismsa_fuExpectView("L5", notice).
+ismsa_fuExpectView("L7", notice).
+ismsa_fuExpectView("L6", setUp).
+ismsa_fuExpectView("L9", setUp).
+
+ismsa_fuView(Home, dashboard) :-
+    ismsa_fuHome(_, Home),
+    ismsa_homeDashboardView(Home),
+    not ismsa_homeSetUpNotice(Home).
+
+ismsa_fuView(Home, notice) :-
+    ismsa_fuHome(_, Home),
+    ismsa_homeDashboardView(Home),
+    ismsa_homeSetUpNotice(Home).
+
+ismsa_fuView(Home, setUp) :-
+    ismsa_fuHome(_, Home),
+    not ismsa_homeDashboardView(Home),
+    not ismsa_homeSetUpNotice(Home).
+
+result(("FAIL view of the home card", Id, Expected)) :-
+    ismsa_fuExpectView(Id, Expected),
+    ismsa_fuHome(Id, Home),
+    not ismsa_fuView(Home, Expected).
+
+result(("FAIL home has no expected view", Id)) :-
+    ismsa_fuHome(Id, _),
+    not ismsa_fuExpectView(Id, _).
 
 % ismsa_fuExpectNext(HomeId, Step): the next set-up step. Step 2 is the scope description.
 
@@ -94,7 +134,7 @@ result(("FAIL set-up step should not be done", Id, N)) :-
 % The registers in the tree (E10-D16)
 %
 
-% Hidden until the set-up is done or a library is added
+% Hidden while the home card shows the set-up, so until the set-up is done or a library is added
 
 ismsa_fuExpectHidden("L6").
 ismsa_fuExpectHidden("L9").

@@ -1,5 +1,12 @@
 {{#each results}}
-{{#if this.setUp}}
+{{#if this.dashboard}}
+{{#if this.notice}}
+{{#report}}
+  "name": "ismsa/reports/homeSetUp",
+  "notice": true
+{{/report}}
+
+{{/if}}
 {{#field}}
   "field": "ismsa/fieldTypes/homeScopeDescription"
 {{/field}}
@@ -19,7 +26,8 @@ The owner of this home is {{#field}}"field": "base/fieldTypes/owner", "display":
 ======
 
 {{#report}}
-  "name": "ismsa/reports/homeLibrarySection"
+  "name": "ismsa/reports/homeLibrarySection"{{#if this.notice}},
+  "collapsed": true{{/if}}
 {{/report}}
 
 .Owners and status

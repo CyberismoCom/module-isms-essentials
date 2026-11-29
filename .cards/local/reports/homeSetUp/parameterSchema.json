@@ -10,6 +10,10 @@
     "cardKey": {
       "description": "Used to override the default cardKey, which is the cardKey of the card, in which the report macro is used",
       "type": "string"
+    },
+    "notice": {
+      "description": "Show only the open set-up steps, as a notice. The home card uses it above the dashboard, when the home has content and a set-up step is open",
+      "type": "boolean"
     }
   },
   "required": [

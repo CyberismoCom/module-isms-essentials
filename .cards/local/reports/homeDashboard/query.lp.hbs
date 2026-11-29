@@ -1,5 +1,6 @@
-% The dashboard of a home card that is set up (E10-D14 and E10-D15). The set-up is in
-% ismsa/reports/homeSetUp. The steps, the areas of work, and the set-up check are in
+% The dashboard of a home card (E10-D14 and E10-D15). The home card shows it when the set-up is
+% done or the home has a library (ismsa_homeDashboardView/1). The set-up is in
+% ismsa/reports/homeSetUp. The steps, the areas of work, and the view of the home card are in
 % ismsa/calculations/homeSteps.
 
 ismsa_hdHome({{cardKey}}) :-
@@ -7,9 +8,9 @@ ismsa_hdHome({{cardKey}}) :-
 
 result(result).
 
-resultField(result, "setUp", "yes", "shortText") :-
+resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeSetUp(Home).
+    ismsa_homeDashboardView(Home).
 
 % One progress tile for each area of work, and one for the NIS2 requirements
 

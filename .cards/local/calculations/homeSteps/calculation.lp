@@ -65,6 +65,34 @@ ismsa_homeShownAnswer(Home, Question, "no") :-
     ismsa_homeAnswer(Home, Question, "no"),
     not ismsa_questionIncluded(Home, Question, _).
 
+%
+% The view of the home card
+%
+% A home without content shows the set-up. When the set-up is done or the first library is
+% added, the home card shows the dashboard, and it does not go back to the set-up (decided
+% 2026-11-29). A project has many users. In a home with content, other users work outside the
+% set-up, and their view must not change when someone changes an answer or clears a field.
+% Libraries are not removed, so a home with a library keeps the dashboard.
+%
+% Set-up steps that are open in a home with the dashboard show as a notice above the dashboard
+% (ismsa/reports/homeSetUp with the parameter "notice"). For example, a new "yes" answer chooses
+% a library that is not in the home yet.
+%
+
+ismsa_homeHasLibrary(Home) :-
+    ismsa_newHome(Home),
+    ismsa_libraryPartInstalled(Home, _).
+
+ismsa_homeDashboardView(Home) :-
+    ismsa_homeSetUp(Home).
+
+ismsa_homeDashboardView(Home) :-
+    ismsa_homeHasLibrary(Home).
+
+ismsa_homeSetUpNotice(Home) :-
+    ismsa_homeDashboardView(Home),
+    not ismsa_homeSetUp(Home).
+
 % The next set-up step is the first one that is not done.
 
 ismsa_homeSetUpStepNext(Home, N) :-
@@ -326,27 +354,22 @@ ismsa_homeNis2Progress(Home, Value) :-
 %
 % The registers in the tree
 %
-% A new home shows only the home card in the tree until the set-up is done or the first library is
-% added (E10-D16). Before that, the registers are empty. They stay reachable by link and by search.
+% A new home shows only the home card in the tree while the home card shows the set-up
+% (E10-D16), so until the set-up is done or the first library is added. Before that, the
+% registers are empty. They stay reachable by link and by search.
 %
-% The rule does not wait for the whole set-up. A hidden card also hides its descendants, and
-% many calculations leave out hidden cards, for example the checks of the asset and risk
-% controls. A home with content can go back to the set-up, for example when a new "yes" answer
-% needs a library, and its registers and checks must not change then. Libraries are not removed,
-% so a home with a library keeps its registers in the tree.
+% The rule uses the view of the home card (ismsa_homeDashboardView/1), so the tree and the home
+% card change together. A hidden card also hides its descendants, and many calculations leave
+% out hidden cards, for example the checks of the asset and risk controls. The registers and
+% the checks of a home with content must not change when a set-up step opens again.
 %
 % Old homes (the deprecated template ismsa/templates/moduleHome) have no identifier "ismsa_home",
 % so they do not change.
 %
 
-ismsa_homeHasLibrary(Home) :-
-    ismsa_newHome(Home),
-    ismsa_libraryPartInstalled(Home, _).
-
 hiddenInTreeView(Card) :-
     ismsa_newHome(Home),
-    not ismsa_homeSetUp(Home),
-    not ismsa_homeHasLibrary(Home),
+    not ismsa_homeDashboardView(Home),
     parent(Card, Home).
 
 % A card in a new home. A register of a new home that has no content shows no percentage in the

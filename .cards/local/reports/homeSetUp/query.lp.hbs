@@ -1,11 +1,18 @@
 % The set-up of a home card, as one checklist with the action of each step in place (E10, set-up
 % in place, 2026-11-26). The steps and the next library part are in ismsa/calculations/homeSteps,
 % and the answers in ismsa/calculations/libraryChoice.
+%
+% With the parameter "notice", the report shows only the open steps, as a notice. The home card
+% uses it above the dashboard: a home with content does not go back to the set-up (2026-11-29).
 
 ismsa_hsHome({{cardKey}}) :-
     ismsa_newHome({{cardKey}}).
 
 result(result).
+
+{{#if notice}}
+resultField(result, "notice", "yes", "shortText").
+{{/if}}
 
 resultField(result, "setUp", "yes", "shortText") :-
     ismsa_hsHome(Home),
@@ -105,6 +112,26 @@ resultField(("library", L), "added", "yes", "shortText") :-
     ismsa_libraryRequired(Home, L),
     ismsa_libraryAdded(Home, L).
 
+% The chosen libraries that are not added in full, for the notice
+
+childResultCollection(result, "missingLibraries").
+
+childResult(result, ("missing", L), "missingLibraries") :-
+    ismsa_hsHome(Home),
+    ismsa_libraryRequired(Home, L),
+    not ismsa_libraryAdded(Home, L).
+
+resultField(("missing", L), "title", Title, "shortText") :-
+    childResult(result, ("missing", L), "missingLibraries"),
+    ismsa_choiceLibrary(L, Title).
+
+resultField(("missing", L), "rank", Rank, "integer") :-
+    childResult(result, ("missing", L), "missingLibraries"),
+    ismsa_libraryRank(L, Rank).
+
+resultField(result, "oneMissing", "yes", "shortText") :-
+    1 = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+
 resultField(result, "libraryCount", N, "integer") :-
     ismsa_hsHome(Home),
     N = #count { L : ismsa_libraryRequired(Home, L) }.
@@ -139,3 +166,4 @@ resultField(result, "nextTarget", Target, "shortText") :-
 
 order(2, "questions", 1, "rank", "ASC").
 order(2, "libraries", 1, "rank", "ASC").
+order(2, "missingLibraries", 1, "rank", "ASC").
