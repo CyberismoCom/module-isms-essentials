@@ -3,7 +3,7 @@
     "workflowState": "Approved",
     "createdAt": "2026-11-19T20:00:00.000Z",
     "links": [],
-    "lastUpdated": "2026-11-19T20:00:00.000Z",
+    "lastUpdated": "2026-11-02T09:00:00.000Z",
     "cardType": "ismsa/cardTypes/statementOfApplicability",
     "title": "SoA approved with a current review",
     "ismsa/fieldTypes/soaScopeStatement": "Test scope",
@@ -12,5 +12,5 @@
     "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/approver": "approver@example.com",
     "base/fieldTypes/approvalDate": "2026-11-02",
-    "lastTransitioned": "2026-11-19T20:00:00.000Z"
+    "lastTransitioned": "2026-11-02T09:00:00.000Z"
 }
