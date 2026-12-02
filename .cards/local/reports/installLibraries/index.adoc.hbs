@@ -7,15 +7,25 @@
 * [x] *{{this.title}}*: added. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
 {{else}}
 * [ ] *{{this.title}}*: not added yet. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
-{{#each this.parts}}
-** {{#if ../partCount}}Part {{../partNumber}} of {{../partCount}}. {{/if}}{{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 +
-{{#createCards}}
-  "template": "{{this.template}}",
-  "buttonLabel": "{{this.buttonLabel}}",
-  "cardKey": "{{this.targetKey}}"
-{{/createCards}}
+In the app, one click on *{{this.addLabel}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
++
+{{#each this.parts}}
+** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
++
+{{#action}}
+  "buttonLabel": "{{this.addLabel}}",
+  "actions": [
+    {{#quoted}}
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 1).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 2).
+    {{/quoted}}
+  ]
+{{/action}}
+
 {{/if}}
 {{/each}}
 
@@ -48,15 +58,25 @@ These libraries come from other modules. The questions above do not cover them.
 * [x] *{{this.title}}*: added.
 {{else}}
 * [ ] *{{this.title}}*: not added yet.
-{{#each this.parts}}
-** {{#if ../partCount}}Part {{../partNumber}} of {{../partCount}}. {{/if}}{{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 +
-{{#createCards}}
-  "template": "{{this.template}}",
-  "buttonLabel": "{{this.buttonLabel}}",
-  "cardKey": "{{this.targetKey}}"
-{{/createCards}}
+In the app, one click on *{{this.addLabel}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
++
+{{#each this.parts}}
+** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
++
+{{#action}}
+  "buttonLabel": "{{this.addLabel}}",
+  "actions": [
+    {{#quoted}}
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 1).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 2).
+    {{/quoted}}
+  ]
+{{/action}}
+
 {{/if}}
 {{/each}}
 {{/if}}

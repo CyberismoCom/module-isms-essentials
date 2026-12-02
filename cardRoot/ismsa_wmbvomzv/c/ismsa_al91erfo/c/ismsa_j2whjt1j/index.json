@@ -1,0 +1,22 @@
+{
+    "rank": "0|l",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-02T15:27:54.036Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "Test home L12: asset registers without the AI library",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-12-02T15:27:54.038Z",
+    "ismsa/fieldTypes/homeAiUse": "yes",
+    "ismsa/fieldTypes/homeCentralWork": "no",
+    "ismsa/fieldTypes/homeCra": "no",
+    "ismsa/fieldTypes/homeFullIsms": "no",
+    "ismsa/fieldTypes/homeAssetRisks": "yes",
+    "ismsa/fieldTypes/homeOwnServices": "no",
+    "ismsa/fieldTypes/homeNis2": "no",
+    "ismsa/fieldTypes/homeScopeDescription": "A test home for the button that adds the libraries: the asset and risk registers are added.",
+    "base/fieldTypes/owner": "home-l12@example.com"
+}

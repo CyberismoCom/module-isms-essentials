@@ -19,14 +19,21 @@ The registers, controls, and records of the home get this owner.
 {{/unless}}
 {{#if this.answersDone}}
 {{#unless this.librariesDone}}
-* *Libraries:* add the missing parts of the chosen {{#if this.oneMissing}}library{{else}}libraries{{/if}}: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.onePartLeft}}One click is left.{{else}}{{this.partsLeft}} clicks are left.{{/if}} Each click adds one part of a library. If the home does not need a library, change its answer in the section "Libraries" below.
-{{#if this.nextTemplate}}
+* *Libraries:* the home does not have {{#if this.oneMissing}}a library{{else}}all of the libraries{{/if}} that you chose: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. In the app, one click on *{{this.addLabel}}* adds what is missing, and you stay on this page. If the home does not need a library, change its answer in the section "Libraries" below.
+{{#if this.canAdd}}
 +
-{{#createCards}}
-  "template": "{{this.nextTemplate}}",
-  "buttonLabel": "{{this.nextLabel}}",
-  "cardKey": "{{this.nextTarget}}"
-{{/createCards}}
+{{#action}}
+  "buttonLabel": "{{this.addLabel}}",
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 1, Target, Template, Order).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 2, Target, Template, Order).
+    {{/quoted}}
+  ]
+{{/action}}
+
 {{/if}}
 {{/unless}}
 {{else}}
@@ -71,18 +78,22 @@ The registers, controls, and records of the home get this owner.{{/unless}}
 {{#if this.librariesDone}}
 * [x] *Libraries:* {{#if this.oneLibrary}}added.{{else}}all {{this.libraryCount}} added.{{/if}}
 {{else}}
-* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library.{{else}}You chose {{this.libraryCount}} libraries.{{/if}} {{#if this.onePartLeft}}One click is left.{{else}}{{this.partsLeft}} clicks are left.{{/if}} Each click adds one part of a library.
-{{#if this.nextTemplate}}
+* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library{{else}}You chose {{this.libraryCount}} libraries{{/if}}: {{#each this.libraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. In the app, one click on *{{this.addLabel}}* adds {{#if this.oneLibrary}}it{{else}}all of them{{/if}}, and you stay on this page.
+{{#if this.canAdd}}
 +
-{{#createCards}}
-  "template": "{{this.nextTemplate}}",
-  "buttonLabel": "{{this.nextLabel}}",
-  "cardKey": "{{this.nextTarget}}"
-{{/createCards}}
+{{#action}}
+  "buttonLabel": "{{this.addLabel}}",
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 1, Target, Template, Order).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 2, Target, Template, Order).
+    {{/quoted}}
+  ]
+{{/action}}
+
 {{/if}}
-{{#each this.libraries}}
-** {{#if this.added}}[x]{{else}}[ ]{{/if}} {{this.title}}
-{{/each}}
 {{/if}}
 {{/if}}
 {{else}}
