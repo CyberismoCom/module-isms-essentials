@@ -1,5 +1,22 @@
 {{#each results}}
 {{#if (eq ../register "aiTools")}}
+{{#if this.move}}
+[NOTE]
+====
+This home now has an asset register, and the AI tools belong with the other assets. In the app, one click on *Move this register to the supporting assets* moves the register and its cards under "Supporting assets". You stay on this page.
+
+{{#action}}
+  "buttonLabel": "Move this register to the supporting assets",
+  "actions": [
+    {{#quoted}}
+    move({{{cardKey}}}, Assets) :- ismsa_aiToolRegisterMove({{{cardKey}}}, Assets).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
+
+{{/if}}
 This register holds the AI tools and services that the organisation uses, and the AI features in other services. The active AI assets in this register are the approved AI tools of the AI policy. A tool that is not here, or that is a draft, is not approved for work.
 
 Before a new AI tool is used for work, it is added here and assessed. A person who wants a new tool can add it as a draft. Set these fields of each AI asset, and justify them on the card:

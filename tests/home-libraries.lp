@@ -40,7 +40,8 @@
 %   with personal data, and one with a high-risk use and no risk evaluation. Its Article 26
 %   requirement is out of scope with a justification. (L9 is in tests/home-first-use.lp.)
 %
-% L11 and L12 are in tests/home-first-use.lp.
+% - Test home L13 (ismsa_avgn2nke) is described with its checks, in the tests of the AI use basics
+%   library. L11 and L12 are in tests/home-first-use.lp.
 %
 % Homes L1 to L5 were made before the six central controls became the security response and
 % compliance basics library. They have those controls and the incident management process, so
@@ -856,6 +857,49 @@ result(("FAIL move notification", Register)) :-
     ismsa_closestHome(Register, Home),
     ismsa_testHomeKey(_, Home),
     notification(Register, _, "Move this register to the supporting assets", _).
+
+% Test home L13 (ismsa_avgn2nke) was created on 2026-12-02 from the templates of that version.
+% It answers "yes" to AI and to the asset risks. Its register "AI tools" was added first, on the
+% home card, and the asset and risk registers after it. So the register has the notification,
+% and its button moves it under the supporting assets of the same home
+% (ismsa_aiToolRegisterMove/2 in ismsa/calculations/aiAssetControl). L13 is not in
+% ismsa_testHomeKey/2, so the other checks of this file leave it out.
+
+ismsa_testMove(Register, Assets) :-
+    ismsa_aiToolRegisterMove(Register, Assets),
+    parent(Register, ismsa_avgn2nke).
+
+result(("FAIL L13: the register AI tools has no move")) :-
+    not ismsa_testMove(_, _).
+
+result(("FAIL L13: move target", Register, Assets)) :-
+    ismsa_testMove(Register, Assets),
+    not field(Assets, "base/fieldTypes/identifier", "ismsa_register_supporting-assets").
+
+result(("FAIL L13: move target is in another home", Register, Assets)) :-
+    ismsa_testMove(Register, Assets),
+    not ismsa_closestHome(Assets, ismsa_avgn2nke).
+
+result(("FAIL L13: no move notification", Register)) :-
+    ismsa_testMove(Register, _),
+    not notification(Register, _, "Move this register to the supporting assets", _).
+
+% A register has one target at most, and only a register "AI tools" on a home card moves. L8
+% (under the supporting assets) and L10 (no asset register) have no move.
+
+result(("FAIL two move targets", Register)) :-
+    ismsa_aiToolRegisterMove(Register, A1),
+    ismsa_aiToolRegisterMove(Register, A2),
+    A1 < A2.
+
+result(("FAIL move of a register that is in place", HomeId, Register)) :-
+    ismsa_testHomeKey(HomeId, Home),
+    ismsa_closestHome(Register, Home),
+    ismsa_aiToolRegisterMove(Register, _).
+
+result(("FAIL move notification without a move", Register)) :-
+    notification(Register, _, "Move this register to the supporting assets", _),
+    not ismsa_aiToolRegisterMove(Register, _).
 ismsa_expectLibrary("ismsa_test_lib_home-1", "AI use basics", "notNeeded").
 ismsa_expectLibrary("ismsa_test_lib_home-6", "AI use basics", "undecided").
 

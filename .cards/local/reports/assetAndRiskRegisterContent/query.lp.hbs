@@ -1,1 +1,7 @@
 result(result).
+
+% The register "AI tools" shows a button that moves it under the supporting assets, when it is
+% on the home card and the home has an asset register (ismsa/calculations/aiAssetControl).
+
+resultField(result, "move", "yes", "shortText") :-
+    ismsa_aiToolRegisterMove({{cardKey}}, _).
