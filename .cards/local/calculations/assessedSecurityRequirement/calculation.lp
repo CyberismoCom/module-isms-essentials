@@ -485,13 +485,23 @@ policyCheckFailure(
   not field(Requirement, CommentField, _).
 
 % "Reopen reviews" starts a new review round, for example after the text of the
-% requirement has changed. It sets each result back to "Not reviewed". The
-% reviewers, dates, and comments of the earlier round stay until the reviewers
-% answer again.
+% requirement has changed. It sets each result back to "Not reviewed", and it
+% clears the reviewers and the dates. A result of the new round then never stands
+% next to the reviewer or the date of the earlier round, and the policy checks
+% above ask for the reviewer again. The comments stay, so that the reviewers of
+% the new round see what the earlier round asked for.
 
 onTransitionSetField(Requirement, "Reopen reviews", Requirement, ResultField, "open") :-
   ismsa_securityRequirement(Requirement),
   ismsa_securityRequirementReviewField(ResultField).
+
+onTransitionSetField(Requirement, "Reopen reviews", Requirement, ReviewerField, null) :-
+  ismsa_securityRequirement(Requirement),
+  ismsa_securityRequirementReview(_, _, _, ReviewerField, _, _).
+
+onTransitionSetField(Requirement, "Reopen reviews", Requirement, DateField, null) :-
+  ismsa_securityRequirement(Requirement),
+  ismsa_securityRequirementReview(_, _, _, _, DateField, _).
 
 %
 % A justification is required to mark the requirement out of scope

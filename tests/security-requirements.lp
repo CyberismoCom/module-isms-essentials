@@ -181,4 +181,37 @@ ismsa_test_failure(Id, @concatenate("unexpected notification: ", Title)) :-
     notification(Card, _, Title, _),
     not ismsa_test_expectSrNotification(Id, Title).
 
+%
+% The transition "Reopen reviews"
+%
+
+% "Reopen reviews" sets the four results to "Not reviewed", and it clears the
+% four reviewers and the four dates. It does not change the comments.
+ismsa_test_reopenFixture(Card) :-
+    ismsa_test_srFixture("ismsa_test_sr_changes-needed", Card).
+
+ismsa_test_failure("Reopen reviews", @concatenate("the result is not set to open: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, Field, _, _, _),
+    not onTransitionSetField(Card, "Reopen reviews", Card, Field, "open").
+
+ismsa_test_failure("Reopen reviews", @concatenate("the reviewer is not cleared: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, _, Field, _, _),
+    not onTransitionSetField(Card, "Reopen reviews", Card, Field, null).
+
+ismsa_test_failure("Reopen reviews", @concatenate("the date is not cleared: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, _, _, Field, _),
+    not onTransitionSetField(Card, "Reopen reviews", Card, Field, null).
+
+ismsa_test_failure("Reopen reviews", @concatenate("the comment is changed: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, _, _, _, Field),
+    onTransitionSetField(Card, "Reopen reviews", Card, Field, _).
+
+ismsa_test_failure("Reopen reviews", "the transition sets more or fewer than 12 fields") :-
+    ismsa_test_reopenFixture(Card),
+    #count { Field, Value : onTransitionSetField(Card, "Reopen reviews", _, Field, Value) } != 12.
+
 result((Subject, Reason)) :- ismsa_test_failure(Subject, Reason).
