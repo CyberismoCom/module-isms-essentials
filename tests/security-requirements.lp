@@ -182,6 +182,33 @@ ismsa_test_failure(Id, @concatenate("unexpected notification: ", Title)) :-
     not ismsa_test_expectSrNotification(Id, Title).
 
 %
+% The review buttons
+%
+
+% The button "Approve" shows for the roles that wait for an answer, and its
+% program records nothing for any other role.
+% ismsa_test_expectSrWaiting(Identifier, Number of waiting roles)
+ismsa_test_expectSrWaiting("ismsa_test_sr_not-reviewed", 4).
+ismsa_test_expectSrWaiting("ismsa_test_sr_partly-reviewed", 3).
+ismsa_test_expectSrWaiting("ismsa_test_sr_changes-needed", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_not-verified", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_out-of-scope", 0).
+
+ismsa_test_failure(Id, @concatenate("the number of waiting review roles is not ", Expected)) :-
+    ismsa_test_expectSrWaiting(Id, Expected),
+    ismsa_test_srFixture(Id, Card),
+    #count { Field : ismsa_securityRequirementReviewWaiting(Card, Field) } != Expected.
+
+ismsa_test_failure("ismsa_test_sr_partly-reviewed", "the architecture review waits, but it has an answer") :-
+    ismsa_test_srFixture("ismsa_test_sr_partly-reviewed", Card),
+    ismsa_securityRequirementReviewWaiting(Card, "ismsa/fieldTypes/architectureReview").
+
+% A card in a template cannot be changed, so no role of it waits.
+ismsa_test_failure(Card, "a review role of a template card waits") :-
+    ismsa_securityRequirementReviewWaiting(Card, _),
+    not projectCard(Card).
+
+%
 % The transition "Reopen reviews"
 %
 

@@ -144,6 +144,16 @@ ismsa_securityRequirementReviewOpen(Requirement) :-
   ismsa_securityRequirementReviewField(Field),
   not ismsa_securityRequirementReviewDone(Requirement, Field).
 
+% A review role of a requirement in scope that has not answered yet. The report
+% ismsa/reports/securityRequirementReviews shows the button "Approve" for these
+% roles only, and the program of the button records nothing for any other role.
+% A result that a role has given is changed by hand or with "Reopen reviews".
+
+ismsa_securityRequirementReviewWaiting(Requirement, Field) :-
+  ismsa_securityRequirementInScope(Requirement),
+  ismsa_securityRequirementReviewField(Field),
+  not ismsa_securityRequirementReviewDone(Requirement, Field).
+
 % A requirement that at least one review role has answered is under review, even
 % when the other roles have not answered yet.
 
