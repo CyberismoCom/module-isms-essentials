@@ -13,15 +13,17 @@
 %
 % Installation
 %
-% Each part of a library is a template. Its button is shown on the home card of the new home,
-% and the part is ticked when a card with the example identifier is in the home.
+% Each part of a library is a template. A part is in the home when a card with the example
+% identifier is in the home.
 %
 
 % A library brings its controls to the control register and its registers to the home card.
 % The planned evidence, such as the processes, is created with the buttons in the controls.
-% Until one button can create cards in several places, a library has one button for each part.
+% A library has one button on the home card of the new home. The button adds all parts of the
+% library that are missing, each to its extension point (the action macro, since 2026-12-02).
 % The report ismsa/reports/installLibraries shows the buttons of the libraries that the answers
-% on the home card require (ismsa/calculations/libraryChoice).
+% on the home card require (ismsa/calculations/libraryChoice). The button label of a fact is
+% used only by ismsa/reports/installExtension, on the registers of the old home.
 
 % The security response and compliance basics library has the six basic central controls. A
 % team under an existing ISMS that already does them can leave this library out.

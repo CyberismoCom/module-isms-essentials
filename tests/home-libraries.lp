@@ -40,6 +40,8 @@
 %   with personal data, and one with a high-risk use and no risk evaluation. Its Article 26
 %   requirement is out of scope with a justification. (L9 is in tests/home-first-use.lp.)
 %
+% L11 and L12 are in tests/home-first-use.lp.
+%
 % Homes L1 to L5 were made before the six central controls became the security response and
 % compliance basics library. They have those controls and the incident management process, so
 % that library counts as added.
@@ -955,3 +957,62 @@ result(("FAIL AI asset not assessed", Title)) :-
 result(("FAIL AI asset is not an asset", Title)) :-
     ismsa_testAiAsset(Title, Asset),
     not ismsa_asset(Asset, "AI asset").
+
+%
+% The button of a library (the action macro in ismsa/reports/installLibraries)
+%
+% Each library that is not in the home in full has one button. The button adds every missing
+% part of the library, in the two rounds of ismsa_libraryPartToAdd/5
+% (ismsa/calculations/extensions). tests/home-first-use.lp has the tests of the button that adds
+% all chosen libraries, and of the two rounds.
+%
+% ismsa_expectLibraryButton(HomeId, Library, Template, IdentifierOfTheTarget): a part that round 1
+% of the button adds. A library of a home without a fact here gets no part: it is in the home in
+% full, so a click creates nothing.
+%
+
+% L5 has the asset and risk management controls. The library is partly added, and the button
+% adds only the registers.
+
+ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+
+% L10 has only the AI use basics library. The button of the asset and risk management library
+% adds both parts. The NIS2 basics library goes to the compliance register.
+
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the NIS2 basics library", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
+
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-5", "the asset and risk management library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-10", "the asset and risk management library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-10", "the NIS2 basics library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-10", "the AI use basics library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-8", "the AI use basics library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-8", "the asset and risk management library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-1", "the security operations basics library").
+
+ismsa_testLibraryButton(HomeId, Library, Template, Point) :-
+    ismsa_testHomeKey(HomeId, Home),
+    ismsa_libraryPartToAdd(Home, Library, Template, Target, 1),
+    field(Target, "base/fieldTypes/identifier", Point).
+
+result(("FAIL library button does not add a part", HomeId, Library, Template, Point)) :-
+    ismsa_expectLibraryButton(HomeId, Library, Template, Point),
+    not ismsa_testLibraryButton(HomeId, Library, Template, Point).
+
+result(("FAIL library button adds a part", HomeId, Library, Template, Point)) :-
+    ismsa_testLibraryButtonChecked(HomeId, Library),
+    ismsa_testLibraryButton(HomeId, Library, Template, Point),
+    not ismsa_expectLibraryButton(HomeId, Library, Template, Point).
+
+% A part belongs to the button of its own library only.
+
+result(("FAIL part in the button of another library", Home, Library, Template)) :-
+    ismsa_libraryPartToAdd(Home, Library, Template, _, _),
+    not ismsa_installableExtension(_, Library, Template, _, _).
+
+% A library that is added in full has no parts to add, in any home.
+
+result(("FAIL button for a library that is added", Home, Library, Template)) :-
+    ismsa_libraryAdded(Home, Library),
+    ismsa_libraryPartToAdd(Home, Library, Template, _, _).

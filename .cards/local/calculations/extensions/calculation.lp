@@ -12,9 +12,10 @@
 %
 % A library of the home is a template. Install it with a fact that names one of these
 % identifiers as the ExtensibleCard. In the new home, all buttons are on the home card:
-% ismsa/reports/installLibraries groups the facts by their module description, and shows a button
-% for each part that has not been installed yet. The button creates the template under the
-% extension point. The registers of the new home do not show buttons.
+% ismsa/reports/installLibraries groups the facts by their module description, and shows one
+% button for each library that is not in the home in full. The button creates each missing part
+% under its extension point (see "Adding the parts of a library with one click" below). The
+% registers of the new home do not show buttons.
 %
 % "ismsa_home"                        The home card. Use it for the registers of a library, for
 %                                     example the asset register and the risk register.
@@ -108,3 +109,43 @@ ismsa_libraryPartInstalled(Home, Template) :-
     ismsa_installableExtension(_, _, Template, _, ExampleIdentifier),
     field(Example, "base/fieldTypes/identifier", ExampleIdentifier),
     ismsa_closestHome(Example, Home).
+
+%
+% Adding the parts of a library with one click
+%
+% The buttons of the home card are action macros (ismsa/reports/homeSetUp and
+% ismsa/reports/installLibraries). A click runs two logic programs in order, and each program
+% creates the parts of one round. The second program is solved after the cards of the first
+% round are created, so it sees them.
+%
+% ismsa_libraryPartToAdd(Home, Library, Template, Target, Round)
+%
+% Round 1: the missing parts whose extension point is in the home.
+% Round 2: the parts that are still missing. For example, the register "AI tools" goes under
+% the supporting assets. When the asset registers are added in round 1 of the same click, the
+% register is created under them in round 2. In a home without an asset register, it goes to
+% its fallback point in round 2.
+%
+% Only missing parts are derived. So a second click, or a click on a page that another user
+% already used, creates nothing.
+%
+
+ismsa_libraryPartToAdd(Home, Library, Template, Target, 1) :-
+    ismsa_installableExtension(Point, Library, Template, _, _),
+    ismsa_libraryOfferedInHome(Template, Home),
+    ismsa_libraryPointTarget(Point, Home, Target),
+    not ismsa_libraryPartInstalled(Home, Template).
+
+ismsa_libraryPartToAdd(Home, Library, Template, Target, 2) :-
+    ismsa_libraryPart(Home, Library, Template, _, Target),
+    not ismsa_libraryPartInstalled(Home, Template).
+
+% ismsa_libraryOrder(Library, Order): the order in which the parts of the libraries are created
+% under the same parent. A library without ismsa_libraryRank/2 comes last.
+
+ismsa_libraryOrder(Library, Rank) :-
+    ismsa_libraryRank(Library, Rank).
+
+ismsa_libraryOrder(Library, 1000) :-
+    ismsa_installableExtension(_, Library, _, _, _),
+    not ismsa_libraryRank(Library, _).

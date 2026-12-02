@@ -43,7 +43,7 @@ resultField(("reason", Library, Reason), "text", Reason, "shortText") :-
     ismsa_ilHome(Home),
     ismsa_libraryRequirement(Home, Library, Reason).
 
-% The parts that are still missing, with their buttons
+% The parts that are still missing
 
 ismsa_ilMissingPart(Library, Template, Label, Target) :-
     ismsa_ilHome(Home),
@@ -59,57 +59,32 @@ ismsa_ilShownLibrary(("other", Library), Library) :-
     ismsa_libraryInHome(Home, Library),
     not ismsa_choiceLibrary(Library, _).
 
-% Only the next missing part of each library has a button (E10 P3), so that the user sees one
-% click at a time. The controls come first, then the registers, the requirements, and the other
-% parts (ismsa_ilKind/3 below). Some parts can be added only after an earlier part, because their
-% target is a register of the earlier part. "Part 2 of 3" tells how many clicks are left.
-
-ismsa_ilNextKind(Library, Kind) :-
-    ismsa_ilMissingPart(Library, _, _, _),
-    Kind = #min { K : ismsa_ilMissingPart(Library, T, _, _), ismsa_ilKind(T, K, _) }.
-
-ismsa_ilNextLabel(Library, Label) :-
-    ismsa_ilNextKind(Library, Kind),
-    Label = #min { L : ismsa_ilMissingPart(Library, T, L, _), ismsa_ilKind(T, Kind, _) }.
-
-ismsa_ilNextPart(Library, Template) :-
-    ismsa_ilNextLabel(Library, Label),
-    ismsa_ilNextKind(Library, Kind),
-    ismsa_ilMissingPart(Library, Template, Label, _),
-    ismsa_ilKind(Template, Kind, _).
+% Each library that is not in the home in full has one button (the action macro in the content
+% template). The button adds every missing part of the library, in the two rounds of
+% ismsa_libraryPartToAdd/5 (ismsa/calculations/extensions). The list under the library names the
+% missing parts and where they go.
 
 childResult(Node, ("part", Template), "parts") :-
     ismsa_ilShownLibrary(Node, Library),
-    ismsa_ilNextPart(Library, Template).
+    ismsa_ilMissingPart(Library, Template, _, _).
 
-% The number of the next part, and the number of parts of the library in this home
+resultField(Node, "library", Library, "shortText") :-
+    ismsa_ilShownLibrary(Node, Library).
 
-ismsa_ilPartCount(Library, N) :-
-    ismsa_ilShownLibrary(_, Library),
-    ismsa_ilHome(Home),
-    N = #count { T : ismsa_installableExtension(_, Library, T, _, _), ismsa_libraryOfferedInHome(T, Home) }.
+resultField(("required", Library), "addLabel", @concatenate("Add ", Title), "shortText") :-
+    ismsa_ilShownLibrary(("required", Library), Library),
+    ismsa_choiceLibrary(Library, Title).
 
-ismsa_ilPartsInstalled(Library, N) :-
-    ismsa_ilShownLibrary(_, Library),
-    ismsa_ilHome(Home),
-    N = #count { T : ismsa_installableExtension(_, Library, T, _, _), ismsa_libraryPartInstalled(Home, T) }.
+resultField(("other", Library), "addLabel", @concatenate("Add ", Library), "shortText") :-
+    ismsa_ilShownLibrary(("other", Library), Library).
 
-resultField(Node, "partNumber", Installed + 1, "integer") :-
+resultField(Node, "partly", "yes", "shortText") :-
     ismsa_ilShownLibrary(Node, Library),
-    ismsa_ilPartsInstalled(Library, Installed),
-    ismsa_ilPartCount(Library, Count),
-    Count > 1.
-
-resultField(Node, "partCount", Count, "integer") :-
-    ismsa_ilShownLibrary(Node, Library),
-    ismsa_ilPartCount(Library, Count),
-    Count > 1.
+    ismsa_ilHome(Home),
+    ismsa_libraryPartlyAdded(Home, Library).
 
 resultField(("part", Template), "template", Template, "shortText") :-
     ismsa_ilMissingPart(_, Template, _, _).
-
-resultField(("part", Template), "buttonLabel", Label, "shortText") :-
-    ismsa_ilMissingPart(_, Template, Label, _).
 
 resultField(("part", Template), "targetKey", Target, "shortText") :-
     ismsa_ilMissingPart(_, Template, _, Target).
@@ -118,7 +93,8 @@ resultField(("part", Template), "targetTitle", Title, "shortText") :-
     ismsa_ilMissingPart(_, Template, _, Target),
     field(Target, "title", Title).
 
-% The controls come first, then the registers on the home card, then the other parts.
+% The kind of each part. The list shows the controls first, then the registers on the home card,
+% the requirements, and the other parts.
 
 ismsa_ilKind(Template, 1, "The controls go to") :-
     ismsa_ilMissingPart(_, Template, _, Target),
@@ -215,3 +191,5 @@ order(2, "required", 1, "rank", "ASC").
 order(2, "notNeeded", 1, "rank", "ASC").
 order(2, "undecided", 1, "rank", "ASC").
 order(2, "others", 1, "title", "ASC").
+order(3, "parts", 1, "kind", "ASC").
+order(3, "parts", 2, "template", "ASC").
