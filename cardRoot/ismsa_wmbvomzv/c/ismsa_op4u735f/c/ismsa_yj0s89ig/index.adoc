@@ -1,4 +1,4 @@
-The requirement has the value "Yes" for "Reviews by role". The requirements below it have no value or the value "No". No review role has answered, so the expected stage is "Not started" and all four roles wait.
+The requirement has "Requirement review" overridden with "Four roles". The requirements below it have no override or the override "Not in use". No review role has answered, so the expected stage is "Not started" and all four roles wait.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

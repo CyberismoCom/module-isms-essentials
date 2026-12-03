@@ -1,4 +1,4 @@
-The requirement has the value "No" for "Reviews by role", and the card above it has the value "Yes". The value of the requirement itself decides, so the reviews are not in use.
+The requirement has "Requirement review" overridden with "Not in use", and the card above it has the value "Four roles". The override of the requirement itself decides, so the review is not in use.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

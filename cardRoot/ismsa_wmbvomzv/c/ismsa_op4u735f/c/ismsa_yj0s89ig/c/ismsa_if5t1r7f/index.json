@@ -4,7 +4,7 @@
     "createdAt": "2026-12-03T14:27:17.614Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
-    "title": "Security requirement test: Reviews in use from the card above",
+    "title": "Security requirement test: Review in use from the card above",
     "templateCardKey": "ismsa_zp2gja5c",
     "ismsa/fieldTypes/architectureReview": "open",
     "ismsa/fieldTypes/testReview": "open",

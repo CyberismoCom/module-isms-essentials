@@ -1,4 +1,4 @@
-The reviews are not in use for this requirement. The test file has a passing test result for it, so the expected stage is "OK" without any review. The app does not read the test file, so the app shows the stage "Not started".
+The requirement review is not in use for this requirement. The test file has a passing test result for it, so the expected stage is "OK" without any review. The app does not read the test file, so the app shows the stage "Not started".
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

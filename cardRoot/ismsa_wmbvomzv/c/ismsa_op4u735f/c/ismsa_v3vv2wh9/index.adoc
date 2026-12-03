@@ -1,4 +1,4 @@
-The requirement has no value for "Reviews by role", and no card above it has one. The reviews are therefore not in use: the review table does not show, and the expected stage is "Not started", because nothing implements or verifies the requirement.
+No card above the requirement has a value for "Requirement review", and the requirement has no override. The field therefore shows "Not in use": the review table does not show, and the expected stage is "Not started", because nothing implements or verifies the requirement.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

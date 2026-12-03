@@ -73,9 +73,10 @@ ismsa_test_expectSr("ismsa_test_sr_other-scope", "contentReady", "The requiremen
 ismsa_test_expectSr("ismsa_test_sr_review-record-missing", "notOk", "The requirement has failed policy checks").
 ismsa_test_expectSr("ismsa_test_sr_review-comment-missing", "notOk", "The requirement has failed policy checks").
 
-% The reviews by role are optional. The fixtures above have the value "Yes" for
-% the field "Reviews by role". The fixtures below cover the switch: no value, the
-% value "No", a value from the card above, and a nearer value that wins.
+% The requirement review is optional. The fixtures above have the field
+% "Requirement review" overridden with "Four roles". The fixtures below cover
+% the field: no value, the override "Not in use", a value from the card above,
+% and a nearer value that wins.
 ismsa_test_expectSr("ismsa_test_sr_reviews-off", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-verified", "ok", "The requirement has been verified").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-record-ignored", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
@@ -85,7 +86,7 @@ ismsa_test_expectSr("ismsa_test_sr_reviews-off-own-value", "notStarted", "The re
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-nearest", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
 
 % ismsa_test_expectSrReviews(Identifier, "on" or "off"): whether the reviews by
-% role are in use for the fixture. A fixture that is not listed here has them on.
+% role are in use for the fixture, as the field "Requirement review" shows it. A fixture that is not listed here has them on.
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verified", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-record-ignored", "off").
@@ -203,19 +204,52 @@ ismsa_test_failure(Id, @concatenate("unexpected notification: ", Title)) :-
     not ismsa_test_expectSrNotification(Id, Title).
 
 %
-% The switch of the reviews by role
+% The field "Requirement review"
 %
 
-ismsa_test_failure(Id, "the reviews by role are in use, but the fixture expects them off") :-
+ismsa_test_failure(Id, "the requirement review is in use, but the fixture expects it off") :-
     ismsa_test_expectSrReviews(Id, "off"),
     ismsa_test_srFixture(Id, Card),
     ismsa_securityRequirementReviewsOn(Card).
 
-ismsa_test_failure(Id, "the reviews by role are not in use, but the fixture expects them on") :-
+ismsa_test_failure(Id, "the requirement review is not in use, but the fixture expects it on") :-
     ismsa_test_srExpected(Id),
     not ismsa_test_expectSrReviews(Id, "off"),
     ismsa_test_srFixture(Id, Card),
     not ismsa_securityRequirementReviewsOn(Card).
+
+% The field always has a value on a requirement, calculated or overridden.
+ismsa_test_failure(Id, "the field Requirement review is not notInUse") :-
+    ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "ismsa/fieldTypes/requirementReview", "notInUse").
+
+ismsa_test_failure(Id, "the field Requirement review is not fourRoles") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "ismsa/fieldTypes/requirementReview", "fourRoles").
+
+% ismsa_test_expectSrReviewCalculated(Identifier, Value): the fixture has no
+% override, and the rules calculate this value from the cards above it.
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off", "notInUse").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-verified", "notInUse").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-on-inherited", "fourRoles").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-nearest", "notInUse").
+
+ismsa_test_failure(Id, @concatenate("the calculated Requirement review is not ", Expected)) :-
+    ismsa_test_expectSrReviewCalculated(Id, Expected),
+    ismsa_test_srFixture(Id, Card),
+    not fieldCalculated(Card, "ismsa/fieldTypes/requirementReview", Expected).
+
+ismsa_test_failure(Id, "the fixture has an override of Requirement review") :-
+    ismsa_test_expectSrReviewCalculated(Id, _),
+    ismsa_test_srFixture(Id, Card),
+    fieldOverride(Card, "ismsa/fieldTypes/requirementReview", _).
+
+ismsa_test_failure(Id, "more than one calculated Requirement review") :-
+    ismsa_test_srFixture(Id, Card),
+    #count { Value : fieldCalculated(Card, "ismsa/fieldTypes/requirementReview", Value) } != 1.
 
 % "Reopen reviews" is denied exactly when the reviews are not in use.
 ismsa_test_failure(Id, "Reopen reviews is not denied, but the reviews are not in use") :-
@@ -230,7 +264,7 @@ ismsa_test_failure(Id, "Reopen reviews is denied, but the reviews are in use") :
     transitionDenied(Card, "Reopen reviews", _).
 
 % Without the reviews, the stages of the reviews and "content ready" do not occur.
-ismsa_test_failure(Stage, "the stage occurs without the reviews by role") :-
+ismsa_test_failure(Stage, "the stage occurs without the requirement review") :-
     ismsa_securityRequirementStageText(_, "off", Stage, _),
     Stage = ("reviewInProgress"; "contentReady").
 

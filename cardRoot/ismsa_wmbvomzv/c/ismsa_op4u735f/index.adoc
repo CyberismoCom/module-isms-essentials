@@ -14,6 +14,6 @@ Some fixtures have no linked cards for the case in their title. Their input is f
 
 The other fixtures get their input from their own fields and from the cards linked to them. They show the same stage in the app and in the test.
 
-== Reviews by role
+== Requirement review
 
-The reviews by role are optional, and the field "Reviews by role" switches them on. Most fixtures have the value "Yes" for the field, so that they cover the stages with reviews. The fixtures with "Reviews" at the start of the name after the colon cover the switch itself: no value, the value "No", a value from the card above, and a nearer value that wins.
+The review of a requirement is optional, and the field "Requirement review" switches it on. On a requirement the field is calculated from the cards above it, and it can be overridden. Most fixtures have the field overridden with "Four roles", so that they cover the stages with reviews. The fixtures with "Review" at the start of the name after the colon cover the field itself: no value, the override "Not in use", a value from the card above, and a nearer value that wins.

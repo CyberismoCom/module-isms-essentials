@@ -15,5 +15,5 @@
     "base/fieldTypes/identifier": "ismsa_test_sr_override-without-explanation",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/securityRequirementStage": "ok",
-    "ismsa/fieldTypes/requirementReviews": true
+    "ismsa/fieldTypes/requirementReview": "fourRoles"
 }

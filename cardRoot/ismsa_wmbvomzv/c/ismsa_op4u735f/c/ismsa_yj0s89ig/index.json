@@ -4,7 +4,7 @@
     "createdAt": "2026-12-03T14:27:12.168Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
-    "title": "Security requirement test: Reviews in use, with requirements below",
+    "title": "Security requirement test: Review in use, with requirements below",
     "templateCardKey": "ismsa_zp2gja5c",
     "ismsa/fieldTypes/architectureReview": "open",
     "ismsa/fieldTypes/testReview": "open",
@@ -14,5 +14,5 @@
     "lastUpdated": "2026-12-03T14:27:12.170Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_reviews-on-parent",
     "base/fieldTypes/owner": "owner@example.com",
-    "ismsa/fieldTypes/requirementReviews": true
+    "ismsa/fieldTypes/requirementReview": "fourRoles"
 }

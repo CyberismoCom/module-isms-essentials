@@ -14,5 +14,5 @@
     "lastUpdated": "2026-11-23T10:37:24.644Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_out-of-scope-no-justification",
     "base/fieldTypes/owner": "owner@example.com",
-    "ismsa/fieldTypes/requirementReviews": true
+    "ismsa/fieldTypes/requirementReview": "fourRoles"
 }
