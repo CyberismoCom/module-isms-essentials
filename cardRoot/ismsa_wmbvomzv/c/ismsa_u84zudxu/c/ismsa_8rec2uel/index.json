@@ -3,7 +3,7 @@
     "workflowState": "Draft",
     "createdAt": "2026-11-19T20:00:00.000Z",
     "links": [],
-    "lastUpdated": "2026-11-19T20:00:00.000Z",
+    "lastUpdated": "2026-11-01T11:00:00.000Z",
     "cardType": "ismsa/cardTypes/statementOfApplicability",
     "title": "SoA draft with a closed review",
     "ismsa/fieldTypes/soaScopeStatement": "Test scope",

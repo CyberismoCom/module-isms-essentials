@@ -1,0 +1,1 @@
+Expected: "Approve" is denied, because a review task closed as not applicable does not count.

@@ -1,0 +1,1 @@
+Expected: "Approve" is denied, because the review was closed before the reopen.
