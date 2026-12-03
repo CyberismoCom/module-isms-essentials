@@ -4,8 +4,6 @@ Facts: a rule in the test file adds a verification with `ismsa_securityRequireme
 
 Expected stage in the test: "Not OK".
 
-== Reviews
-
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"
 {{/report}}

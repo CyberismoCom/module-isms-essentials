@@ -4,8 +4,6 @@ Facts: one `ismsa_testEvidence` fact and one `ismsa_implementationWork` fact. Th
 
 Expected stage in the test: "Content ready", the same as in the app. The facts of another scope must not count.
 
-== Reviews
-
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"
 {{/report}}

@@ -4,8 +4,6 @@ Facts: a rule in the test file adds implementation work with `ismsa_securityRequ
 
 Expected stage in the test: "Content ready", the same as in the app. Implementation work that is not applicable does not count.
 
-== Reviews
-
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"
 {{/report}}

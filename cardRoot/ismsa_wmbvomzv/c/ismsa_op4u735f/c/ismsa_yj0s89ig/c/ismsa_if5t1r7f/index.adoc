@@ -1,0 +1,5 @@
+The requirement has no value for "Reviews by role". The card above it has the value "Yes", so the reviews are in use: the review table shows, and all four roles wait.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

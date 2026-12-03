@@ -1,0 +1,18 @@
+{
+    "rank": "0|c",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-03T14:27:18.640Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Security requirement test: Reviews switched off below a card that has them",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-03T14:27:18.641Z",
+    "base/fieldTypes/identifier": "ismsa_test_sr_reviews-off-own-value",
+    "base/fieldTypes/owner": "owner@example.com",
+    "ismsa/fieldTypes/requirementReviews": false
+}

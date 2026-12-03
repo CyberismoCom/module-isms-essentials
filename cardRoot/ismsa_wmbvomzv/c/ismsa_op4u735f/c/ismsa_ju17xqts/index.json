@@ -15,5 +15,6 @@
     "base/fieldTypes/identifier": "ismsa_test_sr_partly-reviewed",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",
-    "ismsa/fieldTypes/architectureReviewDate": "2026-11-20"
+    "ismsa/fieldTypes/architectureReviewDate": "2026-11-20",
+    "ismsa/fieldTypes/requirementReviews": true
 }

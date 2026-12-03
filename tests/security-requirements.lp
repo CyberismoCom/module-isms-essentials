@@ -25,6 +25,8 @@ ismsa_testEvidence(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-1"
 ismsa_testEvidence(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-2", "failed", "2026-11-20", "1.0.0").
 ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", "run-1", "passed", "2026-11-20", "1.0.0").
 
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_reviews-off-verified", "run-1", "passed", "2026-11-20", "1.0.0").
+
 % Implementation work, as a connector would emit it:
 % ismsa_implementationWork(Scope, Identifier, Item, State)
 ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-1"), "done").
@@ -70,6 +72,25 @@ ismsa_test_expectSr("ismsa_test_sr_test-mixed-same-date", "notOk", "The requirem
 ismsa_test_expectSr("ismsa_test_sr_other-scope", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
 ismsa_test_expectSr("ismsa_test_sr_review-record-missing", "notOk", "The requirement has failed policy checks").
 ismsa_test_expectSr("ismsa_test_sr_review-comment-missing", "notOk", "The requirement has failed policy checks").
+
+% The reviews by role are optional. The fixtures above have the value "Yes" for
+% the field "Reviews by role". The fixtures below cover the switch: no value, the
+% value "No", a value from the card above, and a nearer value that wins.
+ismsa_test_expectSr("ismsa_test_sr_reviews-off", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-verified", "ok", "The requirement has been verified").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-record-ignored", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-on-parent", "notStarted", "The requirement is in scope, but no review role has answered yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-on-inherited", "notStarted", "The requirement is in scope, but no review role has answered yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-own-value", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-nearest", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+
+% ismsa_test_expectSrReviews(Identifier, "on" or "off"): whether the reviews by
+% role are in use for the fixture. A fixture that is not listed here has them on.
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verified", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-record-ignored", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-own-value", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-nearest", "off").
 
 % An overridden stage keeps its value and has no calculated explanation.
 % ismsa_test_expectSrOverride(Identifier, Stage)
@@ -182,6 +203,38 @@ ismsa_test_failure(Id, @concatenate("unexpected notification: ", Title)) :-
     not ismsa_test_expectSrNotification(Id, Title).
 
 %
+% The switch of the reviews by role
+%
+
+ismsa_test_failure(Id, "the reviews by role are in use, but the fixture expects them off") :-
+    ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    ismsa_securityRequirementReviewsOn(Card).
+
+ismsa_test_failure(Id, "the reviews by role are not in use, but the fixture expects them on") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not ismsa_securityRequirementReviewsOn(Card).
+
+% "Reopen reviews" is denied exactly when the reviews are not in use.
+ismsa_test_failure(Id, "Reopen reviews is not denied, but the reviews are not in use") :-
+    ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not transitionDenied(Card, "Reopen reviews", _).
+
+ismsa_test_failure(Id, "Reopen reviews is denied, but the reviews are in use") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    transitionDenied(Card, "Reopen reviews", _).
+
+% Without the reviews, the stages of the reviews and "content ready" do not occur.
+ismsa_test_failure(Stage, "the stage occurs without the reviews by role") :-
+    ismsa_securityRequirementStageText(_, "off", Stage, _),
+    Stage = ("reviewInProgress"; "contentReady").
+
+%
 % The review buttons
 %
 
@@ -193,6 +246,12 @@ ismsa_test_expectSrWaiting("ismsa_test_sr_partly-reviewed", 3).
 ismsa_test_expectSrWaiting("ismsa_test_sr_changes-needed", 0).
 ismsa_test_expectSrWaiting("ismsa_test_sr_not-verified", 0).
 ismsa_test_expectSrWaiting("ismsa_test_sr_out-of-scope", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-on-parent", 4).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-on-inherited", 4).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off-record-ignored", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off-own-value", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off-nearest", 0).
 
 ismsa_test_failure(Id, @concatenate("the number of waiting review roles is not ", Expected)) :-
     ismsa_test_expectSrWaiting(Id, Expected),

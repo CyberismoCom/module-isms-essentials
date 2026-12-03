@@ -15,5 +15,6 @@
     "base/fieldTypes/identifier": "ismsa_test_sr_out-of-scope",
     "base/fieldTypes/justification": "The product has no such function.",
     "lastTransitioned": "2026-11-23T10:38:06.666Z",
-    "base/fieldTypes/owner": "owner@example.com"
+    "base/fieldTypes/owner": "owner@example.com",
+    "ismsa/fieldTypes/requirementReviews": true
 }

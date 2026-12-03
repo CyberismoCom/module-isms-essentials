@@ -4,8 +4,6 @@ Facts: one `ismsa_testEvidence` fact with the result "passed". Its scope is "Tes
 
 Expected stage in the test: "OK".
 
-== Reviews
-
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"
 {{/report}}

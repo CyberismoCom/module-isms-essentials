@@ -13,5 +13,6 @@
     "base/fieldTypes/informationClassification": "internal",
     "lastUpdated": "2026-11-26T20:08:30.845Z",
     "base/fieldTypes/owner": "owner@example.com",
-    "base/fieldTypes/identifier": "ismsa_test_sr_review-record-missing"
+    "base/fieldTypes/identifier": "ismsa_test_sr_review-record-missing",
+    "ismsa/fieldTypes/requirementReviews": true
 }

@@ -13,3 +13,7 @@ The tests pass when "results" is empty.
 Some fixtures have no linked cards for the case in their title. Their input is facts in the test file: test results and implementation work as a connector gives them, and verifications and implementation work as another module adds them. The app does not read the test file. In the app these fixtures therefore show the stage "Content ready", and not the stage that the test expects. Each of these fixtures says so in its content, and names the facts and the expected stage.
 
 The other fixtures get their input from their own fields and from the cards linked to them. They show the same stage in the app and in the test.
+
+== Reviews by role
+
+The reviews by role are optional, and the field "Reviews by role" switches them on. Most fixtures have the value "Yes" for the field, so that they cover the stages with reviews. The fixtures with "Reviews" at the start of the name after the colon cover the switch itself: no value, the value "No", a value from the card above, and a nearer value that wins.

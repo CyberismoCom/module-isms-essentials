@@ -1,0 +1,17 @@
+{
+    "rank": "0|zs",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-03T14:27:09.123Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Security requirement test: Reviews not in use",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-03T14:27:09.125Z",
+    "base/fieldTypes/identifier": "ismsa_test_sr_reviews-off",
+    "base/fieldTypes/owner": "owner@example.com"
+}

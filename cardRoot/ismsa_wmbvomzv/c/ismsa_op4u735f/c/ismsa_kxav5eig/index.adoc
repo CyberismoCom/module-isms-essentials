@@ -4,8 +4,6 @@ Facts: one `ismsa_testEvidence` fact with the result "passed", and one `ismsa_im
 
 Expected stage in the test: "Implementation in progress". Open implementation work prevents OK, even when the tests pass.
 
-== Reviews
-
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"
 {{/report}}
