@@ -1,0 +1,337 @@
+%* Assertion tests for the stage and the assessment of assessed security
+requirements (ismsa/calculations/assessedSecurityRequirement)
+
+Run from the project root:
+
+    cyberismo calc run tests/security-requirements.lp
+
+The tests pass when "results" is empty. Each result is one failed assertion.
+The fixtures are under "Test content" > "Security requirement assessment
+tests". Each fixture has an identifier of the form ismsa_test_sr_<case>.
+*%
+
+% The scope of a connector fact is the card key of the requirement or of a card
+% above it. Most facts below use the page that holds the fixtures. One uses
+% "Test content", two levels up, and one uses the requirement itself.
+
+% Test evidence, as a connector would emit it:
+% ismsa_testEvidence(Scope, Identifier, Run, Result, Date, Version)
+ismsa_testEvidence(ismsa_wmbvomzv, "ismsa_test_sr_test-passed", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-1", "passed", "2026-11-01", "1.0.0").
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-2", "failed", "2026-11-20", "1.1.0").
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-1", "failed", "2026-11-01", "1.0.0").
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-2", "passed", "2026-11-20", "1.0.1").
+ismsa_testEvidence(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_testEvidence(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-2", "failed", "2026-11-20", "1.0.0").
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", "run-1", "passed", "2026-11-20", "1.0.0").
+
+ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_reviews-off-verified", "run-1", "passed", "2026-11-20", "1.0.0").
+
+% Implementation work, as a connector would emit it:
+% ismsa_implementationWork(Scope, Identifier, Item, State)
+ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-1"), "done").
+ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-2"), "done").
+ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", ("test-tracker", "ISSUE-3"), "open").
+
+% Facts of another scope must not count. The scope here is another fixture, which
+% is not above "ismsa_test_sr_other-scope" in the card tree.
+ismsa_testEvidence(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_implementationWork(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", ("test-tracker", "ISSUE-4"), "open").
+
+% Verifications and implementation work, as another module would add them:
+% a requirement that asks for changes verifies "verification-failing", and a
+% requirement that is out of scope implements "implementation-not-applicable".
+ismsa_securityRequirementVerification(Requirement, Card) :-
+    ismsa_test_srFixture("ismsa_test_sr_verification-failing", Requirement),
+    ismsa_test_srFixture("ismsa_test_sr_changes-needed", Card).
+
+ismsa_securityRequirementImplementation(Requirement, Card) :-
+    ismsa_test_srFixture("ismsa_test_sr_implementation-not-applicable", Requirement),
+    ismsa_test_srFixture("ismsa_test_sr_out-of-scope", Card).
+
+% ismsa_test_expectSr(Identifier, Stage, Explanation)
+ismsa_test_expectSr("ismsa_test_sr_out-of-scope", "notApplicable", "The requirement has been marked out of scope").
+ismsa_test_expectSr("ismsa_test_sr_out-of-scope-no-justification", "notApplicable", "The requirement has been marked out of scope").
+ismsa_test_expectSr("ismsa_test_sr_not-reviewed", "notStarted", "The requirement is in scope, but no review role has answered yet").
+ismsa_test_expectSr("ismsa_test_sr_partly-reviewed", "reviewInProgress", "The requirement is under review, but the review roles have not all answered yet").
+ismsa_test_expectSr("ismsa_test_sr_changes-needed", "notOk", "A review of the requirement asks for changes").
+ismsa_test_expectSr("ismsa_test_sr_not-verified", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_archived-document", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
+ismsa_test_expectSr("ismsa_test_sr_implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
+ismsa_test_expectSr("ismsa_test_sr_implementation-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
+ismsa_test_expectSr("ismsa_test_sr_test-passed", "ok", "The requirement has been reviewed and verified").
+ismsa_test_expectSr("ismsa_test_sr_test-failed-latest", "notOk", "The requirement has been reviewed, but a verification is failing").
+ismsa_test_expectSr("ismsa_test_sr_test-fixed", "ok", "The requirement has been reviewed and verified").
+ismsa_test_expectSr("ismsa_test_sr_review-pending", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_review-passed", "ok", "The requirement has been reviewed and verified").
+ismsa_test_expectSr("ismsa_test_sr_verification-failing", "notOk", "The requirement has been reviewed, but a verification is failing").
+ismsa_test_expectSr("ismsa_test_sr_implementation-task-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
+ismsa_test_expectSr("ismsa_test_sr_implementation-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_verified-implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
+ismsa_test_expectSr("ismsa_test_sr_test-mixed-same-date", "notOk", "The requirement has been reviewed, but a verification is failing").
+ismsa_test_expectSr("ismsa_test_sr_other-scope", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_review-record-missing", "notOk", "The requirement has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_review-comment-missing", "notOk", "The requirement has failed policy checks").
+
+% The requirement review is optional. The fixtures above have the field
+% "Requirement review" overridden with "Four roles". The fixtures below cover
+% the field: no value, the override "Not in use", a value from the card above,
+% and a nearer value that wins.
+ismsa_test_expectSr("ismsa_test_sr_reviews-off", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-verified", "ok", "The requirement has been verified").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-record-ignored", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-on-parent", "notStarted", "The requirement is in scope, but no review role has answered yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-on-inherited", "notStarted", "The requirement is in scope, but no review role has answered yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-own-value", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-nearest", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+
+% ismsa_test_expectSrReviews(Identifier, "on" or "off"): whether the reviews by
+% role are in use for the fixture, as the field "Requirement review" shows it. A fixture that is not listed here has them on.
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verified", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-record-ignored", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-own-value", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-nearest", "off").
+
+% An overridden stage keeps its value and has no calculated explanation.
+% ismsa_test_expectSrOverride(Identifier, Stage)
+ismsa_test_expectSrOverride("ismsa_test_sr_override-without-explanation", "ok").
+ismsa_test_expectSrOverride("ismsa_test_sr_override-agrees", "contentReady").
+ismsa_test_expectSrOverride("ismsa_test_sr_override-disagrees", "ok").
+
+% ismsa_test_expectSrPolicy(Identifier, PolicyTitle): the fixture has this failing
+% policy check. Fixtures in ismsa_test_expectSr have no failing policy checks,
+% unless they are listed here.
+ismsa_test_expectSrPolicy("ismsa_test_sr_out-of-scope-no-justification", "Justification missing").
+ismsa_test_expectSrPolicy("ismsa_test_sr_override-without-explanation", "Explanation not given for overridden stage").
+ismsa_test_expectSrPolicy("ismsa_test_sr_review-record-missing", "Reviewer missing").
+ismsa_test_expectSrPolicy("ismsa_test_sr_review-record-missing", "Review date missing").
+ismsa_test_expectSrPolicy("ismsa_test_sr_review-comment-missing", "Review comment missing").
+
+% ismsa_test_expectSrNotification(Identifier, Title): the fixture has this
+% notification. A fixture that is not listed here has none.
+ismsa_test_expectSrNotification("ismsa_test_sr_override-disagrees", "The stage has been overridden").
+
+
+% The stage drives the assessment. This pins the mapping itself, and the check
+% below pins that the field follows it, overridden or not.
+% ismsa_test_expectStageAssessment(Stage, Assessment)
+ismsa_test_expectStageAssessment("notStarted", "notStarted").
+ismsa_test_expectStageAssessment("reviewInProgress", "inProgress").
+ismsa_test_expectStageAssessment("contentReady", "inProgress").
+ismsa_test_expectStageAssessment("implementationInProgress", "inProgress").
+ismsa_test_expectStageAssessment("toBeVerified", "inProgress").
+ismsa_test_expectStageAssessment("verificationInProgress", "inProgress").
+ismsa_test_expectStageAssessment("ok", "ok").
+ismsa_test_expectStageAssessment("notOk", "notOk").
+ismsa_test_expectStageAssessment("notApplicable", "notApplicable").
+
+ismsa_test_failure(Stage, @concatenate("the stage does not give the assessment ", Assessment)) :-
+    ismsa_test_expectStageAssessment(Stage, Assessment),
+    not ismsa_stageAssessment(Stage, Assessment).
+
+ismsa_test_failure(Stage, @concatenate("unexpected stage assessment: ", Assessment)) :-
+    ismsa_stageAssessment(Stage, Assessment),
+    not ismsa_test_expectStageAssessment(Stage, Assessment).
+
+
+ismsa_test_srFixture(Id, Card) :-
+    ismsa_securityRequirement(Card),
+    field(Card, "base/fieldTypes/identifier", Id).
+
+ismsa_test_srExpected(Id) :- ismsa_test_expectSr(Id, _, _).
+ismsa_test_srExpected(Id) :- ismsa_test_expectSrOverride(Id, _).
+
+ismsa_test_failure(Id, "missing") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_srFixture(Id, _).
+
+ismsa_test_failure(Id, "identifier is not unique") :-
+    ismsa_test_srExpected(Id),
+    #count { Card : ismsa_test_srFixture(Id, Card) } > 1.
+
+ismsa_test_failure(Id, @concatenate("stage is not ", Expected)) :-
+    ismsa_test_expectSr(Id, Expected, _),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "ismsa/fieldTypes/securityRequirementStage", Expected).
+
+ismsa_test_failure(Id, @concatenate("explanation is not: ", Expected)) :-
+    ismsa_test_expectSr(Id, _, Expected),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "base/fieldTypes/assessmentExplanation", Expected).
+
+ismsa_test_failure(Id, "more than one calculated stage") :-
+    ismsa_test_srFixture(Id, Card),
+    #count { Stage : ismsa_securityRequirementStage(Card, Stage, _) } > 1.
+
+% The assessment follows the stage for every fixture, overridden or not.
+ismsa_test_failure(Id, "the assessment does not follow the stage") :-
+    ismsa_test_srFixture(Id, Card),
+    field(Card, "ismsa/fieldTypes/securityRequirementStage", Stage),
+    ismsa_stageAssessment(Stage, Assessment),
+    not field(Card, "base/fieldTypes/assessment", Assessment).
+
+ismsa_test_failure(Id, @concatenate("overridden stage is not ", Expected)) :-
+    ismsa_test_expectSrOverride(Id, Expected),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "ismsa/fieldTypes/securityRequirementStage", Expected).
+
+ismsa_test_failure(Id, "overridden stage has a calculated explanation") :-
+    ismsa_test_expectSrOverride(Id, _),
+    ismsa_test_srFixture(Id, Card),
+    fieldCalculated(Card, "base/fieldTypes/assessmentExplanation", _).
+
+ismsa_test_failure(Id, @concatenate("policy check missing: ", Title)) :-
+    ismsa_test_expectSrPolicy(Id, Title),
+    ismsa_test_srFixture(Id, Card),
+    not base_policyCheckFailure(Card, _, Title, _).
+
+ismsa_test_failure(Id, @concatenate("unexpected policy check: ", Title)) :-
+    ismsa_test_srExpected(Id),
+    ismsa_test_srFixture(Id, Card),
+    base_policyCheckFailure(Card, _, Title, _),
+    not ismsa_test_expectSrPolicy(Id, Title).
+
+ismsa_test_failure(Id, @concatenate("notification missing: ", Title)) :-
+    ismsa_test_expectSrNotification(Id, Title),
+    ismsa_test_srFixture(Id, Card),
+    not notification(Card, _, Title, _).
+
+ismsa_test_failure(Id, @concatenate("unexpected notification: ", Title)) :-
+    ismsa_test_srExpected(Id),
+    ismsa_test_srFixture(Id, Card),
+    notification(Card, _, Title, _),
+    not ismsa_test_expectSrNotification(Id, Title).
+
+%
+% The field "Requirement review"
+%
+
+ismsa_test_failure(Id, "the requirement review is in use, but the fixture expects it off") :-
+    ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    ismsa_securityRequirementReviewsOn(Card).
+
+ismsa_test_failure(Id, "the requirement review is not in use, but the fixture expects it on") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not ismsa_securityRequirementReviewsOn(Card).
+
+% The field always has a value on a requirement, calculated or overridden.
+ismsa_test_failure(Id, "the field Requirement review is not notInUse") :-
+    ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "ismsa/fieldTypes/requirementReview", "notInUse").
+
+ismsa_test_failure(Id, "the field Requirement review is not fourRoles") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not field(Card, "ismsa/fieldTypes/requirementReview", "fourRoles").
+
+% ismsa_test_expectSrReviewCalculated(Identifier, Value): the fixture has no
+% override, and the rules calculate this value from the cards above it.
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off", "notInUse").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-verified", "notInUse").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-on-inherited", "fourRoles").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-nearest", "notInUse").
+
+ismsa_test_failure(Id, @concatenate("the calculated Requirement review is not ", Expected)) :-
+    ismsa_test_expectSrReviewCalculated(Id, Expected),
+    ismsa_test_srFixture(Id, Card),
+    not fieldCalculated(Card, "ismsa/fieldTypes/requirementReview", Expected).
+
+ismsa_test_failure(Id, "the fixture has an override of Requirement review") :-
+    ismsa_test_expectSrReviewCalculated(Id, _),
+    ismsa_test_srFixture(Id, Card),
+    fieldOverride(Card, "ismsa/fieldTypes/requirementReview", _).
+
+ismsa_test_failure(Id, "more than one calculated Requirement review") :-
+    ismsa_test_srFixture(Id, Card),
+    #count { Value : fieldCalculated(Card, "ismsa/fieldTypes/requirementReview", Value) } != 1.
+
+% "Reopen reviews" is denied exactly when the reviews are not in use.
+ismsa_test_failure(Id, "Reopen reviews is not denied, but the reviews are not in use") :-
+    ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    not transitionDenied(Card, "Reopen reviews", _).
+
+ismsa_test_failure(Id, "Reopen reviews is denied, but the reviews are in use") :-
+    ismsa_test_srExpected(Id),
+    not ismsa_test_expectSrReviews(Id, "off"),
+    ismsa_test_srFixture(Id, Card),
+    transitionDenied(Card, "Reopen reviews", _).
+
+% Without the reviews, the stages of the reviews and "content ready" do not occur.
+ismsa_test_failure(Stage, "the stage occurs without the requirement review") :-
+    ismsa_securityRequirementStageText(_, "off", Stage, _),
+    Stage = ("reviewInProgress"; "contentReady").
+
+%
+% The review buttons
+%
+
+% The button "Approve" shows for the roles that wait for an answer, and its
+% program records nothing for any other role.
+% ismsa_test_expectSrWaiting(Identifier, Number of waiting roles)
+ismsa_test_expectSrWaiting("ismsa_test_sr_not-reviewed", 4).
+ismsa_test_expectSrWaiting("ismsa_test_sr_partly-reviewed", 3).
+ismsa_test_expectSrWaiting("ismsa_test_sr_changes-needed", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_not-verified", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_out-of-scope", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-on-parent", 4).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-on-inherited", 4).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off-record-ignored", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off-own-value", 0).
+ismsa_test_expectSrWaiting("ismsa_test_sr_reviews-off-nearest", 0).
+
+ismsa_test_failure(Id, @concatenate("the number of waiting review roles is not ", Expected)) :-
+    ismsa_test_expectSrWaiting(Id, Expected),
+    ismsa_test_srFixture(Id, Card),
+    #count { Field : ismsa_securityRequirementReviewWaiting(Card, Field) } != Expected.
+
+ismsa_test_failure("ismsa_test_sr_partly-reviewed", "the architecture review waits, but it has an answer") :-
+    ismsa_test_srFixture("ismsa_test_sr_partly-reviewed", Card),
+    ismsa_securityRequirementReviewWaiting(Card, "ismsa/fieldTypes/architectureReview").
+
+% A card in a template cannot be changed, so no role of it waits.
+ismsa_test_failure(Card, "a review role of a template card waits") :-
+    ismsa_securityRequirementReviewWaiting(Card, _),
+    not projectCard(Card).
+
+%
+% The transition "Reopen reviews"
+%
+
+% "Reopen reviews" sets the four results to "Not reviewed", and it clears the
+% four reviewers and the four dates. It does not change the comments.
+ismsa_test_reopenFixture(Card) :-
+    ismsa_test_srFixture("ismsa_test_sr_changes-needed", Card).
+
+ismsa_test_failure("Reopen reviews", @concatenate("the result is not set to open: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, Field, _, _, _),
+    not onTransitionSetField(Card, "Reopen reviews", Card, Field, "open").
+
+ismsa_test_failure("Reopen reviews", @concatenate("the reviewer is not cleared: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, _, Field, _, _),
+    not onTransitionSetField(Card, "Reopen reviews", Card, Field, null).
+
+ismsa_test_failure("Reopen reviews", @concatenate("the date is not cleared: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, _, _, Field, _),
+    not onTransitionSetField(Card, "Reopen reviews", Card, Field, null).
+
+ismsa_test_failure("Reopen reviews", @concatenate("the comment is changed: ", Field)) :-
+    ismsa_test_reopenFixture(Card),
+    ismsa_securityRequirementReview(_, _, _, _, _, Field),
+    onTransitionSetField(Card, "Reopen reviews", Card, Field, _).
+
+ismsa_test_failure("Reopen reviews", "the transition sets more or fewer than 12 fields") :-
+    ismsa_test_reopenFixture(Card),
+    #count { Field, Value : onTransitionSetField(Card, "Reopen reviews", _, Field, Value) } != 12.
+
+result((Subject, Reason)) :- ismsa_test_failure(Subject, Reason).
