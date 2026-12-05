@@ -8,14 +8,14 @@
 {{else}}
 * [ ] *{{this.title}}*: not added yet. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
 +
-In the app, one click on *{{this.addLabel}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
+In the app, one click on *Add {{this.title}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
 +
 {{#each this.parts}}
 ** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
 +
 {{#action}}
-  "buttonLabel": "{{this.addLabel}}",
+  "buttonLabel": "Add {{this.title}}",
   "actions": [
     {{#quoted}}
     create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 1).
@@ -59,14 +59,14 @@ These libraries come from other modules. The questions above do not cover them.
 {{else}}
 * [ ] *{{this.title}}*: not added yet.
 +
-In the app, one click on *{{this.addLabel}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
+In the app, one click on *Add {{this.title}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
 +
 {{#each this.parts}}
 ** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
 +
 {{#action}}
-  "buttonLabel": "{{this.addLabel}}",
+  "buttonLabel": "Add {{this.title}}",
   "actions": [
     {{#quoted}}
     create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 1).

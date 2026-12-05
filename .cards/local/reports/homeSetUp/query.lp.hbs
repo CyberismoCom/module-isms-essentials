@@ -129,8 +129,11 @@ resultField(("missing", L), "rank", Rank, "integer") :-
     childResult(result, ("missing", L), "missingLibraries"),
     ismsa_libraryRank(L, Rank).
 
+ismsa_hsMissingCount(N) :-
+    N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+
 resultField(result, "oneMissing", "yes", "shortText") :-
-    1 = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+    ismsa_hsMissingCount(1).
 
 resultField(result, "libraryCount", N, "integer") :-
     ismsa_hsHome(Home),
@@ -150,9 +153,6 @@ resultField(result, "noLibraries", "yes", "shortText") :-
 resultField(result, "canAdd", "yes", "shortText") :-
     ismsa_hsHome(Home),
     ismsa_homeLibraryPartToAdd(Home, _, _, _, _).
-
-ismsa_hsMissingCount(N) :-
-    N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
 
 resultField(result, "addLabel", "Add the library", "shortText") :-
     ismsa_hsMissingCount(1).

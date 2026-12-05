@@ -359,8 +359,8 @@ ismsa_fuExpectAdd("L5", 1, "ismsa/templates/nis2Requirements", "ismsa_register_c
 
 % L11 (ismsa_b9ndxx9h, made on 2026-12-02) answers "yes" to AI and to the asset risks, and has no
 % library. The register "AI tools" goes under the supporting assets, which the asset and risk
-% registers bring. So round 1 does not add the register "AI tools". Round 2 adds it. Here round 1
-% did not run, so round 2 gives the fallback point, the home card.
+% registers bring. The register has a fallback point, so it waits for round 2. Here round 1 did
+% not run, so round 2 gives the fallback point, the home card.
 
 ismsa_fuExpectAdd("L11", 1, "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L11", 1, "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
@@ -369,13 +369,13 @@ ismsa_fuExpectAdd("L11", 1, "ismsa/templates/aiActRequirements", "ismsa_register
 ismsa_fuExpectAdd("L11", 2, "ismsa/templates/aiToolRegister", "ismsa_home").
 
 % L12 (ismsa_j2whjt1j, made on 2026-12-02) has the same answers as L11, and it has the asset and
-% risk registers. It is the state of L11 after round 1, for the register "AI tools": the
-% register goes under the supporting assets. The asset and risk registers are not added again.
+% risk registers. It is the state of L11 after round 1, for the register "AI tools": round 2
+% puts the register under the supporting assets. The asset and risk registers are not added
+% again.
 
 ismsa_fuExpectAdd("L12", 1, "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L12", 1, "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L12", 1, "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
-ismsa_fuExpectAdd("L12", 1, "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
 ismsa_fuExpectAdd("L12", 2, "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
 
 ismsa_fuHome("L11", ismsa_b9ndxx9h).
@@ -392,7 +392,7 @@ ismsa_fuExpectAdd(Id, 2, Template, Point) :-
 
 ismsa_fuAdd(Id, Round, Template, Point) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, Round, Target, Template, _),
+    ismsa_homeLibraryPartToAdd(Home, Template, Target, Round, _),
     field(Target, "base/fieldTypes/identifier", Point).
 
 result(("FAIL part is not added", Id, Round, Template, Point)) :-
@@ -407,7 +407,7 @@ result(("FAIL part should not be added", Id, Round, Template, Point)) :-
 
 result(("FAIL part goes outside the home", Id, Template, Target)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, _, Target, Template, _),
+    ismsa_homeLibraryPartToAdd(Home, Template, Target, _, _),
     Target != Home,
     not ismsa_closestHome(Target, Home).
 
@@ -415,15 +415,15 @@ result(("FAIL part goes outside the home", Id, Template, Target)) :-
 
 result(("FAIL part has two targets", Id, Round, Template)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, Round, T1, Template, _),
-    ismsa_homeLibraryPartToAdd(Home, Round, T2, Template, _),
+    ismsa_homeLibraryPartToAdd(Home, Template, T1, Round, _),
+    ismsa_homeLibraryPartToAdd(Home, Template, T2, Round, _),
     T1 < T2.
 
 % No home, also outside the fixtures of this test, gets a part that it already has, or a part
 % of a library that its answers do not need. Otherwise a second click would make copies.
 
 result(("FAIL a part in the home would be added again", Home, Template)) :-
-    ismsa_homeLibraryPartToAdd(Home, _, _, Template, _),
+    ismsa_homeLibraryPartToAdd(Home, Template, _, _, _),
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL a part in the home would be added again by the button of the library", Home, Template)) :-
@@ -431,7 +431,7 @@ result(("FAIL a part in the home would be added again by the button of the libra
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL part of a library that is not chosen", Home, Template)) :-
-    ismsa_homeLibraryPartToAdd(Home, _, _, Template, _),
+    ismsa_homeLibraryPartToAdd(Home, Template, _, _, _),
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRequired(Home, Library).
 
@@ -440,14 +440,14 @@ result(("FAIL part of a library that is not chosen", Home, Template)) :-
 
 result(("FAIL order of a part", Id, Template, Order)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, _, _, Template, Order),
+    ismsa_homeLibraryPartToAdd(Home, Template, _, _, Order),
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRank(Library, Order).
 
 % The button of one library in the section "Libraries" (ismsa/reports/installLibraries) uses
 % ismsa_libraryPartToAdd/5 without the answers. L6 has no answers and no libraries, so each of
-% its ten parts can be added with the button of its library. Nine have their extension point in
-% the home. The register "AI tools" goes to the home card in round 2.
+% its ten parts can be added with the button of its library. Round 1 has the nine parts without
+% a fallback point. The register "AI tools" goes to the home card in round 2.
 
 result(("FAIL parts of the library buttons of L6", Round, Expected, Actual)) :-
     ismsa_fuExpectLibraryParts(Round, Expected),

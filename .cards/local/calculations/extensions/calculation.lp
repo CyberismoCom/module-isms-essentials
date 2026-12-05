@@ -120,32 +120,21 @@ ismsa_libraryPartInstalled(Home, Template) :-
 %
 % ismsa_libraryPartToAdd(Home, Library, Template, Target, Round)
 %
-% Round 1: the missing parts whose extension point is in the home.
-% Round 2: the parts that are still missing. For example, the register "AI tools" goes under
-% the supporting assets. When the asset registers are added in round 1 of the same click, the
-% register is created under them in round 2. In a home without an asset register, it goes to
-% its fallback point in round 2.
+% Round 2 has every missing part, with the target that the home has at that time. Round 1 has
+% the same parts without those that have a fallback point (ismsa_libraryFallbackPoint/2). Such
+% a part waits for round 2, because round 1 can create its extension point. For example, the
+% register "AI tools" goes under the supporting assets. When the asset registers are added in
+% round 1 of the same click, the register is created under them in round 2. In a home without
+% an asset register, it goes to its fallback point.
 %
 % Only missing parts are derived. So a second click, or a click on a page that another user
 % already used, creates nothing.
 %
 
-ismsa_libraryPartToAdd(Home, Library, Template, Target, 1) :-
-    ismsa_installableExtension(Point, Library, Template, _, _),
-    ismsa_libraryOfferedInHome(Template, Home),
-    ismsa_libraryPointTarget(Point, Home, Target),
-    not ismsa_libraryPartInstalled(Home, Template).
-
 ismsa_libraryPartToAdd(Home, Library, Template, Target, 2) :-
     ismsa_libraryPart(Home, Library, Template, _, Target),
     not ismsa_libraryPartInstalled(Home, Template).
 
-% ismsa_libraryOrder(Library, Order): the order in which the parts of the libraries are created
-% under the same parent. A library without ismsa_libraryRank/2 comes last.
-
-ismsa_libraryOrder(Library, Rank) :-
-    ismsa_libraryRank(Library, Rank).
-
-ismsa_libraryOrder(Library, 1000) :-
-    ismsa_installableExtension(_, Library, _, _, _),
-    not ismsa_libraryRank(Library, _).
+ismsa_libraryPartToAdd(Home, Library, Template, Target, 1) :-
+    ismsa_libraryPartToAdd(Home, Library, Template, Target, 2),
+    not ismsa_libraryFallbackPoint(Template, _).

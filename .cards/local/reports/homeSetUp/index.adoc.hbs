@@ -26,10 +26,10 @@ The registers, controls, and records of the home get this owner.
   "buttonLabel": "{{this.addLabel}}",
   "actions": [
     {{#quoted}}
-    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 1, Target, Template, Order).
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, Template, Target, 1, Order).
     {{/quoted}},
     {{#quoted}}
-    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 2, Target, Template, Order).
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, Template, Target, 2, Order).
     {{/quoted}}
   ]
 {{/action}}
@@ -85,10 +85,10 @@ The registers, controls, and records of the home get this owner.{{/unless}}
   "buttonLabel": "{{this.addLabel}}",
   "actions": [
     {{#quoted}}
-    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 1, Target, Template, Order).
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, Template, Target, 1, Order).
     {{/quoted}},
     {{#quoted}}
-    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, 2, Target, Template, Order).
+    create(Target, Template, Order) :- ismsa_homeLibraryPartToAdd({{{cardKey}}}, Template, Target, 2, Order).
     {{/quoted}}
   ]
 {{/action}}
