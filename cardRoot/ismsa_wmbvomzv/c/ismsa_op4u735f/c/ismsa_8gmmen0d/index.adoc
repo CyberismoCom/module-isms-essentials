@@ -1,0 +1,5 @@
+Facts: a rule in the test file adds a verification with `ismsa_securityRequirementVerification`. The verifying card is the fixture "Security requirement test: verifying task closed as not applicable", which is in the state "Closed as not applicable" and has no assessment, so it is not a complete verification.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

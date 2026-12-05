@@ -49,6 +49,12 @@ ismsa_securityRequirementWork(Requirement, Card) :-
     ismsa_test_srFixture("ismsa_test_sr_implementation-not-applicable", Requirement),
     ismsa_test_srFixture("ismsa_test_sr_out-of-scope", Card).
 
+% A task in the state "Closed as not applicable" verifies
+% "verification-task-not-applicable". The task has no identifier, so the rule
+% names its card key.
+ismsa_securityRequirementVerification(Requirement, ismsa_avbvovtc) :-
+    ismsa_test_srFixture("ismsa_test_sr_verification-task-not-applicable", Requirement).
+
 % ismsa_test_expectSr(Identifier, Stage, Explanation)
 ismsa_test_expectSr("ismsa_test_sr_out-of-scope", "notApplicable", "The requirement has been marked out of scope").
 ismsa_test_expectSr("ismsa_test_sr_out-of-scope-no-justification", "notApplicable", "The requirement has been marked out of scope").
@@ -67,6 +73,8 @@ ismsa_test_expectSr("ismsa_test_sr_review-passed", "ok", "The requirement has be
 ismsa_test_expectSr("ismsa_test_sr_verification-failing", "notOk", "The requirement has been reviewed, but a verification is failing").
 ismsa_test_expectSr("ismsa_test_sr_implementation-task-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 ismsa_test_expectSr("ismsa_test_sr_implementation-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_implementation-task-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_verification-task-not-applicable", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verified-implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_test-mixed-same-date", "notOk", "The requirement has been reviewed, but a verification is failing").
 ismsa_test_expectSr("ismsa_test_sr_other-scope", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
