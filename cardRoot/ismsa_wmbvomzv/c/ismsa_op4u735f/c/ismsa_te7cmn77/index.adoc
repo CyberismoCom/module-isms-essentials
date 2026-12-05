@@ -1,8 +1,6 @@
-This fixture gets its input from facts in `tests/security-requirements.lp`, and not from linked cards. The app does not read the test file, so in the app the stage is "Content ready".
+Facts: the external item `ismsa-test:SR-WORK-1` implements this requirement. The test gives the item the workflow state category "active". Outside the test, the external items have no facts.
 
-Facts: two `ismsa_externalWork` facts with the state "done", as a connector gives them.
-
-Expected stage in the test: "To be verified".
+Expected stage in the test: "Implementation in progress"
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

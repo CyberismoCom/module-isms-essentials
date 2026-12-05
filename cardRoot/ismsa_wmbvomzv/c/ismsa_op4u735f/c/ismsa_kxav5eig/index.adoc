@@ -1,6 +1,4 @@
-This fixture gets its input from facts in `tests/security-requirements.lp`, and not from linked cards. The app does not read the test file, so in the app the stage is "Content ready".
-
-Facts: one `ismsa_externalTestResult` fact with the result "passed", and one `ismsa_externalWork` fact with the state "open".
+Facts: the external test `ismsa-test:SR-TEST-PASS-3` verifies this requirement, and the external item `ismsa-test:SR-WORK-2` implements it. The test gives the test the assessment "ok", and the item the workflow state category "active". Outside the test, the external items have no facts.
 
 Expected stage in the test: "Implementation in progress". Open implementation work prevents OK, even when the tests pass.
 

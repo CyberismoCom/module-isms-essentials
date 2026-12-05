@@ -11,7 +11,7 @@
     "ismsa/fieldTypes/securityReview": "ok",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-11-26T19:15:09.101Z",
+    "lastUpdated": "2026-12-05T22:35:50.611Z",
     "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/identifier": "ismsa_test_sr_verified-implementation-open",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",
@@ -22,5 +22,19 @@
     "ismsa/fieldTypes/securityReviewDate": "2026-11-20",
     "ismsa/fieldTypes/productOwnerReviewer": "reviewer@example.com",
     "ismsa/fieldTypes/productOwnerReviewDate": "2026-11-20",
-    "ismsa/fieldTypes/requirementReview": "fourRoles"
+    "ismsa/fieldTypes/requirementReview": "fourRoles",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "connector": "ismsa-test",
+            "externalItemKey": "SR-TEST-PASS-3",
+            "direction": "inbound"
+        },
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "connector": "ismsa-test",
+            "externalItemKey": "SR-WORK-2",
+            "direction": "inbound"
+        }
+    ]
 }

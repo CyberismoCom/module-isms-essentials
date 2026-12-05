@@ -1,8 +1,6 @@
-This fixture gets its input from facts in `tests/security-requirements.lp`, and not from linked cards. The app does not read the test file, so in the app the stage is "Content ready".
+Facts: the external test `ismsa-test:SR-TEST-FAIL-1` verifies this requirement. The test gives it the assessment "notOk", as a connector gives a test that failed in its latest run. Outside the test, the external items have no facts.
 
-Facts: two `ismsa_externalTestResult` facts. The earlier result is "passed" and the later result is "failed".
-
-Expected stage in the test: "Not OK". Only the results of the latest date count.
+Expected stage in the test: "Not OK"
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

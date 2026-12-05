@@ -4,14 +4,14 @@
     "createdAt": "2026-11-23T10:37:27.892Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
-    "title": "Security requirement test: Reviewed, latest test passed",
+    "title": "Security requirement test: Reviewed, external test passed",
     "templateCardKey": "ismsa_zp2gja5c",
     "ismsa/fieldTypes/architectureReview": "ok",
     "ismsa/fieldTypes/testReview": "ok",
     "ismsa/fieldTypes/securityReview": "ok",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-11-23T10:37:27.893Z",
+    "lastUpdated": "2026-12-05T22:35:43.915Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_test-passed",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",
@@ -22,5 +22,13 @@
     "ismsa/fieldTypes/securityReviewDate": "2026-11-20",
     "ismsa/fieldTypes/productOwnerReviewer": "reviewer@example.com",
     "ismsa/fieldTypes/productOwnerReviewDate": "2026-11-20",
-    "ismsa/fieldTypes/requirementReview": "fourRoles"
+    "ismsa/fieldTypes/requirementReview": "fourRoles",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "connector": "ismsa-test",
+            "externalItemKey": "SR-TEST-PASS-1",
+            "direction": "inbound"
+        }
+    ]
 }

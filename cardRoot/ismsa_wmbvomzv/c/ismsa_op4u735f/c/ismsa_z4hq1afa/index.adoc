@@ -1,8 +1,6 @@
-This fixture gets its input from facts in `tests/security-requirements.lp`, and not from linked cards. The app does not read the test file, so in the app the stage is "Content ready".
+Facts: the external tests `ismsa-test:SR-TEST-PASS-2` and `ismsa-test:SR-TEST-FAIL-2` verify this requirement. The test gives the first one the assessment "ok" and the second one "notOk". Outside the test, the external items have no facts.
 
-Facts: two `ismsa_externalTestResult` facts with the same date. One result is "passed" and the other is "failed". Their scope is this card itself.
-
-Expected stage in the test: "Not OK". A failed result of the latest date fails the requirement.
+Expected stage in the test: "Not OK". A failing test wins over a test that passed.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

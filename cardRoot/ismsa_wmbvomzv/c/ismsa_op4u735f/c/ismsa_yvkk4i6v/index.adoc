@@ -1,4 +1,4 @@
-The requirement review is not in use for this requirement. The test file has a passing test result for it, so the expected stage is "OK" without any review. The app does not read the test file, so the app shows the stage "Not started".
+The requirement review is not in use for this requirement. The external test `ismsa-test:SR-TEST-PASS-4` verifies it, and the test gives the test the assessment "ok". So the expected stage is "OK" without any review. Outside the test, the external test has no facts.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

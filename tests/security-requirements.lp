@@ -10,33 +10,54 @@ The fixtures are under "Test content" > "Security requirement assessment
 tests". Each fixture has an identifier of the form ismsa_test_sr_<case>.
 *%
 
-% The scope of a connector fact is the card key of the requirement or of a card
-% above it. Most facts below use the page that holds the fixtures. One uses
-% "Test content", two levels up, and one uses the requirement itself.
+% External items, as a connector would emit them. The fixtures store the links
+% to the items with "implements" or "evidences". No connector runs in the test.
+%
+% Implementation work: an issue closed as done, an issue closed as not
+% applicable, two issues in progress, and an issue that the connector could not
+% map to a workflow state category.
+externalItem(("ismsa-test", "SR-DONE-1")).
+field(("ismsa-test", "SR-DONE-1"), "title", "External item closed as done").
+field(("ismsa-test", "SR-DONE-1"), "workflowStateCategory", "closed").
+externalItem(("ismsa-test", "SR-NA-1")).
+field(("ismsa-test", "SR-NA-1"), "title", "External item closed as not applicable").
+field(("ismsa-test", "SR-NA-1"), "workflowStateCategory", "closed").
+closedNotApplicable(("ismsa-test", "SR-NA-1")).
+externalItem(("ismsa-test", "SR-WORK-1")).
+field(("ismsa-test", "SR-WORK-1"), "title", "External item in progress").
+field(("ismsa-test", "SR-WORK-1"), "workflowStateCategory", "active").
+externalItem(("ismsa-test", "SR-WORK-2")).
+field(("ismsa-test", "SR-WORK-2"), "title", "External item in progress").
+field(("ismsa-test", "SR-WORK-2"), "workflowStateCategory", "active").
+externalItem(("ismsa-test", "SR-WORK-3")).
+field(("ismsa-test", "SR-WORK-3"), "title", "External item without a state").
 
-% Test results, as a connector would emit them:
-% ismsa_externalTestResult(Scope, Identifier, Run, Result, Date, Version)
-ismsa_externalTestResult(ismsa_wmbvomzv, "ismsa_test_sr_test-passed", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-1", "passed", "2026-11-01", "1.0.0").
-ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-2", "failed", "2026-11-20", "1.1.0").
-ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-1", "failed", "2026-11-01", "1.0.0").
-ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-2", "passed", "2026-11-20", "1.0.1").
-ismsa_externalTestResult(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_externalTestResult(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-2", "failed", "2026-11-20", "1.0.0").
-ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", "run-1", "passed", "2026-11-20", "1.0.0").
-
-ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_reviews-off-verified", "run-1", "passed", "2026-11-20", "1.0.0").
-
-% Implementation work, as a connector would emit it:
-% ismsa_externalWork(Scope, Identifier, Item, State)
-ismsa_externalWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-1"), "done").
-ismsa_externalWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-2"), "done").
-ismsa_externalWork(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", ("test-tracker", "ISSUE-3"), "open").
-
-% Facts of another scope must not count. The scope here is another fixture, which
-% is not above "ismsa_test_sr_other-scope" in the card tree.
-ismsa_externalTestResult(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_externalWork(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", ("test-tracker", "ISSUE-4"), "open").
+% Verifications: tests with the assessment of their latest run, a test that has
+% not run yet, and a verification closed as not applicable.
+externalItem(("ismsa-test", "SR-TEST-PASS-1")).
+field(("ismsa-test", "SR-TEST-PASS-1"), "title", "Test that passed").
+field(("ismsa-test", "SR-TEST-PASS-1"), "base/fieldTypes/assessment", "ok").
+externalItem(("ismsa-test", "SR-TEST-PASS-2")).
+field(("ismsa-test", "SR-TEST-PASS-2"), "title", "Test that passed").
+field(("ismsa-test", "SR-TEST-PASS-2"), "base/fieldTypes/assessment", "ok").
+externalItem(("ismsa-test", "SR-TEST-PASS-3")).
+field(("ismsa-test", "SR-TEST-PASS-3"), "title", "Test that passed").
+field(("ismsa-test", "SR-TEST-PASS-3"), "base/fieldTypes/assessment", "ok").
+externalItem(("ismsa-test", "SR-TEST-PASS-4")).
+field(("ismsa-test", "SR-TEST-PASS-4"), "title", "Test that passed").
+field(("ismsa-test", "SR-TEST-PASS-4"), "base/fieldTypes/assessment", "ok").
+externalItem(("ismsa-test", "SR-TEST-FAIL-1")).
+field(("ismsa-test", "SR-TEST-FAIL-1"), "title", "Test that failed").
+field(("ismsa-test", "SR-TEST-FAIL-1"), "base/fieldTypes/assessment", "notOk").
+externalItem(("ismsa-test", "SR-TEST-FAIL-2")).
+field(("ismsa-test", "SR-TEST-FAIL-2"), "title", "Test that failed").
+field(("ismsa-test", "SR-TEST-FAIL-2"), "base/fieldTypes/assessment", "notOk").
+externalItem(("ismsa-test", "SR-TEST-NEW-1")).
+field(("ismsa-test", "SR-TEST-NEW-1"), "title", "Test that has not run yet").
+externalItem(("ismsa-test", "SR-NA-2")).
+field(("ismsa-test", "SR-NA-2"), "title", "External verification closed as not applicable").
+field(("ismsa-test", "SR-NA-2"), "workflowStateCategory", "closed").
+closedNotApplicable(("ismsa-test", "SR-NA-2")).
 
 % Verifications and implementation work, as another module would add them:
 % a requirement that asks for changes verifies "verification-failing", and a
@@ -55,22 +76,6 @@ ismsa_securityRequirementWork(Requirement, Card) :-
 ismsa_securityRequirementVerification(Requirement, ismsa_avbvovtc) :-
     ismsa_test_srFixture("ismsa_test_sr_verification-task-not-applicable", Requirement).
 
-% External items for the fixtures "implementation-external-done",
-% "implementation-external-not-applicable", and
-% "verification-external-not-applicable". The fixtures store the links to the
-% items, and a connector would give these facts. No connector runs in the test.
-externalItem(("ismsa-test", "SR-DONE-1")).
-field(("ismsa-test", "SR-DONE-1"), "title", "External item closed as done").
-field(("ismsa-test", "SR-DONE-1"), "workflowStateCategory", "closed").
-externalItem(("ismsa-test", "SR-NA-1")).
-field(("ismsa-test", "SR-NA-1"), "title", "External item closed as not applicable").
-field(("ismsa-test", "SR-NA-1"), "workflowStateCategory", "closed").
-closedNotApplicable(("ismsa-test", "SR-NA-1")).
-externalItem(("ismsa-test", "SR-NA-2")).
-field(("ismsa-test", "SR-NA-2"), "title", "External verification closed as not applicable").
-field(("ismsa-test", "SR-NA-2"), "workflowStateCategory", "closed").
-closedNotApplicable(("ismsa-test", "SR-NA-2")).
-
 % ismsa_test_expectSr(Identifier, Stage, Explanation)
 ismsa_test_expectSr("ismsa_test_sr_out-of-scope", "notApplicable", "The requirement has been marked out of scope").
 ismsa_test_expectSr("ismsa_test_sr_out-of-scope-no-justification", "notApplicable", "The requirement has been marked out of scope").
@@ -80,10 +85,10 @@ ismsa_test_expectSr("ismsa_test_sr_changes-needed", "notOk", "A review of the re
 ismsa_test_expectSr("ismsa_test_sr_not-verified", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
 ismsa_test_expectSr("ismsa_test_sr_archived-document", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
-ismsa_test_expectSr("ismsa_test_sr_implementation-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
+ismsa_test_expectSr("ismsa_test_sr_implementation-external-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_test-passed", "ok", "The requirement has been reviewed and verified").
-ismsa_test_expectSr("ismsa_test_sr_test-failed-latest", "notOk", "The requirement has been reviewed, but a verification is failing").
-ismsa_test_expectSr("ismsa_test_sr_test-fixed", "ok", "The requirement has been reviewed and verified").
+ismsa_test_expectSr("ismsa_test_sr_test-failed", "notOk", "The requirement has been reviewed, but a verification is failing").
+ismsa_test_expectSr("ismsa_test_sr_test-not-run", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_review-pending", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_review-passed", "ok", "The requirement has been reviewed and verified").
 ismsa_test_expectSr("ismsa_test_sr_verification-failing", "notOk", "The requirement has been reviewed, but a verification is failing").
@@ -95,8 +100,8 @@ ismsa_test_expectSr("ismsa_test_sr_implementation-external-done", "toBeVerified"
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
 ismsa_test_expectSr("ismsa_test_sr_verification-external-not-applicable", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verified-implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
-ismsa_test_expectSr("ismsa_test_sr_test-mixed-same-date", "notOk", "The requirement has been reviewed, but a verification is failing").
-ismsa_test_expectSr("ismsa_test_sr_other-scope", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_test-mixed", "notOk", "The requirement has been reviewed, but a verification is failing").
+ismsa_test_expectSr("ismsa_test_sr_implementation-external-no-state", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_review-record-missing", "notOk", "The requirement has failed policy checks").
 ismsa_test_expectSr("ismsa_test_sr_review-comment-missing", "notOk", "The requirement has failed policy checks").
 
