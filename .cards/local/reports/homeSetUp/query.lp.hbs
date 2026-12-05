@@ -1,5 +1,5 @@
 % The set-up of a home card, as one checklist with the action of each step in place (E10, set-up
-% in place, 2026-11-26). The steps and the next library part are in ismsa/calculations/homeSteps,
+% in place, 2026-11-26). The steps and the library parts to add are in ismsa/calculations/homeSteps,
 % and the answers in ismsa/calculations/libraryChoice.
 %
 % With the parameter "notice", the report shows only the open steps, as a notice. The home card
@@ -89,7 +89,7 @@ resultField(("question", Q), "answer", Text, "shortText") :-
     ismsa_hsHome(Home),
     ismsa_homeShownAnswer(Home, Q, Text).
 
-% The libraries that the answers need, and the next part to add
+% The libraries that the answers need
 
 childResultCollection(result, "libraries").
 
@@ -129,8 +129,11 @@ resultField(("missing", L), "rank", Rank, "integer") :-
     childResult(result, ("missing", L), "missingLibraries"),
     ismsa_libraryRank(L, Rank).
 
+ismsa_hsMissingCount(N) :-
+    N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+
 resultField(result, "oneMissing", "yes", "shortText") :-
-    1 = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+    ismsa_hsMissingCount(1).
 
 resultField(result, "libraryCount", N, "integer") :-
     ismsa_hsHome(Home),
@@ -144,25 +147,19 @@ resultField(result, "noLibraries", "yes", "shortText") :-
     ismsa_hsHome(Home),
     not ismsa_libraryRequired(Home, _).
 
-resultField(result, "partsLeft", N, "integer") :-
-    ismsa_hsHome(Home),
-    ismsa_homeLibraryPartsLeft(Home, N).
+% The button that adds the libraries (the action macro in the content template). It shows when
+% a part can be added. The label counts the chosen libraries that are not in the home in full.
 
-resultField(result, "onePartLeft", "yes", "shortText") :-
+resultField(result, "canAdd", "yes", "shortText") :-
     ismsa_hsHome(Home),
-    ismsa_homeLibraryPartsLeft(Home, 1).
+    ismsa_homeLibraryPartToAdd(Home, _, _, _, _).
 
-resultField(result, "nextTemplate", Template, "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_homeNextLibraryPart(Home, Template, _, _).
+resultField(result, "addLabel", "Add the library", "shortText") :-
+    ismsa_hsMissingCount(1).
 
-resultField(result, "nextLabel", Label, "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_homeNextLibraryPart(Home, _, Label, _).
-
-resultField(result, "nextTarget", Target, "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_homeNextLibraryPart(Home, _, _, Target).
+resultField(result, "addLabel", @concatenate("Add the ", N, " libraries"), "shortText") :-
+    ismsa_hsMissingCount(N),
+    N != 1.
 
 order(2, "questions", 1, "rank", "ASC").
 order(2, "libraries", 1, "rank", "ASC").

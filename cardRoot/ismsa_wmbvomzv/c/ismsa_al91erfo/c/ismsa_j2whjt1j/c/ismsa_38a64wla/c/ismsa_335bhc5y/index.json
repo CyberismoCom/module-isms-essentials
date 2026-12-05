@@ -1,0 +1,13 @@
+{
+    "rank": "0|e",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-02T15:28:00.433Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Supporting assets",
+    "templateCardKey": "ismsa_cpffkypc",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step2",
+    "base/fieldTypes/identifier": "ismsa_register_supporting-assets",
+    "lastUpdated": "2026-12-02T15:28:00.436Z"
+}
