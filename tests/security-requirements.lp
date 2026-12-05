@@ -14,29 +14,29 @@ tests". Each fixture has an identifier of the form ismsa_test_sr_<case>.
 % above it. Most facts below use the page that holds the fixtures. One uses
 % "Test content", two levels up, and one uses the requirement itself.
 
-% Test evidence, as a connector would emit it:
-% ismsa_testEvidence(Scope, Identifier, Run, Result, Date, Version)
-ismsa_testEvidence(ismsa_wmbvomzv, "ismsa_test_sr_test-passed", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-1", "passed", "2026-11-01", "1.0.0").
-ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-2", "failed", "2026-11-20", "1.1.0").
-ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-1", "failed", "2026-11-01", "1.0.0").
-ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-2", "passed", "2026-11-20", "1.0.1").
-ismsa_testEvidence(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_testEvidence(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-2", "failed", "2026-11-20", "1.0.0").
-ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", "run-1", "passed", "2026-11-20", "1.0.0").
+% Test results, as a connector would emit them:
+% ismsa_externalTestResult(Scope, Identifier, Run, Result, Date, Version)
+ismsa_externalTestResult(ismsa_wmbvomzv, "ismsa_test_sr_test-passed", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-1", "passed", "2026-11-01", "1.0.0").
+ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-failed-latest", "run-2", "failed", "2026-11-20", "1.1.0").
+ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-1", "failed", "2026-11-01", "1.0.0").
+ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_test-fixed", "run-2", "passed", "2026-11-20", "1.0.1").
+ismsa_externalTestResult(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_externalTestResult(ismsa_z4hq1afa, "ismsa_test_sr_test-mixed-same-date", "run-2", "failed", "2026-11-20", "1.0.0").
+ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", "run-1", "passed", "2026-11-20", "1.0.0").
 
-ismsa_testEvidence(ismsa_op4u735f, "ismsa_test_sr_reviews-off-verified", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_externalTestResult(ismsa_op4u735f, "ismsa_test_sr_reviews-off-verified", "run-1", "passed", "2026-11-20", "1.0.0").
 
 % Implementation work, as a connector would emit it:
-% ismsa_implementationWork(Scope, Identifier, Item, State)
-ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-1"), "done").
-ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-2"), "done").
-ismsa_implementationWork(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", ("test-tracker", "ISSUE-3"), "open").
+% ismsa_externalWork(Scope, Identifier, Item, State)
+ismsa_externalWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-1"), "done").
+ismsa_externalWork(ismsa_op4u735f, "ismsa_test_sr_implementation-done", ("test-tracker", "ISSUE-2"), "done").
+ismsa_externalWork(ismsa_op4u735f, "ismsa_test_sr_verified-implementation-open", ("test-tracker", "ISSUE-3"), "open").
 
 % Facts of another scope must not count. The scope here is another fixture, which
 % is not above "ismsa_test_sr_other-scope" in the card tree.
-ismsa_testEvidence(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_implementationWork(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", ("test-tracker", "ISSUE-4"), "open").
+ismsa_externalTestResult(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_externalWork(ismsa_xif2ks2f, "ismsa_test_sr_other-scope", ("test-tracker", "ISSUE-4"), "open").
 
 % Verifications and implementation work, as another module would add them:
 % a requirement that asks for changes verifies "verification-failing", and a
@@ -45,7 +45,7 @@ ismsa_securityRequirementVerification(Requirement, Card) :-
     ismsa_test_srFixture("ismsa_test_sr_verification-failing", Requirement),
     ismsa_test_srFixture("ismsa_test_sr_changes-needed", Card).
 
-ismsa_securityRequirementImplementation(Requirement, Card) :-
+ismsa_securityRequirementWork(Requirement, Card) :-
     ismsa_test_srFixture("ismsa_test_sr_implementation-not-applicable", Requirement),
     ismsa_test_srFixture("ismsa_test_sr_out-of-scope", Card).
 
