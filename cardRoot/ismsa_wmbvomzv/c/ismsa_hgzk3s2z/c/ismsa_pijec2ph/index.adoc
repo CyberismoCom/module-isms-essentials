@@ -1,0 +1,3 @@
+A task implements this requirement. The task is in the state "Closed as not applicable" and has no assessment, so it is excluded and is not a complete implementation.
+
+Expected assessment: *Not started*

@@ -1,0 +1,5 @@
+Only an external item implements this requirement. The connector gives the item the workflow state category "closed" and the fact `closedNotApplicable`, so the item is excluded, and nothing implements the requirement.
+
+The test `tests/internal-control.lp` gives the facts of the item (`ismsa-test`, `NA-1`), because no connector runs in the test. Outside the test, the item has no facts.
+
+Expected assessment in the test: *Not started*
