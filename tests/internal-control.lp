@@ -42,6 +42,8 @@ ismsa_test_expectAssessment("Requirement 8: Out of scope with a justification", 
 ismsa_test_expectAssessment("Requirement 9: Manually attested with an explanation", "ok").
 ismsa_test_expectAssessment("Requirement 10: Assessment overridden without an explanation", "ok").
 ismsa_test_expectAssessment("Requirement 11: Out of scope without a justification", "notApplicable").
+ismsa_test_expectAssessment("Requirement 12: Implemented only by a task closed as not applicable", "notStarted").
+ismsa_test_expectAssessment("Requirement 13: Implemented by a task closed as done", "ok").
 
 % ismsa_test_expectStatus(Title, Status indicator)
 

@@ -67,7 +67,13 @@ ismsa_requirementImplementation(Requirement, Card) :-
   link(Card, Requirement, "ismsa/linkTypes/evidences").
 
 % An implementation is complete when it has been assessed as OK. Cards that do not
-% carry an assessment of their own, such as tasks, are complete when they are closed.
+% carry an assessment of their own, such as tasks, are complete when they are closed,
+% but not when they are closed as not applicable. The task workflows of base have two
+% closed states, "Closed as done" and "Closed as not applicable".
+
+ismsa_requirementClosedNotApplicable(Card) :-
+  field(Card, "workflowState", "Closed as not applicable"),
+  not field(Card, "base/fieldTypes/assessment", _).
 
 ismsa_requirementImplementationComplete(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
@@ -76,14 +82,20 @@ ismsa_requirementImplementationComplete(Requirement, Card) :-
 ismsa_requirementImplementationComplete(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
-  field(Card, "workflowStateCategory", "closed").
+  field(Card, "workflowStateCategory", "closed"),
+  not ismsa_requirementClosedNotApplicable(Card).
 
-% An implementation is excluded when it has been assessed as not applicable. An excluded
+% An implementation is excluded when it has been assessed as not applicable, or when
+% it is a card without an assessment that is closed as not applicable. An excluded
 % implementation neither raises nor lowers the assessment of the requirement.
 
 ismsa_requirementImplementationExcluded(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_requirementImplementationExcluded(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  ismsa_requirementClosedNotApplicable(Card).
 
 % An implementation is failing when it has been assessed as not OK, or when it has
 % policy check failures of its own.
