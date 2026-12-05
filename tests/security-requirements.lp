@@ -55,6 +55,22 @@ ismsa_securityRequirementWork(Requirement, Card) :-
 ismsa_securityRequirementVerification(Requirement, ismsa_avbvovtc) :-
     ismsa_test_srFixture("ismsa_test_sr_verification-task-not-applicable", Requirement).
 
+% External items for the fixtures "implementation-external-done",
+% "implementation-external-not-applicable", and
+% "verification-external-not-applicable". The fixtures store the links to the
+% items, and a connector would give these facts. No connector runs in the test.
+externalItem(("ismsa-test", "SR-DONE-1")).
+field(("ismsa-test", "SR-DONE-1"), "title", "External item closed as done").
+field(("ismsa-test", "SR-DONE-1"), "workflowStateCategory", "closed").
+externalItem(("ismsa-test", "SR-NA-1")).
+field(("ismsa-test", "SR-NA-1"), "title", "External item closed as not applicable").
+field(("ismsa-test", "SR-NA-1"), "workflowStateCategory", "closed").
+closedNotApplicable(("ismsa-test", "SR-NA-1")).
+externalItem(("ismsa-test", "SR-NA-2")).
+field(("ismsa-test", "SR-NA-2"), "title", "External verification closed as not applicable").
+field(("ismsa-test", "SR-NA-2"), "workflowStateCategory", "closed").
+closedNotApplicable(("ismsa-test", "SR-NA-2")).
+
 % ismsa_test_expectSr(Identifier, Stage, Explanation)
 ismsa_test_expectSr("ismsa_test_sr_out-of-scope", "notApplicable", "The requirement has been marked out of scope").
 ismsa_test_expectSr("ismsa_test_sr_out-of-scope-no-justification", "notApplicable", "The requirement has been marked out of scope").
@@ -75,6 +91,9 @@ ismsa_test_expectSr("ismsa_test_sr_implementation-task-done", "toBeVerified", "T
 ismsa_test_expectSr("ismsa_test_sr_implementation-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
 ismsa_test_expectSr("ismsa_test_sr_implementation-task-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
 ismsa_test_expectSr("ismsa_test_sr_verification-task-not-applicable", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
+ismsa_test_expectSr("ismsa_test_sr_implementation-external-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
+ismsa_test_expectSr("ismsa_test_sr_implementation-external-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
+ismsa_test_expectSr("ismsa_test_sr_verification-external-not-applicable", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verified-implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_test-mixed-same-date", "notOk", "The requirement has been reviewed, but a verification is failing").
 ismsa_test_expectSr("ismsa_test_sr_other-scope", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
