@@ -1,0 +1,19 @@
+{
+    "rank": "0|q",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-05T21:32:39.785Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Requirement 14: Implemented by an external item closed as done",
+    "templateCardKey": "ismsa_q7ilpcij",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-05T21:32:47.740Z",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "connector": "ismsa-test",
+            "externalItemKey": "DONE-1",
+            "direction": "inbound"
+        }
+    ]
+}

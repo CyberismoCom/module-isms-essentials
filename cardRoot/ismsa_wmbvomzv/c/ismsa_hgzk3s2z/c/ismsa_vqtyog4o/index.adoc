@@ -1,0 +1,3 @@
+A task implements this requirement. The task is in the state "Closed as done" and has no assessment, so it is a complete implementation.
+
+Expected assessment: *OK*
