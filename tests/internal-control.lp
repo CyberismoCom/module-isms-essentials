@@ -9,7 +9,8 @@ Run from the project root:
 The tests pass when "results" is empty. Each result is one failed assertion.
 The fixtures are under "Test content" > "Internal control tests" and
 "Compliance requirement tests". The fixtures have no identifier field, so the
-tests find each fixture by its title.
+tests find each fixture by its title. The test gives the connector facts of the
+external items that requirements 14 and 15 link to.
 *%
 
 % ismsa_test_expectAssessment(Title, Assessment)
@@ -42,6 +43,20 @@ ismsa_test_expectAssessment("Requirement 8: Out of scope with a justification", 
 ismsa_test_expectAssessment("Requirement 9: Manually attested with an explanation", "ok").
 ismsa_test_expectAssessment("Requirement 10: Assessment overridden without an explanation", "ok").
 ismsa_test_expectAssessment("Requirement 11: Out of scope without a justification", "notApplicable").
+ismsa_test_expectAssessment("Requirement 12: Implemented only by a task closed as not applicable", "notStarted").
+ismsa_test_expectAssessment("Requirement 13: Implemented by a task closed as done", "ok").
+ismsa_test_expectAssessment("Requirement 14: Implemented by an external item closed as done", "ok").
+ismsa_test_expectAssessment("Requirement 15: Implemented only by an external item closed as not applicable", "notStarted").
+
+% External items for requirements 14 and 15. The requirements store the links to
+% the items, and a connector would give these facts. No connector runs in the test.
+externalItem(("ismsa-test", "DONE-1")).
+field(("ismsa-test", "DONE-1"), "title", "External item closed as done").
+field(("ismsa-test", "DONE-1"), "workflowStateCategory", "closed").
+externalItem(("ismsa-test", "NA-1")).
+field(("ismsa-test", "NA-1"), "title", "External item closed as not applicable").
+field(("ismsa-test", "NA-1"), "workflowStateCategory", "closed").
+closedNotApplicable(("ismsa-test", "NA-1")).
 
 % ismsa_test_expectStatus(Title, Status indicator)
 
