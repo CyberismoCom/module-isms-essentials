@@ -6,9 +6,10 @@
 {{#if this.added}}
 * [x] *{{this.title}}*: added. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
 {{else}}
-* [ ] *{{this.title}}*: not added yet. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
+* [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
+{{#if this.parts}}
 +
-In the app, one click on *Add {{this.title}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
+In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.
 +
 {{#each this.parts}}
 ** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
@@ -26,6 +27,11 @@ In the app, one click on *Add {{this.title}}* adds the library, and you stay on 
   ]
 {{/action}}
 
+{{else}}
++
+This library cannot be added, because the home does not have the register that its content goes to. If the home does not need the library, change the answer above.
+
+{{/if}}
 {{/if}}
 {{/each}}
 
@@ -57,9 +63,9 @@ These libraries come from other modules. The questions above do not cover them.
 {{#if this.added}}
 * [x] *{{this.title}}*: added.
 {{else}}
-* [ ] *{{this.title}}*: not added yet.
+* [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}.
 +
-In the app, one click on *Add {{this.title}}* adds the library, and you stay on this page.{{#if this.partly}} Some of its content is already in the home. The click adds only what is missing.{{/if}}
+In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.
 +
 {{#each this.parts}}
 ** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].

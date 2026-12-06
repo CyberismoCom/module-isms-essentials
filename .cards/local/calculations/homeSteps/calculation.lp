@@ -109,11 +109,10 @@ ismsa_homeSetUpStepNext(Home, N) :-
 % under the same parent are created in the order of the libraries (ismsa_libraryRank/2). A
 % library without a rank comes last.
 %
-% ismsa_homeLibraryPartToAdd(Home, Template, Target, Round, Order)
+% ismsa_requiredLibraryPartToAdd(Home, Template, Target, Round, Order)
 %
 
-ismsa_homeLibraryPartToAdd(Home, Template, Target, Round, Order) :-
-    ismsa_newHome(Home),
+ismsa_requiredLibraryPartToAdd(Home, Template, Target, Round, Order) :-
     ismsa_libraryRequired(Home, Library),
     ismsa_libraryPartToAdd(Home, Library, Template, Target, Round),
     Order = #min { Rank : ismsa_libraryRank(Library, Rank); 1000 }.

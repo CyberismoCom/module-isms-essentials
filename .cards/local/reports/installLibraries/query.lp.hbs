@@ -61,7 +61,8 @@ ismsa_ilShownLibrary(("other", Library), Library) :-
 % Each library that is not in the home in full has one button (the action macro in the content
 % template). The button adds every missing part of the library, in the two rounds of
 % ismsa_libraryPartToAdd/5 (ismsa/calculations/extensions). The list under the library names the
-% missing parts and where they go.
+% missing parts and where they go. A chosen library can have no part to add, when the home
+% does not have the cards of its extension points. Then the template shows no button.
 
 childResult(Node, ("part", Template), "parts") :-
     ismsa_ilShownLibrary(Node, Library),
@@ -81,8 +82,12 @@ resultField(("part", Template), "template", Template, "shortText") :-
 resultField(("part", Template), "targetKey", Target, "shortText") :-
     ismsa_ilMissingPart(_, Template, Target).
 
+resultField(("part", Template), "targetTitle", "home card", "shortText") :-
+    ismsa_ilMissingPart(_, Template, {{cardKey}}).
+
 resultField(("part", Template), "targetTitle", Title, "shortText") :-
     ismsa_ilMissingPart(_, Template, Target),
+    Target != {{cardKey}},
     field(Target, "title", Title).
 
 % The kind of each part. The list shows the controls first, then the registers on the home card,
@@ -135,7 +140,7 @@ resultField(("not", Library), "inHome", "yes", "shortText") :-
     ismsa_ilHome(Home),
     ismsa_libraryNotNeeded(Home, Library, _),
     ismsa_libraryPartInstalled(Home, Template),
-    ismsa_libraryPart(Home, Library, Template, _, _).
+    ismsa_libraryPart(Home, Library, Template, _).
 
 childResult(result, ("undecided", Library), "undecided") :-
     ismsa_ilHome(Home),

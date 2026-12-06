@@ -216,21 +216,21 @@ ismsa_libraryUndecided(Home, Library) :-
 %
 % The state of each library in a home
 %
-% A library is added when all its parts are in the home (see ismsa_libraryPart/5 in
+% A library is added when all its parts are in the home (see ismsa_libraryPart/4 in
 % ismsa/calculations/extensions), and partly added when only some are.
 %
 
 ismsa_libraryInHome(Home, Library) :-
-    ismsa_libraryPart(Home, Library, _, _, _).
+    ismsa_libraryPart(Home, Library, _, _).
 
 ismsa_libraryAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
-    ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _, _).
+    ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _).
 
 ismsa_libraryPartlyAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
     not ismsa_libraryAdded(Home, Library),
-    ismsa_libraryPart(Home, Library, Template, _, _),
+    ismsa_libraryPart(Home, Library, Template, _),
     ismsa_libraryPartInstalled(Home, Template).
 
 % The choice is complete when every question is answered and every required library is added.

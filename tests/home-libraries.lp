@@ -493,7 +493,7 @@ result(("FAIL library without a question", Library)) :-
 ismsa_testPartsPass(HomeId) :-
     ismsa_expectParts(HomeId, Total, Added),
     ismsa_testHome(HomeId, Home),
-    Total = #count { T : ismsa_libraryPart(Home, _, T, _, _) },
+    Total = #count { T : ismsa_libraryPart(Home, _, T, _) },
     Added = #count { T : ismsa_libraryPartInstalled(Home, T) }.
 
 result(("FAIL library parts", HomeId)) :-
@@ -503,8 +503,8 @@ result(("FAIL library parts", HomeId)) :-
 % Each part of a home has exactly one target card.
 
 result(("FAIL library part target count", Home, Template)) :-
-    ismsa_libraryPart(Home, _, Template, _, _),
-    not 1 = #count { T : ismsa_libraryPart(Home, _, Template, _, T) }.
+    ismsa_libraryPart(Home, _, Template, _),
+    not 1 = #count { T : ismsa_libraryPart(Home, _, Template, T) }.
 
 result(("FAIL controls in a home without libraries", HomeId, Control)) :-
     ismsa_expectNoControls(HomeId),
@@ -801,7 +801,7 @@ ismsa_expectPartTarget("ismsa_test_lib_home-6", "ismsa/templates/aiToolRegister"
 
 ismsa_testPartTargetIs(HomeId, Template, TargetId) :-
     ismsa_testHomeKey(HomeId, Home),
-    ismsa_libraryPart(Home, _, Template, _, Target),
+    ismsa_libraryPart(Home, _, Template, Target),
     field(Target, "base/fieldTypes/identifier", TargetId).
 
 result(("FAIL part target", HomeId, Template, TargetId)) :-
@@ -811,7 +811,7 @@ result(("FAIL part target", HomeId, Template, TargetId)) :-
 result(("FAIL part has two targets", HomeId, Template)) :-
     ismsa_expectPartTarget(HomeId, Template, _),
     ismsa_testHomeKey(HomeId, Home),
-    #count { Target : ismsa_libraryPart(Home, _, Template, _, Target) } != 1.
+    #count { Target : ismsa_libraryPart(Home, _, Template, Target) } != 1.
 
 % L10 has only the three AI controls. The asset, risk, and supplier controls do not come with
 % the AI answer.
@@ -850,20 +850,12 @@ result(("FAIL Article 26 check in a home where it is in scope", Requirement)) :-
     field(Requirement, "workflowState", "In scope"),
     policyCheckFailure(Requirement, _, "The home has a high-risk AI tool", _).
 
-% The register "AI tools" gets the notification to move it only when it is on the home card and
-% the home has an asset register. L8 and L10 are not such homes.
-result(("FAIL move notification", Register)) :-
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_ai-tools"),
-    ismsa_closestHome(Register, Home),
-    ismsa_testHomeKey(_, Home),
-    notification(Register, _, "Move this register to the supporting assets", _).
-
 % Test home L13 (ismsa_avgn2nke) was created on 2026-12-02 from the templates of that version.
 % It answers "yes" to AI and to the asset risks. Its register "AI tools" was added first, on the
-% home card, and the asset and risk registers after it. So the register has the notification,
-% and its button moves it under the supporting assets of the same home
-% (ismsa_aiToolRegisterMove/2 in ismsa/calculations/aiAssetControl). L13 is not in
-% ismsa_testHomeKey/2, so the other checks of this file leave it out.
+% home card, and the asset and risk registers after it. So the register shows the button that
+% moves it under the supporting assets of the same home (ismsa_aiToolRegisterMove/2 in
+% ismsa/calculations/aiAssetControl). L13 is not in ismsa_testHomeKey/2, so the other checks of
+% this file leave it out.
 
 ismsa_testMove(Register, Assets) :-
     ismsa_aiToolRegisterMove(Register, Assets),
@@ -880,10 +872,6 @@ result(("FAIL L13: move target is in another home", Register, Assets)) :-
     ismsa_testMove(Register, Assets),
     not ismsa_closestHome(Assets, ismsa_avgn2nke).
 
-result(("FAIL L13: no move notification", Register)) :-
-    ismsa_testMove(Register, _),
-    not notification(Register, _, "Move this register to the supporting assets", _).
-
 % A register has one target at most, and only a register "AI tools" on a home card moves. L8
 % (under the supporting assets) and L10 (no asset register) have no move.
 
@@ -897,9 +885,6 @@ result(("FAIL move of a register that is in place", HomeId, Register)) :-
     ismsa_closestHome(Register, Home),
     ismsa_aiToolRegisterMove(Register, _).
 
-result(("FAIL move notification without a move", Register)) :-
-    notification(Register, _, "Move this register to the supporting assets", _),
-    not ismsa_aiToolRegisterMove(Register, _).
 ismsa_expectLibrary("ismsa_test_lib_home-1", "AI use basics", "notNeeded").
 ismsa_expectLibrary("ismsa_test_lib_home-6", "AI use basics", "undecided").
 

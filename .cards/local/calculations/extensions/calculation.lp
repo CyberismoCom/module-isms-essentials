@@ -41,9 +41,9 @@
 %
 % A library can have a template for each extension point, for example one for its controls, one
 % for its registers, and one for each process. Give each fact of the library the same module
-% description, so that the buttons are shown together. ismsa_libraryRank(ModuleDescription, N)
-% sets the order of the libraries on the home card. The libraries of this module are registered in
-% ismsa/calculations/homeLibraries. For example:
+% description, so that the facts form one library with one button.
+% ismsa_libraryRank(ModuleDescription, N) sets the order of the libraries on the home card. The
+% libraries of this module are registered in ismsa/calculations/homeLibraries. For example:
 %
 % ismsa_installableExtension(
 %     "ismsa_register_central-controls",
@@ -59,10 +59,10 @@
 % These rules are used by the reports ismsa/reports/installLibraries and
 % ismsa/reports/homeLibrarySection on the home card.
 %
-% ismsa_libraryPart(Home, Library, Template, ButtonLabel, Target): a part of a library that can
-% be installed in the home. Target is the card under which the button creates the template: the
-% home card, or the card of the home with the identifier of the extension point. Library is the
-% module description of the ismsa_installableExtension fact.
+% ismsa_libraryPart(Home, Library, Template, Target): a part of a library that can be installed
+% in the home. Target is the card under which the button creates the template: the home card, or
+% the card of the home with the identifier of the extension point. Library is the module
+% description of the ismsa_installableExtension fact.
 % ismsa_libraryPartInstalled(Home, Template): a card with the example identifier of the part is
 % in the home.
 %
@@ -87,8 +87,8 @@ ismsa_libraryPointTarget(Point, Home, Card) :-
     ismsa_libraryPointInHome(Point, Home, _),
     Card = #min { C : ismsa_libraryPointInHome(Point, Home, C) }.
 
-ismsa_libraryPart(Home, Library, Template, Label, Target) :-
-    ismsa_installableExtension(Point, Library, Template, Label, _),
+ismsa_libraryPart(Home, Library, Template, Target) :-
+    ismsa_installableExtension(Point, Library, Template, _, _),
     ismsa_libraryOfferedInHome(Template, Home),
     ismsa_libraryPointTarget(Point, Home, Target).
 
@@ -97,15 +97,15 @@ ismsa_libraryPart(Home, Library, Template, Label, Target) :-
 % and to the home card when the home has no asset register. Without this fact, a part is not
 % offered in a home that does not have its extension point.
 
-ismsa_libraryPart(Home, Library, Template, Label, Target) :-
-    ismsa_installableExtension(Point, Library, Template, Label, _),
+ismsa_libraryPart(Home, Library, Template, Target) :-
+    ismsa_installableExtension(Point, Library, Template, _, _),
     ismsa_libraryOfferedInHome(Template, Home),
     not ismsa_libraryPointTarget(Point, Home, _),
     ismsa_libraryFallbackPoint(Template, Fallback),
     ismsa_libraryPointTarget(Fallback, Home, Target).
 
 ismsa_libraryPartInstalled(Home, Template) :-
-    ismsa_libraryPart(Home, _, Template, _, _),
+    ismsa_libraryPart(Home, _, Template, _),
     ismsa_installableExtension(_, _, Template, _, ExampleIdentifier),
     field(Example, "base/fieldTypes/identifier", ExampleIdentifier),
     ismsa_closestHome(Example, Home).
@@ -132,7 +132,7 @@ ismsa_libraryPartInstalled(Home, Template) :-
 %
 
 ismsa_libraryPartToAdd(Home, Library, Template, Target, 2) :-
-    ismsa_libraryPart(Home, Library, Template, _, Target),
+    ismsa_libraryPart(Home, Library, Template, Target),
     not ismsa_libraryPartInstalled(Home, Template).
 
 ismsa_libraryPartToAdd(Home, Library, Template, Target, 1) :-

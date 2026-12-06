@@ -107,11 +107,6 @@ resultField(("library", L), "rank", Rank, "integer") :-
     ismsa_libraryRequired(Home, L),
     ismsa_libraryRank(L, Rank).
 
-resultField(("library", L), "added", "yes", "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_libraryRequired(Home, L),
-    ismsa_libraryAdded(Home, L).
-
 % The chosen libraries that are not added in full, for the notice
 
 childResultCollection(result, "missingLibraries").
@@ -152,7 +147,7 @@ resultField(result, "noLibraries", "yes", "shortText") :-
 
 resultField(result, "canAdd", "yes", "shortText") :-
     ismsa_hsHome(Home),
-    ismsa_homeLibraryPartToAdd(Home, _, _, _, _).
+    ismsa_requiredLibraryPartToAdd(Home, _, _, _, _).
 
 resultField(result, "addLabel", "Add the library", "shortText") :-
     ismsa_hsMissingCount(1).

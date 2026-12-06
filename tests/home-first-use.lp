@@ -331,10 +331,11 @@ result(("FAIL stored answer lost", Id, Question)) :-
 % The button that adds the libraries (the action macro in ismsa/reports/homeSetUp)
 %
 % One click adds every missing part of every library that the answers need. The button runs
-% one logic program for each round, and it creates the cards that ismsa_homeLibraryPartToAdd/5
-% gives for the round. The second program is solved after the cards of the first round are
-% created. A test sees a home only as it is now, so the expectations for round 2 are for a home
-% where round 1 did not run. The app test of the pull request covers both rounds of one click.
+% one logic program for each round, and it creates the cards that
+% ismsa_requiredLibraryPartToAdd/5 gives for the round. The second program is solved after the
+% cards of the first round are created. A test sees a home only as it is now, so the
+% expectations for round 2 are for a home where round 1 did not run. The app test of the pull
+% request covers both rounds of one click.
 %
 % ismsa_fuExpectAdd(HomeId, Round, Template, IdentifierOfTheTarget)
 %
@@ -392,7 +393,7 @@ ismsa_fuExpectAdd(Id, 2, Template, Point) :-
 
 ismsa_fuAdd(Id, Round, Template, Point) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, Template, Target, Round, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, Target, Round, _),
     field(Target, "base/fieldTypes/identifier", Point).
 
 result(("FAIL part is not added", Id, Round, Template, Point)) :-
@@ -407,7 +408,7 @@ result(("FAIL part should not be added", Id, Round, Template, Point)) :-
 
 result(("FAIL part goes outside the home", Id, Template, Target)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, Template, Target, _, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, Target, _, _),
     Target != Home,
     not ismsa_closestHome(Target, Home).
 
@@ -415,15 +416,15 @@ result(("FAIL part goes outside the home", Id, Template, Target)) :-
 
 result(("FAIL part has two targets", Id, Round, Template)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, Template, T1, Round, _),
-    ismsa_homeLibraryPartToAdd(Home, Template, T2, Round, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, T1, Round, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, T2, Round, _),
     T1 < T2.
 
 % No home, also outside the fixtures of this test, gets a part that it already has, or a part
 % of a library that its answers do not need. Otherwise a second click would make copies.
 
 result(("FAIL a part in the home would be added again", Home, Template)) :-
-    ismsa_homeLibraryPartToAdd(Home, Template, _, _, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, _, _, _),
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL a part in the home would be added again by the button of the library", Home, Template)) :-
@@ -431,7 +432,7 @@ result(("FAIL a part in the home would be added again by the button of the libra
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL part of a library that is not chosen", Home, Template)) :-
-    ismsa_homeLibraryPartToAdd(Home, Template, _, _, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, _, _, _),
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRequired(Home, Library).
 
@@ -440,7 +441,7 @@ result(("FAIL part of a library that is not chosen", Home, Template)) :-
 
 result(("FAIL order of a part", Id, Template, Order)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeLibraryPartToAdd(Home, Template, _, _, Order),
+    ismsa_requiredLibraryPartToAdd(Home, Template, _, _, Order),
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRank(Library, Order).
 

@@ -3,10 +3,10 @@
 {{#if this.move}}
 [NOTE]
 ====
-This home now has an asset register, and the AI tools belong with the other assets. In the app, one click on *Move this register to the supporting assets* moves the register and its cards under "Supporting assets". You stay on this page.
+This home now has an asset register, and the AI tools belong with the other assets. In the app, one click on *Move this register under the supporting assets* moves the register and its cards there. You stay on this page. The controls and the reviews work in both places.
 
 {{#action}}
-  "buttonLabel": "Move this register to the supporting assets",
+  "buttonLabel": "Move this register under the supporting assets",
   "actions": [
     {{#quoted}}
     move({{{cardKey}}}, Assets) :- ismsa_aiToolRegisterMove({{{cardKey}}}, Assets).
