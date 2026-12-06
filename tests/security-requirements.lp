@@ -14,8 +14,8 @@ tests". Each fixture has an identifier of the form ismsa_test_sr_<case>.
 % to the items with "implements" or "evidences". No connector runs in the test.
 %
 % Implementation work: an issue closed as done, an issue closed as not
-% applicable, two issues in progress, and an issue that the connector could not
-% map to a workflow state category.
+% applicable, two issues in progress, an issue that the connector could not map
+% to a workflow state category, and an item with the assessment "notApplicable".
 externalItem(("ismsa-test", "SR-DONE-1")).
 field(("ismsa-test", "SR-DONE-1"), "title", "External item closed as done").
 field(("ismsa-test", "SR-DONE-1"), "workflowStateCategory", "closed").
@@ -31,6 +31,9 @@ field(("ismsa-test", "SR-WORK-2"), "title", "External item in progress").
 field(("ismsa-test", "SR-WORK-2"), "workflowStateCategory", "active").
 externalItem(("ismsa-test", "SR-WORK-3")).
 field(("ismsa-test", "SR-WORK-3"), "title", "External item without a state").
+externalItem(("ismsa-test", "SR-WORK-NA-1")).
+field(("ismsa-test", "SR-WORK-NA-1"), "title", "External item not applicable").
+field(("ismsa-test", "SR-WORK-NA-1"), "base/fieldTypes/assessment", "notApplicable").
 
 % Verifications: tests with the assessment of their latest run, a test that has
 % not run yet, and a verification closed as not applicable.
@@ -59,21 +62,10 @@ field(("ismsa-test", "SR-NA-2"), "title", "External verification closed as not a
 field(("ismsa-test", "SR-NA-2"), "workflowStateCategory", "closed").
 closedNotApplicable(("ismsa-test", "SR-NA-2")).
 
-% Verifications and implementation work, as another module would add them:
-% a requirement that asks for changes verifies "verification-failing", and a
-% requirement that is out of scope implements "implementation-not-applicable".
-ismsa_securityRequirementVerification(Requirement, Card) :-
-    ismsa_test_srFixture("ismsa_test_sr_verification-failing", Requirement),
-    ismsa_test_srFixture("ismsa_test_sr_changes-needed", Card).
-
-ismsa_securityRequirementWork(Requirement, Card) :-
-    ismsa_test_srFixture("ismsa_test_sr_implementation-not-applicable", Requirement),
-    ismsa_test_srFixture("ismsa_test_sr_out-of-scope", Card).
-
 % A task in the state "Closed as not applicable" verifies
-% "verification-task-not-applicable". The task has no identifier, so the rule
-% names its card key.
-ismsa_securityRequirementVerification(Requirement, ismsa_avbvovtc) :-
+% "verification-task-not-applicable" through a calculated link, as a module can
+% emit it. The task has no identifier, so the rule names its card key.
+link(ismsa_avbvovtc, Requirement, "ismsa/linkTypes/evidences") :-
     ismsa_test_srFixture("ismsa_test_sr_verification-task-not-applicable", Requirement).
 
 % ismsa_test_expectSr(Identifier, Stage, Explanation)

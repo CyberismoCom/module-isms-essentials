@@ -1,8 +1,6 @@
-This fixture gets its input from facts in `tests/security-requirements.lp`, and not from linked cards. The app does not read the test file, so in the app the stage is "Content ready".
+Facts: the external item `ismsa-test:SR-WORK-NA-1` implements this requirement. The test gives the item the assessment "notApplicable". Outside the test, the item has no facts.
 
-Facts: a rule in the test file adds implementation work with `ismsa_securityRequirementWork`, as another module can. The implementing card is the fixture "Out of scope, with a justification", which is not applicable.
-
-Expected stage in the test: "Content ready", the same as in the app. Implementation work that is not applicable does not count.
+Expected stage in the test: "Content ready". Implementation work that is not applicable does not count.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

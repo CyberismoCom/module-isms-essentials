@@ -4,7 +4,7 @@
     "createdAt": "2026-11-26T19:15:05.446Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
-    "title": "Security requirement test: Verified by a failing card",
+    "title": "Security requirement test: Refined by a failing requirement",
     "templateCardKey": "ismsa_zp2gja5c",
     "ismsa/fieldTypes/architectureReview": "ok",
     "ismsa/fieldTypes/testReview": "ok",
