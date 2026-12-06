@@ -1,0 +1,7 @@
+Facts: the external tests `ismsa-test:SR-TEST-PASS-2` and `ismsa-test:SR-TEST-FAIL-2` verify this requirement. The test gives the first one the assessment "ok" and the second one "notOk". Outside the test, the external items have no facts.
+
+Expected stage in the test: "Not OK". A failing test wins over a test that passed.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

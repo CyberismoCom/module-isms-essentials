@@ -1,0 +1,25 @@
+{
+    "rank": "0|zt",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-03T14:27:10.144Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Security requirement test: Review not in use, verified by an external test",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-05T22:35:52.481Z",
+    "base/fieldTypes/identifier": "ismsa_test_sr_reviews-off-verified",
+    "base/fieldTypes/owner": "owner@example.com",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "connector": "ismsa-test",
+            "externalItemKey": "SR-TEST-PASS-4",
+            "direction": "inbound"
+        }
+    ]
+}

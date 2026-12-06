@@ -1,0 +1,7 @@
+Facts: the external test `ismsa-test:SR-TEST-FAIL-1` verifies this requirement. The test gives it the assessment "notOk", as a connector gives a test that failed in its latest run. Outside the test, the external items have no facts.
+
+Expected stage in the test: "Not OK"
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

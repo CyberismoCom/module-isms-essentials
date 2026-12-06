@@ -1,0 +1,5 @@
+The requirement has "Requirement review" overridden with "Not in use". Its architecture review has the result "Changes needed" without a reviewer, a date, or a comment. The review is not in use, so the result does not count and the policy checks of the review record do not run. The expected stage is "Not started".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
