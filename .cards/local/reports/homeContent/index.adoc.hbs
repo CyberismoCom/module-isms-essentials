@@ -7,12 +7,16 @@
 {{/report}}
 
 {{/if}}
+{{#if this.scopeDescription}}
 {{#field}}
   "field": "ismsa/fieldTypes/homeScopeDescription"
 {{/field}}
 
+{{/if}}
+{{#if this.owner}}
 The owner of this home is {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}.
 
+{{/if}}
 {{#report}}
   "name": "ismsa/reports/homeDashboard"
 {{/report}}
