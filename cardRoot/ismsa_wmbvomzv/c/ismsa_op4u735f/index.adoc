@@ -10,7 +10,7 @@ The tests pass when "results" is empty.
 
 == Fixtures that get their input from the test file
 
-Some fixtures have no linked cards for the case in their title. Their input is facts in the test file: test results and implementation work as a connector gives them, and verifications and implementation work as another module adds them. The app does not read the test file. In the app these fixtures therefore show the stage "Content ready", and not the stage that the test expects. Each of these fixtures says so in its content, and names the facts and the expected stage.
+Some fixtures link to external items of the connector `ismsa-test`, which does not exist. The test file gives these items their fields, as a connector would. One fixture also gets a calculated link from the test file. The app does not read the test file, so in the app these external items have no fields. Such an item counts as open work or as a verification that is not ready, and the fixture shows another stage in the app than in the test. Each of these fixtures says so in its content, and names the facts and the expected stage.
 
 The other fixtures get their input from their own fields and from the cards linked to them. They show the same stage in the app and in the test.
 

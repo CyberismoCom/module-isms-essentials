@@ -6,6 +6,10 @@
         {
             "linkType": "ismsa/linkTypes/evidences",
             "cardKey": "ismsa_p7v1bbju"
+        },
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_pq0bugfj"
         }
     ],
     "cardType": "base/cardTypes/review",
@@ -13,6 +17,6 @@
     "templateCardKey": "ismsa_hxt7il95",
     "base/fieldTypes/informationClassification": "internal",
     "base/fieldTypes/reviewPeriod": 365,
-    "lastUpdated": "2026-11-23T10:38:08.369Z",
+    "lastUpdated": "2026-12-06T18:31:36.920Z",
     "base/fieldTypes/owner": "owner@example.com"
 }

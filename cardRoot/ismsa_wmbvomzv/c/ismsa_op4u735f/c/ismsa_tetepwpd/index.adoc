@@ -1,0 +1,7 @@
+The requirement review is not in use for this requirement. The external test `ismsa-test:SR-TEST-FAIL-1` verifies it, and the test file gives the test the assessment "notOk". Outside the test, the external test has no facts.
+
+Expected stage in the test: "Not OK", with the explanation for a requirement without reviews.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
