@@ -834,7 +834,7 @@ ismsa_expectRoleTarget("ismsa_test_lib_home-10", "ismsa_register_processes").
 % Article 26 is out of scope in L10, with a justification. The requirement is then not
 % applicable. L10 also has a high-risk AI tool, so the requirement has a failed check.
 ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-26", "notApplicable", "The requirement has been marked out of scope", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-4", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-4", "notStarted", "The requirement is in scope, but nothing that implements it has started yet", 1).
 
 result(("FAIL Article 26 check missing in L10")) :-
     field(Requirement, "base/fieldTypes/identifier", "ismsa_aiact_art-26"),
@@ -877,10 +877,10 @@ ismsa_expectTarget("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "is
 ismsa_expectTarget("ismsa_test_lib_home-8", "ismsa_control_ai-literacy", "ismsa_document_training-and-awareness-plan", "ismsa_register_processes").
 
 % Each EU AI Act requirement finds its planned controls in L8.
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-4", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-5", "notOk", "The requirement is in scope but the linked implementation is not acceptable", 2).
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-26", "notOk", "The requirement is in scope but the linked implementation is not acceptable", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-50", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-4", "notStarted", "The requirement is in scope, but nothing that implements it has started yet", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-5", "notOk", "The requirement is in scope but the linked implementation is not acceptable: Manage the AI tools in use", 2).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-26", "notOk", "The requirement is in scope but the linked implementation is not acceptable: Manage the AI tools in use", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-50", "notStarted", "The requirement is in scope, but nothing that implements it has started yet", 1).
 
 ismsa_expectRoleNeeded("ismsa_test_lib_home-8", "ismsa_role_ai-responsible").
 % L8 has no central security role assignments, so the AI policy control creates the role in the

@@ -1,0 +1,17 @@
+{
+    "rank": "0|u",
+    "workflowState": "Open",
+    "createdAt": "2026-12-06T19:03:26.525Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_8pelvvnb"
+        }
+    ],
+    "cardType": "base/cardTypes/task",
+    "title": "Compliance requirement test: open task",
+    "templateCardKey": "base_3",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-06T19:03:37.745Z",
+    "base/fieldTypes/owner": "owner@example.com"
+}

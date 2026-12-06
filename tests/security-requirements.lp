@@ -79,11 +79,11 @@ ismsa_test_expectSr("ismsa_test_sr_archived-document", "contentReady", "The requ
 ismsa_test_expectSr("ismsa_test_sr_implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_test-passed", "ok", "The requirement has been reviewed and verified").
-ismsa_test_expectSr("ismsa_test_sr_test-failed", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_test-failed", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Test that failed").
 ismsa_test_expectSr("ismsa_test_sr_test-not-run", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_review-pending", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_review-passed", "ok", "The requirement has been reviewed and verified").
-ismsa_test_expectSr("ismsa_test_sr_verification-failing", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_verification-failing", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Security requirement test: Security review asks for changes").
 ismsa_test_expectSr("ismsa_test_sr_implementation-task-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 ismsa_test_expectSr("ismsa_test_sr_implementation-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_implementation-task-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
@@ -92,12 +92,13 @@ ismsa_test_expectSr("ismsa_test_sr_implementation-external-done", "toBeVerified"
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verification-external-not-applicable", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verified-implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
-ismsa_test_expectSr("ismsa_test_sr_test-mixed", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_test-mixed", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Test that failed").
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-no-state", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_review-record-missing", "notOk", "The requirement has failed policy checks").
 ismsa_test_expectSr("ismsa_test_sr_review-comment-missing", "notOk", "The requirement has failed policy checks").
 ismsa_test_expectSr("ismsa_test_sr_verification-complete-and-pending", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_refinement-passed", "ok", "The requirement has been reviewed and verified").
+ismsa_test_expectSr("ismsa_test_sr_two-failing-verifications", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Security requirement test: test review passed without an owner and 1 more").
 
 % The requirement review is optional. The fixtures above have the field
 % "Requirement review" overridden with "Four roles". The fixtures below cover
@@ -113,7 +114,7 @@ ismsa_test_expectSr("ismsa_test_sr_reviews-off-nearest", "notStarted", "The requ
 
 % Each stage that does not come from the reviews has its own explanation when
 % the reviews are not in use.
-ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-failing", "notOk", "A verification of the requirement is failing or has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-failing", "notOk", "A verification of the requirement is failing or has failed policy checks: Test that failed").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-implementation-open", "implementationInProgress", "The implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-pending", "verificationInProgress", "A verification of the requirement is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-implementation-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").

@@ -34,7 +34,7 @@ ismsa_test_expectAssessment("Internal control 16: Assessment overridden without 
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
-ismsa_test_expectAssessment("Requirement 3: Implemented by a control that has no evidence", "inProgress").
+ismsa_test_expectAssessment("Requirement 3: Implemented by a control that has no evidence", "notStarted").
 ismsa_test_expectAssessment("Requirement 4: Implemented by a control that has a policy check failure", "notOk").
 ismsa_test_expectAssessment("Requirement 5: Implemented by a control that is out of scope", "notStarted").
 ismsa_test_expectAssessment("Requirement 6: Implemented by a control that has not been scoped", "inProgress").
@@ -47,6 +47,8 @@ ismsa_test_expectAssessment("Requirement 12: Implemented only by a task closed a
 ismsa_test_expectAssessment("Requirement 13: Implemented by a task closed as done", "ok").
 ismsa_test_expectAssessment("Requirement 14: Implemented by an external item closed as done", "ok").
 ismsa_test_expectAssessment("Requirement 15: Implemented only by an external item closed as not applicable", "notStarted").
+ismsa_test_expectAssessment("Requirement 16: Implemented by a control with valid evidence and a control that has no evidence", "inProgress").
+ismsa_test_expectAssessment("Requirement 17: Implemented only by an open task", "notStarted").
 
 % External items for requirements 14 and 15. The requirements store the links to
 % the items, and a connector would give these facts. No connector runs in the test.
