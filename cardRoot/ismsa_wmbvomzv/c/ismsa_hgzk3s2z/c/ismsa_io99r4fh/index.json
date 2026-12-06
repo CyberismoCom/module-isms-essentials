@@ -1,0 +1,18 @@
+{
+    "rank": "0|p",
+    "workflowState": "Closed as done",
+    "createdAt": "2026-12-05T19:06:56.789Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_vqtyog4o"
+        }
+    ],
+    "cardType": "base/cardTypes/task",
+    "title": "Compliance requirement test: task closed as done",
+    "templateCardKey": "base_3",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-05T19:07:11.390Z",
+    "base/fieldTypes/owner": "owner@example.com",
+    "lastTransitioned": "2026-12-05T19:07:11.390Z"
+}

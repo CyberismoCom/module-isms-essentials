@@ -1,0 +1,5 @@
+An external item implements this requirement. The connector gives the item the workflow state category "closed", and the item is not closed as not applicable, so it is a complete implementation.
+
+The test `tests/internal-control.lp` gives the facts of the item (`ismsa-test`, `DONE-1`), because no connector runs in the test. Outside the test, the item has no facts.
+
+Expected assessment in the test: *OK*
