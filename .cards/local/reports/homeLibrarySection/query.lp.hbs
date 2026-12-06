@@ -20,7 +20,8 @@ resultField(result, "noneRequired", "yes", "shortText") :-
     not ismsa_libraryRequired({{cardKey}}, _).
 
 % The recommendations of the frameworks for the questions about the work of the home, and the
-% answers that go against them. Each collection is named after its question.
+% answers that go against them. Each collection is named after its question. The section shows
+% the reasons of a recommendation only next to an answer that goes against it.
 
 ismsa_hlsCollection("centralWork", "recCentralWork", "againstCentralWork").
 ismsa_hlsCollection("fullIsms", "recFullIsms", "againstFullIsms").
@@ -65,3 +66,38 @@ childResult(result, ("framework", Library), Collection) :-
 
 resultField(("framework", Library), "title", Title, "shortText") :-
     ismsa_frameworkLibrary(_, Library, Title).
+
+% The diagram of the libraries. Each library has one state in this home: "added" (all its parts
+% are in the home), "chosen" (the answers require it, and it is not added in full), or
+% "notChosen". The state is the style class of the box of the library.
+
+ismsa_hlsState(Library, "added") :-
+    ismsa_choiceLibrary(Library, _),
+    ismsa_libraryAdded({{cardKey}}, Library).
+
+ismsa_hlsState(Library, "chosen") :-
+    ismsa_libraryRequired({{cardKey}}, Library),
+    not ismsa_libraryAdded({{cardKey}}, Library).
+
+ismsa_hlsState(Library, "notChosen") :-
+    ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired({{cardKey}}, Library),
+    not ismsa_libraryAdded({{cardKey}}, Library).
+
+% The libraries of this module have fixed boxes in the diagram. A library of another module
+% (ismsa_frameworkLibrary/3) gets a box from its collection.
+
+ismsa_hlsBox("the security response and compliance basics library", "stateCentralWork").
+ismsa_hlsBox("the information security management basics library", "stateFullIsms").
+ismsa_hlsBox("the asset and risk management library", "stateAssetRisks").
+ismsa_hlsBox("the security operations basics library", "stateOwnServices").
+ismsa_hlsBox("the NIS2 basics library", "stateNis2").
+ismsa_hlsBox("the AI use basics library", "stateAiUse").
+
+resultField(result, Field, State, "shortText") :-
+    ismsa_hlsBox(Library, Field),
+    ismsa_hlsState(Library, State).
+
+resultField(("framework", Library), "state", State, "shortText") :-
+    ismsa_frameworkLibrary(_, Library, _),
+    ismsa_hlsState(Library, State).
