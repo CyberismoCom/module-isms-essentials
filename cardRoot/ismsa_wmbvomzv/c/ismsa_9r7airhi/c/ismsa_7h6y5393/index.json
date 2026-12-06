@@ -1,0 +1,20 @@
+{
+    "rank": "0|nn",
+    "workflowState": "Out of scope",
+    "createdAt": "2026-12-06T19:55:17.228Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_fztyztlv"
+        }
+    ],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Internal control 17: Out of scope without an owner",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-06T19:55:22.044Z",
+    "base/fieldTypes/justification": "Some justification",
+    "lastTransitioned": "2026-12-06T19:55:20.528Z"
+}

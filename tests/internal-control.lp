@@ -31,6 +31,7 @@ ismsa_test_expectAssessment("Internal control 13: Scoping has not been done", "o
 ismsa_test_expectAssessment("Internal control 14: No evidence and policy check failure", "notStarted").
 ismsa_test_expectAssessment("Internal control 15: Assessment overridden with an explanation", "ok").
 ismsa_test_expectAssessment("Internal control 16: Assessment overridden without an explanation", "ok").
+ismsa_test_expectAssessment("Internal control 17: Out of scope without an owner", "notApplicable").
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
@@ -50,6 +51,7 @@ ismsa_test_expectAssessment("Requirement 15: Implemented only by an external ite
 ismsa_test_expectAssessment("Requirement 16: Implemented by a control with valid evidence and a control that has no evidence", "inProgress").
 ismsa_test_expectAssessment("Requirement 17: Implemented only by an open task", "notStarted").
 ismsa_test_expectAssessment("Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing", "notStarted").
+ismsa_test_expectAssessment("Requirement 19: Implemented only by a control that is out of scope and has no owner", "notStarted").
 
 % Requirement 18 is implemented like requirement 2, which is OK. Another module
 % says that a planned implementation of it is missing, as secdeva does for a
@@ -78,6 +80,20 @@ ismsa_test_expectStatus("Internal control 1: Draft document evidence", "active")
 ismsa_test_expectStatus("Internal control 2: No evidence", "initial").
 ismsa_test_expectStatus("Internal control 13: Scoping has not been done", "initial").
 ismsa_test_expectStatus("Internal control 14: No evidence and policy check failure", "error").
+
+% A card that is out of scope, or closed as not applicable, needs no owner and
+% no classification. Internal control 17 has no owner, and requirement 19 must
+% not become "Not OK" because of it. The assertion covers every card of the
+% project, for example the home library fixtures that are out of scope.
+ismsa_test_failure(Title, @concatenate("required field check on a card that is out of scope or not applicable: ", Check)) :-
+    card(Card),
+    field(Card, "title", Title),
+    ismsa_test_outOfScopeOrNotApplicable(Card),
+    base_policyCheckFailure(Card, "ISMS", Check, _),
+    Check = ("Owner is a required field"; "Classification is a required field").
+
+ismsa_test_outOfScopeOrNotApplicable(Card) :- field(Card, "workflowState", "Out of scope").
+ismsa_test_outOfScopeOrNotApplicable(Card) :- field(Card, "workflowState", "Closed as not applicable").
 
 % Fixtures
 
