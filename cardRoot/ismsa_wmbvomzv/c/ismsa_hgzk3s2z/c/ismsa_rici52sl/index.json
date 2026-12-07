@@ -1,11 +1,11 @@
 {
     "rank": "0|s",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-06T19:03:24.463Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 16: Implemented by a control with valid evidence and a control that has no evidence",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-06T19:03:24.465Z"
+    "lastUpdated": "2026-12-07T22:04:28.130Z"
 }

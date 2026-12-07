@@ -29,7 +29,7 @@ result(("FAIL test register is not under the expected card", Id)) :-
     not parent(Register, Parent).
 
 ismsa_atMove(Card) :-
-    notification(Card, "ISMS", "Move this register to the supporting assets", _).
+    notification(Card, "ISMS", "Move this list to the supporting assets", _).
 
 % The register on the home card has the notification, when the home has the supporting assets
 

@@ -1,10 +1,10 @@
 {
     "title": "B2: Notify, only part of the planned evidence",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|c",
     "links": [],
-    "lastUpdated": "2026-11-17T12:00:00.000Z",
+    "lastUpdated": "2026-12-07T22:04:24.025Z",
     "base/fieldTypes/informationClassification": "internal",
     "base/fieldTypes/identifier": "ismsa_control_notify-about-vulnerabilities-and-incidents",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months"

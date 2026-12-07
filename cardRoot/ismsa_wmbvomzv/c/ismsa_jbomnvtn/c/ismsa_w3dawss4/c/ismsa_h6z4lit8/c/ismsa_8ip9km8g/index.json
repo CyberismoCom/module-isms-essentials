@@ -1,10 +1,10 @@
 {
     "title": "A1: Receive notifications, valid evidence",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|b",
     "links": [],
-    "lastUpdated": "2026-11-17T12:00:00.000Z",
+    "lastUpdated": "2026-12-07T22:04:24.021Z",
     "base/fieldTypes/informationClassification": "internal",
     "base/fieldTypes/identifier": "ismsa_control_receive-security-issue-notifications",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months"

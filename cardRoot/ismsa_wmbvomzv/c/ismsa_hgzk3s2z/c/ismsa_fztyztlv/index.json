@@ -1,11 +1,11 @@
 {
     "rank": "0|tt",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-06T19:55:18.750Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 19: Implemented only by a control that is out of scope and has no owner",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-06T19:55:18.752Z"
+    "lastUpdated": "2026-12-07T22:04:28.128Z"
 }

@@ -1,6 +1,6 @@
 {
     "rank": "0|b",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-23T15:56:32.045Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -11,6 +11,6 @@
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/reviewMonth": "january",
     "base/fieldTypes/identifier": "ismsa_control_assign-central-security-roles",
-    "lastUpdated": "2026-11-23T15:56:32.465Z",
+    "lastUpdated": "2026-12-07T22:04:24.029Z",
     "lastTransitioned": "2026-11-23T15:56:32.465Z"
 }
