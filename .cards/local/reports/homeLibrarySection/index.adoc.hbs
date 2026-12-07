@@ -28,6 +28,10 @@ A library adds controls, registers, and requirements to the home. The diagram sh
 flowchart TB
     subgraph frameworks["What must you comply with?"]
         direction LR
+{{#if this.craBox}}
+        cra["`**EU Cyber Resilience Act**
+        No CRA library in this project`"]:::{{this.stateCra}}
+{{/if}}
 {{#each this.craLibraries}}
         cra{{@index}}["`**{{this.title}}**
         The CRA requirements of the organisation as a checklist`"]:::{{this.state}}
@@ -54,6 +58,9 @@ flowchart TB
 {{#each this.craLibraries}}
     cra{{@index}} --> centralWork
 {{/each}}
+{{#if this.craBox}}
+    cra --> centralWork
+{{/if}}
     nis2 --> centralWork
     nis2 --> fullIsms
     nis2 --> assetRisks
@@ -62,11 +69,12 @@ flowchart TB
     classDef added fill:#2e7d32,stroke:#2e7d32,color:#ffffff,hyphens:none
     classDef chosen fill:#fff3e0,stroke:#ef6c00,stroke-width:3px,color:#000000,hyphens:none
     classDef notChosen fill:transparent,stroke:#808080,stroke-dasharray:4 3,color:#808080,hyphens:none
+    classDef applies fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#000000,hyphens:none
     style frameworks fill:transparent,stroke:#808080
     style work fill:transparent,stroke:#808080
 ----
 
-Green: in the home. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.
+Green: in the home. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
 
 [cols="6,3"]
 |===
