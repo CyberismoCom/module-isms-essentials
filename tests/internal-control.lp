@@ -37,6 +37,8 @@ ismsa_test_expectAssessment("Internal control 19: Old passed review and new fail
 ismsa_test_expectAssessment("Internal control 20: Failed review and passed review on the same day", "ok").
 ismsa_test_expectAssessment("Internal control 21: Failed review and a new draft review", "notOk").
 ismsa_test_expectAssessment("Internal control 22: Failed review and a later passed review of another kind", "notOk").
+ismsa_test_expectAssessment("Internal control 23: Old failed review and new passed review with the same identifier", "ok").
+ismsa_test_expectAssessment("Internal control 24: Latest review has expired and a superseded review is still valid", "notOk").
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
@@ -81,10 +83,10 @@ field(("ismsa-test", "NA-1"), "title", "External item closed as not applicable")
 field(("ismsa-test", "NA-1"), "workflowStateCategory", "closed").
 closedNotApplicable(("ismsa-test", "NA-1")).
 
-% The latest closed review decides. In internal controls 18 and 20 a later review
+% The latest closed review decides. In internal controls 18, 20, and 23 a later review
 % supersedes the failed review. The failed review keeps its own assessment.
 ismsa_test_failure(Title, "the failed review is not superseded") :-
-    Title = ("Internal control 18: Old failed review and new passed review"; "Internal control 20: Failed review and passed review on the same day"),
+    Title = ("Internal control 18: Old failed review and new passed review"; "Internal control 20: Failed review and passed review on the same day"; "Internal control 23: Old failed review and new passed review with the same identifier"),
     field(Control, "title", Title),
     not ismsa_supersededReview(Control, Review) :
         link(Review, Control, "ismsa/linkTypes/evidences"),
@@ -98,9 +100,21 @@ ismsa_test_failure(Title, "a superseded review does not keep its own assessment"
 
 % A draft review, the latest review, and a review of another kind are never superseded.
 ismsa_test_failure(Title, "review is superseded") :-
-    Title = ("New passed review 18"; "New failed review 19"; "Afternoon passed review 20"; "Failed review 21"; "Draft review 21"; "Failed review 22 of kind A"; "Passed review 22 of kind B"; "New review 11"),
+    Title = ("New passed review 18"; "New failed review 19"; "Afternoon passed review 20"; "Failed review 21"; "Draft review 21"; "Failed review 22 of kind A"; "Passed review 22 of kind B"; "New passed review 23"; "New passed review 24 that has expired"; "New review 11"),
     field(Review, "title", Title),
     ismsa_supersededReview(_, Review).
+
+% A superseded review does not count for the expiry of the evidence. In internal
+% control 24 the latest review has expired, and the earlier review is still valid.
+ismsa_test_failure(Title, "no policy check failure for expired reviews") :-
+    Title = "Internal control 24: Latest review has expired and a superseded review is still valid",
+    field(Control, "title", Title),
+    not base_policyCheckFailure(Control, "Internal control", "All linked reviews have expired", _).
+
+ismsa_test_failure(Title, "the valid review is not superseded") :-
+    Title = "Old passed review 24 with a long review period",
+    field(Review, "title", Title),
+    not ismsa_supersededReview(_, Review).
 
 % ismsa_test_expectStatus(Title, Status indicator)
 

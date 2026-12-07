@@ -185,13 +185,13 @@ policyCheckFailure(
 ) :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     field(Control, "workflowState", "In scope"),
-    link(SomeReview, Control, "ismsa/linkTypes/evidences"),
+    ismsa_internalControlCountedEvidence(Control, SomeReview),
     base_projectCardType(SomeReview, "base/cardTypes/review"),
     field(SomeReview, "base/fieldTypes/lastReviewed", SomeLastReviewed),
     field(SomeReview, "base/fieldTypes/reviewPeriod", SomeReviewPeriod),
     @daysSince(SomeLastReviewed) > SomeReviewPeriod,
     @daysSince(LastReviewed) > ReviewPeriod :
-    link(Review, Control, "ismsa/linkTypes/evidences"),
+    ismsa_internalControlCountedEvidence(Control, Review),
     base_projectCardType(Review, "base/cardTypes/review"),
     field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
     field(Review, "base/fieldTypes/reviewPeriod", ReviewPeriod).
