@@ -6,11 +6,15 @@
     "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
-    "lastUpdated": "2026-09-04T19:18:01.731Z",
+    "lastUpdated": "2026-12-06T19:03:36.830Z",
     "links": [
         {
             "linkType": "ismsa/linkTypes/implements",
             "cardKey": "ismsa_blze8iwy"
+        },
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_rici52sl"
         }
     ],
     "base/fieldTypes/reviewMonth": "january",

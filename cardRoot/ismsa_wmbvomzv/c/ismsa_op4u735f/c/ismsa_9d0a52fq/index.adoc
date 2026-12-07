@@ -1,0 +1,7 @@
+The requirement review is not in use for this requirement. The external item `ismsa-test:SR-NA-2` verifies it. The test file gives the item the workflow state category "closed" and a `closedNotApplicable` fact. Outside the test, the item has no facts.
+
+Expected stage in the test: "Not started", with the explanation for a requirement without reviews.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

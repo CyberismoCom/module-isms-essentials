@@ -1,0 +1,7 @@
+The fixture "Reviewed, test review passed" refines this requirement, and its stage is "OK".
+
+Expected stage: "OK". A refinement that is OK verifies the requirement.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

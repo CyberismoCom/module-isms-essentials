@@ -1,0 +1,7 @@
+Two reviews verify this requirement. The review "test review passed" has passed, and the review "test review in draft" is still a draft.
+
+Expected stage: "Verification in progress". The requirement is OK only when every verification is complete or not applicable.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

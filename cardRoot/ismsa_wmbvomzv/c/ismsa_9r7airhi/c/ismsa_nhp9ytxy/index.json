@@ -1,0 +1,15 @@
+{
+    "rank": "0|nz",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-07T12:09:01.341Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Internal control 26: Failed review and a later review that was reopened",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-07T12:09:02.432Z",
+    "lastTransitioned": "2026-12-07T12:09:02.431Z",
+    "base/fieldTypes/owner": "owner@example.com"
+}

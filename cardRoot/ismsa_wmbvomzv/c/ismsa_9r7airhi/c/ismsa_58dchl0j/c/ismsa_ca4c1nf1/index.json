@@ -1,0 +1,21 @@
+{
+    "rank": "0|c",
+    "workflowState": "Passed",
+    "createdAt": "2026-12-07T12:21:17.511Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_58dchl0j"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "Passed review 22 of kind B",
+    "templateCardKey": "ismsa_hxt7il95",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-07T12:21:18.914Z",
+    "base/fieldTypes/owner": "reviewer@example.com",
+    "base/fieldTypes/identifier": "ismsa_test_review-b",
+    "lastTransitioned": "2026-09-01T10:00:00.000Z",
+    "base/fieldTypes/lastReviewed": "2026-09-01"
+}

@@ -1,0 +1,15 @@
+{
+    "rank": "0|np",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-07T12:09:08.098Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Internal control 19: Old passed review and new failed review",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-07T12:09:09.279Z",
+    "lastTransitioned": "2026-12-07T12:09:09.278Z",
+    "base/fieldTypes/owner": "owner@example.com"
+}

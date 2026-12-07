@@ -1,0 +1,15 @@
+{
+    "rank": "0|ny",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-07T12:09:01.341Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Internal control 25: Old review with a policy check failure and new valid review",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-07T12:09:02.432Z",
+    "lastTransitioned": "2026-12-07T12:09:02.431Z",
+    "base/fieldTypes/owner": "owner@example.com"
+}

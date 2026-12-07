@@ -1,0 +1,7 @@
+Facts: the external test `ismsa-test:SR-TEST-NEW-1` verifies this requirement. The test gives it a title and no result, as a connector gives a test that has not run yet. Outside the test, the external items have no facts.
+
+Expected stage in the test: "Verification in progress"
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

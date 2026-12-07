@@ -1,0 +1,25 @@
+{
+    "rank": "0|zzt",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-06T18:31:11.878Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Security requirement test: Review not in use, external work done",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-06T18:31:34.187Z",
+    "base/fieldTypes/identifier": "ismsa_test_sr_reviews-off-implementation-done",
+    "base/fieldTypes/owner": "owner@example.com",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "connector": "ismsa-test",
+            "externalItemKey": "SR-DONE-1",
+            "direction": "inbound"
+        }
+    ]
+}
