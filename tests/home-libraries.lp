@@ -32,13 +32,16 @@
 %   parts), the asset and risk registers, and the asset and risk management controls. It has no
 %   AI responsible and no evidence. Its register "AI tools" is under the supporting assets, and
 %   it has three AI assets: one assessed, one without an assessment, and one with a prohibited
-%   use. Since 2026-11-27 the AI question does not add the asset and risk management library, so
-%   that library is in L8 without being chosen.
+%   use. Since 2026-12-06 the AI question also adds the asset and risk management library, so L8
+%   has both libraries that its answer needs.
 % - Test home L10 (ismsa_test_lib_home-10) was created on 2026-11-27 from the templates of that
-%   version, with "yes" only to the AI question, and with only the AI use basics library. It has
-%   no asset register, so its register "AI tools" is on the home card. It has two AI assets: one
-%   with personal data, and one with a high-risk use and no risk evaluation. Its Article 26
-%   requirement is out of scope with a justification. (L9 is in tests/home-first-use.lp.)
+%   version, with "yes" only to the AI question, and with only the AI use basics library. At
+%   that time the AI question added only that library, and the register "AI tools" went to the
+%   home card of a home without an asset register. Since 2026-12-06 the AI question also adds
+%   the asset and risk management library, so L10 needs a library that it does not have. It has
+%   two AI assets: one with personal data, and one with a high-risk use and no risk evaluation.
+%   Its Article 26 requirement is out of scope with a justification. (L9, L11, and L12 are in
+%   tests/home-first-use.lp.)
 %
 % Homes L1 to L5 were made before the six central controls became the security response and
 % compliance basics library. They have those controls and the incident management process, so
@@ -165,15 +168,15 @@ ismsa_expectInstalled("ismsa_test_lib_home-4", "ismsa/templates/securityResponse
 
 % ismsa_expectParts(HomeId, Total, Added): the number of library parts offered in the home, and
 % how many of them have been added. The section "Libraries" of the home card shows these.
-% The AI use basics library adds three parts (2026-11-25). Its register "AI tools" is offered
-% in every new home: under the supporting assets, or on the home card when the home has no
-% asset register (2026-11-27). So L5 and L6 have ten parts too.
+% The AI use basics library adds three parts (2026-11-25). Its register "AI tools" goes under
+% the supporting assets, so it is offered only in a home that has the asset register
+% (2026-12-06). L5, L6, and L10 have no asset register, so they have nine parts.
 ismsa_expectParts("ismsa_test_lib_home-1", 10, 7).
 ismsa_expectParts("ismsa_test_lib_home-4", 10, 6).
-ismsa_expectParts("ismsa_test_lib_home-5", 10, 2).
-ismsa_expectParts("ismsa_test_lib_home-6", 10, 0).
+ismsa_expectParts("ismsa_test_lib_home-5", 9, 2).
+ismsa_expectParts("ismsa_test_lib_home-6", 9, 0).
 ismsa_expectParts("ismsa_test_lib_home-8", 10, 5).
-ismsa_expectParts("ismsa_test_lib_home-10", 10, 3).
+ismsa_expectParts("ismsa_test_lib_home-10", 9, 2).
 
 % The library choice from the answers on the home card (ismsa/calculations/libraryChoice)
 %
@@ -490,7 +493,7 @@ result(("FAIL library without a question", Library)) :-
 ismsa_testPartsPass(HomeId) :-
     ismsa_expectParts(HomeId, Total, Added),
     ismsa_testHome(HomeId, Home),
-    Total = #count { T : ismsa_libraryPart(Home, _, T, _, _) },
+    Total = #count { T : ismsa_libraryPart(Home, _, T, _) },
     Added = #count { T : ismsa_libraryPartInstalled(Home, T) }.
 
 result(("FAIL library parts", HomeId)) :-
@@ -500,8 +503,8 @@ result(("FAIL library parts", HomeId)) :-
 % Each part of a home has exactly one target card.
 
 result(("FAIL library part target count", Home, Template)) :-
-    ismsa_libraryPart(Home, _, Template, _, _),
-    not 1 = #count { T : ismsa_libraryPart(Home, _, Template, _, T) }.
+    ismsa_libraryPart(Home, _, Template, _),
+    not 1 = #count { T : ismsa_libraryPart(Home, _, Template, T) }.
 
 result(("FAIL controls in a home without libraries", HomeId, Control)) :-
     ismsa_expectNoControls(HomeId),
@@ -754,51 +757,52 @@ ismsa_testOwnerFound(Title, Owner) :-
 %
 % The AI use basics library (2026-11-25)
 %
-% L8 and L10 answer "yes" only to the AI question. The AI question adds only the AI use basics
-% library (2026-11-27). The library works without the asset and risk management library: L10
-% has no other library. L8 also has the asset and risk management library, which no answer
-% chose.
+% L8 and L10 answer "yes" only to the AI question. The AI question adds the AI use basics
+% library and the asset and risk management library (2026-12-06). L8 has both. L10 has only
+% the AI use basics library, so its choice is not complete.
 %
 
 ismsa_expectLibrary("ismsa_test_lib_home-8", "AI use basics", "required").
-ismsa_expectLibrary("ismsa_test_lib_home-8", "Asset and risk management", "notNeeded").
+ismsa_expectLibrary("ismsa_test_lib_home-8", "Asset and risk management", "required").
 ismsa_expectLibrary("ismsa_test_lib_home-8", "Security operations basics", "notNeeded").
 ismsa_expectAdded("ismsa_test_lib_home-8", "AI use basics", "added").
 ismsa_expectAdded("ismsa_test_lib_home-8", "Asset and risk management", "added").
 ismsa_expectReason("ismsa_test_lib_home-8", "AI use basics", "you use AI tools in your work").
+ismsa_expectReason("ismsa_test_lib_home-8", "Asset and risk management", "you use AI tools in your work").
 
 ismsa_expectLibrary("ismsa_test_lib_home-10", "AI use basics", "required").
-ismsa_expectLibrary("ismsa_test_lib_home-10", "Asset and risk management", "notNeeded").
-ismsa_expectAdded("ismsa_test_lib_home-10", "AI use basics", "added").
+ismsa_expectLibrary("ismsa_test_lib_home-10", "Asset and risk management", "required").
+% L10 has every part of AI use basics that can be added. The library includes asset and risk
+% management, which L10 does not have. So AI use basics is partly added.
+
+ismsa_expectAdded("ismsa_test_lib_home-10", "AI use basics", "partly").
 ismsa_expectAdded("ismsa_test_lib_home-10", "Asset and risk management", "none").
 ismsa_expectReason("ismsa_test_lib_home-10", "AI use basics", "you use AI tools in your work").
-ismsa_expectComplete("ismsa_test_lib_home-10").
+ismsa_expectNotComplete("ismsa_test_lib_home-10").
 ismsa_expectInstalled("ismsa_test_lib_home-10", "ismsa/templates/aiUseControls").
-% ismsa_expectInstalled looks under the extension point of the part. L10 does not have that
-% point, so the register on the home card is checked with the rule of the home card.
-result(("FAIL L10 AI tools register not installed")) :-
-    not ismsa_libraryPartInstalled(ismsa_85xta2fg, "ismsa/templates/aiToolRegister").
-
-result(("FAIL L10 AI tools register is not on the home card")) :-
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_ai-tools"),
-    ismsa_closestHome(Register, ismsa_85xta2fg),
-    not parent(Register, ismsa_85xta2fg).
+% The register "AI tools" of L10 is on the home card, from the rules of 2026-11-27. A part needs
+% its extension point, and L10 has no supporting assets. So the register is not a part of L10
+% until the home gets the asset register.
+result(("FAIL L10 AI tools register is a part without the asset register")) :-
+    ismsa_libraryPart(ismsa_85xta2fg, _, "ismsa/templates/aiToolRegister", _).
+% No home of the test content has the register "AI tools" on the home card together with the
+% supporting assets. So no card has the notification that tells the user to move the register
+% (tests/ai-tools-register.lp has the other case).
+result(("FAIL notification to move the AI tools register", Card)) :-
+    notification(Card, "ISMS", "Move this register to the supporting assets", _).
 ismsa_expectInstalled("ismsa_test_lib_home-10", "ismsa/templates/aiActRequirements").
 ismsa_expectNotInstalled("ismsa_test_lib_home-10", "ismsa/templates/assetAndRiskManagementControls").
 ismsa_expectNotInstalled("ismsa_test_lib_home-10", "ismsa/templates/assetAndRiskRegisters").
 
-% Where the register "AI tools" goes: under the supporting assets, or on the home card of a
-% home without an asset register (ismsa_libraryFallbackPoint/2).
+% Where the register "AI tools" goes: under the supporting assets.
 %
 % ismsa_expectPartTarget(HomeId, Template, TargetIdentifier)
 
 ismsa_expectPartTarget("ismsa_test_lib_home-8", "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
-ismsa_expectPartTarget("ismsa_test_lib_home-10", "ismsa/templates/aiToolRegister", "ismsa_home").
-ismsa_expectPartTarget("ismsa_test_lib_home-6", "ismsa/templates/aiToolRegister", "ismsa_home").
 
 ismsa_testPartTargetIs(HomeId, Template, TargetId) :-
     ismsa_testHomeKey(HomeId, Home),
-    ismsa_libraryPart(Home, _, Template, _, Target),
+    ismsa_libraryPart(Home, _, Template, Target),
     field(Target, "base/fieldTypes/identifier", TargetId).
 
 result(("FAIL part target", HomeId, Template, TargetId)) :-
@@ -808,10 +812,10 @@ result(("FAIL part target", HomeId, Template, TargetId)) :-
 result(("FAIL part has two targets", HomeId, Template)) :-
     ismsa_expectPartTarget(HomeId, Template, _),
     ismsa_testHomeKey(HomeId, Home),
-    #count { Target : ismsa_libraryPart(Home, _, Template, _, Target) } != 1.
+    #count { Target : ismsa_libraryPart(Home, _, Template, Target) } != 1.
 
-% L10 has only the three AI controls. The asset, risk, and supplier controls do not come with
-% the AI answer.
+% L10 has only the three AI controls. The asset and risk management library is not added, so
+% L10 does not have the asset, risk, and supplier controls.
 
 result(("FAIL L10 control count", N)) :-
     N = #count { Control : base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
@@ -847,13 +851,33 @@ result(("FAIL Article 26 check in a home where it is in scope", Requirement)) :-
     field(Requirement, "workflowState", "In scope"),
     policyCheckFailure(Requirement, _, "The home has a high-risk AI tool", _).
 
-% The register "AI tools" gets the notification to move it only when it is on the home card and
-% the home has an asset register. L8 and L10 are not such homes.
-result(("FAIL move notification", Register)) :-
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_ai-tools"),
-    ismsa_closestHome(Register, Home),
-    ismsa_testHomeKey(_, Home),
-    notification(Register, _, "Move this register to the supporting assets", _).
+% Two homes that exist only in this file, for answers that no fixture home has. Each is a home
+% card with answers and nothing else.
+
+base_projectCardType(ismsa_test_isms_and_ai, "ismsa/cardTypes/moduleHome").
+field(ismsa_test_isms_and_ai, "ismsa/fieldTypes/homeFullIsms", "yes").
+field(ismsa_test_isms_and_ai, "ismsa/fieldTypes/homeAiUse", "yes").
+
+base_projectCardType(ismsa_test_no_ai_answer, "ismsa/cardTypes/moduleHome").
+field(ismsa_test_no_ai_answer, "ismsa/fieldTypes/homeFullIsms", "no").
+field(ismsa_test_no_ai_answer, "ismsa/fieldTypes/homeAssetRisks", "no").
+
+% The ISMS and AI use basics both include the asset risks. The question has one text, and the
+% ISMS comes first.
+
+result(("FAIL included text of a home with the ISMS and AI", In)) :-
+    ismsa_questionIncluded(ismsa_test_isms_and_ai, "assetRisks", In),
+    In != "the ISMS".
+
+result(("FAIL asset risks are not included in a home with the ISMS and AI")) :-
+    not ismsa_questionIncluded(ismsa_test_isms_and_ai, "assetRisks", "the ISMS").
+
+% A "yes" to the AI question adds the asset and risk management library. So the library is
+% undecided while the AI question is open, also with "no" to the ISMS and to the asset risks.
+
+result(("FAIL asset and risk management is decided before the AI answer")) :-
+    not ismsa_libraryUndecided(ismsa_test_no_ai_answer, "the asset and risk management library").
+
 ismsa_expectLibrary("ismsa_test_lib_home-1", "AI use basics", "notNeeded").
 ismsa_expectLibrary("ismsa_test_lib_home-6", "AI use basics", "undecided").
 
@@ -955,3 +979,79 @@ result(("FAIL AI asset not assessed", Title)) :-
 result(("FAIL AI asset is not an asset", Title)) :-
     ismsa_testAiAsset(Title, Asset),
     not ismsa_asset(Asset, "AI asset").
+
+%
+% The button of a library (the action macro in ismsa/reports/installLibraries)
+%
+% Each library that is not in the home in full has one button. The button adds every missing
+% part of the library and of the libraries that it includes, in the first two runs of
+% ismsa_libraryButtonPartToAdd/5 (ismsa/calculations/extensions). tests/home-first-use.lp has the tests of the button that adds
+% all chosen libraries, and of the two runs. tests/home-register-order.lp has the tests of the
+% ranks that the button gives to the registers.
+%
+% ismsa_expectLibraryButton(HomeId, Library, Template, IdentifierOfTheTarget): a part that the
+% first run of the button adds. A library of a home without a fact here gets no part: it is in the home in
+% full, so a click creates nothing.
+%
+
+% L5 has the asset and risk management controls. The library is partly added, and the button
+% adds only the registers.
+
+ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+
+% L10 has only the AI use basics library. The button of the asset and risk management library
+% adds both parts. The button of AI use basics adds the same two parts, because the library
+% includes asset and risk management. The NIS2 basics library goes to the compliance register.
+
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the NIS2 basics library", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
+
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-5", "the asset and risk management library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-10", "the asset and risk management library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-10", "the NIS2 basics library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-10", "the AI use basics library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-8", "the AI use basics library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-8", "the asset and risk management library").
+ismsa_testLibraryButtonChecked("ismsa_test_lib_home-1", "the security operations basics library").
+
+ismsa_testLibraryButton(HomeId, Library, Template, Point) :-
+    ismsa_testHomeKey(HomeId, Home),
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, _),
+    field(Target, "base/fieldTypes/identifier", Point).
+
+result(("FAIL library button does not add a part", HomeId, Library, Template, Point)) :-
+    ismsa_expectLibraryButton(HomeId, Library, Template, Point),
+    not ismsa_testLibraryButton(HomeId, Library, Template, Point).
+
+result(("FAIL library button adds a part", HomeId, Library, Template, Point)) :-
+    ismsa_testLibraryButtonChecked(HomeId, Library),
+    ismsa_testLibraryButton(HomeId, Library, Template, Point),
+    not ismsa_expectLibraryButton(HomeId, Library, Template, Point).
+
+% A button adds a part of its own library, or of a library that its library includes.
+
+result(("FAIL part in the button of another library", Home, Library, Template)) :-
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _),
+    not ismsa_installableExtension(_, Library, Template, _, _),
+    not ismsa_testIncludedPart(Library, Template).
+
+ismsa_testIncludedPart(Library, Template) :-
+    ismsa_libraryIncludes(Library, Included),
+    ismsa_installableExtension(_, Included, Template, _, _).
+
+% A library that is added in full has no parts to add, in any home.
+
+result(("FAIL button for a library that is added", Home, Library, Template)) :-
+    ismsa_libraryAdded(Home, Library),
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _).
+
+% An answer that requires a library also requires the libraries that it includes, in any home.
+
+result(("FAIL included library is not required", Home, Library, Included)) :-
+    ismsa_libraryRequired(Home, Library),
+    ismsa_libraryIncludes(Library, Included),
+    not ismsa_libraryRequired(Home, Included).
