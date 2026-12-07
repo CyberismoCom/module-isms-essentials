@@ -1,0 +1,20 @@
+{
+    "rank": "0|c",
+    "workflowState": "Passed",
+    "createdAt": "2026-12-07T12:26:30.126Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_aqrn8neb"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "New passed review SR",
+    "templateCardKey": "ismsa_hxt7il95",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-07T12:26:31.565Z",
+    "base/fieldTypes/owner": "reviewer@example.com",
+    "lastTransitioned": "2026-09-01T10:00:00.000Z",
+    "base/fieldTypes/lastReviewed": "2026-09-01"
+}

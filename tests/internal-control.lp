@@ -57,6 +57,7 @@ ismsa_test_expectAssessment("Requirement 16: Implemented by a control with valid
 ismsa_test_expectAssessment("Requirement 17: Implemented only by an open task", "notStarted").
 ismsa_test_expectAssessment("Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing", "notStarted").
 ismsa_test_expectAssessment("Requirement 19: Implemented only by a control that is out of scope and has no owner", "notStarted").
+ismsa_test_expectAssessment("Requirement 20: Evidenced by an old failed review and a new passed review", "ok").
 
 % Requirement 18 is implemented like requirement 2, which is OK. Another module
 % says that a planned implementation of it is missing, as secdeva does for a
@@ -85,12 +86,12 @@ closedNotApplicable(("ismsa-test", "NA-1")).
 ismsa_test_failure(Title, "the failed review is not superseded") :-
     Title = ("Internal control 18: Old failed review and new passed review"; "Internal control 20: Failed review and passed review on the same day"),
     field(Control, "title", Title),
-    not ismsa_internalControlSupersededReview(Control, Review) :
+    not ismsa_supersededReview(Control, Review) :
         link(Review, Control, "ismsa/linkTypes/evidences"),
         field(Review, "workflowState", "Failed").
 
 ismsa_test_failure(Title, "a superseded review does not keep its own assessment") :-
-    ismsa_internalControlSupersededReview(_, Review),
+    ismsa_supersededReview(_, Review),
     field(Review, "workflowState", "Failed"),
     field(Review, "title", Title),
     not field(Review, "base/fieldTypes/assessment", "notOk").
@@ -99,7 +100,7 @@ ismsa_test_failure(Title, "a superseded review does not keep its own assessment"
 ismsa_test_failure(Title, "review is superseded") :-
     Title = ("New passed review 18"; "New failed review 19"; "Afternoon passed review 20"; "Failed review 21"; "Draft review 21"; "Failed review 22 of kind A"; "Passed review 22 of kind B"; "New review 11"),
     field(Review, "title", Title),
-    ismsa_internalControlSupersededReview(_, Review).
+    ismsa_supersededReview(_, Review).
 
 % ismsa_test_expectStatus(Title, Status indicator)
 

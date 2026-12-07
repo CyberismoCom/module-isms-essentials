@@ -12,56 +12,14 @@ ismsa_internalControlMissingEvidence(Control) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   not link(_, Control, "ismsa/linkTypes/evidences").
 
-%
-% The latest review decides
-%
-% A control can have more than one review of the same kind as evidence, for example a
-% failed review and the review that was done after the fixes. Only the latest of them
-% counts. An earlier review is superseded: it stays as a record and keeps its own
-% assessment, but the assessment of the control does not read it.
-%
-% Only closed reviews take part. A review is closed when it is not a draft and has a
-% review date. The latest review is the one with the latest review date. For two reviews
-% with the same review date, the time of the last transition decides. Dates and
-% timestamps are compared as strings.
-%
-
-% ismsa_reviewKind(Review, Kind): two reviews are of the same kind when they have the
-% same identifier, or when neither has an identifier.
-
-ismsa_reviewKind(Review, Identifier) :-
-  base_projectCardType(Review, "base/cardTypes/review"),
-  field(Review, "base/fieldTypes/identifier", Identifier).
-
-ismsa_reviewKind(Review, "") :-
-  base_projectCardType(Review, "base/cardTypes/review"),
-  not field(Review, "base/fieldTypes/identifier", _).
-
-% ismsa_internalControlClosedReview(Control, Review, Kind, ReviewedAt)
-
-ismsa_internalControlClosedReview(Control, Review, Kind, (LastReviewed, LastTransitioned)) :-
-  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  link(Review, Control, "ismsa/linkTypes/evidences"),
-  ismsa_reviewKind(Review, Kind),
-  not field(Review, "workflowState", "Draft"),
-  field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
-  field(Review, "lastTransitioned", LastTransitioned).
-
-% ismsa_internalControlSupersededReview(Control, Review)
-
-ismsa_internalControlSupersededReview(Control, Review) :-
-  ismsa_internalControlClosedReview(Control, Review, Kind, ReviewedAt),
-  ismsa_internalControlClosedReview(Control, _, Kind, LaterReviewedAt),
-  LaterReviewedAt > ReviewedAt.
-
 % ismsa_internalControlCountedEvidence(Control, Evidence): the evidence that the
 % assessment of the control reads. It is all linked evidence without the superseded
-% reviews.
+% reviews (see ismsa/calculations/supersededReview).
 
 ismsa_internalControlCountedEvidence(Control, Evidence) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  not ismsa_internalControlSupersededReview(Control, Evidence).
+  not ismsa_supersededReview(Control, Evidence).
 
 ismsa_internalControlEvidenceFailure(Control) :-
   ismsa_internalControlCountedEvidence(Control, Evidence),
