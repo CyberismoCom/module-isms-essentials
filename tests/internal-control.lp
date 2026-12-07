@@ -56,7 +56,8 @@ ismsa_test_expectAssessment("Requirement 19: Implemented only by a control that 
 % Requirement 18 is implemented like requirement 2, which is OK. Another module
 % says that a planned implementation of it is missing, as secdeva does for a
 % mapped card that is not in the project. The requirement is then not started,
-% and the explanation names the identifier of the missing card.
+% and the explanation names the missing card. No template card has the
+% identifier, so the explanation gives the identifier.
 ismsa_missingImplementation(Card, "ismsa_test_mapped-card") :-
     field(Card, "title", "Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing").
 

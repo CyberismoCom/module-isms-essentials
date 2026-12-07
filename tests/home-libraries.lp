@@ -102,12 +102,12 @@ ismsa_expectNoCheck("ismsa_test_lib_home-1", "ismsa_control_manage-risks").
 ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-20-2", "ok", "The requirement is in scope and the linked implementation is acceptable", 1).
 ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-b", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 3).
 ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-c", "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-d", "notStarted", "The requirement is in scope, but the planned implementation \"ismsa_control_manage-supplier-security\" is missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-d", "notStarted", "The requirement is in scope, but the planned implementation \"Manage the security of suppliers\" is missing", 0).
 ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-23", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 2).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-20-2", "notStarted", "The requirement is in scope, but the planned implementation \"ismsa_control_training-and-awareness\" is missing", 0).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-b", "notStarted", "The requirement is in scope, but the planned implementations \"ismsa_control_exercise-incident-response\" and 1 more are missing", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-g", "notStarted", "The requirement is in scope, but the planned implementations \"ismsa_control_apply-basic-security-practices\" and 2 more are missing", 0).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-h", "notStarted", "The requirement is in scope, but the planned implementations \"ismsa_control_apply-basic-security-practices\" and 1 more are missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-20-2", "notStarted", "The requirement is in scope, but the planned implementation \"Run security training and awareness\" is missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-b", "notStarted", "The requirement is in scope, but the planned implementations \"Exercise incident response\" and 1 more are missing", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-g", "notStarted", "The requirement is in scope, but the planned implementations \"Apply basic security practices\" and 2 more are missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-h", "notStarted", "The requirement is in scope, but the planned implementations \"Apply basic security practices\" and 1 more are missing", 0).
 
 % ismsa_expectTarget(HomeId, ControlId, EvidenceId, TargetId): where the button creates the
 % evidence. TargetId is the identifier of a register, or of the home for the fallback.
