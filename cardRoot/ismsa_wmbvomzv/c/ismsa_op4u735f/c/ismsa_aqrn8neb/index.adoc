@@ -1,0 +1,5 @@
+The requirement review is not in use for this requirement. Two review cards verify it. The first review failed, and a later review passed. The later review supersedes the failed review, so the expected stage is "OK".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

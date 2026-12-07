@@ -1,0 +1,20 @@
+{
+    "rank": "0|b",
+    "workflowState": "Passed",
+    "createdAt": "2026-12-07T12:09:03.499Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_j22l3hiv"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "Old passed review 24 with a long review period",
+    "templateCardKey": "ismsa_hxt7il95",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 3650,
+    "lastUpdated": "2026-12-07T12:09:04.851Z",
+    "base/fieldTypes/owner": "reviewer@example.com",
+    "lastTransitioned": "2024-01-01T10:00:00.000Z",
+    "base/fieldTypes/lastReviewed": "2024-01-01"
+}

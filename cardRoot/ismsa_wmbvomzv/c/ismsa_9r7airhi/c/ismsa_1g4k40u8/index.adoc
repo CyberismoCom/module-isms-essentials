@@ -1,0 +1,5 @@
+A review failed. A new review is a draft. A draft does not replace the failed review, so the control is Not OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

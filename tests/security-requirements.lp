@@ -120,6 +120,9 @@ ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-pending", "verificat
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-implementation-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-not-applicable", "notStarted", "The requirement is in scope, but everything that verifies it is not applicable").
 
+% The latest closed review decides: a later passed review supersedes a failed review.
+ismsa_test_expectSr("ismsa_test_sr_review-superseded", "ok", "The requirement has been verified").
+
 % ismsa_test_expectSrReviews(Identifier, "on" or "off"): whether the reviews by
 % role are in use for the fixture, as the field "Requirement review" shows it. A fixture that is not listed here has them on.
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off", "off").
@@ -128,6 +131,7 @@ ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-record-ignored", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-own-value", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-nearest", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verification-failing", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_review-superseded", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-implementation-open", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verification-pending", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-implementation-done", "off").

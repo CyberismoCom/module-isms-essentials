@@ -1,0 +1,15 @@
+{
+    "rank": "0|nr",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-07T12:09:21.846Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Internal control 21: Failed review and a new draft review",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-07T12:09:22.941Z",
+    "lastTransitioned": "2026-12-07T12:09:22.941Z",
+    "base/fieldTypes/owner": "owner@example.com"
+}
