@@ -37,8 +37,8 @@ For a tutorial on how to get started with the Cyberismo ISMS essentials module, 
 
 The template "ISMS home" (`ismsa/templates/moduleHome2`) creates a home for the security work that is done once for a scope: the whole organisation, a business unit, or one team. The core of the home has no controls. It has four registers:
 
-* the control register, for the internal controls of the home
 * the process register, for the processes, policies, and plans of the home
+* the control register, for the internal controls of the home
 * the incident register, for the incidents and near misses
 * the compliance register.
 
@@ -86,6 +86,8 @@ This module has five libraries:
 A library has a template for each of its parts: its controls go to the control register, and its registers go to the home card. The planned evidence, such as the processes, is created with the buttons in the controls.
 
 The section "Libraries" of the home card asks seven yes or no questions, for example whether NIS2 applies, and whether the home does the central security work. The answers are hidden fields of the home card, and the user answers them in the table with the field macro. A diagram above the table shows each library as a box with its state in the home: added, chosen and not added in full, or not chosen. The CRA has no library in this module. When no other module registers a CRA library, the diagram shows a box for the CRA itself, with a solid outline when the CRA applies. The home then shows one button for each library that the answers require, and it explains why the other libraries are not needed. One click adds every missing part of the library, each to its place. The set-up of the home card has one button that adds all the libraries that the answers require. The buttons use the `action` macro, which needs Cyberismo 1.5.0. A "yes" to a question about the work of the home requires a library directly. The AI use basics library includes the asset and risk management library, because the AI tools are in the asset register. So a "yes" to the question about the use of AI requires both libraries, and the button of the AI use basics library adds both. The questions about the EU Cyber Resilience Act and NIS2 add only the requirement checklist of the framework, and they recommend answers to the questions about the work. The rules are in `ismsa/calculations/libraryChoice`. The section is open until every question is answered and every required library is added.
+
+The buttons also keep the registers of the home in one order in the tree: process register, asset register, risk register, control register, security targets, security reviews, tasks, incident register, and compliance register. The order follows the old home template, and a home with fewer libraries has the same order without the missing registers. A button creates its registers after the other cards of the home, and then it ranks the registers that are not in their place. So a click also changes an order of these registers that a user made by hand. Other cards under the home card keep their place. The order and the rules are in `ismsa/calculations/homeRegisterOrder`. A module gives a place to its own register with an `ismsa_homeRegisterOrder` fact.
 
 A module registers a library with an `ismsa_installableExtension` fact. A library that needs the content of another library declares it with an `ismsa_libraryIncludes` fact. The extension points are listed in `ismsa/calculations/extensions`. The facts of the libraries of this module are in `ismsa/calculations/homeLibraries`.
 

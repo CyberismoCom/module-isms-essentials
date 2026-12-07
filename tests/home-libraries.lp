@@ -979,9 +979,10 @@ result(("FAIL AI asset is not an asset", Title)) :-
 % The button of a library (the action macro in ismsa/reports/installLibraries)
 %
 % Each library that is not in the home in full has one button. The button adds every missing
-% part of the library and of the libraries that it includes, in the two runs of
+% part of the library and of the libraries that it includes, in the first two runs of
 % ismsa_libraryButtonPartToAdd/5 (ismsa/calculations/extensions). tests/home-first-use.lp has the tests of the button that adds
-% all chosen libraries, and of the two runs.
+% all chosen libraries, and of the two runs. tests/home-register-order.lp has the tests of the
+% ranks that the button gives to the registers.
 %
 % ismsa_expectLibraryButton(HomeId, Library, Template, IdentifierOfTheTarget): a part that the
 % first run of the button adds. A library of a home without a fact here gets no part: it is in the home in

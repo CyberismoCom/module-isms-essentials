@@ -105,7 +105,7 @@ ismsa_homeSetUpStepNext(Home, N) :-
 %
 % The set-up and the set-up notice show one button that adds every missing part of every library
 % that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs its
-% program twice, as the buttons of the libraries do. It adds the parts that the buttons of the
+% program three times, as the buttons of the libraries do. It adds the parts that the buttons of the
 % required libraries add (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
 %
 % ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order)

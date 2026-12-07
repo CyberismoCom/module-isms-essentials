@@ -113,15 +113,17 @@ ismsa_libraryPartInstalled(Home, Template) :-
 % Adding the parts of a library with one click
 %
 % The buttons of the home card are action macros (ismsa/reports/homeSetUp and
-% ismsa/reports/installLibraries). A click runs the same logic program twice, and each run
-% creates the missing parts. This rule gives them:
+% ismsa/reports/installLibraries). A click runs the same logic program three times. Each run
+% creates the missing parts, and it ranks the registers of the home
+% (ismsa/calculations/homeRegisterOrder). This rule gives the parts:
 %
 % ismsa_libraryPartToAdd(Home, Library, Template, Target)
 %
 % The rule gives every missing part whose extension point is in the home. The second run is
 % solved after the cards of the first run are created, so it also gives the parts whose
 % extension point the first run made. For example, the register "AI tools" goes under the
-% supporting assets, which the asset and risk registers bring in the first run.
+% supporting assets, which the asset and risk registers bring in the first run. The third run
+% creates nothing. It is there for the ranks.
 %
 % Only missing parts are derived. So a second click, or a click on a page that another user
 % already used, creates nothing.

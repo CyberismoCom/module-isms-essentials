@@ -27,9 +27,15 @@ The registers, controls, and records of the home get this owner.
   "actions": [
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     {{/quoted}}
   ]
 {{/action}}
@@ -86,9 +92,15 @@ The registers, controls, and records of the home get this owner.{{/unless}}
   "actions": [
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     {{/quoted}}
   ]
 {{/action}}

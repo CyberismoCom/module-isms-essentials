@@ -61,7 +61,9 @@ ismsa_ilShownLibrary(("other", Library), Library) :-
 
 % Each library that is not in the home in full has one button (the action macro in the content
 % template). The button adds every missing part of the library and of the libraries that it
-% includes, in the two runs of ismsa_libraryButtonPartToAdd/5 (ismsa/calculations/extensions).
+% includes, in the first two runs of ismsa_libraryButtonPartToAdd/5
+% (ismsa/calculations/extensions). Each run also ranks the registers of the home
+% (ismsa/calculations/homeRegisterOrder).
 % The list under the library says where the missing parts go, with one line for each kind of
 % part and target. A chosen library can have no part to add, when the home does not have the
 % cards of its extension points. Then the template shows no button.

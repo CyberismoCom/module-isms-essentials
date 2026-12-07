@@ -331,11 +331,12 @@ result(("FAIL stored answer lost", Id, Question)) :-
 % The button that adds the libraries (the action macro in ismsa/reports/homeSetUp)
 %
 % One click adds every missing part of every library that the answers need. The button runs
-% its logic program twice, and each run creates the cards that
-% ismsa_requiredLibraryPartToAdd/4 gives. The second run is solved after the cards of the first
+% its logic program three times, and each run creates the cards that
+% ismsa_requiredLibraryPartToAdd/4 gives. The third run creates nothing. It is there for the
+% ranks of the registers (tests/home-register-order.lp). The second run is solved after the cards of the first
 % run are created. A test sees a home only as it is now, so it checks one run. L12 is the state
 % of L11 after the first run, for the register "AI tools". The app test of the pull request
-% covers both runs of one click.
+% covers all runs of one click.
 %
 % ismsa_fuExpectAdd(HomeId, Template, IdentifierOfTheTarget)
 %
