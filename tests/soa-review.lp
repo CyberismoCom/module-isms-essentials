@@ -18,6 +18,8 @@ find each fixture by its title.
 % Without a review task, only "Review task missing" fails.
 ismsa_test_expectPolicy("SoA approved without review tasks", "Review task missing").
 ismsa_test_expectPolicy("SoA approved with an open review", "Review task not completed").
+ismsa_test_expectPolicy("SoA draft without a scope statement or a version", "Scope statement is a required field").
+ismsa_test_expectPolicy("SoA draft without a scope statement or a version", "Version is a required field").
 
 % Fixtures without policy checks: ismsa_test_expectNoPolicy(Title).
 ismsa_test_expectNoPolicy("SoA draft without review tasks").
@@ -39,6 +41,11 @@ ismsa_test_expectNoPolicy("SoA reopened draft without a new review").
 ismsa_test_expectDenied("SoA reopened draft without a new review", "Approve", "Complete a new review after reopening the document").
 ismsa_test_expectNoPolicy("SoA draft with only a review closed as not applicable").
 ismsa_test_expectDenied("SoA draft with only a review closed as not applicable", "Approve", "Add a review task before approving").
+% The rules do not check archived documents, so "Archive" needs the scope
+% statement and the version.
+ismsa_test_expectDenied("SoA draft without a scope statement or a version", "Archive", "Fill in the scope statement field before archiving").
+ismsa_test_expectDenied("SoA draft without a scope statement or a version", "Archive", "Fill in the version field before archiving").
+ismsa_test_expectAllowed("SoA draft with a closed review", "Archive").
 
 % Editing: ismsa_test_expectEditDenied(Title, Message) and
 % ismsa_test_expectFieldEditDenied(Title, Field, Message). An approved

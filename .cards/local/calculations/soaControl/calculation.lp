@@ -13,3 +13,13 @@ policyCheckFailure(Document, "Document control", "Scope statement is a required 
 policyCheckFailure(Document, "Document control", "Version is a required field", "Fill in the version field." ):-
     base_projectCardType(Document, "ismsa/cardTypes/statementOfApplicability"),
     not field(Document, "ismsa/fieldTypes/soaVersion", _).
+
+% Base does not check archived documents, so these fields must be set before
+% archiving. A draft can be archived without approval.
+transitionDenied(Document, "Archive", "Fill in the scope statement field before archiving") :-
+    base_projectCardType(Document, "ismsa/cardTypes/statementOfApplicability"),
+    not field(Document, "ismsa/fieldTypes/soaScopeStatement", _).
+
+transitionDenied(Document, "Archive", "Fill in the version field before archiving") :-
+    base_projectCardType(Document, "ismsa/cardTypes/statementOfApplicability"),
+    not field(Document, "ismsa/fieldTypes/soaVersion", _).
