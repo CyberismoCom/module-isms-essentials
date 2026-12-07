@@ -772,7 +772,10 @@ ismsa_expectReason("ismsa_test_lib_home-8", "Asset and risk management", "you us
 
 ismsa_expectLibrary("ismsa_test_lib_home-10", "AI use basics", "required").
 ismsa_expectLibrary("ismsa_test_lib_home-10", "Asset and risk management", "required").
-ismsa_expectAdded("ismsa_test_lib_home-10", "AI use basics", "added").
+% L10 has every part of AI use basics that can be added. The library includes asset and risk
+% management, which L10 does not have. So AI use basics is partly added.
+
+ismsa_expectAdded("ismsa_test_lib_home-10", "AI use basics", "partly").
 ismsa_expectAdded("ismsa_test_lib_home-10", "Asset and risk management", "none").
 ismsa_expectReason("ismsa_test_lib_home-10", "AI use basics", "you use AI tools in your work").
 ismsa_expectNotComplete("ismsa_test_lib_home-10").
@@ -976,8 +979,8 @@ result(("FAIL AI asset is not an asset", Title)) :-
 % The button of a library (the action macro in ismsa/reports/installLibraries)
 %
 % Each library that is not in the home in full has one button. The button adds every missing
-% part of the library, in the two runs of ismsa_libraryPartToAdd/4
-% (ismsa/calculations/extensions). tests/home-first-use.lp has the tests of the button that adds
+% part of the library and of the libraries that it includes, in the two runs of
+% ismsa_libraryButtonPartToAdd/5 (ismsa/calculations/extensions). tests/home-first-use.lp has the tests of the button that adds
 % all chosen libraries, and of the two runs.
 %
 % ismsa_expectLibraryButton(HomeId, Library, Template, IdentifierOfTheTarget): a part that the
@@ -991,7 +994,11 @@ result(("FAIL AI asset is not an asset", Title)) :-
 ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
 
 % L10 has only the AI use basics library. The button of the asset and risk management library
-% adds both parts. The NIS2 basics library goes to the compliance register.
+% adds both parts. The button of AI use basics adds the same two parts, because the library
+% includes asset and risk management. The NIS2 basics library goes to the compliance register.
+
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
@@ -1007,7 +1014,7 @@ ismsa_testLibraryButtonChecked("ismsa_test_lib_home-1", "the security operations
 
 ismsa_testLibraryButton(HomeId, Library, Template, Point) :-
     ismsa_testHomeKey(HomeId, Home),
-    ismsa_libraryPartToAdd(Home, Library, Template, Target),
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, _),
     field(Target, "base/fieldTypes/identifier", Point).
 
 result(("FAIL library button does not add a part", HomeId, Library, Template, Point)) :-
@@ -1019,14 +1026,26 @@ result(("FAIL library button adds a part", HomeId, Library, Template, Point)) :-
     ismsa_testLibraryButton(HomeId, Library, Template, Point),
     not ismsa_expectLibraryButton(HomeId, Library, Template, Point).
 
-% A part belongs to the button of its own library only.
+% A button adds a part of its own library, or of a library that its library includes.
 
 result(("FAIL part in the button of another library", Home, Library, Template)) :-
-    ismsa_libraryPartToAdd(Home, Library, Template, _),
-    not ismsa_installableExtension(_, Library, Template, _, _).
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _),
+    not ismsa_installableExtension(_, Library, Template, _, _),
+    not ismsa_testIncludedPart(Library, Template).
+
+ismsa_testIncludedPart(Library, Template) :-
+    ismsa_libraryIncludes(Library, Included),
+    ismsa_installableExtension(_, Included, Template, _, _).
 
 % A library that is added in full has no parts to add, in any home.
 
 result(("FAIL button for a library that is added", Home, Library, Template)) :-
     ismsa_libraryAdded(Home, Library),
-    ismsa_libraryPartToAdd(Home, Library, Template, _).
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _).
+
+% An answer that requires a library also requires the libraries that it includes, in any home.
+
+result(("FAIL included library is not required", Home, Library, Included)) :-
+    ismsa_libraryRequired(Home, Library),
+    ismsa_libraryIncludes(Library, Included),
+    not ismsa_libraryRequired(Home, Included).

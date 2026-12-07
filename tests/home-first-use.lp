@@ -420,7 +420,7 @@ result(("FAIL a part in the home would be added again", Home, Template)) :-
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL a part in the home would be added again by the button of the library", Home, Template)) :-
-    ismsa_libraryPartToAdd(Home, _, Template, _),
+    ismsa_libraryButtonPartToAdd(Home, _, Template, _, _),
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL part of a library that is not chosen", Home, Template)) :-
@@ -450,6 +450,48 @@ result(("FAIL parts of the library buttons of L6", Actual)) :-
 result(("FAIL the AI tools register of L6 without an asset register")) :-
     ismsa_fuHome("L6", Home),
     ismsa_libraryPartToAdd(Home, _, "ismsa/templates/aiToolRegister", _).
+
+% The button of a library also adds the libraries that the library includes
+% (ismsa_libraryButtonPartToAdd/5). AI use basics includes asset and risk management. In L11,
+% the button of AI use basics adds the parts of both libraries. In L12, which has the asset and
+% risk registers, it also adds the register "AI tools". The button of asset and risk management
+% adds only its own parts.
+%
+% ismsa_fuExpectButton(HomeId, Library, Template)
+
+ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/aiUseControls").
+ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/aiActRequirements").
+ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters").
+ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters").
+
+ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiUseControls").
+ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiActRequirements").
+ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiToolRegister").
+ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L12", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls").
+
+ismsa_fuButton(Id, Library, Template) :-
+    ismsa_fuHome(Id, Home),
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _).
+
+result(("FAIL library button does not add a part", Id, Library, Template)) :-
+    ismsa_fuExpectButton(Id, Library, Template),
+    not ismsa_fuButton(Id, Library, Template).
+
+result(("FAIL library button adds a part", Id, Library, Template)) :-
+    ismsa_fuExpectButton(Id, Library, _),
+    ismsa_fuButton(Id, Library, Template),
+    not ismsa_fuExpectButton(Id, Library, Template).
+
+% A part keeps the order of its own library, also in the button of a library that includes it.
+
+result(("FAIL order of a button part", Home, Library, Template, Order)) :-
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, _, Order),
+    ismsa_installableExtension(_, PartLibrary, Template, _, _),
+    ismsa_libraryRank(PartLibrary, Rank),
+    Order != Rank.
 
 %
 % The answers that the set-up shows (ismsa_homeShownAnswer/3)

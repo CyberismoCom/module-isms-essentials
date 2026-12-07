@@ -85,9 +85,11 @@ ismsa_installableExtension(
 ).
 
 % The AI use basics library (2026-11-25) has its controls, the register "AI tools", and the EU AI
-% Act requirements. The register goes under the supporting assets of the asset register. A
-% "yes" to the AI question also adds the asset and risk management library, which brings the
-% asset register (2026-12-06, ismsa/calculations/libraryChoice).
+% Act requirements. The register goes under the supporting assets of the asset register. So the
+% library includes the asset and risk management library, which brings the asset register
+% (2026-12-06).
+
+ismsa_libraryIncludes("the AI use basics library", "the asset and risk management library").
 
 ismsa_installableExtension(
     "ismsa_register_central-controls",

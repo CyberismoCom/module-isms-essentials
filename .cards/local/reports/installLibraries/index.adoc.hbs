@@ -9,7 +9,7 @@
 * [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
 {{#if this.parts}}
 +
-In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.
+In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
 ** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
@@ -19,10 +19,10 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
   "buttonLabel": "Add {{this.title}}",
   "actions": [
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     {{/quoted}},
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     {{/quoted}}
   ]
 {{/action}}
@@ -65,7 +65,7 @@ These libraries come from other modules. The questions above do not cover them.
 {{else}}
 * [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}.
 +
-In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.
+In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
 ** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
@@ -75,10 +75,10 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
   "buttonLabel": "Add {{this.title}}",
   "actions": [
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     {{/quoted}},
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     {{/quoted}}
   ]
 {{/action}}

@@ -52,6 +52,15 @@
 %     "Add the security operations basics library",
 %     "ismsa_control_operate-security-monitoring"
 % ).
+%
+% A library can need the content of another library. For example, the register "AI tools" of the
+% AI use basics library goes under the supporting assets, which the asset and risk management
+% library brings. Declare this with a fact:
+%
+% ismsa_libraryIncludes(ModuleDescription, IncludedModuleDescription)
+%
+% An answer that adds the library then adds the included library too. The button of the library
+% adds both, and the library is added only when the included library is added.
 
 %
 % Library parts of a home
@@ -103,7 +112,7 @@ ismsa_libraryPartInstalled(Home, Template) :-
 %
 % The buttons of the home card are action macros (ismsa/reports/homeSetUp and
 % ismsa/reports/installLibraries). A click runs the same logic program twice, and each run
-% creates the parts that this rule gives:
+% creates the missing parts. This rule gives them:
 %
 % ismsa_libraryPartToAdd(Home, Library, Template, Target)
 %
@@ -119,3 +128,16 @@ ismsa_libraryPartInstalled(Home, Template) :-
 ismsa_libraryPartToAdd(Home, Library, Template, Target) :-
     ismsa_libraryPart(Home, Library, Template, Target),
     not ismsa_libraryPartInstalled(Home, Template).
+
+% ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order): a part that the button of
+% the library adds. It is a missing part of the library, or of a library that it includes
+% (ismsa_libraryIncludes/2). The parts under the same parent are created in the order of their
+% libraries (ismsa_libraryRank/2). A library without a rank comes last.
+
+ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order) :-
+    ismsa_libraryPartToAdd(Home, Library, Template, Target),
+    Order = #min { Rank : ismsa_libraryRank(Library, Rank); 1000 }.
+
+ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order) :-
+    ismsa_libraryIncludes(Library, Included),
+    ismsa_libraryButtonPartToAdd(Home, Included, Template, Target, Order).

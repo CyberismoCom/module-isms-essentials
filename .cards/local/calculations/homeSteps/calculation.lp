@@ -105,17 +105,15 @@ ismsa_homeSetUpStepNext(Home, N) :-
 %
 % The set-up and the set-up notice show one button that adds every missing part of every library
 % that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs its
-% program twice, as the buttons of the libraries do (ismsa_libraryPartToAdd/4 in
-% ismsa/calculations/extensions). The parts under the same parent are created in the order of
-% the libraries (ismsa_libraryRank/2). A library without a rank comes last.
+% program twice, as the buttons of the libraries do. It adds the parts that the buttons of the
+% required libraries add (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
 %
 % ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order)
 %
 
 ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order) :-
     ismsa_libraryRequired(Home, Library),
-    ismsa_libraryPartToAdd(Home, Library, Template, Target),
-    Order = #min { Rank : ismsa_libraryRank(Library, Rank); 1000 }.
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order).
 
 %
 % Control steps

@@ -89,8 +89,14 @@ ismsa_questionAdds("ownServices", "the security operations basics library",
         "you manage the security of your own IT or cloud services in this home").
 ismsa_questionAdds("nis2", "the NIS2 basics library", "you follow NIS2").
 ismsa_questionAdds("aiUse", "the AI use basics library", "you use AI tools in your work").
-ismsa_questionAdds("aiUse", "the asset and risk management library",
-        "you use AI tools in your work").
+
+% A question that adds a library also adds the libraries that it includes
+% (ismsa_libraryIncludes/2 in ismsa/calculations/extensions). So a "yes" to the AI question adds
+% the asset and risk management library.
+
+ismsa_questionAdds(Question, Included, Reason) :-
+    ismsa_questionAdds(Question, Library, Reason),
+    ismsa_libraryIncludes(Library, Included).
 
 %
 % Framework libraries of other modules
@@ -227,7 +233,8 @@ ismsa_libraryUndecided(Home, Library) :-
 % The state of each library in a home
 %
 % A library is added when all its parts are in the home (see ismsa_libraryPart/4 in
-% ismsa/calculations/extensions), and partly added when only some are.
+% ismsa/calculations/extensions), and every library that it includes is added
+% (ismsa_libraryIncludes/2). It is partly added when the home has only some of this.
 %
 
 ismsa_libraryInHome(Home, Library) :-
@@ -235,7 +242,8 @@ ismsa_libraryInHome(Home, Library) :-
 
 ismsa_libraryAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
-    ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _).
+    ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _);
+    ismsa_libraryAdded(Home, Included) : ismsa_libraryIncludes(Library, Included).
 
 ismsa_libraryPartlyAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
