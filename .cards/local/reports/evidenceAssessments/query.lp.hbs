@@ -4,10 +4,9 @@ result(Card) :-
     card(Card),
     link(Card, {{cardKey}}, "ismsa/linkTypes/evidences").
 
-% A review that a later review of the same kind replaces does not count in the
-% assessment of the control.
+% The assessment of the control does not read a superseded review.
 resultField(Card, "superseded", "true", "shortText") :-
     result(Card),
-    ismsa_internalControlSupersededEvidence({{cardKey}}, Card).
+    ismsa_internalControlSupersededReview({{cardKey}}, Card).
 
 orderBy("createdAt", "DESC").

@@ -1,0 +1,15 @@
+{
+    "rank": "0|ns",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-07T12:21:12.924Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Internal control 22: Failed review and a later passed review of another kind",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-07T12:21:14.013Z",
+    "lastTransitioned": "2026-12-07T12:21:14.012Z",
+    "base/fieldTypes/owner": "owner@example.com"
+}
