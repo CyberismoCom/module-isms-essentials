@@ -19,7 +19,7 @@ The registers, controls, and records of the home get this owner.
 {{/unless}}
 {{#if this.answersDone}}
 {{#unless this.librariesDone}}
-* *Libraries:* the home does not have all the content of {{#if this.oneMissing}}this library{{else}}these libraries{{/if}} that you chose: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}In the app, one click on *{{this.addLabel}}* adds what is missing, and you stay on this page.{{else}}The content cannot be added, because the home does not have the register that it goes to.{{/if}} If the home does not need a library, change its answer in the section "Libraries" below.
+* *Libraries:* the home does not have all the content of {{#if this.oneMissing}}this library{{else}}these libraries{{/if}} that you chose: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}In the app, one click on *{{this.addLabel}}* adds what {{#if this.anyBlocked}}can be added{{else}}is missing{{/if}}, and you stay on this page.{{#if this.anyBlocked}} {{#if this.oneBlocked}}This library cannot be added, because the home does not have the register that its content goes to{{else}}These libraries cannot be added, because the home does not have the register that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{else}}The content cannot be added, because the home does not have the register that it goes to.{{/if}} If the home does not need a library, change its answer in the section "Libraries" below.
 {{#if this.canAdd}}
 +
 {{#action}}
@@ -78,7 +78,7 @@ The registers, controls, and records of the home get this owner.{{/unless}}
 {{#if this.librariesDone}}
 * [x] *Libraries:* {{#if this.oneLibrary}}added.{{else}}all {{this.libraryCount}} added.{{/if}}
 {{else}}
-* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library{{else}}You chose {{this.libraryCount}} libraries{{/if}}: {{#each this.libraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}In the app, one click on *{{this.addLabel}}* adds {{#if this.oneLibrary}}it{{else}}all of them{{/if}}, and you stay on this page.{{else}}The content cannot be added, because the home does not have the register that it goes to. If the home does not need a library, change its answer.{{/if}}
+* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library{{else}}You chose {{this.libraryCount}} libraries{{/if}}: {{#each this.libraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}In the app, one click on *{{this.addLabel}}* adds {{#if this.anyBlocked}}what can be added{{else}}{{#if this.oneLibrary}}it{{else}}all of them{{/if}}{{/if}}, and you stay on this page.{{#if this.anyBlocked}} {{#if this.oneBlocked}}This library cannot be added, because the home does not have the register that its content goes to{{else}}These libraries cannot be added, because the home does not have the register that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{#if this.anyBlocked}} If the home does not need a library, change its answer.{{/if}}{{else}}The content cannot be added, because the home does not have the register that it goes to. If the home does not need a library, change its answer.{{/if}}
 {{#if this.canAdd}}
 +
 {{#action}}

@@ -60,7 +60,9 @@
 % ismsa_libraryIncludes(ModuleDescription, IncludedModuleDescription)
 %
 % An answer that adds the library then adds the included library too. The button of the library
-% adds both, and the library is added only when the included library is added.
+% adds both, and the library is added only when the included library is added. An included
+% library that the questions do not decide has its module description as the name on the home
+% card (ismsa_libraryTitle/2 in ismsa/calculations/libraryChoice).
 
 %
 % Library parts of a home

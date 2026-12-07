@@ -115,6 +115,24 @@ ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order) :-
     ismsa_libraryRequired(Home, Library),
     ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order).
 
+% A required library that is not in the home in full is in one of two groups:
+%
+% ismsa_requiredLibraryToAdd(Home, Library): the button adds a part of the library, or of a
+% library that it includes. The label of the button counts these libraries. A library that is
+% added has no such part.
+% ismsa_requiredLibraryBlocked(Home, Library): the library has no part to add, because the home
+% does not have the register that its content goes to. The set-up names these libraries in a
+% warning, also when the button can add other libraries.
+
+ismsa_requiredLibraryToAdd(Home, Library) :-
+    ismsa_libraryRequired(Home, Library),
+    ismsa_libraryButtonPartToAdd(Home, Library, _, _, _).
+
+ismsa_requiredLibraryBlocked(Home, Library) :-
+    ismsa_libraryRequired(Home, Library),
+    not ismsa_libraryAdded(Home, Library),
+    not ismsa_requiredLibraryToAdd(Home, Library).
+
 %
 % Control steps
 %

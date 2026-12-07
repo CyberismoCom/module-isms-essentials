@@ -117,6 +117,26 @@ ismsa_frameworkApplies("nis2", "you follow NIS2", "You do not follow NIS2.").
 ismsa_choiceLibrary(Library, Title) :-
     ismsa_frameworkLibrary(_, Library, Title).
 
+%
+% The name of a library on the home card
+%
+% ismsa_libraryTitle(Library, Title): a choice library has its title. A library of another module
+% that the questions do not decide has no title, and the home card shows its module description.
+% The answers can require such a library, when a chosen library includes it
+% (ismsa_libraryIncludes/2).
+%
+
+ismsa_libraryTitle(Library, Title) :-
+    ismsa_choiceLibrary(Library, Title).
+
+ismsa_libraryTitle(Library, Library) :-
+    ismsa_installableExtension(_, Library, _, _, _),
+    not ismsa_choiceLibrary(Library, _).
+
+ismsa_libraryTitle(Library, Library) :-
+    ismsa_libraryIncludes(_, Library),
+    not ismsa_choiceLibrary(Library, _).
+
 ismsa_questionAdds(Framework, Library, Reason) :-
     ismsa_frameworkLibrary(Framework, Library, _),
     ismsa_frameworkApplies(Framework, Reason, _).
@@ -250,6 +270,15 @@ ismsa_libraryPartlyAdded(Home, Library) :-
     not ismsa_libraryAdded(Home, Library),
     ismsa_libraryPart(Home, Library, Template, _),
     ismsa_libraryPartInstalled(Home, Template).
+
+% ismsa_libraryOfOtherModule(Home, Library): a library in the home that the questions do not
+% decide. The home card lists it under "Libraries of other modules", unless the answers require
+% it. A required library is listed once, with the libraries that the user chose.
+
+ismsa_libraryOfOtherModule(Home, Library) :-
+    ismsa_libraryInHome(Home, Library),
+    not ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired(Home, Library).
 
 % The choice is complete when every question is answered and every required library is added.
 
