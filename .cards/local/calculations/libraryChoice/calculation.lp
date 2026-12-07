@@ -13,8 +13,10 @@
 %   answers to the questions about the work, and the user decides. When a recommended library
 %   is left out, the requirements of the framework show the gap.
 % - The question about the use of AI is a question of fact, like the questions about the
-%   frameworks: the EU AI Act applies to every organisation that uses AI. A "yes" adds only the
-%   AI use basics library, which works without the other libraries (2026-11-27).
+%   frameworks: the EU AI Act applies to every organisation that uses AI. A "yes" adds the AI
+%   use basics library and the asset and risk management library (2026-12-06). The AI tools are
+%   supporting assets of the asset register, and the home manages their risks with the other
+%   risks.
 % - The checklist of a framework can come from another module. That module declares
 %   ismsa_frameworkLibrary/3 (see below), for example eucra for the CRA.
 %
@@ -35,13 +37,18 @@ ismsa_homeAnswer(Home, Question, Answer) :-
     field(Home, Field, Answer).
 
 % A question is included in another question when a "yes" to the other question already adds
-% its libraries. The home card shows the text in place of the answer, and the question needs no
-% answer. A "yes" to the ISMS question adds the asset and risk management library.
+% its libraries. The home card shows "Included in ..." in place of the answer, and the question
+% needs no answer. A "yes" to the ISMS question or to the AI question adds the asset and risk
+% management library. A question has one text, and the ISMS comes first.
 %
-% ismsa_questionIncluded(Home, Question, Text)
+% ismsa_questionIncluded(Home, Question, In): In completes the sentence "Included in ...".
 
-ismsa_questionIncluded(Home, "assetRisks", "Included in the ISMS") :-
+ismsa_questionIncluded(Home, "assetRisks", "the ISMS") :-
     ismsa_homeAnswer(Home, "fullIsms", "yes").
+
+ismsa_questionIncluded(Home, "assetRisks", "AI use basics") :-
+    ismsa_homeAnswer(Home, "aiUse", "yes"),
+    not ismsa_homeAnswer(Home, "fullIsms", "yes").
 
 ismsa_homeQuestionDone(Home, Question) :-
     ismsa_homeAnswer(Home, Question, _).
@@ -82,6 +89,8 @@ ismsa_questionAdds("ownServices", "the security operations basics library",
         "you manage the security of your own IT or cloud services in this home").
 ismsa_questionAdds("nis2", "the NIS2 basics library", "you follow NIS2").
 ismsa_questionAdds("aiUse", "the AI use basics library", "you use AI tools in your work").
+ismsa_questionAdds("aiUse", "the asset and risk management library",
+        "you use AI tools in your work").
 
 %
 % Framework libraries of other modules
@@ -180,9 +189,10 @@ ismsa_libraryNotNeededReason(Home, "the information security management basics l
     ismsa_homeAnswer(Home, "fullIsms", "no").
 
 ismsa_libraryNotNeededReason(Home, "the asset and risk management library",
-        "You do not want an ISMS in this home, and you do not manage the risks of your assets here.") :-
+        "You do not want an ISMS in this home, you do not manage the risks of your assets here, and you do not use AI tools in your work.") :-
     ismsa_homeAnswer(Home, "fullIsms", "no"),
-    ismsa_homeAnswer(Home, "assetRisks", "no").
+    ismsa_homeAnswer(Home, "assetRisks", "no"),
+    ismsa_homeAnswer(Home, "aiUse", "no").
 
 ismsa_libraryNotNeededReason(Home, "the security operations basics library",
         "You do not manage the security of your own IT or cloud services in this home.") :-

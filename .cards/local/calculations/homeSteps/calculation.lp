@@ -54,8 +54,8 @@ ismsa_homeSetUp(Home) :-
 % that, also when the home still stores an older answer to it. For example, a home answers "no"
 % to the asset risks and later "yes" to the ISMS, which includes the asset risks.
 
-ismsa_homeShownAnswer(Home, Question, "included in the ISMS") :-
-    ismsa_questionIncluded(Home, Question, _).
+ismsa_homeShownAnswer(Home, Question, @concatenate("included in ", In)) :-
+    ismsa_questionIncluded(Home, Question, In).
 
 ismsa_homeShownAnswer(Home, Question, "yes") :-
     ismsa_homeAnswer(Home, Question, "yes"),
@@ -104,17 +104,17 @@ ismsa_homeSetUpStepNext(Home, N) :-
 % The libraries in the set-up
 %
 % The set-up and the set-up notice show one button that adds every missing part of every library
-% that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs one
-% program for each round of ismsa_libraryPartToAdd/5 (ismsa/calculations/extensions). The parts
-% under the same parent are created in the order of the libraries (ismsa_libraryRank/2). A
-% library without a rank comes last.
+% that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs its
+% program twice, as the buttons of the libraries do (ismsa_libraryPartToAdd/4 in
+% ismsa/calculations/extensions). The parts under the same parent are created in the order of
+% the libraries (ismsa_libraryRank/2). A library without a rank comes last.
 %
-% ismsa_requiredLibraryPartToAdd(Home, Template, Target, Round, Order)
+% ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order)
 %
 
-ismsa_requiredLibraryPartToAdd(Home, Template, Target, Round, Order) :-
+ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order) :-
     ismsa_libraryRequired(Home, Library),
-    ismsa_libraryPartToAdd(Home, Library, Template, Target, Round),
+    ismsa_libraryPartToAdd(Home, Library, Template, Target),
     Order = #min { Rank : ismsa_libraryRank(Library, Rank); 1000 }.
 
 %

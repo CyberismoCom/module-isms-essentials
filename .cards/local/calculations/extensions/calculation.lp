@@ -92,18 +92,6 @@ ismsa_libraryPart(Home, Library, Template, Target) :-
     ismsa_libraryOfferedInHome(Template, Home),
     ismsa_libraryPointTarget(Point, Home, Target).
 
-% ismsa_libraryFallbackPoint(Template, Point): where the part goes when the home does not have
-% its extension point. For example, the register "AI tools" goes under the supporting assets,
-% and to the home card when the home has no asset register. Without this fact, a part is not
-% offered in a home that does not have its extension point.
-
-ismsa_libraryPart(Home, Library, Template, Target) :-
-    ismsa_installableExtension(Point, Library, Template, _, _),
-    ismsa_libraryOfferedInHome(Template, Home),
-    not ismsa_libraryPointTarget(Point, Home, _),
-    ismsa_libraryFallbackPoint(Template, Fallback),
-    ismsa_libraryPointTarget(Fallback, Home, Target).
-
 ismsa_libraryPartInstalled(Home, Template) :-
     ismsa_libraryPart(Home, _, Template, _),
     ismsa_installableExtension(_, _, Template, _, ExampleIdentifier),
@@ -114,27 +102,20 @@ ismsa_libraryPartInstalled(Home, Template) :-
 % Adding the parts of a library with one click
 %
 % The buttons of the home card are action macros (ismsa/reports/homeSetUp and
-% ismsa/reports/installLibraries). A click runs two logic programs in order, and each program
-% creates the parts of one round. The second program is solved after the cards of the first
-% round are created, so it sees them.
+% ismsa/reports/installLibraries). A click runs the same logic program twice, and each run
+% creates the parts that this rule gives:
 %
-% ismsa_libraryPartToAdd(Home, Library, Template, Target, Round)
+% ismsa_libraryPartToAdd(Home, Library, Template, Target)
 %
-% Round 2 has every missing part, with the target that the home has at that time. Round 1 has
-% the same parts without those that have a fallback point (ismsa_libraryFallbackPoint/2). Such
-% a part waits for round 2, because round 1 can create its extension point. For example, the
-% register "AI tools" goes under the supporting assets. When the asset registers are added in
-% round 1 of the same click, the register is created under them in round 2. In a home without
-% an asset register, it goes to its fallback point.
+% The rule gives every missing part whose extension point is in the home. The second run is
+% solved after the cards of the first run are created, so it also gives the parts whose
+% extension point the first run made. For example, the register "AI tools" goes under the
+% supporting assets, which the asset and risk registers bring in the first run.
 %
 % Only missing parts are derived. So a second click, or a click on a page that another user
 % already used, creates nothing.
 %
 
-ismsa_libraryPartToAdd(Home, Library, Template, Target, 2) :-
+ismsa_libraryPartToAdd(Home, Library, Template, Target) :-
     ismsa_libraryPart(Home, Library, Template, Target),
     not ismsa_libraryPartInstalled(Home, Template).
-
-ismsa_libraryPartToAdd(Home, Library, Template, Target, 1) :-
-    ismsa_libraryPartToAdd(Home, Library, Template, Target, 2),
-    not ismsa_libraryFallbackPoint(Template, _).

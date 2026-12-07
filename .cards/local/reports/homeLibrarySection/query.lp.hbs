@@ -50,10 +50,10 @@ resultField(result, Flag, "yes", "shortText") :-
     ismsa_hlsDefaultFlag(Question, Flag),
     ismsa_answerIsDefault({{cardKey}}, Question).
 
-% A question that another "yes" already covers, for example the asset risks in the ISMS
+% A question that another "yes" already covers: the asset risks in the ISMS or in AI use basics
 
-resultField(result, "assetRisksIncluded", Text, "shortText") :-
-    ismsa_questionIncluded({{cardKey}}, "assetRisks", Text).
+resultField(result, "assetRisksIncluded", In, "shortText") :-
+    ismsa_questionIncluded({{cardKey}}, "assetRisks", In).
 
 % The libraries of other modules that the framework questions add (ismsa_frameworkLibrary/3)
 

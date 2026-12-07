@@ -331,108 +331,100 @@ result(("FAIL stored answer lost", Id, Question)) :-
 % The button that adds the libraries (the action macro in ismsa/reports/homeSetUp)
 %
 % One click adds every missing part of every library that the answers need. The button runs
-% one logic program for each round, and it creates the cards that
-% ismsa_requiredLibraryPartToAdd/5 gives for the round. The second program is solved after the
-% cards of the first round are created. A test sees a home only as it is now, so the
-% expectations for round 2 are for a home where round 1 did not run. The app test of the pull
-% request covers both rounds of one click.
+% its logic program twice, and each run creates the cards that
+% ismsa_requiredLibraryPartToAdd/4 gives. The second run is solved after the cards of the first
+% run are created. A test sees a home only as it is now, so it checks one run. L12 is the state
+% of L11 after the first run, for the register "AI tools". The app test of the pull request
+% covers both runs of one click.
 %
-% ismsa_fuExpectAdd(HomeId, Round, Template, IdentifierOfTheTarget)
+% ismsa_fuExpectAdd(HomeId, Template, IdentifierOfTheTarget)
 %
 
 % L9 needs five libraries and has none. Each of the seven parts has its extension point in the
-% home, so round 1 adds them all: the controls go to the control register, the registers to the
+% home, so the first run adds them all: the controls go to the control register, the registers to the
 % home card, and the NIS2 requirements to the compliance register.
 
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/securityResponseAndComplianceControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/informationSecurityManagementControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/informationSecurityManagementRegisters", "ismsa_home").
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/securityOperations", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L9", 1, "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
+ismsa_fuExpectAdd("L9", "ismsa/templates/securityResponseAndComplianceControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L9", "ismsa/templates/informationSecurityManagementControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L9", "ismsa/templates/informationSecurityManagementRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L9", "ismsa/templates/securityOperations", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L9", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 % L5 has the asset and risk management controls. The click adds only the two parts that are
 % missing.
 
-ismsa_fuExpectAdd("L5", 1, "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
-ismsa_fuExpectAdd("L5", 1, "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
+ismsa_fuExpectAdd("L5", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L5", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 % L11 (ismsa_b9ndxx9h, made on 2026-12-02) answers "yes" to AI and to the asset risks, and has no
 % library. The register "AI tools" goes under the supporting assets, which the asset and risk
-% registers bring. The register has a fallback point, so it waits for round 2. Here round 1 did
-% not run, so round 2 gives the fallback point, the home card.
+% registers bring. So the first run does not add the register.
 
-ismsa_fuExpectAdd("L11", 1, "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L11", 1, "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
-ismsa_fuExpectAdd("L11", 1, "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L11", 1, "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
-ismsa_fuExpectAdd("L11", 2, "ismsa/templates/aiToolRegister", "ismsa_home").
+ismsa_fuExpectAdd("L11", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L11", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L11", "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L11", "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
 
 % L12 (ismsa_j2whjt1j, made on 2026-12-02) has the same answers as L11, and it has the asset and
-% risk registers. It is the state of L11 after round 1, for the register "AI tools": round 2
-% puts the register under the supporting assets. The asset and risk registers are not added
-% again.
+% risk registers. It is the state of L11 after the first run, for the register "AI tools": the
+% second run puts the register under the supporting assets. The asset and risk registers are
+% not added again.
 
-ismsa_fuExpectAdd("L12", 1, "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L12", 1, "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
-ismsa_fuExpectAdd("L12", 1, "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
-ismsa_fuExpectAdd("L12", 2, "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
+ismsa_fuExpectAdd("L12", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L12", "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L12", "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
+ismsa_fuExpectAdd("L12", "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
 
 ismsa_fuHome("L11", ismsa_b9ndxx9h).
 ismsa_fuHome("L12", ismsa_j2whjt1j).
 
-% Round 2 gives every part that is missing. So in a home where round 1 did not run, it also
-% gives the parts of round 1, at the same target.
-
-ismsa_fuExpectAdd(Id, 2, Template, Point) :-
-    ismsa_fuExpectAdd(Id, 1, Template, Point).
-
 % The homes with expectations get exactly the expected parts. The other homes get no parts: L1,
 % L7, and L8 have all their libraries, so a second click creates nothing, and L6 has no answers.
 
-ismsa_fuAdd(Id, Round, Template, Point) :-
+ismsa_fuAdd(Id, Template, Point) :-
     ismsa_fuHome(Id, Home),
-    ismsa_requiredLibraryPartToAdd(Home, Template, Target, Round, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, Target, _),
     field(Target, "base/fieldTypes/identifier", Point).
 
-result(("FAIL part is not added", Id, Round, Template, Point)) :-
-    ismsa_fuExpectAdd(Id, Round, Template, Point),
-    not ismsa_fuAdd(Id, Round, Template, Point).
+result(("FAIL part is not added", Id, Template, Point)) :-
+    ismsa_fuExpectAdd(Id, Template, Point),
+    not ismsa_fuAdd(Id, Template, Point).
 
-result(("FAIL part should not be added", Id, Round, Template, Point)) :-
-    ismsa_fuAdd(Id, Round, Template, Point),
-    not ismsa_fuExpectAdd(Id, Round, Template, Point).
+result(("FAIL part should not be added", Id, Template, Point)) :-
+    ismsa_fuAdd(Id, Template, Point),
+    not ismsa_fuExpectAdd(Id, Template, Point).
 
 % The target of a part is a card of the same home.
 
 result(("FAIL part goes outside the home", Id, Template, Target)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_requiredLibraryPartToAdd(Home, Template, Target, _, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, Target, _),
     Target != Home,
     not ismsa_closestHome(Target, Home).
 
-% A part has one target in a round.
+% A part has one target.
 
-result(("FAIL part has two targets", Id, Round, Template)) :-
+result(("FAIL part has two targets", Id, Template)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_requiredLibraryPartToAdd(Home, Template, T1, Round, _),
-    ismsa_requiredLibraryPartToAdd(Home, Template, T2, Round, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, T1, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, T2, _),
     T1 < T2.
 
 % No home, also outside the fixtures of this test, gets a part that it already has, or a part
 % of a library that its answers do not need. Otherwise a second click would make copies.
 
 result(("FAIL a part in the home would be added again", Home, Template)) :-
-    ismsa_requiredLibraryPartToAdd(Home, Template, _, _, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, _, _),
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL a part in the home would be added again by the button of the library", Home, Template)) :-
-    ismsa_libraryPartToAdd(Home, _, Template, _, _),
+    ismsa_libraryPartToAdd(Home, _, Template, _),
     ismsa_libraryPartInstalled(Home, Template).
 
 result(("FAIL part of a library that is not chosen", Home, Template)) :-
-    ismsa_requiredLibraryPartToAdd(Home, Template, _, _, _),
+    ismsa_requiredLibraryPartToAdd(Home, Template, _, _),
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRequired(Home, Library).
 
@@ -441,34 +433,32 @@ result(("FAIL part of a library that is not chosen", Home, Template)) :-
 
 result(("FAIL order of a part", Id, Template, Order)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_requiredLibraryPartToAdd(Home, Template, _, _, Order),
+    ismsa_requiredLibraryPartToAdd(Home, Template, _, Order),
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRank(Library, Order).
 
 % The button of one library in the section "Libraries" (ismsa/reports/installLibraries) uses
-% ismsa_libraryPartToAdd/5 without the answers. L6 has no answers and no libraries, so each of
-% its ten parts can be added with the button of its library. Round 1 has the nine parts without
-% a fallback point. The register "AI tools" goes to the home card in round 2.
+% ismsa_libraryPartToAdd/4 without the answers. L6 has no answers and no libraries, so each part
+% that has its extension point in the home can be added with the button of its library: nine
+% parts. The register "AI tools" is not one of them, because L6 has no asset register yet.
 
-result(("FAIL parts of the library buttons of L6", Round, Expected, Actual)) :-
-    ismsa_fuExpectLibraryParts(Round, Expected),
+result(("FAIL parts of the library buttons of L6", Actual)) :-
     ismsa_fuHome("L6", Home),
-    Actual = #count { T : ismsa_libraryPartToAdd(Home, _, T, _, Round) },
-    Actual != Expected.
+    Actual = #count { T : ismsa_libraryPartToAdd(Home, _, T, _) },
+    Actual != 9.
 
-ismsa_fuExpectLibraryParts(1, 9).
-ismsa_fuExpectLibraryParts(2, 10).
-
-result(("FAIL the AI tools register of L6 in round 2")) :-
+result(("FAIL the AI tools register of L6 without an asset register")) :-
     ismsa_fuHome("L6", Home),
-    not ismsa_libraryPartToAdd(Home, "the AI use basics library", "ismsa/templates/aiToolRegister", Home, 2).
+    ismsa_libraryPartToAdd(Home, _, "ismsa/templates/aiToolRegister", _).
 
 %
 % The answers that the set-up shows (ismsa_homeShownAnswer/3)
 %
 % L1 and L7 answer "yes" to the ISMS, and they also store an answer to the asset risks. The ISMS
 % includes the asset risks, so the set-up shows "included in the ISMS" and not the stored answer.
-% No home shows two answers to one question.
+% L8 answers "yes" to AI and "no" to the ISMS and to the asset risks. AI use basics includes the
+% asset risks, so the set-up shows "included in AI use basics". No home shows two answers to
+% one question.
 %
 
 result(("FAIL two shown answers", Home, Question, A1, A2)) :-
@@ -479,7 +469,7 @@ result(("FAIL two shown answers", Home, Question, A1, A2)) :-
 ismsa_fuExpectShown("L1", "assetRisks", "included in the ISMS").
 ismsa_fuExpectShown("L7", "assetRisks", "included in the ISMS").
 ismsa_fuExpectShown("L1", "fullIsms", "yes").
-ismsa_fuExpectShown("L8", "assetRisks", "no").
+ismsa_fuExpectShown("L8", "assetRisks", "included in AI use basics").
 ismsa_fuExpectShown("L8", "aiUse", "yes").
 
 result(("FAIL shown answer", Id, Question, Text)) :-

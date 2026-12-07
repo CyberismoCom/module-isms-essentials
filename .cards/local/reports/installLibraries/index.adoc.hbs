@@ -19,10 +19,10 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
   "buttonLabel": "Add {{this.title}}",
   "actions": [
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 1).
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
     {{/quoted}},
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 2).
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
     {{/quoted}}
   ]
 {{/action}}
@@ -75,10 +75,10 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
   "buttonLabel": "Add {{this.title}}",
   "actions": [
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 1).
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
     {{/quoted}},
     {{#quoted}}
-    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, 2).
+    create(Target, Template) :- ismsa_libraryPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target).
     {{/quoted}}
   ]
 {{/action}}

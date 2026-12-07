@@ -1,3 +1,0 @@
-{{#report}}
-  "name": "ismsa/reports/homeContent"
-{{/report}}

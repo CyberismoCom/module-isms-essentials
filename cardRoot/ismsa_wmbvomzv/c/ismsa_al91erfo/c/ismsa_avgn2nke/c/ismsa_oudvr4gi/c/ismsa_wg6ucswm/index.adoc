@@ -1,4 +1,0 @@
-{{#report}}
-  "name": "ismsa/reports/assetAndRiskRegisterContent",
-  "register": "primaryAssetRisks"
-{{/report}}

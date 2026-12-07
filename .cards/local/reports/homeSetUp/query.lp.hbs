@@ -75,9 +75,9 @@ resultField(("question", Q), "field", Field, "shortText") :-
     ismsa_hsQuestion(_, Q, _, _),
     ismsa_homeQuestion(Q, Field).
 
-resultField(("question", Q), "included", Text, "shortText") :-
+resultField(("question", Q), "included", In, "shortText") :-
     ismsa_hsHome(Home),
-    ismsa_questionIncluded(Home, Q, Text).
+    ismsa_questionIncluded(Home, Q, In).
 
 resultField(("question", Q), "recommended", "yes", "shortText") :-
     ismsa_hsHome(Home),
@@ -147,7 +147,7 @@ resultField(result, "noLibraries", "yes", "shortText") :-
 
 resultField(result, "canAdd", "yes", "shortText") :-
     ismsa_hsHome(Home),
-    ismsa_requiredLibraryPartToAdd(Home, _, _, _, _).
+    ismsa_requiredLibraryPartToAdd(Home, _, _, _).
 
 resultField(result, "addLabel", "Add the library", "shortText") :-
     ismsa_hsMissingCount(1).

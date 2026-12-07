@@ -101,20 +101,6 @@ notification(Asset, "ISMS", "The tool processes personal data",
     ismsa_aiAssetWithPersonalData(Asset),
     not ismsa_disableAssetControl(Asset).
 
-% The register "AI tools" is on the home card when the home had no asset register. When the
-% home gets one later, the register belongs under the supporting assets. The register shows a
-% note with a button that moves it (the action macro in
-% ismsa/reports/assetAndRiskRegisterContent).
-%
-% ismsa_aiToolRegisterMove(Register, Assets): the register is on the home card, and Assets is
-% the register of the supporting assets of the same home.
-
-ismsa_aiToolRegisterMove(Register, Assets) :-
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_ai-tools"),
-    parent(Register, Home),
-    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
-    ismsa_libraryPointTarget("ismsa_register_supporting-assets", Home, Assets).
-
 % Article 26 of the EU AI Act is for the deployers of high-risk AI systems. A home without a
 % high-risk use marks the requirement out of scope. The check tells when the requirement is out
 % of scope and the home still has a high-risk AI tool that is not deactivated (2026-11-27).

@@ -58,7 +58,7 @@ flowchart TB
     nis2 --> fullIsms
     nis2 --> assetRisks
     nis2 --> ownServices
-    aiUse -.-> assetRisks
+    aiUse --> assetRisks
     classDef added fill:#2e7d32,stroke:#2e7d32,color:#ffffff,hyphens:none
     classDef chosen fill:#fff3e0,stroke:#ef6c00,stroke-width:3px,color:#000000,hyphens:none
     classDef notChosen fill:transparent,stroke:#808080,stroke-dasharray:4 3,color:#808080,hyphens:none
@@ -66,7 +66,7 @@ flowchart TB
     style work fill:transparent,stroke:#808080
 ----
 
-Green: in the home. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. A dashed arrow is an option.
+Green: in the home. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.
 
 [cols="6,3"]
 |===
@@ -90,7 +90,7 @@ Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @l
 Recommended: yes, because {{#each this.recFullIsms}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
 
 | Do you want to manage the risks of your assets in this home?
-| {{#if this.assetRisksIncluded}}{{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
+| {{#if this.assetRisksIncluded}}Included in {{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
 Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}{{/if}}
 
 | Do you want to manage the security of your own IT or cloud services in this home?
