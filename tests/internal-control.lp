@@ -56,13 +56,13 @@ ismsa_test_expectAssessment("Requirement 19: Implemented only by a control that 
 % Requirement 18 is implemented like requirement 2, which is OK. Another module
 % says that a planned implementation of it is missing, as secdeva does for a
 % mapped card that is not in the project. The requirement is then not started,
-% and the explanation gives the text of the other module.
-ismsa_missingImplementation(Card, "a test mapping is missing") :-
+% and the explanation names the identifier of the missing card.
+ismsa_missingImplementation(Card, "ismsa_test_mapped-card") :-
     field(Card, "title", "Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing").
 
 ismsa_test_failure("Requirement 18", "explanation does not give the missing implementation") :-
     field(Card, "title", "Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing"),
-    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement is in scope, but a test mapping is missing").
+    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement is in scope, but the planned implementation \"ismsa_test_mapped-card\" is missing").
 
 % External items for requirements 14 and 15. The requirements store the links to
 % the items, and a connector would give these facts. No connector runs in the test.
