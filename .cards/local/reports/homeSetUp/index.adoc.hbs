@@ -68,13 +68,13 @@ The registers, controls, and records of the home get this owner.{{/unless}}
 [%collapsible]
 ======
 {{#each this.questions}}
-* {{this.text}} {{#if this.included}}Included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
+* {{this.text}} {{#if this.included}}Yes, included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
 {{/each}}
 ======
 {{else}}
 * [ ] *Answer the questions.* The answers decide which libraries the home offers. A "yes" adds nothing by itself. The first three questions are about what applies to you. The answers about the CRA and NIS2 give the four questions about the work of the home a recommended answer.
 {{#each this.questions}}
-** {{this.text}} {{#if this.included}}Included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
+** {{this.text}} {{#if this.included}}Yes, included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
 {{/each}}
 {{/if}}
 {{#if this.answersDone}}

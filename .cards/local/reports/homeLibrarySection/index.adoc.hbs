@@ -98,7 +98,7 @@ Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @l
 Recommended: yes, because {{#each this.recFullIsms}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
 
 | Do you want to manage the risks of your assets in this home?
-| {{#if this.assetRisksIncluded}}Included in {{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
+| {{#if this.assetRisksIncluded}}Yes, included in {{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
 Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}{{/if}}
 
 | Do you want to manage the security of your own IT or cloud services in this home?

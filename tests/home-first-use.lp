@@ -270,7 +270,7 @@ result(("FAIL unexpected NIS2 tile", "L6")) :-
 %
 
 % L9 answers "yes" to NIS2. NIS2 recommends the four questions about the work. The ISMS includes
-% the asset risks, so that question has no default and shows "Included in the ISMS".
+% the asset risks, so that question has no default and shows "Yes, included in the ISMS".
 
 ismsa_fuExpectDefault("L9", "centralWork").
 ismsa_fuExpectDefault("L9", "fullIsms").

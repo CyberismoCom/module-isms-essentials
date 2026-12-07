@@ -37,11 +37,11 @@ ismsa_homeAnswer(Home, Question, Answer) :-
     field(Home, Field, Answer).
 
 % A question is included in another question when a "yes" to the other question already adds
-% its libraries. The home card shows "Included in ..." in place of the answer, and the question
-% needs no answer. A "yes" to the ISMS question or to the AI question adds the asset and risk
-% management library. A question has one text, and the ISMS comes first.
+% its libraries. The home card shows "Yes, included in ..." in place of the answer, and the
+% question needs no answer. A "yes" to the ISMS question or to the AI question adds the asset
+% and risk management library. A question has one text, and the ISMS comes first.
 %
-% ismsa_questionIncluded(Home, Question, In): In completes the sentence "Included in ...".
+% ismsa_questionIncluded(Home, Question, In): In completes the sentence "Yes, included in ...".
 
 ismsa_questionIncluded(Home, "assetRisks", "the ISMS") :-
     ismsa_homeAnswer(Home, "fullIsms", "yes").
