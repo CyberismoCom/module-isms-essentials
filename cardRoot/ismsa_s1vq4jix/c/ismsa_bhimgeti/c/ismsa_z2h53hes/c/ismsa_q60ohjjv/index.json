@@ -1,0 +1,13 @@
+{
+    "rank": "0|q",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:03.314Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_installableExtension(ExtensibleCard, ModuleDescription, Template, ButtonLabel, ExampleIdentifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:48.539Z",
+    "base/fieldTypes/category": "ISMS home libraries",
+    "base/fieldTypes/briefDescription": "A part of a library of the ISMS home",
+    "lastTransitioned": "2026-12-07T22:08:48.538Z"
+}

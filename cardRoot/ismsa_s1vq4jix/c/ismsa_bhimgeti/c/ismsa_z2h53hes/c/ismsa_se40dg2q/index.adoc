@@ -1,0 +1,8 @@
+== Parameters
+
+* `Identifier`: the identifier of the register
+* `N`: a number. A smaller number comes first
+
+== Description
+
+The buttons of the home card rank the registers in this order. A card under the home card without a fact is not moved. For example: `ismsa_homeRegisterOrder("mymodule_register_audits", 85).`

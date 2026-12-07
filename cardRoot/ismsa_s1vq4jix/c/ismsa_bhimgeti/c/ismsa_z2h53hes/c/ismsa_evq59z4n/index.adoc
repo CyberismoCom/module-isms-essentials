@@ -1,0 +1,9 @@
+== Parameters
+
+* `ControlIdentifier`: the identifier of the control
+* `EvidenceIdentifier`: the identifier of the evidence card
+* `EvidenceTitle`: the title of the evidence, for the button and the messages
+
+== Description
+
+A card with the evidence identifier in the same home is linked to the control as evidence. While it is missing, the control is not OK, and the button in the control creates it. The facts of this module are in `ismsa/calculations/homeLibraries`.

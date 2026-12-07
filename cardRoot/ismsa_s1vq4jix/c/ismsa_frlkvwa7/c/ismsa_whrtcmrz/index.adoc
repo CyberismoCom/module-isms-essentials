@@ -1,0 +1,84 @@
+A library is a set of templates that adds controls, registers, and processes to an ISMS home. The first step in a new home is to choose its libraries.
+
+== The libraries
+
+[cols="2,3,4"]
+|===
+| Library | Goes to | Content
+
+| Security response and compliance basics
+| The control register and the process register
+| Six central controls: assign the central security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
+
+| Information security management basics
+| The control register and the home card
+| Controls for the scope and context, the information security policy, training and awareness, and the planning and review of the ISMS. Registers for the security targets, the security reviews, and the tasks
+
+| Asset and risk management
+| The control register, the home card, and the process register
+| Controls for asset management and risk management. The asset register and the risk register. The asset management process and the risk management process
+
+| Security operations basics
+| The control register
+| Controls for security monitoring, incident response exercises, business continuity and recovery, and access rights reviews
+
+| NIS2 basics
+| The compliance register
+| The requirements of NIS2 Articles 20, 21, and 23 as assessed compliance requirements. The planned controls of the home are linked to them automatically
+
+| AI use basics
+| The control register, the supporting assets of the asset register, and the compliance register
+| Controls for the AI policy, the AI tools in use, and AI literacy training. The register "AI tools". The requirements of the EU AI Act as assessed compliance requirements
+|===
+
+A library brings its controls to the control register and its registers to the home card. You create the planned evidence of a control, such as a process, with the button in the control.
+
+Other modules can add libraries of their own.
+
+== The seven questions
+
+The section "Libraries" of the home card asks seven yes or no questions:
+
+[cols="3,4"]
+|===
+| Question about | A "yes" adds
+
+| The central security work
+| Security response and compliance basics
+
+| An ISMS
+| Information security management basics, and asset and risk management
+
+| The risks of your assets
+| Asset and risk management
+
+| Your own IT or cloud services
+| Security operations basics
+
+| NIS2
+| NIS2 basics
+
+| The EU Cyber Resilience Act
+| The CRA library of another module, if one is installed
+
+| The use of AI tools
+| AI use basics, and asset and risk management
+|===
+
+A "yes" always adds and a "no" always removes. The questions about NIS2 and the CRA add only the requirement checklist of the framework. They recommend answers to the four questions about the work of the home, and the recommended answer is the default. You can change it. When you leave out a recommended library, the requirements of the framework show the gap.
+
+The AI use basics library includes the asset and risk management library, because the AI tools are supporting assets in the asset register. So the button of the AI use basics library adds both libraries. When a "yes" already adds the libraries of another question, that question shows "Yes, included in ..." and needs no answer.
+
+The answers are hidden fields of the home card. You answer them in the table of the section "Libraries".
+
+== Add the libraries
+
+In the app, one click adds every missing part of a library, each to its place. The section "Libraries" has one button for each library that the answers need. The set-up of the home card has one button that adds all of them. A second click creates nothing, because the button adds only the parts that are missing. The home card also says why the other libraries are not needed.
+
+A diagram at the top of the section shows each library as a box. The style of the box shows the state of the library in the home: added, chosen and not added in full, or not chosen.
+
+== The order of the registers
+
+The buttons keep the registers of the home in one order in the tree: process register, asset register, risk register, control register, security targets, security reviews, tasks, incident register, and compliance register. A home with fewer libraries has the same order without the missing registers.
+
+A click ranks the registers that are not in their place. So a click also changes an order of these registers that you made by hand. The buttons do not move the other cards under the home card.

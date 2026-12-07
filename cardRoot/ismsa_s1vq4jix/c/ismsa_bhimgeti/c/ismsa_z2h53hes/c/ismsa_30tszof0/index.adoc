@@ -1,0 +1,7 @@
+== Parameters
+
+* `Template`: the template of the part
+
+== Description
+
+The part is offered only in a home that has the control register of the new home template. Without this fact, a part for the incident register, the compliance register, or the process register is also offered in the old homes.

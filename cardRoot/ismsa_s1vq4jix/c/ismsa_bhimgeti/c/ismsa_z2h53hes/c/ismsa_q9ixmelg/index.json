@@ -1,0 +1,13 @@
+{
+    "rank": "0|j",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:54.548Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_internalControlAssessment(Control, Assessment, Explanation)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:32.187Z",
+    "base/fieldTypes/category": "Internal controls",
+    "base/fieldTypes/briefDescription": "The calculated assessment of an internal control",
+    "lastTransitioned": "2026-12-07T22:08:32.187Z"
+}

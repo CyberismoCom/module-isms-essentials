@@ -1,0 +1,13 @@
+{
+    "rank": "0|r",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:04.487Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_libraryIncludes(ModuleDescription, IncludedModuleDescription)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:44.693Z",
+    "base/fieldTypes/category": "ISMS home libraries",
+    "base/fieldTypes/briefDescription": "A library needs the content of another library",
+    "lastTransitioned": "2026-12-07T22:08:44.693Z"
+}

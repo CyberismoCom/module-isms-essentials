@@ -1,0 +1,34 @@
+The risk register lists the information security risks of the home. A risk (`ismsa/cardTypes/risk`) has an initial risk and a residual risk, and a treatment that lowers the risk to an acceptable level.
+
+== How the cards work together
+
+A risk has an initial likelihood and an initial impact. The initial risk level is calculated from them with this table:
+
+[cols="1,1,1,1,1,1"]
+|===
+| Impact \ likelihood | Very low | Low | Moderate | High | Very high
+
+| Very low | Very low | Very low | Low | Low | Moderate
+| Low | Very low | Low | Moderate | Moderate | Moderate
+| Moderate | Low | Moderate | Moderate | High | High
+| High | Low | Moderate | High | High | Very high
+| Very high | Moderate | Moderate | High | Very high | Very high
+|===
+
+The residual risk level is calculated in the same way from the residual likelihood and impact. The initial likelihood and impact are calculated fields that you can override, so another module can calculate them from a risk assessment method.
+
+The risk register has the field "Acceptable risk level". Controls and tasks that lower the risk are linked to it with the link type "mitigates".
+
+The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment in progress, Treatment complete, and Needs monitoring. A risk can also be closed as accepted, transferred, avoided, duplicate, or not applicable.
+
+== What the rules check
+
+* "Complete analysis" is denied until the risk has an owner, an information classification, an initial likelihood, an initial impact, and a mitigation strategy.
+* "Complete treatment" and "Accept residual risk" are denied until the residual likelihood, impact, and risk level are set.
+* A risk whose initial risk is higher than the acceptable risk level fails a policy check until it is linked to a control or a task.
+* A risk whose residual risk is lower than its initial risk fails a policy check until it is linked to a control or a task.
+* A risk that is closed as accepted fails a policy check when its risk is higher than the acceptable risk level.
+
+== What you see
+
+The risk register shows the risk overview (`ismsa/reports/riskOverview`). The reports `ismsa/reports/risksByOwner` and `ismsa/reports/risksByAssetType` group the risks.

@@ -1,0 +1,8 @@
+== Parameters
+
+* `RequirementIdentifier`: the identifier of an assessed compliance requirement
+* `ControlIdentifier`: the identifier of the internal control
+
+== Description
+
+When both cards are in the same ISMS home, the control is linked to the requirement automatically. While the control is not in the home, the requirement is not started.

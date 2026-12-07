@@ -1,0 +1,7 @@
+== Parameters
+
+* `Task`: the key of a card of the type `base/cardTypes/task` or `base/cardTypes/recurringTask`
+
+== Description
+
+Use this predicate in rules that apply to both kinds of tasks.

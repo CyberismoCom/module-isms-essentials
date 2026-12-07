@@ -18,93 +18,12 @@ See the Creative Commons Attribution-ShareAlike 4.0 International Public License
 
 See separate file CONTRIBUTING.
 
-== About the Cyberismo ISMS essentials module
+== Install
 
-The Cyberismo ISMS essentials module contains the basic building blocks for establishing an information security management system.
-This includes example processes for
+To use the ISMS essentials module in your Cyberismo project, go to the project folder and run:
 
-* asset management
+    cyberismo module install https://github.com/CyberismoCom/module-isms-essentials.git
 
-* risk management
+The base module comes with it. Projects also get the ISMS essentials module as a dependency of another module, for example the secure development essentials module.
 
-* incident management
-
-along with the needed field types, link types, templates, workflows, registers, policy checks and progress metrics.
-
-For a tutorial on how to get started with the Cyberismo ISMS essentials module, see the https://docs.cyberismo.com/cards/docs_y9v6f19e.html[ISMS essentials tutorial in Cyberismo documentation].
-
-== The ISMS home
-
-The template "ISMS home" (`ismsa/templates/moduleHome2`) creates a home for the security work that is done once for a scope: the whole organisation, a business unit, or one team. The core of the home has no controls. It has four registers:
-
-* the process register, for the processes, policies, and plans of the home
-* the control register, for the internal controls of the home
-* the incident register, for the incidents and near misses
-* the compliance register.
-
-The libraries add the controls, registers, and processes. So the first step in a new home is to choose its libraries. A team under an existing ISMS that already does the central controls leaves out the libraries that it does not need.
-
-The home keeps one rule: all controls are in the control register, the processes, policies, and plans are in the process register, and the other registers hold the records of the work. The process register has the same identifier as in the old home template (`ismsa_register_processes`).
-
-Each control has planned evidence. The button in the control creates the evidence in the register that owns its topic, by default the process register. The evidence is linked to its control by identifier, only inside the same home. The assessment of a control is calculated from its evidence. When the EU CRA module is installed, the controls also show guidance for the Cyber Resilience Act.
-
-The asset and risk management controls also check their registers. They are not OK while the register is empty, while an asset is not evaluated, or while a risk is not analysed or has no treatment plan. These checks replace the set-up tasks of the old home template.
-
-The whole content of the home card is the report `ismsa/reports/homeContent`, so a new version of the module changes it also in existing homes. The user writes the scope of the home in two fields, "Scope" and "Scope description" (`ismsa/fieldTypes/homeScope` and `ismsa/fieldTypes/homeScopeDescription`). They are not shown in the card metadata. The report shows them, and the user edits them there with the field macro.
-
-The registers of the home and its libraries, and the NIS2 requirements, use the same pattern. Their content is in three reports: `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. Each card calls its report with a parameter that names the card, for example `"register": "processes"`. The only text that the user writes in a register is where the supplier agreements are kept, in the hidden field `ismsa/fieldTypes/supplierAgreements` of the suppliers register. The documents, reviews, review tasks, and role assignments stay ordinary cards, because the user writes into them.
-
-The home card shows a "Getting started" checklist (`ismsa/reports/gettingStarted`). It starts with three steps for the home itself: set the owner, answer the questions, and add the required libraries. Then it lists the set-up steps of the libraries that have been added, in the order of the old set-up tasks, and ticks each step when its control is OK or out of scope.
-
-This module has six libraries:
-
-[cols="2,3,4"]
-|===
-| Library | Installed in | Content
-
-| Security response and compliance basics
-| The control register and the process register
-| Six central controls: assign the central security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
-
-| Information security management
-| The control register and the home card
-| Controls for the scope and context, the information security policy, training and awareness, and the planning and review of the ISMS. Registers for the security targets, the security reviews, and the tasks
-
-| Asset and risk management
-| The control register, the home card, and the process register
-| Controls for asset management and risk management. The asset register and the risk register. The asset management process and the risk management process
-
-| Security operations
-| The control register
-| Controls for security monitoring, incident response exercises, business continuity and recovery, and access rights reviews
-
-| NIS2
-| The compliance register
-| The requirements of NIS2 Articles 20, 21, and 23 as assessed compliance requirements. The planned controls of the home are linked to them automatically
-
-| AI use basics
-| The control register, the supporting assets of the asset register, and the compliance register
-| Controls for the AI policy, the AI tools in use, and AI literacy training. The register "AI tools". The requirements of the EU AI Act as assessed compliance requirements
-|===
-
-A library has a template for each of its parts: its controls go to the control register, and its registers go to the home card. The planned evidence, such as the processes, is created with the buttons in the controls.
-
-The section "Libraries" of the home card asks seven yes or no questions, for example whether NIS2 applies, and whether the home does the central security work. The answers are hidden fields of the home card, and the user answers them in the table with the field macro. A diagram above the table shows each library as a box with its state in the home: added, chosen and not added in full, or not chosen. The CRA has no library in this module. When no other module registers a CRA library, the diagram shows a box for the CRA itself, with a solid outline when the CRA applies. The home then shows one button for each library that the answers require, and it explains why the other libraries are not needed. One click adds every missing part of the library, each to its place. The set-up of the home card has one button that adds all the libraries that the answers require. The buttons use the `action` macro, which needs Cyberismo 1.5.0. A "yes" to a question about the work of the home requires a library directly. The AI use basics library includes the asset and risk management library, because the AI tools are in the asset register. So a "yes" to the question about the use of AI requires both libraries, and the button of the AI use basics library adds both. The questions about the EU Cyber Resilience Act and NIS2 add only the requirement checklist of the framework, and they recommend answers to the questions about the work. The rules are in `ismsa/calculations/libraryChoice`. The home card shows the section closed. The title of the section tells when every required library is added.
-
-The buttons also keep the registers of the home in one order in the tree: process register, asset register, risk register, control register, security targets, security reviews, tasks, incident register, and compliance register. The order follows the old home template, and a home with fewer libraries has the same order without the missing registers. A button creates its registers after the other cards of the home, and then it ranks the registers that are not in their place. So a click also changes an order of these registers that a user made by hand. The buttons do not move the other cards under the home card. When the first register of the order is not in its place, the button puts it first under the home card, before these other cards. The order and the rules are in `ismsa/calculations/homeRegisterOrder`. A module gives a place to its own register with an `ismsa_homeRegisterOrder` fact.
-
-A module registers a library with an `ismsa_installableExtension` fact. A library that needs the content of another library declares it with an `ismsa_libraryIncludes` fact. The extension points are listed in `ismsa/calculations/extensions`. The facts of the libraries of this module are in `ismsa/calculations/homeLibraries`.
-
-The old template "ISMS home (deprecated)" (`ismsa/templates/moduleHome`) is in the category "Deprecated". It still works, and existing homes made from it do not change. Use `ismsa/templates/moduleHome2` for new homes. The old template will be removed in a major version, after a way to move the content of old homes to the new structure is available.
-
-== Tests
-
-The test content is in `cardRoot`, under the page "Test content". To run the executable assertions of the central controls, run these commands in the root of this repository:
-
-----
-cyberismo calc run tests/central-controls.lp
-cyberismo calc run tests/cra-guidance.lp
-cyberismo calc run tests/home-libraries.lp
-----
-
-The tests pass when `results` is empty and `error` is `null`. The page "Central control assessment tests" shows the assertions of the central controls in the app. The page "ISMS home library tests" describes the fixtures of the libraries.
+The documentation of the ISMS essentials module is in the card root of this repository, under the card "ISMS essentials module". Open this repository as a project in the Cyberismo app to read it. For more about Cyberismo, see the https://docs.cyberismo.com[Cyberismo documentation].

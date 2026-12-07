@@ -1,0 +1,13 @@
+{
+    "rank": "0|d",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:42.034Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_asset(Card)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:42.236Z",
+    "base/fieldTypes/category": "Assets",
+    "base/fieldTypes/briefDescription": "An asset of any kind",
+    "lastTransitioned": "2026-12-07T22:08:42.236Z"
+}

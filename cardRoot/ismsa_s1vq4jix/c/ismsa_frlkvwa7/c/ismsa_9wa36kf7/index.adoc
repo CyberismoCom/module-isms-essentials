@@ -1,0 +1,39 @@
+An internal control (`ismsa/cardTypes/internalControl`) is a security safeguard. Its assessment is calculated from its evidence, so the assessment shows the state of the work and not an opinion.
+
+== How the cards work together
+
+Evidence is a card that is linked to the control with the link type "evidences" (`ismsa/linkTypes/evidences`). It can be a controlled document, a review, a task, or another card with an assessment.
+
+Each control of a library has planned evidence. The button in the control creates the evidence in the register that owns its topic, by default the process register of the home. The evidence is linked to its control by identifier, only inside the same home. So the links work in every copy of the home.
+
+When the EU CRA module is installed, the controls also show guidance for the Cyber Resilience Act.
+
+== The assessment
+
+The workflow of a control has the states Open, In scope, and Out of scope. The controls of a library are in scope when they are created, because to add a library is the decision to use its controls.
+
+The assessment of a control is:
+
+* Open: the control is in the state Open, so it is not scoped yet.
+* Not needed (`notApplicable`): the control is out of scope.
+* Not started: the control is in scope, but no evidence is linked.
+* In progress: some, but not all, of the planned evidence is linked. Or the evidence is not ready yet, and none of it is not OK.
+* Not OK: the control has failed policy checks, or its evidence is not OK, or its evidence has failed policy checks.
+* OK: all evidence is OK.
+
+The field "Assessment explanation" says which of these cases applies.
+
+When a control has two or more closed reviews of the same kind as evidence, only the latest review counts. An earlier review stays as a record and keeps its own assessment. Two reviews are of the same kind when they have the same identifier, or when neither has an identifier.
+
+== What the rules check
+
+* A control that is out of scope needs a justification.
+* You can override the assessment. Then the policy check asks you to update the explanation, because the calculated explanation no longer applies.
+* A control fails a policy check when all its linked review evidence has expired.
+* Some controls of the libraries also check their registers. For example, "Manage the assets of the organisation" is not OK while the asset register is empty or an asset has no criticality. "Manage information security risks" is not OK while the risk register is empty, a risk is not analysed, or a risk has no treatment plan. These checks apply only to a control that is in scope, and only to the cards of the same home.
+
+== What you see
+
+The status indicator of a control follows its assessment. A register of controls shows the percentage of its controls that are OK or not needed. The report `ismsa/reports/evidenceAssessments` in a control lists its evidence and the assessment of each item.
+
+Some controls need a security role, for example the security lead. When the home has no assignment for the role, the role assignments of the home offer a button for it.

@@ -1,0 +1,9 @@
+== Parameters
+
+* `Impact`: "veryLow", "low", "moderate", "high", or "veryHigh"
+* `Likelihood`: the same values
+* `RiskLevel`: the same values
+
+== Description
+
+The table of risk levels. The module uses it for the initial risk and the residual risk. The page "Risks" shows the table.

@@ -1,0 +1,64 @@
+== Libraries of the ISMS home
+
+A module adds a library to the ISMS home with `ismsa_installableExtension` facts. Each fact names a template and the extension point under which the button of the home card creates it. The extension point is one of these identifiers:
+
+[cols="2,4"]
+|===
+| Identifier | Use it for
+
+| `ismsa_home`
+| The registers of a library, for example the asset register and the risk register. They go under the home card.
+
+| `ismsa_register_central-controls`
+| The internal controls of a library. All controls of the home are in this register.
+
+| `ismsa_register_processes`
+| The processes, policies, and plans of a library. The buttons in the controls also create their planned evidence there.
+
+| `ismsa_register_incidents`
+| The records of the incident register.
+
+| `ismsa_register_compliance`
+| A library of assessed compliance requirements, for example NIS2 or ISO/IEC 27001.
+|===
+
+A library can have a template for each extension point, for example one for its controls and one for its registers. Give each fact of the library the same module description, so that the facts form one library with one button. For example:
+
+----
+ismsa_installableExtension(
+    "ismsa_register_central-controls",
+    "the security operations basics library",
+    "ismsa/templates/securityOperations",
+    "Add the security operations basics library",
+    "ismsa_control_operate-security-monitoring"
+).
+----
+
+These facts give more information about a library:
+
+* `ismsa_libraryRank`: the order of the libraries on the home card.
+* `ismsa_libraryIncludes`: the library needs the content of another library.
+* `ismsa_libraryCoverage`: what the library covers, and what it does not cover.
+* `ismsa_libraryForNewHomes`: the library is offered only in homes made from the new template.
+* `ismsa_frameworkLibrary`: the library is the requirement checklist of a framework (the CRA or NIS2), and the framework question adds it.
+* `ismsa_homeRegisterOrder`: the place of a register of the library among the registers of the home.
+
+The old home template (`ismsa/templates/moduleHome`) uses the identifiers `ismsa_register_incidents`, `ismsa_register_compliance`, and `ismsa_register_processes` too. So a library for these registers is offered in the old homes as well, unless it has an `ismsa_libraryForNewHomes` fact. Use a card type as the extension point only if the library also fits the old home template.
+
+== Controls with planned evidence
+
+A module adds planned evidence to its own controls with `ismsa_centralEvidence`, and says where the evidence is created with `ismsa_evidenceLocation`. `ismsa_controlInScopeByDefault` puts a control in scope when it is created. `ismsa_plannedImplementation` links a control to the compliance requirement that it implements.
+
+A module that has its own rules for missing evidence declares `ismsa_internalControlMissingEvidence`. The control is then "In progress" while it has some evidence.
+
+== Assets
+
+A module can turn off the asset checks for one asset with `ismsa_disableAssetControl`, and declare its own card type as an AI asset with `ismsa_aiAsset`.
+
+== Security requirements
+
+Other modules add links to assessed security requirements, and not rules. The predicates of the calculation `ismsa/calculations/assessedSecurityRequirement` are internal. See xref:ismsa_53ezbp8y.adoc[Security requirements].
+
+== Extensions that modules register
+
+The libraries of the ISMS essentials module are registered in the calculation `ismsa/calculations/homeLibraries`. Other modules register their libraries in the same way, in a calculation of their own.

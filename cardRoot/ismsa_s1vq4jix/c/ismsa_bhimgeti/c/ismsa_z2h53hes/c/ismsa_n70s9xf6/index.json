@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:37.869Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_closestHome(Card, Home)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:30.845Z",
+    "base/fieldTypes/category": "Cards",
+    "base/fieldTypes/briefDescription": "The nearest ISMS home above a card",
+    "lastTransitioned": "2026-12-07T22:08:30.845Z"
+}

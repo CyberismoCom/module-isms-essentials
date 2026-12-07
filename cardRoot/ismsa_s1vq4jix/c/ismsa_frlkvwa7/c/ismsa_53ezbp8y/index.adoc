@@ -1,0 +1,40 @@
+An assessed security requirement (`ismsa/cardTypes/assessedSecurityRequirement`) is a technical security requirement for a product, a solution, or a service. Its status is calculated from its reviews, its implementation work, and its verifications.
+
+== How the cards work together
+
+A card or an external item is linked to the requirement with one of these link types:
+
+* "implements": work that implements the requirement, for example a task.
+* "evidences": a verification, for example a test or a review.
+* "refines": a more detailed requirement that refines this requirement. A refinement counts as a verification.
+
+A connector can also make these links, for example when a test has the card key of the requirement.
+
+The requirement is in scope by default. Its workflow (`ismsa/workflows/securityRequirement`) has the states In scope and Out of scope. To mark it out of scope, you give a justification.
+
+== The stage
+
+The field "Stage" (`ismsa/fieldTypes/securityRequirementStage`) says where the requirement is in its lifecycle. The rules decide it in this order:
+
+. Out of scope: not applicable.
+. Failed policy checks: not OK.
+. A review asks for changes: not OK.
+. No review role has answered: not started.
+. Some review roles have answered, but not all: review in progress.
+. A verification fails or has failed policy checks: not OK.
+. Implementation work is open: implementation in progress.
+. A verification is not ready: verification in progress.
+. A verification is complete: OK.
+. The implementation work is done: to be verified.
+. Everything that verifies the requirement is not applicable: content ready.
+. Nothing implements or verifies the requirement, or the only work on it is not applicable: content ready.
+
+The assessment follows from the stage. You can override the stage, and the override also changes the assessment. A team without a connector can track the stage by hand in this way.
+
+== Reviews
+
+The review of a requirement is optional, and it is not in use by default. To use it, set the field "Requirement review" (`ismsa/fieldTypes/requirementReview`) to "Four roles". IEC 62443-4-1 asks for these reviews. The four reviews are the architecture review, the test review, the security review, and the product owner review. Each one has a result, a reviewer, a date, and a comment.
+
+The report `ismsa/reports/securityRequirementReviews` shows the reviews as a table in the card. In the app, the button "Approve" records the result "Approved" and the date of today. The button "Reopen reviews" starts a new review round, for example after the text of the requirement has changed. It sets the results back to "Not reviewed", and it clears the reviewers and the dates.
+
+Without the reviews, steps 3 to 5 do not apply, and steps 11 and 12 give "not started".

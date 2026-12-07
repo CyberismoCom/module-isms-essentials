@@ -1,0 +1,13 @@
+{
+    "rank": "0|n",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:59.755Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_controlInScopeByDefault(ControlIdentifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:38.534Z",
+    "base/fieldTypes/category": "Internal controls",
+    "base/fieldTypes/briefDescription": "A control is in scope when it is created",
+    "lastTransitioned": "2026-12-07T22:08:38.534Z"
+}

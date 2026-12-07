@@ -1,0 +1,16 @@
+The incident register holds the security incidents and near misses of the home. The incident management process is planned evidence of the control "Notify about vulnerabilities and incidents".
+
+== How the cards work together
+
+An incident (`ismsa/cardTypes/incident`) is a security event that has an impact on the organisation and needs response and recovery. A near miss (`ismsa/cardTypes/nearMiss`) is an event that could have had an impact, but needs no response or recovery.
+
+The workflow of an incident has the states Open, Analysed, Response in progress, Response completed, and Closed. An incident has a severity, a start date and time, and an end date and time.
+
+== What the rules check
+
+* An incident needs a start date and time.
+* "Complete analysis" is denied while the incident has policy check failures.
+
+== What you see
+
+The incident register shows its progress.

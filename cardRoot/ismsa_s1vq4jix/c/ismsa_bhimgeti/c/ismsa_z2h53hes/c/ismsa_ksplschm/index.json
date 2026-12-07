@@ -1,0 +1,13 @@
+{
+    "rank": "0|g",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:50.322Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_disableAssetControl(Asset)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:41.013Z",
+    "base/fieldTypes/category": "Assets",
+    "base/fieldTypes/briefDescription": "Turns off the checks of one asset",
+    "lastTransitioned": "2026-12-07T22:08:41.013Z"
+}

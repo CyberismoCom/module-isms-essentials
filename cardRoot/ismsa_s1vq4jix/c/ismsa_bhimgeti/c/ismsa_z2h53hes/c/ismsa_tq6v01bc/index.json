@@ -1,0 +1,13 @@
+{
+    "rank": "0|c",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:39.901Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_task(Task)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:21.904Z",
+    "base/fieldTypes/category": "Cards",
+    "base/fieldTypes/briefDescription": "A task or a recurring task",
+    "lastTransitioned": "2026-12-07T22:08:21.904Z"
+}

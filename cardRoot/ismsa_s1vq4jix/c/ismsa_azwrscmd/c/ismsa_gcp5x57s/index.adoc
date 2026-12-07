@@ -1,0 +1,6 @@
+The reports of the ISMS essentials module. Most of them are parts of the ISMS home and its registers.
+
+{{#report}}
+  "name": "base/reports/moduleResources",
+  "type": "reports"
+{{/report}}

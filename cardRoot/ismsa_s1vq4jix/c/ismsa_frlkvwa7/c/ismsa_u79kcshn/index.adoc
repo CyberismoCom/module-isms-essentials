@@ -1,0 +1,17 @@
+A compliance requirement is an external requirement from a regulation, a standard, or a stakeholder. The module has two card types: the compliance requirement and the assessed compliance requirement. The libraries use the assessed one.
+
+== How the cards work together
+
+An assessed compliance requirement (`ismsa/cardTypes/assessedComplianceRequirement`) is in scope when it is created, so a compliance score is available at once. To mark it out of scope, you give a justification.
+
+The controls, tasks, and other cards that implement the requirement are linked to it with the link type "implements". A library can declare the planned controls of a requirement with `ismsa_plannedImplementation`. When the requirement and the control are in the same home, the control is linked to the requirement automatically. While a planned control is not in the home, the requirement is not started.
+
+The NIS2 basics library has the requirements of NIS2 Articles 20, 21, and 23, and each of them has planned controls. The AI use basics library has the requirements of the EU AI Act for an organisation that uses AI.
+
+== The assessment
+
+The assessment of the requirement is calculated from the cards that implement it. A card that is not needed, or that is closed as not applicable, does not count as an implementation. A closed card that is not closed as not applicable counts as complete, for example a task that is closed as done.
+
+== What you see
+
+The home card lists the open compliance requirements (`ismsa/reports/openRequirements`). The report `ismsa/reports/plannedImplementation` shows the planned controls of a requirement.

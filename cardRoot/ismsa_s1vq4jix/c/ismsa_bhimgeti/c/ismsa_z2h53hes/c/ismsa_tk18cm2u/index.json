@@ -1,0 +1,13 @@
+{
+    "rank": "0|o",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:00.943Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:25.698Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "A control implements a requirement",
+    "lastTransitioned": "2026-12-07T22:08:25.698Z"
+}

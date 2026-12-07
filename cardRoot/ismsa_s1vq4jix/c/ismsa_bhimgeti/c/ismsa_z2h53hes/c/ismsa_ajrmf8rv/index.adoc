@@ -1,0 +1,9 @@
+== Parameters
+
+* `ModuleDescription`: the name of the library
+* `Covers`: a text about what the library covers
+* `NotCovered`: a text about what it does not cover, and where to do it
+
+== Description
+
+The section "Libraries" of the home card shows these texts, so that the user knows the limits of the home before choosing.

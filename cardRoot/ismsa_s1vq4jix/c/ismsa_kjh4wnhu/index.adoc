@@ -1,0 +1,40 @@
+== Install
+
+Go to the folder of your project and run:
+
+----
+cyberismo module install https://github.com/CyberismoCom/module-isms-essentials.git
+----
+
+The base module comes with it. When you install the secure development essentials module or the EU CRA module, the ISMS essentials module comes with them.
+
+== Create your ISMS home
+
+Create a card from the template "ISMS home" (`ismsa/templates/moduleHome2`). In the app, the template is in the category "Start". On the command line, run:
+
+----
+cyberismo create card ismsa/templates/moduleHome2
+----
+
+A home is for the security work that is done once for a scope: the whole organisation, a business unit, or one team. Make one home for each scope.
+
+== Set up the home
+
+The home card shows the set-up as a checklist. Do these steps on the home card:
+
+. Change "(scope)" in the title to the scope of the home, for example "ISMS home for Acme Ltd".
+. Write the scope description.
+. Set the owner. The owner of the home is also the owner of its registers, controls, evidence, and records, until someone changes the owner of a card.
+. Answer the seven questions in the section "Libraries".
+. Click the button that adds the libraries that you chose.
+
+The buttons work in the app. An exported site or document does not show them.
+
+== Next steps
+
+When the home is set up, the home card shows a dashboard with the progress of each area of work and the next steps.
+
+. Open each control in the control register, and create its planned evidence with the button in the control. See xref:ismsa_9wa36kf7.adoc[Assessed internal controls].
+. Fill in the asset register and the risk register, if you added the asset and risk management library. See xref:ismsa_2hdy0zgv.adoc[Assets] and xref:ismsa_tg81fgm1.adoc[Risks].
+. Record incidents and near misses in the incident register. See xref:ismsa_y602t038.adoc[Incidents and near misses].
+. Follow the open compliance requirements on the home card. See xref:ismsa_u79kcshn.adoc[Compliance requirements].

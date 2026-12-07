@@ -1,0 +1,11 @@
+The Statement of Applicability (`ismsa/cardTypes/statementOfApplicability`) is a formal document that lists the security controls of the organisation, as ISO/IEC 27001 requires. The report `ismsa/reports/statementOfApplicability` lists the controls.
+
+== What the rules check
+
+The statement has an approval workflow, like the controlled documents of the base module. "Approve" is denied until:
+
+* The statement has a review task, and the review task is complete.
+* The owner, the approver, and the information classification are set.
+* The review tasks have no policy check failures.
+
+"Approve" sets the approval date. An approved statement fails a policy check when its owner, approver, approval date, version, or scope statement is missing. The reviewer cannot be the owner or the approver of the statement.

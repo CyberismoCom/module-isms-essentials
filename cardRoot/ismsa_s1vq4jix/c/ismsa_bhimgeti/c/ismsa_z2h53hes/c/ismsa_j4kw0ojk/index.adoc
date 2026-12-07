@@ -1,0 +1,7 @@
+== Parameters
+
+* `ControlIdentifier`: the identifier of the control
+
+== Description
+
+The transition "Create" of the control also runs "Mark in scope". The controls of the libraries have this fact, because to add a library is the decision to use its controls.
