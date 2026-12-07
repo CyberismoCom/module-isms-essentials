@@ -785,6 +785,11 @@ ismsa_expectInstalled("ismsa_test_lib_home-10", "ismsa/templates/aiUseControls")
 % until the home gets the asset register.
 result(("FAIL L10 AI tools register is a part without the asset register")) :-
     ismsa_libraryPart(ismsa_85xta2fg, _, "ismsa/templates/aiToolRegister", _).
+% No home of the test content has the register "AI tools" on the home card together with the
+% supporting assets. So no card has the notification that tells the user to move the register
+% (tests/ai-tools-register.lp has the other case).
+result(("FAIL notification to move the AI tools register", Card)) :-
+    notification(Card, "ISMS", "Move this register to the supporting assets", _).
 ismsa_expectInstalled("ismsa_test_lib_home-10", "ismsa/templates/aiActRequirements").
 ismsa_expectNotInstalled("ismsa_test_lib_home-10", "ismsa/templates/assetAndRiskManagementControls").
 ismsa_expectNotInstalled("ismsa_test_lib_home-10", "ismsa/templates/assetAndRiskRegisters").
