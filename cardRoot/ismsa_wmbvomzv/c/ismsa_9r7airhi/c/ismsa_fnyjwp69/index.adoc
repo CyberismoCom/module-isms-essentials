@@ -1,0 +1,5 @@
+The first review passed, but it has no owner, so it has a policy check failure. A later review passed and has an owner. The later review decides, so the control is OK. The first review keeps its policy check failure.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

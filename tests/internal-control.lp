@@ -39,6 +39,7 @@ ismsa_test_expectAssessment("Internal control 21: Failed review and a new draft 
 ismsa_test_expectAssessment("Internal control 22: Failed review and a later passed review of another kind", "notOk").
 ismsa_test_expectAssessment("Internal control 23: Old failed review and new passed review with the same identifier", "ok").
 ismsa_test_expectAssessment("Internal control 24: Latest review has expired and a superseded review is still valid", "notOk").
+ismsa_test_expectAssessment("Internal control 25: Old review with a policy check failure and new valid review", "ok").
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
@@ -100,7 +101,7 @@ ismsa_test_failure(Title, "a superseded review does not keep its own assessment"
 
 % A draft review, the latest review, and a review of another kind are never superseded.
 ismsa_test_failure(Title, "review is superseded") :-
-    Title = ("New passed review 18"; "New failed review 19"; "Afternoon passed review 20"; "Failed review 21"; "Draft review 21"; "Failed review 22 of kind A"; "Passed review 22 of kind B"; "New passed review 23"; "New passed review 24 that has expired"; "New review 11"),
+    Title = ("New passed review 18"; "New failed review 19"; "Afternoon passed review 20"; "Failed review 21"; "Draft review 21"; "Failed review 22 of kind A"; "Passed review 22 of kind B"; "New passed review 23"; "New passed review 24 that has expired"; "New valid review 25"; "New review 11"),
     field(Review, "title", Title),
     ismsa_supersededReview(_, Review).
 
@@ -115,6 +116,18 @@ ismsa_test_failure(Title, "the valid review is not superseded") :-
     Title = "Old passed review 24 with a long review period",
     field(Review, "title", Title),
     not ismsa_supersededReview(_, Review).
+
+% A policy check failure of a superseded review does not count. In internal control
+% 25 the earlier review has no owner. It is superseded and keeps its failure.
+ismsa_test_failure(Title, "the review is not superseded") :-
+    Title = "Old review 25 without an owner",
+    field(Review, "title", Title),
+    not ismsa_supersededReview(_, Review).
+
+ismsa_test_failure(Title, "the superseded review does not keep its policy check failure") :-
+    Title = "Old review 25 without an owner",
+    field(Review, "title", Title),
+    not base_policyCheckFailure(Review, _, "Owner is a required field", _).
 
 % ismsa_test_expectStatus(Title, Status indicator)
 
