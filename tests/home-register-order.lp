@@ -327,6 +327,33 @@ ismsa_roCardPlaced(Home, Identifier) :-
     ismsa_homeOrderCard(Home, Card, _, _),
     field(Card, "base/fieldTypes/identifier", Identifier).
 
+% Two cards of one home with the same identifier. The scenarios above give the places as
+% numbers, so they do not use the card key that breaks a tie. The facts below describe a home
+% with a process register and two control registers, as the cards of a project do. In the tree,
+% the control register with the later card key is first. The rule ranks it after the other
+% control register.
+
+ismsa_newHome(ismsa_rotwinhome).
+
+parent(ismsa_rotwinp, ismsa_rotwinhome).
+field(ismsa_rotwinp, "base/fieldTypes/identifier", "ismsa_register_processes").
+field(ismsa_rotwinp, "rank", "0|a").
+
+parent(ismsa_rotwinb, ismsa_rotwinhome).
+field(ismsa_rotwinb, "base/fieldTypes/identifier", "ismsa_register_central-controls").
+field(ismsa_rotwinb, "rank", "0|b").
+
+parent(ismsa_rotwina, ismsa_rotwinhome).
+field(ismsa_rotwina, "base/fieldTypes/identifier", "ismsa_register_central-controls").
+field(ismsa_rotwina, "rank", "0|c").
+
+result(("FAIL second card of an identifier is not ranked after the first", Card, After)) :-
+    ismsa_homeRegisterRank(ismsa_rotwinhome, Card, After),
+    (Card, After) != (ismsa_rotwinb, ismsa_rotwina).
+
+result("FAIL second card of an identifier has no rank") :-
+    not ismsa_homeRegisterRank(ismsa_rotwinhome, ismsa_rotwinb, ismsa_rotwina).
+
 % Only the cards directly under the home card of a new home have a place
 
 result(("FAIL card with a place is not under a new home", Home, Card)) :-

@@ -280,6 +280,15 @@ ismsa_libraryOfOtherModule(Home, Library) :-
     not ismsa_choiceLibrary(Library, _),
     not ismsa_libraryRequired(Home, Library).
 
+% The parts of a library can all go to a register of a library that it includes. The library
+% then has no part in the home before the included library is added. The home card lists it
+% when its button can add a part (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
+
+ismsa_libraryOfOtherModule(Home, Library) :-
+    ismsa_libraryButtonPartToAdd(Home, Library, _, _, _),
+    not ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired(Home, Library).
+
 % The choice is complete when every question is answered and every required library is added.
 
 ismsa_libraryChoiceComplete(Home) :-

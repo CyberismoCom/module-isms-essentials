@@ -7,7 +7,7 @@
 % Run with: cyberismo calc run tests/library-of-another-module.lp
 % The test passes when the result is empty.
 %
-% This file declares four libraries as another module would. It is a separate file, because the
+% This file declares five libraries as another module would. It is a separate file, because the
 % libraries change the library choice of the test homes of tests/home-libraries.lp.
 %
 
@@ -53,6 +53,24 @@ ismsa_installableExtension(
     "ismsa/templates/testLibraryWithoutQuestion",
     "Add the test library without a question",
     "ismsa_test_library-without-question"
+).
+
+% The fifth library has no question. Its only part goes to the security reviews, a register of
+% the information security management basics library, and it includes that library. A home
+% without the security reviews has no part of the fifth library, and the button of the fifth
+% library can add the included library there.
+
+ismsa_installableExtension(
+    "ismsa_register_security-reviews",
+    "the test library on an included library",
+    "ismsa/templates/testLibraryOnIncludedLibrary",
+    "Add the test library on an included library",
+    "ismsa_test_library-on-included-library"
+).
+
+ismsa_libraryIncludes(
+    "the test library on an included library",
+    "the information security management basics library"
 ).
 
 % The test homes of the library tests
@@ -112,6 +130,17 @@ ismsa_omExpect("L10", "toAdd", "the asset and risk management library").
 ismsa_omExpect("L10", "toAdd", "the test included library").
 ismsa_omExpect("L10", "blocked", "the test library that is not installed").
 
+% The fifth library is a library of another module in every test home. L1, L4, and L7 have the
+% security reviews, so they have a part of the library. L5, L8, and L10 do not have the security
+% reviews. The home card lists the library there because its button adds the included library.
+
+ismsa_omExpect("L1", "other", "the test library on an included library").
+ismsa_omExpect("L4", "other", "the test library on an included library").
+ismsa_omExpect("L5", "other", "the test library on an included library").
+ismsa_omExpect("L7", "other", "the test library on an included library").
+ismsa_omExpect("L8", "other", "the test library on an included library").
+ismsa_omExpect("L10", "other", "the test library on an included library").
+
 ismsa_omGroup(Id, "toAdd", Library) :-
     ismsa_omTestHome(Id, Home),
     ismsa_requiredLibraryToAdd(Home, Library).
@@ -132,6 +161,35 @@ result(("FAIL unexpected library in the group", Id, Group, Library)) :-
     ismsa_omGroup(Id, Group, Library),
     not ismsa_omExpect(Id, Group, Library).
 
+% In a home without the security reviews, the fifth library has no part, and its button adds
+% the two parts of the included library.
+
+ismsa_omWithoutSecurityReviews("L5").
+ismsa_omWithoutSecurityReviews("L8").
+ismsa_omWithoutSecurityReviews("L10").
+
+result(("FAIL library has a part in a home without its register", Id)) :-
+    ismsa_omWithoutSecurityReviews(Id),
+    ismsa_omTestHome(Id, Home),
+    ismsa_libraryInHome(Home, "the test library on an included library").
+
+result(("FAIL button does not add the included library", Id, Template)) :-
+    ismsa_omWithoutSecurityReviews(Id),
+    ismsa_omTestHome(Id, Home),
+    ismsa_libraryPart(Home, "the information security management basics library", Template, _),
+    not ismsa_libraryButtonPartToAdd(Home, "the test library on an included library", Template, _, _).
+
+result(("FAIL button adds a part of the library before its register is in the home", Id)) :-
+    ismsa_omWithoutSecurityReviews(Id),
+    ismsa_omTestHome(Id, Home),
+    ismsa_libraryButtonPartToAdd(
+        Home,
+        "the test library on an included library",
+        "ismsa/templates/testLibraryOnIncludedLibrary",
+        _,
+        _
+    ).
+
 %
 % The name of a library on the home card
 %
@@ -142,6 +200,7 @@ result(("FAIL unexpected library in the group", Id, Group, Library)) :-
 ismsa_omLibraryWithoutTitle("the test included library").
 ismsa_omLibraryWithoutTitle("the test library that is not installed").
 ismsa_omLibraryWithoutTitle("the test library without a question").
+ismsa_omLibraryWithoutTitle("the test library on an included library").
 
 result(("FAIL name of a library without a title", Library)) :-
     ismsa_omLibraryWithoutTitle(Library),

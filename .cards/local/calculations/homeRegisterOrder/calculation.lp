@@ -20,6 +20,11 @@
 % ismsa_homeRegisterOrder("mymodule_register_audits", 85). A card under the home card that has
 % no fact is not moved, and it keeps its place among the other cards.
 %
+% Use a place above 10. The first register of the order keeps its position in the tree, and the
+% buttons move the other registers after it (see "The cards that stay" below). So the process
+% register must be the first register of the order. For the same reason, one click does not
+% always reach the order in a home that has no process register.
+%
 
 ismsa_homeRegisterOrder("ismsa_register_processes", 10).
 ismsa_homeRegisterOrder("ismsa_register_assets", 20).
