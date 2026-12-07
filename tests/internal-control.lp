@@ -32,6 +32,10 @@ ismsa_test_expectAssessment("Internal control 14: No evidence and policy check f
 ismsa_test_expectAssessment("Internal control 15: Assessment overridden with an explanation", "ok").
 ismsa_test_expectAssessment("Internal control 16: Assessment overridden without an explanation", "ok").
 ismsa_test_expectAssessment("Internal control 17: Out of scope without an owner", "notApplicable").
+ismsa_test_expectAssessment("Internal control 18: Old failed review and new passed review", "ok").
+ismsa_test_expectAssessment("Internal control 19: Old passed review and new failed review", "notOk").
+ismsa_test_expectAssessment("Internal control 20: Failed review and passed review on the same day", "ok").
+ismsa_test_expectAssessment("Internal control 21: Failed review and a new draft review", "notOk").
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
@@ -74,6 +78,27 @@ externalItem(("ismsa-test", "NA-1")).
 field(("ismsa-test", "NA-1"), "title", "External item closed as not applicable").
 field(("ismsa-test", "NA-1"), "workflowStateCategory", "closed").
 closedNotApplicable(("ismsa-test", "NA-1")).
+
+% The latest closed review decides. In internal controls 18 and 20 a later review
+% replaces the failed review. The failed review keeps its own assessment.
+ismsa_test_failure(Title, "the failed review is not superseded") :-
+    Title = ("Internal control 18: Old failed review and new passed review"; "Internal control 20: Failed review and passed review on the same day"),
+    field(Control, "title", Title),
+    not ismsa_internalControlSupersededEvidence(Control, Review) :
+        link(Review, Control, "ismsa/linkTypes/evidences"),
+        field(Review, "workflowState", "Failed").
+
+ismsa_test_failure(Title, "a superseded review does not keep its own assessment") :-
+    ismsa_internalControlSupersededEvidence(_, Review),
+    field(Review, "workflowState", "Failed"),
+    field(Review, "title", Title),
+    not field(Review, "base/fieldTypes/assessment", "notOk").
+
+% A draft review and the latest review are never superseded.
+ismsa_test_failure(Title, "review is superseded") :-
+    Title = ("New passed review 18"; "New failed review 19"; "Afternoon passed review 20"; "Failed review 21"; "Draft review 21"; "New review 11"),
+    field(Review, "title", Title),
+    ismsa_internalControlSupersededEvidence(_, Review).
 
 % ismsa_test_expectStatus(Title, Status indicator)
 

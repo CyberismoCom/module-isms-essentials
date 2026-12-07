@@ -12,9 +12,64 @@ ismsa_internalControlMissingEvidence(Control) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   not link(_, Control, "ismsa/linkTypes/evidences").
 
-ismsa_internalControlEvidenceFailure(Control) :-
+%
+% The latest review decides
+%
+% A control can have more than one review of the same kind as evidence, for example a
+% failed review and the review that was done after the fixes. Only the latest of them
+% counts. The earlier reviews stay as records, and they keep their own assessment.
+%
+% Two reviews are of the same kind when they have the same identifier, or when neither
+% has an identifier. A review is closed when it is no longer a draft and has a review
+% date. Closed reviews are ordered by the review date. For two reviews with the same
+% review date, the time of the last transition decides. Dates and timestamps are
+% compared as strings.
+%
+
+ismsa_internalControlReviewKind(Review, Identifier) :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "base/fieldTypes/identifier", Identifier).
+
+ismsa_internalControlReviewKind(Review, "") :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  not field(Review, "base/fieldTypes/identifier", _).
+
+ismsa_internalControlReviewTime(Review, LastTransitioned) :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "lastTransitioned", LastTransitioned).
+
+ismsa_internalControlReviewTime(Review, "") :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  not field(Review, "lastTransitioned", _).
+
+% ismsa_internalControlClosedReview(Control, Review, Kind, Order)
+
+ismsa_internalControlClosedReview(Control, Review, Kind, (LastReviewed, Time)) :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  link(Review, Control, "ismsa/linkTypes/evidences"),
+  ismsa_internalControlReviewKind(Review, Kind),
+  not field(Review, "workflowState", "Draft"),
+  field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
+  ismsa_internalControlReviewTime(Review, Time).
+
+% ismsa_internalControlSupersededEvidence(Control, Review): a later closed review of
+% the same kind is evidence of the same control.
+
+ismsa_internalControlSupersededEvidence(Control, Review) :-
+  ismsa_internalControlClosedReview(Control, Review, Kind, Order),
+  ismsa_internalControlClosedReview(Control, _, Kind, LaterOrder),
+  LaterOrder > Order.
+
+% ismsa_internalControlCurrentEvidence(Control, Evidence): the evidence that the
+% assessment counts.
+
+ismsa_internalControlCurrentEvidence(Control, Evidence) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  not ismsa_internalControlSupersededEvidence(Control, Evidence).
+
+ismsa_internalControlEvidenceFailure(Control) :-
+  ismsa_internalControlCurrentEvidence(Control, Evidence),
   base_policyCheckFailure(Evidence, _, _, _).
 
 % Open
@@ -55,11 +110,10 @@ ismsa_internalControlAssessment(Control, "notOk", "The control has failed policy
   not ismsa_internalControlMissingEvidence(Control).
 
 ismsa_internalControlEvidenceNotOk(Control) :-
-  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  ismsa_internalControlCurrentEvidence(Control, Evidence),
   field(Evidence, "base/fieldTypes/assessment", "notOk").
 
-% Not OK because linked evidence has been assessed as Not OK
+% Not OK because linked evidence that counts has been assessed as Not OK
 
 ismsa_internalControlAssessment(Control, "notOk", "The control is in scope but the linked evidence is not OK") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
@@ -76,7 +130,7 @@ ismsa_internalControlAssessment(Control, "inProgress", "The control is in scope,
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
   not ismsa_internalControlEvidenceNotOk(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  ismsa_internalControlCurrentEvidence(Control, Evidence),
   not field(Evidence, "base/fieldTypes/assessment", "ok").
 
 % Not OK because there is evidence and all evidence is ready, but there are policy check failures
@@ -86,12 +140,11 @@ ismsa_internalControlAssessment(Control, "notOk", "The control is in scope but t
   field(Control, "workflowState", "In scope"),
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  base_policyCheckFailure(Evidence, _, _, _),
-  field(Evidence2, "base/fieldTypes/assessment", "ok") :
-  link(Evidence2, Control, "ismsa/linkTypes/evidences").
+  ismsa_internalControlEvidenceFailure(Control),
+  field(Evidence, "base/fieldTypes/assessment", "ok") :
+  ismsa_internalControlCurrentEvidence(Control, Evidence).
 
-% OK because there is evidence and all linked evidence is ok
+% OK because there is evidence and all linked evidence that counts is ok
 
 ismsa_internalControlAssessment(Control, "ok", "The control is in scope and there is valid evidence") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
@@ -101,7 +154,7 @@ ismsa_internalControlAssessment(Control, "ok", "The control is in scope and ther
   not ismsa_internalControlEvidenceFailure(Control),
   link(_, Control, "ismsa/linkTypes/evidences"),
   field(Evidence, "base/fieldTypes/assessment", "ok"):
-  link(Evidence, Control, "ismsa/linkTypes/evidences").
+  ismsa_internalControlCurrentEvidence(Control, Evidence).
 
 %
 % The calculated fields
