@@ -7,7 +7,8 @@
 %
 % The buttons of the home card run the rank rule three times, and each run sees the ranks of
 % the run before. A test cannot apply ranks. So each scenario below gives the tree after each
-% program as a separate state, and it expects the ranks that the next program gives.
+% program as a separate state, and it expects the ranks that the next program gives. A rank
+% places a register right after another register, or first under the home card.
 %
 
 %
@@ -15,18 +16,21 @@
 %
 % P process register, A asset register, R risk register, C control register, Tg security
 % targets, Rv security reviews, Tk tasks, I incident register, Co compliance register.
-% X is a register of another module, and C2 is a second control register.
+% X is a register of another module, and C2 is a second control register. Y is a register of
+% another module that comes before the process register.
 %
 
 ismsa_roPlace("P", 10). ismsa_roPlace("A", 20). ismsa_roPlace("R", 30). ismsa_roPlace("C", 40).
 ismsa_roPlace("C2", 41). ismsa_roPlace("Tg", 50). ismsa_roPlace("Rv", 60). ismsa_roPlace("Tk", 70).
-ismsa_roPlace("I", 80). ismsa_roPlace("X", 85). ismsa_roPlace("Co", 90).
+ismsa_roPlace("I", 80). ismsa_roPlace("X", 85). ismsa_roPlace("Co", 90). ismsa_roPlace("Y", 5).
 
 %
 % ismsa_roAt(Scenario, State, Position, Register): the registers of a state, in the order of
 % the tree.
 % ismsa_roExpect(Scenario, State, Register, After): the program ranks Register right after
 % After. A state without this fact expects no rank.
+% ismsa_roExpectFirst(Scenario, State, Register): the program ranks Register first under the
+% home card.
 %
 
 ismsa_homeOrderCard((Scenario, State), Register, Place, Position) :-
@@ -166,6 +170,43 @@ ismsa_roExpect("other module", 1, "Co", "X").
 % State 2: P C I X Co
 ismsa_roAt("other module", 2, 1, "P"). ismsa_roAt("other module", 2, 2, "C"). ismsa_roAt("other module", 2, 3, "I"). ismsa_roAt("other module", 2, 4, "X"). ismsa_roAt("other module", 2, 5, "Co").
 
+% A home without the process register, and one click adds the asset and risk management
+% library. The asset register is then the first register of the order, and it is new.
+
+% State 1: C I Co A R
+ismsa_roAt("no process, assets", 1, 1, "C"). ismsa_roAt("no process, assets", 1, 2, "I"). ismsa_roAt("no process, assets", 1, 3, "Co"). ismsa_roAt("no process, assets", 1, 4, "A"). ismsa_roAt("no process, assets", 1, 5, "R").
+ismsa_roExpectFirst("no process, assets", 1, "A").
+
+% State 2: A C I Co R
+ismsa_roAt("no process, assets", 2, 1, "A"). ismsa_roAt("no process, assets", 2, 2, "C"). ismsa_roAt("no process, assets", 2, 3, "I"). ismsa_roAt("no process, assets", 2, 4, "Co"). ismsa_roAt("no process, assets", 2, 5, "R").
+ismsa_roExpect("no process, assets", 2, "R", "A").
+
+% State 3: A R C I Co
+ismsa_roAt("no process, assets", 3, 1, "A"). ismsa_roAt("no process, assets", 3, 2, "R"). ismsa_roAt("no process, assets", 3, 3, "C"). ismsa_roAt("no process, assets", 3, 4, "I"). ismsa_roAt("no process, assets", 3, 5, "Co").
+
+% A home without the process register, and one click adds all libraries.
+
+% State 1: C I Co Tg Rv Tk A R
+ismsa_roAt("no process, all", 1, 1, "C"). ismsa_roAt("no process, all", 1, 2, "I"). ismsa_roAt("no process, all", 1, 3, "Co"). ismsa_roAt("no process, all", 1, 4, "Tg"). ismsa_roAt("no process, all", 1, 5, "Rv"). ismsa_roAt("no process, all", 1, 6, "Tk"). ismsa_roAt("no process, all", 1, 7, "A"). ismsa_roAt("no process, all", 1, 8, "R").
+ismsa_roExpectFirst("no process, all", 1, "A"). ismsa_roExpect("no process, all", 1, "I", "Tk").
+
+% State 2: A C Co Tg Rv Tk I R
+ismsa_roAt("no process, all", 2, 1, "A"). ismsa_roAt("no process, all", 2, 2, "C"). ismsa_roAt("no process, all", 2, 3, "Co"). ismsa_roAt("no process, all", 2, 4, "Tg"). ismsa_roAt("no process, all", 2, 5, "Rv"). ismsa_roAt("no process, all", 2, 6, "Tk"). ismsa_roAt("no process, all", 2, 7, "I"). ismsa_roAt("no process, all", 2, 8, "R").
+ismsa_roExpect("no process, all", 2, "R", "A"). ismsa_roExpect("no process, all", 2, "Co", "I").
+
+% State 3: A R C Tg Rv Tk I Co
+ismsa_roAt("no process, all", 3, 1, "A"). ismsa_roAt("no process, all", 3, 2, "R"). ismsa_roAt("no process, all", 3, 3, "C"). ismsa_roAt("no process, all", 3, 4, "Tg"). ismsa_roAt("no process, all", 3, 5, "Rv"). ismsa_roAt("no process, all", 3, 6, "Tk"). ismsa_roAt("no process, all", 3, 7, "I"). ismsa_roAt("no process, all", 3, 8, "Co").
+
+% A home in the order to reach gets a register of another module that comes before the process
+% register.
+
+% State 1: P A R C I Co Y
+ismsa_roAt("other module, first", 1, 1, "P"). ismsa_roAt("other module, first", 1, 2, "A"). ismsa_roAt("other module, first", 1, 3, "R"). ismsa_roAt("other module, first", 1, 4, "C"). ismsa_roAt("other module, first", 1, 5, "I"). ismsa_roAt("other module, first", 1, 6, "Co"). ismsa_roAt("other module, first", 1, 7, "Y").
+ismsa_roExpectFirst("other module, first", 1, "Y").
+
+% State 2: Y P A R C I Co
+ismsa_roAt("other module, first", 2, 1, "Y"). ismsa_roAt("other module, first", 2, 2, "P"). ismsa_roAt("other module, first", 2, 3, "A"). ismsa_roAt("other module, first", 2, 4, "R"). ismsa_roAt("other module, first", 2, 5, "C"). ismsa_roAt("other module, first", 2, 6, "I"). ismsa_roAt("other module, first", 2, 7, "Co").
+
 % A home has two cards with the identifier of the control register. They are next to each other.
 
 % State 1: C2 P C I Co
@@ -208,6 +249,15 @@ result(("FAIL unexpected rank", Scenario, State, Register, After)) :-
     ismsa_homeRegisterRank((Scenario, State), Register, After),
     not ismsa_roExpect(Scenario, State, Register, After).
 
+result(("FAIL register is not ranked first", Scenario, State, Register)) :-
+    ismsa_roExpectFirst(Scenario, State, Register),
+    not ismsa_homeRegisterRankFirst((Scenario, State), Register).
+
+result(("FAIL unexpected rank to the first place", Scenario, State, Register)) :-
+    ismsa_roAt(Scenario, State, _, Register),
+    ismsa_homeRegisterRankFirst((Scenario, State), Register),
+    not ismsa_roExpectFirst(Scenario, State, Register).
+
 % The last state of each scenario that ends is in the order to reach
 
 ismsa_roEnds("new, all", 3). ismsa_roEnds("new, management", 3). ismsa_roEnds("new, assets", 3).
@@ -215,6 +265,8 @@ ismsa_roEnds("assets, then management", 3). ismsa_roEnds("management, then asset
 ismsa_roEnds("old core", 2). ismsa_roEnds("old core, all", 4). ismsa_roEnds("equal rows", 4).
 ismsa_roEnds("equal rows in the middle", 2).
 ismsa_roEnds("other module", 2). ismsa_roEnds("two controls", 2). ismsa_roEnds("one", 1).
+ismsa_roEnds("no process, assets", 3). ismsa_roEnds("no process, all", 3).
+ismsa_roEnds("other module, first", 2).
 
 result(("FAIL last state is not in the order to reach", Scenario, State)) :-
     ismsa_roEnds(Scenario, State),
@@ -245,15 +297,48 @@ ismsa_roOutOfOrder(Home) :-
 
 result(("FAIL no rank in a home that is not in order", Home)) :-
     ismsa_roOutOfOrder(Home),
-    not ismsa_homeRegisterRank(Home, _, _).
+    not ismsa_homeRegisterRank(Home, _, _),
+    not ismsa_homeRegisterRankFirst(Home, _).
 
 result(("FAIL rank in a home that is in order", Home, Card, After)) :-
     ismsa_roHome(Home),
     not ismsa_roOutOfOrder(Home),
     ismsa_homeRegisterRank(Home, Card, After).
 
+result(("FAIL rank to the first place in a home that is in order", Home, Card)) :-
+    ismsa_roHome(Home),
+    not ismsa_roOutOfOrder(Home),
+    ismsa_homeRegisterRankFirst(Home, Card).
+
 % The ranks of one program do not depend on each other: a card has one rank, a card has one
 % card ranked after it at most, and no card is ranked after a card that is moved.
+
+result(("FAIL rank after a card and rank to the first place of one card", Home, Card)) :-
+    ismsa_homeRegisterRank(Home, Card, _),
+    ismsa_homeRegisterRankFirst(Home, Card).
+
+result(("FAIL two cards ranked to the first place", Home)) :-
+    ismsa_homeRegisterRankFirst(Home, Card1),
+    ismsa_homeRegisterRankFirst(Home, Card2),
+    Card1 < Card2.
+
+result(("FAIL rank after a card that is moved to the first place", Home, Card, After)) :-
+    ismsa_homeRegisterRank(Home, Card, After),
+    ismsa_homeRegisterRankFirst(Home, After).
+
+% Only the first card of the order is ranked first, and only when another card with a place is
+% before it in the tree.
+
+result(("FAIL card ranked to the first place is not the first card of the order", Home, Card)) :-
+    ismsa_homeRegisterRankFirst(Home, Card),
+    ismsa_homeOrderCard(Home, Card, Key, _),
+    ismsa_homeOrderCard(Home, _, KeyBefore, _),
+    KeyBefore < Key.
+
+result(("FAIL card ranked to the first place is already before the other cards", Home, Card)) :-
+    ismsa_homeRegisterRankFirst(Home, Card),
+    ismsa_homeOrderCard(Home, Card, _, Position),
+    Position = #min { P : ismsa_homeOrderCard(Home, _, _, P) }.
 
 result(("FAIL two ranks of one card", Home, Card)) :-
     ismsa_homeRegisterRank(Home, Card, After1),

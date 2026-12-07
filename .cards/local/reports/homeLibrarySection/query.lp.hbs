@@ -16,6 +16,9 @@ resultField(result, "requiredCount", N, "integer") :-
 resultField(result, "oneRequired", "yes", "shortText") :-
     1 = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
 
+resultField(result, "twoRequired", "yes", "shortText") :-
+    2 = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
 resultField(result, "noneRequired", "yes", "shortText") :-
     not ismsa_libraryRequired({{cardKey}}, _).
 

@@ -143,6 +143,10 @@ resultField(result, "oneLibrary", "yes", "shortText") :-
     ismsa_hsHome(Home),
     1 = #count { L : ismsa_libraryRequired(Home, L) }.
 
+resultField(result, "twoLibraries", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    2 = #count { L : ismsa_libraryRequired(Home, L) }.
+
 resultField(result, "noLibraries", "yes", "shortText") :-
     ismsa_hsHome(Home),
     not ismsa_libraryRequired(Home, _).

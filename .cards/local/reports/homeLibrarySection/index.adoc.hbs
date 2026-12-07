@@ -6,7 +6,11 @@
 {{#if this.oneRequired}}
 .Libraries: the library that you chose is added
 {{else}}
+{{#if this.twoRequired}}
+.Libraries: both libraries that you chose are added
+{{else}}
 .Libraries: all {{this.requiredCount}} libraries that you chose are added
+{{/if}}
 {{/if}}
 {{/if}}
 [%collapsible]

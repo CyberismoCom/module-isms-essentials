@@ -18,12 +18,7 @@
 %
 % An extension module can give a place to its own register with a fact of its own, for example
 % ismsa_homeRegisterOrder("mymodule_register_audits", 85). A card under the home card that has
-% no fact is not moved, and it keeps its place among the other cards.
-%
-% Use a place above 10. The first register of the order keeps its position in the tree, and the
-% buttons move the other registers after it (see "The cards that stay" below). So the process
-% register must be the first register of the order. For the same reason, one click does not
-% always reach the order in a home that has no process register.
+% no fact is not moved.
 %
 
 ismsa_homeRegisterOrder("ismsa_register_processes", 10).
@@ -54,12 +49,11 @@ ismsa_homeOrderCard(Home, Card, (N, Card), (Rank, Card)) :-
 %
 % The cards that stay
 %
-% A rank effect places one card right after another card, and the app applies the ranks of one
-% program in an order that the program cannot choose. So a program must not rank a card after
-% a card that it also moves. The rules below choose the cards that stay where they are: a
-% longest row of cards that are already in the right order, counted from the first card of the
-% order. The first card of the order always stays, because no effect places a card before
-% another card. The other cards are moved.
+% A rank effect places one card right after another card, or first under its parent. The app
+% applies the ranks of one program in an order that the program cannot choose. So a program
+% must not rank a card after a card that it also moves. The rules below choose the cards that
+% stay where they are: a longest row of cards that are already in the right order. The other
+% cards are moved.
 %
 
 ismsa_homeOrderFirst(Home, Card) :-
@@ -67,11 +61,10 @@ ismsa_homeOrderFirst(Home, Card) :-
     Key = #min { K : ismsa_homeOrderCard(Home, _, K, _) }.
 
 % ismsa_homeOrderRun(Home, Card, Length): a row of Length cards that are in the right order in
-% the tree starts with the first card of the order and ends with Card. Other cards can be
-% between the cards of the row.
+% the tree ends with Card. Other cards can be between the cards of the row.
 
 ismsa_homeOrderRun(Home, Card, 1) :-
-    ismsa_homeOrderFirst(Home, Card).
+    ismsa_homeOrderCard(Home, Card, _, _).
 
 ismsa_homeOrderRun(Home, Card, Length + 1) :-
     ismsa_homeOrderRun(Home, Before, Length),
@@ -111,6 +104,12 @@ ismsa_homeOrderInPlace(Home, Card) :-
 % given only when After stays. So each program ranks at most one card after each card that
 % stays, and the result does not depend on the order of the ranks.
 %
+% ismsa_homeRegisterRankFirst(Home, Card): the button ranks Card first under the home card.
+% Card is the first card of the order, and it is moved. No card is before it in the order to
+% reach, so it goes before all the cards under the home card, also before the cards that have
+% no place. This happens when the first register of the order is new, for example in a home
+% that has no process register.
+%
 % A card whose card before it is also moved waits for the next program, which is solved after
 % the ranks of this program. Each program puts at least one more card in place. The buttons
 % run the program three times, with the creation of the missing parts. This is enough for a
@@ -128,4 +127,8 @@ ismsa_homeOrderBefore(Home, Card, Before) :-
 ismsa_homeRegisterRank(Home, Card, After) :-
     ismsa_homeOrderBefore(Home, Card, After),
     ismsa_homeOrderInPlace(Home, After),
+    not ismsa_homeOrderInPlace(Home, Card).
+
+ismsa_homeRegisterRankFirst(Home, Card) :-
+    ismsa_homeOrderFirst(Home, Card),
     not ismsa_homeOrderInPlace(Home, Card).
