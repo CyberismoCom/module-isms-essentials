@@ -1,0 +1,7 @@
+The requirement review is not in use for this requirement. The external test `ismsa-test:SR-TEST-NEW-1` verifies it. The test file gives the test no assessment, as for a test that has not run yet.
+
+Expected stage in the test and in the app: "Verification in progress", with the explanation for a requirement without reviews.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

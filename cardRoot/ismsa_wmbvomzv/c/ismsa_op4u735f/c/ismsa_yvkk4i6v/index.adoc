@@ -1,0 +1,5 @@
+The requirement review is not in use for this requirement. The external test `ismsa-test:SR-TEST-PASS-4` verifies it, and the test gives the test the assessment "ok". So the expected stage is "OK" without any review. Outside the test, the external test has no facts.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

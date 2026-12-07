@@ -1,0 +1,34 @@
+{
+    "rank": "0|zzn",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-05T21:41:38.583Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Security requirement test: Implementation by an external item closed as done",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "ok",
+    "ismsa/fieldTypes/testReview": "ok",
+    "ismsa/fieldTypes/securityReview": "ok",
+    "ismsa/fieldTypes/productOwnerReview": "ok",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-05T21:41:50.369Z",
+    "base/fieldTypes/owner": "owner@example.com",
+    "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",
+    "ismsa/fieldTypes/architectureReviewDate": "2026-11-20",
+    "ismsa/fieldTypes/testReviewer": "reviewer@example.com",
+    "ismsa/fieldTypes/testReviewDate": "2026-11-20",
+    "ismsa/fieldTypes/securityReviewer": "reviewer@example.com",
+    "ismsa/fieldTypes/securityReviewDate": "2026-11-20",
+    "ismsa/fieldTypes/productOwnerReviewer": "reviewer@example.com",
+    "ismsa/fieldTypes/productOwnerReviewDate": "2026-11-20",
+    "ismsa/fieldTypes/requirementReview": "fourRoles",
+    "base/fieldTypes/identifier": "ismsa_test_sr_implementation-external-done",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "connector": "ismsa-test",
+            "externalItemKey": "SR-DONE-1",
+            "direction": "inbound"
+        }
+    ]
+}
