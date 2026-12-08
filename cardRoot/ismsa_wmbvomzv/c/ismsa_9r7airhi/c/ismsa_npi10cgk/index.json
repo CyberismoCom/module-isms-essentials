@@ -1,0 +1,15 @@
+{
+    "title": "Internal control 27: Valid evidence and an archived document",
+    "cardType": "ismsa/cardTypes/internalControl",
+    "workflowState": "Needed",
+    "rank": "0|o0",
+    "base/fieldTypes/owner": "owner@example.com",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "links": [],
+    "templateCardKey": "ismsa_eqroywxj",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z"
+}

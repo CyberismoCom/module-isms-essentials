@@ -1,0 +1,16 @@
+{
+    "title": "Internal control 30: Planned evidence is archived",
+    "cardType": "ismsa/cardTypes/internalControl",
+    "workflowState": "Needed",
+    "rank": "0|o3",
+    "base/fieldTypes/owner": "owner@example.com",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "links": [],
+    "templateCardKey": "ismsa_eqroywxj",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z",
+    "base/fieldTypes/identifier": "ismsa_test_planned-evidence-control"
+}
