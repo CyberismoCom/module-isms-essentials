@@ -41,6 +41,10 @@ ismsa_test_expectAssessment("Internal control 23: Old failed review and new pass
 ismsa_test_expectAssessment("Internal control 24: Latest review has expired and a superseded review is still valid", "notOk").
 ismsa_test_expectAssessment("Internal control 25: Old review with a policy check failure and new valid review", "ok").
 ismsa_test_expectAssessment("Internal control 26: Failed review and a later review that was reopened", "notOk").
+ismsa_test_expectAssessment("Internal control 27: Valid evidence and an archived document", "ok").
+ismsa_test_expectAssessment("Internal control 28: Only an archived document", "notStarted").
+ismsa_test_expectAssessment("Internal control 29: An archived document and a draft document", "inProgress").
+ismsa_test_expectAssessment("Internal control 30: Planned evidence is archived", "inProgress").
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
@@ -131,6 +135,29 @@ ismsa_test_failure(Title, "the superseded review does not keep its policy check 
     Title = "Old review 25 without an owner",
     field(Review, "title", Title),
     not base_policyCheckFailure(Review, _, "Owner is a required field", _).
+
+% Evidence with the assessment "notApplicable", such as an archived document, does not
+% count. In internal controls 27 to 30 the archived document is "notApplicable".
+ismsa_test_failure(Title, "the archived document is not notApplicable") :-
+    Title = ("Archived doc 27"; "Archived doc 28"; "Archived doc 29"; "Archived doc 30"),
+    field(Document, "title", Title),
+    not field(Document, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_test_failure(Title, "explanation does not say that no linked evidence applies") :-
+    Title = "Internal control 28: Only an archived document",
+    field(Control, "title", Title),
+    not field(Control, "base/fieldTypes/assessmentExplanation", "The control is in scope, but none of its linked evidence applies").
+
+% Internal control 30 plans a review and a document as its evidence, in the same way as
+% ismsa/calculations/centralControls. The planned document is archived, so it does not
+% count, and planned evidence is missing.
+ismsa_centralEvidence("ismsa_test_planned-evidence-control", "ismsa_test_planned-review", "Planned review").
+ismsa_centralEvidence("ismsa_test_planned-evidence-control", "ismsa_test_planned-document", "Planned document").
+
+ismsa_test_failure(Title, "explanation does not say that planned evidence is missing") :-
+    Title = "Internal control 30: Planned evidence is archived",
+    field(Control, "title", Title),
+    not field(Control, "base/fieldTypes/assessmentExplanation", "The control is in scope, but some of its planned evidence is missing").
 
 % ismsa_test_expectStatus(Title, Status indicator)
 
