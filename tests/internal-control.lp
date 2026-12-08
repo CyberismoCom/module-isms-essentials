@@ -138,6 +138,9 @@ ismsa_test_failure(Title, "the superseded review does not keep its policy check 
 
 % Evidence with the assessment "notApplicable", such as an archived document, does not
 % count. In internal controls 27 to 30 the archived document is "notApplicable".
+% Internal controls 27, 28, and 30 fail if this evidence counts again. Internal control 29
+% checks the other direction: a draft still keeps the control "inProgress" when the other
+% evidence does not apply.
 ismsa_test_failure(Title, "the archived document is not notApplicable") :-
     Title = ("Archived doc 27"; "Archived doc 28"; "Archived doc 29"; "Archived doc 30"),
     field(Document, "title", Title),
