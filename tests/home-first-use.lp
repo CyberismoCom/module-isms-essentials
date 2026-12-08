@@ -265,6 +265,45 @@ result(("FAIL unexpected NIS2 tile", "L6")) :-
     ismsa_fuHome("L6", Home),
     ismsa_homeNis2Progress(Home, _).
 
+% The NIS2 tile comes from the fact table of requirement tiles (E9-D12).
+
+result(("FAIL NIS2 requirement tile missing", "L7")) :-
+    ismsa_fuHome("L7", Home),
+    not ismsa_homeRequirementsProgress(Home, "ismsa_register_nis2", _).
+
+result(("FAIL requirement tile without a register", Id)) :-
+    ismsa_homeRequirementsProgress(Home, Id, _),
+    not ismsa_homeRequirementsRegister(Home, Id, _).
+
+result(("FAIL requirement tile without a label", Id)) :-
+    ismsa_homeRequirementsProgress(_, Id, _),
+    not ismsa_homeRequirementsTile(Id, _, _).
+
+% The groups of steps (E9-D11). Other modules add groups between the groups of ismsa, so the
+% keys of the steps must not collide: each group has its own rank, and each ordinal is below 100.
+
+result(("FAIL two step groups have the same rank", G1, G2)) :-
+    ismsa_homeStepGroup(G1, Rank, _),
+    ismsa_homeStepGroup(G2, Rank, _),
+    G1 < G2.
+
+result(("FAIL step ordinal out of range", Group, Ordinal)) :-
+    ismsa_homeStep(Group, Ordinal, _, _),
+    not 1 <= Ordinal <= 99.
+
+result(("FAIL step group without a rank", Group)) :-
+    ismsa_homeStep(Group, _, _, _),
+    not ismsa_homeStepGroup(Group, _, _).
+
+result(("FAIL step group without an area", Group)) :-
+    ismsa_homeStepGroup(Group, _, _),
+    not ismsa_homeArea(Group, _, _, _).
+
+result(("FAIL two steps have the same key", K)) :-
+    ismsa_homeStepKey(G1, O1, K),
+    ismsa_homeStepKey(G2, O2, K),
+    (G1, O1) < (G2, O2).
+
 %
 % Recommended answers (E10-D17)
 %
