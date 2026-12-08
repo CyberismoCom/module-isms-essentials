@@ -6,6 +6,6 @@ The statement has an approval workflow, like the controlled documents of the bas
 
 * The statement has a review task, and the review task is complete.
 * The owner, the approver, and the information classification are set.
-* The review tasks have no policy check failures.
+* At least one review task has no policy check failures.
 
 "Approve" sets the approval date. An approved statement fails a policy check when its owner, approver, approval date, version, or scope statement is missing. The reviewer cannot be the owner or the approver of the statement.

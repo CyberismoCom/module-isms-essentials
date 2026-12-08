@@ -65,7 +65,7 @@ The section "Libraries" of the home card asks seven yes or no questions:
 | AI use basics, and asset and risk management
 |===
 
-A "yes" always adds and a "no" always removes. The questions about NIS2 and the CRA add only the requirement checklist of the framework. They recommend answers to the four questions about the work of the home, and the recommended answer is the default. You can change it. When you leave out a recommended library, the requirements of the framework show the gap.
+A "yes" chooses the library, and a "no" leaves it out. An answer only chooses. The buttons add the libraries (see "Add the libraries"). A "no" does not remove cards that are already in the home. Under "Libraries that you did not choose", the home card says which of these libraries already have content in the home. You remove that content by hand, or keep it. The questions about NIS2 and the CRA add only the requirement checklist of the framework. They recommend answers to the four questions about the work of the home, and the recommended answer is the default. You can change it. When you leave out a recommended library, the requirements of the framework show the gap.
 
 The AI use basics library includes the asset and risk management library, because the AI tools are supporting assets in the asset register. So the button of the AI use basics library adds both libraries. When a "yes" already adds the libraries of another question, that question shows "Yes, included in ..." and needs no answer.
 

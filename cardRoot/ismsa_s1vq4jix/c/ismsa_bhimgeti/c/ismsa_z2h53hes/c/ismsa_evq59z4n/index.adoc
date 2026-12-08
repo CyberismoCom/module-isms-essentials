@@ -6,4 +6,6 @@
 
 == Description
 
-A card with the evidence identifier in the same home is linked to the control as evidence. While it is missing, the control is not OK, and the button in the control creates it. The facts of this module are in `ismsa/calculations/homeLibraries`.
+A card with the evidence identifier in the same home is linked to the control as evidence. While it is missing, the control is not OK. The facts of this module are in `ismsa/calculations/homeLibraries`.
+
+The fact does not create a button. To show a button that creates the evidence, the content of the control calls the report `ismsa/reports/createEvidence` with the parameters `identifier` and `template`, and optionally `buttonLabel`. Without `template`, the report shows no button. The parameter `hint` then tells the user where the evidence is.

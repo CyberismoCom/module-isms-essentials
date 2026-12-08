@@ -1,0 +1,13 @@
+{
+    "rank": "0|on",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-08T21:58:00.398Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_missingImplementation(Requirement, Identifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-08T21:58:21.512Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "A card that implements a requirement is missing",
+    "lastTransitioned": "2026-12-08T21:58:21.511Z"
+}

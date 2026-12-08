@@ -51,6 +51,8 @@ A module adds planned evidence to its own controls with `ismsa_centralEvidence`,
 
 A module that has its own rules for missing evidence declares `ismsa_internalControlMissingEvidence`. The control is then "In progress" while it has some evidence.
 
+A module that maps its own cards to the compliance requirements of ismsa declares `ismsa_missingImplementation` for each mapped card that is missing. The requirement is then not "OK" and not "In progress" until the card is in place.
+
 == Assets
 
 A module can turn off the asset checks for one asset with `ismsa_disableAssetControl`, and declare its own card type as an AI asset with `ismsa_aiAsset`.

@@ -12,7 +12,7 @@ Other modules and the rules of this module find cards by the field "Identifier" 
 
 * `ismsa_register_assets`, `ismsa_register_primary-assets`, `ismsa_register_supporting-assets`, and `ismsa_register_suppliers`: the asset register and its parts.
 * `ismsa_register_risks`: the risk register.
-* `ismsa_register_security-targets`, `ismsa_register_security-reviews`, and `ismsa_register_tasks`: the registers of the information security management basics library.
+* `ismsa_register_security-targets`, `ismsa_register_security-reviews`, and `ismsa_register_isms-tasks`: the registers of the information security management basics library. In the old home template (`ismsa/templates/moduleHome`), the task register has the identifier `ismsa_register_tasks`.
 * `ismsa_register_nis2`: the NIS2 requirements.
 * `ismsa_register_ai-tools` and `ismsa_register_ai-act`: the AI tools and the EU AI Act requirements.
 
