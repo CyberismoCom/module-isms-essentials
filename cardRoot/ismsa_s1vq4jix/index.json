@@ -7,5 +7,7 @@
     "title": "ISMS essentials module",
     "templateCardKey": "base_4dqdolt3",
     "lastUpdated": "2026-12-07T22:07:50.150Z",
-    "lastTransitioned": "2026-12-07T22:07:50.150Z"
+    "lastTransitioned": "2026-12-07T22:07:50.150Z",
+    "base/fieldTypes/owner": "info@cyberismo.com",
+    "base/fieldTypes/informationClassification": "public"
 }
