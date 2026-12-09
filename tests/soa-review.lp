@@ -1,5 +1,7 @@
-%* Assertion tests for the review rules of the statement of applicability
-(ismsa/calculations/soaControl)
+%* Assertion tests for the review rules of the statement of applicability.
+ismsa/calculations/soaControl registers the card type with base, and the
+document control rules of base apply to it. These tests check that the
+registration works. The rules themselves are tested in base.
 
 Run from the project root:
 
@@ -13,10 +15,11 @@ find each fixture by its title.
 
 % Policy checks: ismsa_test_expectPolicy(Title, PolicyTitle).
 % A fixture must have each expected policy check, and no other one.
-% Without a review task, only "Review task missing" fails. "Failing policy
-% checks in all review tasks" needs a review task.
+% Without a review task, only "Review task missing" fails.
 ismsa_test_expectPolicy("SoA approved without review tasks", "Review task missing").
-ismsa_test_expectPolicy("SoA approved with an open review", "The review subtasks of approved documents must be closed").
+ismsa_test_expectPolicy("SoA approved with an open review", "Review task not completed").
+ismsa_test_expectPolicy("SoA draft without a scope statement or a version", "Scope statement is a required field").
+ismsa_test_expectPolicy("SoA draft without a scope statement or a version", "Version is a required field").
 
 % Fixtures without policy checks: ismsa_test_expectNoPolicy(Title).
 ismsa_test_expectNoPolicy("SoA draft without review tasks").
@@ -29,9 +32,28 @@ ismsa_test_expectNoPolicy("SoA approved with a current review").
 % A statement of applicability without review tasks cannot be approved, and
 % the message says why.
 ismsa_test_expectDenied("SoA draft without review tasks", "Approve", "Add a review task before approving").
-ismsa_test_expectNotDenied("SoA draft without review tasks", "Approve", "Fix policy failures in at least one of the review subtask(s) before approving").
+ismsa_test_expectNotDenied("SoA draft without review tasks", "Approve", "Fix the policy failures of the review tasks before approving").
 % The fixture has no approval date. Approval sets it, as in base.
 ismsa_test_expectAllowed("SoA draft with a closed review", "Approve").
+% A reopened statement needs a new review, and a review task closed as not
+% applicable does not count.
+ismsa_test_expectNoPolicy("SoA reopened draft without a new review").
+ismsa_test_expectDenied("SoA reopened draft without a new review", "Approve", "Complete a new review after reopening the document").
+ismsa_test_expectNoPolicy("SoA draft with only a review closed as not applicable").
+ismsa_test_expectDenied("SoA draft with only a review closed as not applicable", "Approve", "Add a review task before approving").
+% The rules do not check archived documents, so "Archive" needs the scope
+% statement and the version.
+ismsa_test_expectDenied("SoA draft without a scope statement or a version", "Archive", "Fill in the scope statement field before archiving").
+ismsa_test_expectDenied("SoA draft without a scope statement or a version", "Archive", "Fill in the version field before archiving").
+ismsa_test_expectAllowed("SoA draft with a closed review", "Archive").
+
+% Editing: ismsa_test_expectEditDenied(Title, Message) and
+% ismsa_test_expectFieldEditDenied(Title, Field, Message). An approved
+% statement is locked, its approval date too.
+ismsa_test_expectEditDenied("SoA approved with a current review", "You cannot edit approved documents").
+ismsa_test_expectFieldEditDenied("SoA approved with a current review", "ismsa/fieldTypes/soaScopeStatement", "You cannot edit approved documents").
+ismsa_test_expectFieldEditDenied("SoA approved with a current review", "base/fieldTypes/approvalDate", "You cannot edit the approval date").
+ismsa_test_expectFieldEditAllowed("SoA draft with a closed review", "ismsa/fieldTypes/soaScopeStatement").
 
 % Fields set on a transition: ismsa_test_expectSetField(Title, Transition, Field).
 ismsa_test_expectSetField("SoA draft with a closed review", "Approve", "base/fieldTypes/approvalDate").
@@ -54,6 +76,9 @@ ismsa_test_expected(Id) :- ismsa_test_expectDenied(Id, _, _).
 ismsa_test_expected(Id) :- ismsa_test_expectNotDenied(Id, _, _).
 ismsa_test_expected(Id) :- ismsa_test_expectAllowed(Id, _).
 ismsa_test_expected(Id) :- ismsa_test_expectSetField(Id, _, _).
+ismsa_test_expected(Id) :- ismsa_test_expectEditDenied(Id, _).
+ismsa_test_expected(Id) :- ismsa_test_expectFieldEditDenied(Id, _, _).
+ismsa_test_expected(Id) :- ismsa_test_expectFieldEditAllowed(Id, _).
 
 % Assertions
 
@@ -94,5 +119,20 @@ ismsa_test_failure(Id, @concatenate("not set on transition: ", Field)) :-
     ismsa_test_expectSetField(Id, Transition, Field),
     ismsa_test_soaFixture(Id, Card),
     not onTransitionSetField(Card, Transition, Card, Field, _).
+
+ismsa_test_failure(Id, "editing not denied") :-
+    ismsa_test_expectEditDenied(Id, Message),
+    ismsa_test_soaFixture(Id, Card),
+    not editingContentDenied(Card, Message).
+
+ismsa_test_failure(Id, @concatenate("field editing not denied: ", Field)) :-
+    ismsa_test_expectFieldEditDenied(Id, Field, Message),
+    ismsa_test_soaFixture(Id, Card),
+    not editingFieldDenied(Card, Field, Message).
+
+ismsa_test_failure(Id, @concatenate("field editing denied: ", Field)) :-
+    ismsa_test_expectFieldEditAllowed(Id, Field),
+    ismsa_test_soaFixture(Id, Card),
+    editingFieldDenied(Card, Field, _).
 
 result((Subject, Reason)) :- ismsa_test_failure(Subject, Reason).
