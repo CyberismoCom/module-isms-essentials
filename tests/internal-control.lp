@@ -52,7 +52,7 @@ ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid 
 ismsa_test_expectAssessment("Requirement 3: Implemented by a control that has no evidence", "notStarted").
 ismsa_test_expectAssessment("Requirement 4: Implemented by a control that has a policy check failure", "notOk").
 ismsa_test_expectAssessment("Requirement 5: Implemented by a control that is out of scope", "notStarted").
-ismsa_test_expectAssessment("Requirement 6: Implemented by a control that has not been scoped", "inProgress").
+ismsa_test_expectAssessment("Requirement 6: Implemented by a control that has not been scoped", "notStarted").
 ismsa_test_expectAssessment("Requirement 7: Evidenced directly by a review", "ok").
 ismsa_test_expectAssessment("Requirement 8: Out of scope with a justification", "notApplicable").
 ismsa_test_expectAssessment("Requirement 9: Manually attested with an explanation", "ok").

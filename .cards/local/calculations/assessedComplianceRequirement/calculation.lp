@@ -177,14 +177,18 @@ ismsa_requirementImplementationPending(Requirement, Card) :-
   not ismsa_requirementImplementationExcluded(Requirement, Card),
   not ismsa_requirementImplementationFailing(Requirement, Card).
 
-% A pending implementation that has not started: its assessment is "Not started",
-% or it has no assessment and its workflow state is in the category "initial".
-% The requirement has started when something pending has started or something is
-% complete.
+% A pending implementation that has not started: its assessment is "Not started"
+% or "Open" (an internal control that is not scoped yet), or it has no assessment
+% and its workflow state is in the category "initial". The requirement has
+% started when something pending has started or something is complete.
 
 ismsa_requirementImplementationNotStarted(Requirement, Card) :-
   ismsa_requirementImplementationPending(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notStarted").
+
+ismsa_requirementImplementationNotStarted(Requirement, Card) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "open").
 
 ismsa_requirementImplementationNotStarted(Requirement, Card) :-
   ismsa_requirementImplementationPending(Requirement, Card),
