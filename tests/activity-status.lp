@@ -1,0 +1,95 @@
+% Run with: cyberismo calc run tests/activity-status.lp
+% The test passes when "results" is empty and "error" is null. Each result is one failure.
+% The fixtures are the central control assessment tests in cardRoot, under "Test content" >
+% "Central control assessment tests" (see tests/central-controls.lp). The rules are in
+% ismsa/calculations/activityStatus.
+
+% ismsa_expectMissing(HomeId, ControlId, EvidenceId): the planned evidence is missing
+ismsa_expectMissing("ismsa_test_cc_home-a", "ismsa_control_assign-central-security-roles", "ismsa_review_central-role-assignments").
+ismsa_expectMissing("ismsa_test_cc_home-a", "ismsa_control_protect-records", "ismsa_document_records-retention-plan").
+ismsa_expectMissing("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_cvd-policy").
+ismsa_expectMissing("ismsa_test_cc_home-b", "ismsa_control_receive-security-issue-notifications", "ismsa_document_cvd-policy").
+
+% ismsa_expectEvidence(HomeId, ControlId, EvidenceId, Assessment): counted evidence
+ismsa_expectEvidence("ismsa_test_cc_home-a", "ismsa_control_contact-with-authorities", "ismsa_document_authority-contacts", "open").
+ismsa_expectEvidence("ismsa_test_cc_home-a", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_cvd-policy", "ok").
+ismsa_expectEvidence("ismsa_test_cc_home-a", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_incident-management-process", "ok").
+ismsa_expectEvidence("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_incident-management-process", "ok").
+
+% ismsa_expectNextAction(HomeId, ControlId, EvidenceId, Text)
+ismsa_expectNextAction("ismsa_test_cc_home-a", "ismsa_control_contact-with-authorities", "ismsa_document_authority-contacts", "Write the document, and then approve it.").
+
+% ismsa_expectCreate(HomeId, ControlId, EvidenceId, Template): a button creates the planned
+% evidence. The test homes have no process register, so the target is the home card.
+ismsa_expectCreate("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_cvd-policy", "ismsa/templates/coordinatedVulnerabilityDisclosurePolicy").
+ismsa_expectCreate("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_incident-management-process", "ismsa/templates/incidentManagementProcess").
+ismsa_expectCreate("ismsa_test_cc_home-a", "ismsa_control_protect-records", "ismsa_document_records-retention-plan", "ismsa/templates/recordsRetentionPlan").
+
+% The number of missing pieces of planned evidence in each test home
+ismsa_expectMissingCount("ismsa_test_cc_home-a", 2).
+ismsa_expectMissingCount("ismsa_test_cc_home-b", 2).
+
+ismsa_tasControl(HomeId, ControlId, Control) :-
+    ismsa_activity(Control),
+    ismsa_closestHome(Control, Home),
+    field(Home, "base/fieldTypes/identifier", HomeId),
+    field(Control, "base/fieldTypes/identifier", ControlId).
+
+ismsa_tasCard(HomeId, Id, Card) :-
+    field(Home, "base/fieldTypes/identifier", HomeId),
+    ismsa_closestHome(Card, Home),
+    field(Card, "base/fieldTypes/identifier", Id).
+
+result(("FAIL missing", H, C, E)) :-
+    ismsa_expectMissing(H, C, E),
+    not ismsa_activityMissingEvidence(Control, E, _) : ismsa_tasControl(H, C, Control).
+result(("FAIL missing", H, C, E)) :-
+    ismsa_expectMissing(H, C, E),
+    not ismsa_tasControl(H, C, _).
+
+result(("FAIL missingCount", H, N)) :-
+    ismsa_expectMissingCount(H, Expected),
+    N = #count { Control, E : ismsa_tasControl(H, _, Control), ismsa_activityMissingEvidence(Control, E, _) },
+    N != Expected.
+
+ismsa_tasEvidencePass(H, C, E) :-
+    ismsa_expectEvidence(H, C, E, A),
+    ismsa_tasControl(H, C, Control),
+    ismsa_activityEvidence(Control, Evidence, A, _),
+    field(Evidence, "base/fieldTypes/identifier", E).
+
+result(("FAIL evidence", H, C, E)) :-
+    ismsa_expectEvidence(H, C, E, _),
+    not ismsa_tasEvidencePass(H, C, E).
+
+ismsa_tasNextActionPass(H, C, E) :-
+    ismsa_expectNextAction(H, C, E, Text),
+    ismsa_tasControl(H, C, Control),
+    ismsa_activityEvidence(Control, Evidence, _, _),
+    field(Evidence, "base/fieldTypes/identifier", E),
+    ismsa_evidenceNextAction(Evidence, Text).
+
+result(("FAIL nextAction", H, C, E)) :-
+    ismsa_expectNextAction(H, C, E, _),
+    not ismsa_tasNextActionPass(H, C, E).
+
+ismsa_tasCreatePass(H, C, E) :-
+    ismsa_expectCreate(H, C, E, Template),
+    ismsa_tasControl(H, C, Control),
+    ismsa_activityCreate(Control, E, Template, _, Target),
+    field(Target, "base/fieldTypes/identifier", H).
+
+result(("FAIL create", H, C, E)) :-
+    ismsa_expectCreate(H, C, E, _),
+    not ismsa_tasCreatePass(H, C, E).
+
+% Every planned evidence has a template, so that each missing piece gets a button
+result(("FAIL noTemplate", E)) :-
+    ismsa_centralEvidence(_, E, _),
+    not ismsa_evidenceTemplate(E, _, _).
+
+% A control outside a governance programme is not an activity of these rules
+result(("FAIL outsideHome", Control)) :-
+    ismsa_activity(Control),
+    field(Control, "base/fieldTypes/identifier", _),
+    not ismsa_closestHome(Control, _).

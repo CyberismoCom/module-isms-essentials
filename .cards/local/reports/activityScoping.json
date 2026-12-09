@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/activityScoping",
+    "displayName": "Activity scoping",
+    "category": "Shared activities",
+    "description": "Buttons to mark an open activity as needed or not needed, with the justification"
+}

@@ -104,6 +104,7 @@ The old template "ISMS home (deprecated)" (`ismsa/templates/moduleHome`) is in t
 The test content is in `cardRoot`, under the page "Test content". To run the executable assertions of the shared activities, run these commands in the root of this repository:
 
 ----
+cyberismo calc run tests/activity-status.lp
 cyberismo calc run tests/central-controls.lp
 cyberismo calc run tests/cra-guidance.lp
 cyberismo calc run tests/home-libraries.lp
