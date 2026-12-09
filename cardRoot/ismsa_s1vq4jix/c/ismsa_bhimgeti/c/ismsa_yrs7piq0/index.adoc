@@ -1,0 +1,33 @@
+== Run the tests
+
+The assertion tests are in the folder `tests` of the module repository:
+
+* `tests/central-controls.lp`: the shared activities and their evidence.
+* `tests/cra-guidance.lp`: the CRA guidance in the activities.
+* `tests/home-libraries.lp`: the libraries of the governance programme.
+* `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
+* `tests/home-register-order.lp`: the order of the lists of a programme.
+* `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules.
+* `tests/ai-tools-register.lp`: the AI tools list.
+* `tests/internal-control.lp`: the assessment of activities.
+* `tests/security-requirements.lp`: assessed security requirements.
+* `tests/risk-acceptance.lp`: the acceptance of risks.
+* `tests/soa-review.lp`: the review rules of the Statement of Applicability.
+
+Go to the root of the repository and run a test, for example:
+
+----
+cyberismo calc run tests/central-controls.lp
+----
+
+The tests pass when the "results" array is empty and "error" is null. Each result is one failed assertion.
+
+The shell test `tests/module-documentation-links.sh` checks that the content of the documentation cards refers only to documentation cards, and not to the test content. Run it from the root of the repository. It passes when it prints "PASS".
+
+----
+tests/module-documentation-links.sh
+----
+
+== Test content
+
+The test content is under the top-level card "Test content", which has the label `test-content`. It has the fixtures of the assertion tests. Exported sites and documents leave out the test content, so this documentation does not link to it. Open the module as a project in the app to see the test content.

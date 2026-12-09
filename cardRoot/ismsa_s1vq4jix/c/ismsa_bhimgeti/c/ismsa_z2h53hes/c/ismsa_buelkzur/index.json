@@ -1,0 +1,13 @@
+{
+    "rank": "0|i",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:53.395Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_riskLessThan(Level1, Level2)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:43.470Z",
+    "base/fieldTypes/category": "Risks",
+    "base/fieldTypes/briefDescription": "One risk level is lower than another",
+    "lastTransitioned": "2026-12-07T22:08:43.469Z"
+}

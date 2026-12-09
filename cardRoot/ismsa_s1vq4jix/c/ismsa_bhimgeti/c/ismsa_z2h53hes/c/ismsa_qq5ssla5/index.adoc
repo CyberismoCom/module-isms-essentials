@@ -1,0 +1,8 @@
+== Parameters
+
+* `Card`: the key of an asset
+* `Kind`: "Asset", "Information system", "Data asset", "Device", "Supplier", or "AI asset"
+
+== Description
+
+The module derives this predicate from the card types of the assets. An AI asset is any card for which `ismsa_aiAsset` is true.

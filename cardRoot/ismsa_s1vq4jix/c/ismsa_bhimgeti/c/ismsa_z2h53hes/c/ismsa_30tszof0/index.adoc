@@ -1,0 +1,7 @@
+== Parameters
+
+* `Template`: the template of the part
+
+== Description
+
+The part is offered only in a programme that has the Activities list of the template "Governance programme". Without this fact, a part for the Incidents list, the Compliance requirements list, or the Documents list is also offered in the programmes of the deprecated template.

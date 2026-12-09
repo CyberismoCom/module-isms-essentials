@@ -1,0 +1,7 @@
+The card types of the ISMS essentials module, with their workflows and their visible fields in order.
+
+{{#report}}
+  "name": "base/reports/moduleResources",
+  "type": "cardTypes",
+  "fields": true
+{{/report}}

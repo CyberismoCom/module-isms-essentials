@@ -1,0 +1,13 @@
+{
+    "rank": "0|h",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:52.191Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_riskLevel(Impact, Likelihood, RiskLevel)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:36.019Z",
+    "base/fieldTypes/category": "Risks",
+    "base/fieldTypes/briefDescription": "The risk level for an impact and a likelihood",
+    "lastTransitioned": "2026-12-07T22:08:36.019Z"
+}

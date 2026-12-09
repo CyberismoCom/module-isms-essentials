@@ -1,0 +1,10 @@
+== Parameters
+
+* `Group`: the name of the group in `ismsa_homeStepGroup`
+* `Area`: a name for the area of work
+* `Rank`: the place of the tile on the dashboard. A smaller rank comes first
+* `Label`: the label of the tile
+
+== Description
+
+The dashboard shows one progress tile for each area of work that has a step in the programme. Two or more groups can share an area. For example, the groups "assets", "risks", and "suppliers" of this module share the area "Assets and risks".

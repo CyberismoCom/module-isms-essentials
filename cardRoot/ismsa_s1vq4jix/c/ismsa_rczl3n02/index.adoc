@@ -1,0 +1,155 @@
+The changes in each version, newest first.
+
+== Unreleased
+
+Documentation:
+
+* The documentation of the module is in the card root. The README has only the copyright, the licence, how to contribute, and how to install.
+* The page "Test content" has the label `test-content`, so exported sites and documents leave it out.
+
+No migration is needed.
+
+== 1.15.0
+
+This version needs base 1.14.0 or later.
+
+New names:
+
+* The "ISMS home" is now the "Governance programme", and its home card is the start page of the programme. Internal controls are now activities, central controls are shared activities, and registers are lists. For example, the control register is now the Activities list, and the process register is the Documents list.
+* The workflows `ismsa/workflows/internalControl`, `ismsa/workflows/complianceScoping`, and `ismsa/workflows/securityRequirement` have the states "Needed" and "Not needed" in place of "In scope" and "Out of scope". The transitions are "Mark as needed" and "Mark as not needed".
+* The field "Scoping justification" is now "Justification of the need". The stage of a security requirement shows "Needs attention" and "Not needed", like the assessment of base 1.14.0.
+* The template categories are "Governance programme libraries" and "Governance programme evidence".
+* A new programme has the title "Untitled governance programme", and the first set-up step is "Name the governance programme".
+
+The identifiers, predicates, and enum keys do not change.
+
+Migration: the module update moves the cards of a project to the new state names. Existing programmes and cards keep their titles, for example "Control register". The texts of the module name the lists by the new titles. A module that compares the old state or transition names needs a version that uses the new names.
+
+== 1.14.1
+
+This version needs Cyberismo 1.6.0 or later, because the module is now at schema version 9.
+
+* The rules that read the answers of the programme (`ismsa_homeAnswer`) use one rule for each question. A project of about 1,000 cards grounded 39.3 million rules for each query before. It now grounds about 107,000. The tree of the app and `cyberismo export site` are fast again.
+
+No migration is needed.
+
+== 1.14.0
+
+The start page:
+
+* The set-up view opens with a line that says that the page starts with a guided set-up. The checklist heading shows how many of the five steps are done.
+* The button of the last step is "Add the N libraries and finish the set-up".
+* Another module can add its own group of steps with `ismsa_homeStepGroup`, `ismsa_homeStep`, and `ismsa_homeArea`. The groups of this module now have the ranks 10 to 80, with gaps for the groups of other modules.
+* Another module can add a requirement tile to the dashboard with `ismsa_homeRequirementsTile`. The tile "NIS2 requirements" uses the same fact.
+* The section "All steps" (`ismsa/reports/gettingStarted`) shows the groups of every module.
+
+No migration is needed.
+
+== 1.13.2
+
+* Evidence whose assessment is `notApplicable` does not count in the assessment of an internal control (`ismsa/calculations/internalControl`). A control whose linked evidence is all `notApplicable` is "Not started".
+* Planned evidence that is `notApplicable` does not fill the plan of a central control (`ismsa/calculations/centralControls`).
+* An archived controlled document is always `notApplicable`, also when it fails a policy check (`ismsa/calculations/documentAssessment`).
+
+No migration is needed.
+
+== 1.13.1
+
+* The link type "mitigates" (`ismsa/linkTypes/mitigates`) accepts an internal control as the source.
+* The graph model `ismsa/graphModels/assetsRisksControls` and the graph views `ismsa/graphViews/risk` and `ismsa/graphViews/asset` show the internal controls that mitigate a risk.
+
+No migration is needed.
+
+== 1.13.0
+
+ISMS home:
+
+* One click adds a library. The section "Libraries" of the home card has one button for each library, and the set-up has one button that adds all the libraries that the answers need. A second click creates nothing.
+* The section "Libraries" starts with a diagram that shows the state of each library in the home.
+* A "yes" to the question about the use of AI also adds the asset and risk management library (`ismsa_libraryIncludes`).
+* The buttons keep the registers of the home in one order in the tree (`ismsa_homeRegisterOrder`).
+* A question that another answer includes shows "Yes, included in ...".
+
+The buttons use the `action` macro. No migration is needed.
+
+== 1.12.0
+
+* When a card has two or more closed reviews of the same kind as evidence, only the latest review counts. This applies to internal controls, assessed compliance requirements, and assessed security requirements. The report `ismsa/reports/evidenceAssessments` marks a review that a later review replaces.
+* The predicate `ismsa_internalControlEvidenceFailure` reads only the evidence that counts.
+
+No migration is needed.
+
+== 1.11.0
+
+This version needs Cyberismo 1.5.0 or later, because the module is now at schema version 8. It needs base 1.13.0 or later.
+
+ISMS home:
+
+* The new template "ISMS home" (`ismsa/templates/moduleHome2`): a home card with four registers and six libraries of assessed internal controls. The old template is now "ISMS home (deprecated)".
+* The home card has a set-up view and a dashboard view.
+
+Security requirements:
+
+* The card type "Security requirement (assessed)" (`ismsa/cardTypes/assessedSecurityRequirement`), with a calculated stage, optional reviews with buttons, and the link type "refines".
+
+Compliance requirements:
+
+* An implementation that is closed as not applicable does not count as an implementation.
+
+Migration: install Cyberismo 1.5.0 or later. Existing homes do not change. Create new homes from "ISMS home".
+
+== 1.10.1
+
+* A risk under an asset that is closed as accepted fails a policy check when its residual risk is higher than the acceptable risk level.
+
+No migration is needed.
+
+== 1.10.0
+
+* Internal controls get the assessments "Not started" and "In progress" from base 1.10.0.
+* The review rules of the Statement of Applicability are fixed.
+
+No migration is needed.
+
+== 1.9.0
+
+* The risk card type has the field "Identifier".
+
+== 1.8.0
+
+* The initial likelihood and the initial impact of a risk are calculated fields that you can override.
+
+== 1.7.0
+
+* The risk register shows a risk overview.
+* The policy checks of risks are updated.
+
+== 1.6.0
+
+* The incident process and its templates are updated.
+* The assessed compliance requirement is improved.
+
+== 1.5.0
+
+* The evaluation of the criticality of assets is improved.
+
+== 1.4.0 to 1.4.4
+
+* Changes for the new structure of the secure development essentials module (1.4.0).
+* The risk register card type has the field for the progress label (1.4.1).
+* Faster rules (1.4.2).
+* The module location of base uses HTTPS (1.4.3).
+* The module needs base 1.4.0 or later (1.4.4).
+
+== 1.3.0 to 1.3.4
+
+* A module can turn off the asset checks for one asset with `ismsa_disableAssetControl` (1.3.0).
+* Support for the project card type of the secure development essentials module (1.3.1).
+* Improvements to the assessment of internal controls and to the evidence report (1.3.0 to 1.3.4).
+* The progress of near misses is counted with the progress of incidents (1.3.4).
+
+== 1.0.0 to 1.2.0
+
+* The first version (1.0.0).
+* The assessment of an internal control is calculated from the assessments of its evidence (1.1.0).
+* Other modules can declare the required evidence of internal controls (1.2.0).

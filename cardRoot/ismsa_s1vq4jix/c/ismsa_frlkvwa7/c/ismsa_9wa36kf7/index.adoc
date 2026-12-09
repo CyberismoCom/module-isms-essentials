@@ -1,0 +1,43 @@
+An activity (`ismsa/cardTypes/internalControl`) is a piece of security work that the programme does, for example "Manage information security risks". Its assessment is calculated from its evidence, so the assessment shows the state of the work and not an opinion.
+
+== How the cards work together
+
+Evidence is a card that is linked to the activity with the link type "evidences" (`ismsa/linkTypes/evidences`). It can be a controlled document, a review, a task, or another card with an assessment.
+
+Each activity of a library has planned evidence. The button in the activity creates the evidence in the list that owns its topic, by default the Documents list of the programme. The evidence is linked to its activity by identifier, only inside the same programme. So the links work in every copy of the programme.
+
+An activity can also mitigate a risk. Link it to the risk with the link type "mitigates" (`ismsa/linkTypes/mitigates`). The graphs of the risk and of its assets then show the activity.
+
+When the EU CRA module is installed, the activities also show guidance for the Cyber Resilience Act.
+
+== The assessment
+
+The workflow of an activity has the states Open, Needed, and Not needed. The activities of a library are needed when they are created, because to add a library is the decision to do its activities.
+
+The assessment of an activity is:
+
+* Open: the activity is in the state Open, so it is not decided yet whether it is needed.
+* Not needed (`notApplicable`): the activity is marked as not needed.
+* Not started: the activity is needed, but no evidence is linked, or none of its linked evidence applies.
+* In progress: some, but not all, of the planned evidence is linked. Or the evidence is not ready yet, and none of it needs attention.
+* Needs attention (`notOk`): the activity has failed policy checks, or its evidence needs attention, or its evidence has failed policy checks.
+* OK: all evidence that applies is OK.
+
+The field "Assessment explanation" says which of these cases applies.
+
+Evidence whose assessment is "Not needed" does not count, for example an archived document. An archived controlled document is always "Not needed", also when it fails a policy check. Planned evidence that is "Not needed" does not fill the plan.
+
+When an activity has two or more closed reviews of the same kind as evidence, only the latest review counts. An earlier review stays as a record and keeps its own assessment. Two reviews are of the same kind when they have the same identifier, or when neither has an identifier.
+
+== What the rules check
+
+* An activity that is not needed needs a justification, in the field "Justification of the need".
+* You can override the assessment. Then the policy check asks you to update the explanation, because the calculated explanation no longer applies.
+* An activity fails a policy check when all its linked review evidence has expired.
+* Some activities of the libraries also check their lists. For example, "Manage the assets of the organisation" needs attention while the Assets list is empty or an asset has no criticality. "Manage information security risks" needs attention while the Risks list is empty, a risk is not analysed, or a risk has no treatment plan. These checks apply only to an activity that is needed, and only to the cards of the same programme.
+
+== What you see
+
+The status indicator of an activity follows its assessment. A list of activities shows the percentage of its activities that are OK or not needed. The report `ismsa/reports/evidenceAssessments` in an activity lists its evidence and the assessment of each item.
+
+Some activities need a security role, for example the security lead. When the programme has no assignment for the role, the role assignments of the programme offer a button for it.

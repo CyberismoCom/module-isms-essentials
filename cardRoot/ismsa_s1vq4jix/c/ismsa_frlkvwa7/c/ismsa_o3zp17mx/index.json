@@ -1,0 +1,12 @@
+{
+    "rank": "0|j",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:27.640Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Statement of Applicability",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-07T22:08:11.909Z",
+    "lastTransitioned": "2026-12-07T22:08:11.909Z"
+}

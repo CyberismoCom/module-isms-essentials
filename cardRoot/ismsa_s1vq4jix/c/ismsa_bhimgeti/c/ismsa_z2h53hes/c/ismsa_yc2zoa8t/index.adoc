@@ -1,0 +1,9 @@
+== Parameters
+
+* `Group`: a name for the group, for example "cra"
+* `Rank`: a number. A group with a smaller rank comes first
+* `Heading`: the heading of the group in the section "All steps"
+
+== Description
+
+The groups of this module have the ranks 10 to 80, with gaps of ten. Another module puts its group between two groups of this module with a rank in a gap. For example, `ismsa_homeStepGroup("cra", 25, "Prepare for the CRA").` comes after the group "Set up the shared activities". Two groups must not have the same rank. The rules are in `ismsa/calculations/homeSteps`.
