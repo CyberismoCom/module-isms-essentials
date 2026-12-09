@@ -1,49 +1,49 @@
-A library is a set of templates that adds controls, registers, and processes to an ISMS home. The first step in a new home is to choose its libraries.
+A library is a set of templates that adds activities, lists, and processes to a governance programme. The first step in a new programme is to choose its libraries.
 
 == The libraries
 
 [cols="2,3,4"]
 |===
-| Library | Goes to | Content
+| Library | Added to | Content
 
 | Security response and compliance basics
-| The control register and the process register
-| Six central controls: assign the central security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
+| The Activities list and the Documents list
+| Six shared activities: assign the security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
 
 | Information security management basics
-| The control register and the home card
-| Controls for the scope and context, the information security policy, training and awareness, and the planning and review of the ISMS. Registers for the security targets, the security reviews, and the tasks
+| The Activities list and the start page
+| Activities for the scope and context, the information security policy, training and awareness, and the planning and review of the ISMS. The lists Security targets, Security reviews, and Tasks
 
 | Asset and risk management
-| The control register, the home card, and the process register
-| Controls for asset management and risk management. The asset register and the risk register. The asset management process and the risk management process
+| The Activities list, the start page, and the Documents list
+| Activities for asset management and risk management. The Assets list and the Risks list. The asset management process and the risk management process
 
 | Security operations basics
-| The control register
-| Controls for security monitoring, incident response exercises, business continuity and recovery, and access rights reviews
+| The Activities list
+| Activities for security monitoring, incident response exercises, business continuity and recovery, and access rights reviews
 
 | NIS2 basics
-| The compliance register
-| The requirements of NIS2 Articles 20, 21, and 23 as assessed compliance requirements. The planned controls of the home are linked to them automatically
+| The Compliance requirements list
+| The requirements of NIS2 Articles 20, 21, and 23 as assessed compliance requirements. The planned activities of the programme are linked to them automatically
 
 | AI use basics
-| The control register, the supporting assets of the asset register, and the compliance register
-| Controls for the AI policy, the AI tools in use, and AI literacy training. The register "AI tools". The requirements of the EU AI Act as assessed compliance requirements
+| The Activities list, the supporting assets of the Assets list, and the Compliance requirements list
+| Activities for the AI policy, the AI tools in use, and AI literacy training. The AI tools list. The requirements of the EU AI Act as assessed compliance requirements
 |===
 
-A library brings its controls to the control register and its registers to the home card. You create the planned evidence of a control, such as a process, with the button in the control.
+A library brings its activities to the Activities list and its lists to the start page. You create the planned evidence of an activity, such as a process, with the button in the activity.
 
 Other modules can add libraries of their own.
 
 == The seven questions
 
-The section "Libraries" of the home card asks seven yes or no questions:
+The section "Libraries" of the start page asks seven yes or no questions:
 
 [cols="3,4"]
 |===
 | Question about | A "yes" adds
 
-| The central security work
+| The shared security work
 | Security response and compliance basics
 
 | An ISMS
@@ -65,20 +65,20 @@ The section "Libraries" of the home card asks seven yes or no questions:
 | AI use basics, and asset and risk management
 |===
 
-A "yes" chooses the library, and a "no" leaves it out. An answer only chooses. The buttons add the libraries (see "Add the libraries"). A "no" does not remove cards that are already in the home. Under "Libraries that you did not choose", the home card says which of these libraries already have content in the home. You remove that content by hand, or keep it. The questions about NIS2 and the CRA add only the requirement checklist of the framework. They recommend answers to the four questions about the work of the home, and the recommended answer is the default. You can change it. When you leave out a recommended library, the requirements of the framework show the gap.
+A "yes" chooses the library, and a "no" leaves it out. An answer only chooses. The buttons add the libraries (see "Add the libraries"). A "no" does not remove cards that are already in the programme. Under "Libraries that you did not choose", the start page says which of these libraries already have content in the programme. You remove that content by hand, or keep it. The questions about NIS2 and the CRA add only the requirement checklist of the framework. They recommend answers to the four questions about the work of the programme, and the recommended answer is the default. You can change it. When you leave out a recommended library, the requirements of the framework show the gap.
 
-The AI use basics library includes the asset and risk management library, because the AI tools are supporting assets in the asset register. So the button of the AI use basics library adds both libraries. When a "yes" already adds the libraries of another question, that question shows "Yes, included in ..." and needs no answer.
+The AI use basics library includes the asset and risk management library, because the AI tools are supporting assets in the Assets list. So the button of the AI use basics library adds both libraries. When a "yes" already adds the libraries of another question, that question shows "Yes, included in ..." and needs no answer.
 
-The answers are hidden fields of the home card. You answer them in the table of the section "Libraries".
+The answers are hidden fields of the start page. You answer them in the table of the section "Libraries".
 
 == Add the libraries
 
-In the app, one click adds every missing part of a library, each to its place. The section "Libraries" has one button for each library that the answers need. The set-up of the home card has one button that adds all of them. A second click creates nothing, because the button adds only the parts that are missing. The home card also says why the other libraries are not needed.
+In the app, one click adds every missing part of a library, each to its place. The section "Libraries" has one button for each library that the answers need. The last step of the guided set-up has one button that adds all of them and finishes the set-up. A second click creates nothing, because the button adds only the parts that are missing. The start page also says why the other libraries are not needed.
 
-A diagram at the top of the section shows each library as a box. The style of the box shows the state of the library in the home: added, chosen and not added in full, or not chosen.
+A diagram at the top of the section shows each library as a box. The style of the box shows the state of the library in the programme: added, chosen and not added in full, or not chosen.
 
-== The order of the registers
+== The order of the lists
 
-The buttons keep the registers of the home in one order in the tree: process register, asset register, risk register, control register, security targets, security reviews, tasks, incident register, and compliance register. A home with fewer libraries has the same order without the missing registers.
+The buttons keep the lists of the programme in one order in the tree: Documents, Assets, Risks, Activities, Security targets, Security reviews, Tasks, Incidents, and Compliance requirements. A programme with fewer libraries has the same order without the missing lists.
 
-A click ranks the registers that are not in their place. So a click also changes an order of these registers that you made by hand. The buttons do not move the other cards under the home card.
+A click ranks the lists that are not in their place. So a click also changes an order of these lists that you made by hand. The buttons do not move the other cards under the start page.

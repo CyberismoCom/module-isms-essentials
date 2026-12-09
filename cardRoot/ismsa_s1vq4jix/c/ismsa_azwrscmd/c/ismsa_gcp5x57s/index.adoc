@@ -1,4 +1,4 @@
-The reports of the ISMS essentials module. Most of them are parts of the ISMS home and its registers.
+The reports of the ISMS essentials module. Most of them are parts of the governance programme and its lists.
 
 {{#report}}
   "name": "base/reports/moduleResources",

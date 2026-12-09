@@ -1,7 +1,7 @@
 == Parameters
 
-* `Control`: the key of an internal control
+* `Control`: the key of an activity
 
 == Description
 
-The module declares this when no evidence is linked to the control, and when some of the planned evidence of a central control is missing. Another module can declare it from its own rules. A control with some evidence is then "In progress" and not "OK".
+The module declares this when no evidence is linked to the activity, and when some of the planned evidence of a shared activity is missing. Another module can declare it from its own rules. An activity with some evidence is then "In progress" and not "OK".

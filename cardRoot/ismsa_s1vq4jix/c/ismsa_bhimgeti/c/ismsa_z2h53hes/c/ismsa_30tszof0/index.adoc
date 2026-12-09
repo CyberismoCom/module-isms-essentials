@@ -4,4 +4,4 @@
 
 == Description
 
-The part is offered only in a home that has the control register of the new home template. Without this fact, a part for the incident register, the compliance register, or the process register is also offered in the old homes.
+The part is offered only in a programme that has the Activities list of the template "Governance programme". Without this fact, a part for the Incidents list, the Compliance requirements list, or the Documents list is also offered in the programmes of the deprecated template.

@@ -7,7 +7,7 @@
     "title": "ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier)",
     "templateCardKey": "base_weu9g7lz",
     "lastUpdated": "2026-12-07T22:08:45.931Z",
-    "base/fieldTypes/category": "Internal controls",
-    "base/fieldTypes/briefDescription": "The register where planned evidence is created",
+    "base/fieldTypes/category": "Activities",
+    "base/fieldTypes/briefDescription": "The list where planned evidence is created",
     "lastTransitioned": "2026-12-07T22:08:45.931Z"
 }

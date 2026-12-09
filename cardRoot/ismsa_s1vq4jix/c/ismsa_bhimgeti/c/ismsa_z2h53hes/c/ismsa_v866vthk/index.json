@@ -1,0 +1,13 @@
+{
+    "rank": "0|yw",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:42:16.154Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_homeRequirementsTile(RegisterIdentifier, Rank, Label)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:42:38.245Z",
+    "base/fieldTypes/category": "Governance programme start page",
+    "base/fieldTypes/briefDescription": "A requirement tile on the dashboard",
+    "lastTransitioned": "2026-12-09T15:42:38.245Z"
+}

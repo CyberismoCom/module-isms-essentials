@@ -2,14 +2,14 @@
 
 The assertion tests are in the folder `tests` of the module repository:
 
-* `tests/central-controls.lp`: the central controls and their evidence.
-* `tests/cra-guidance.lp`: the CRA guidance in the controls.
-* `tests/home-libraries.lp`: the libraries of the ISMS home.
-* `tests/home-first-use.lp`: the set-up of a new home.
-* `tests/home-register-order.lp`: the order of the registers of a home.
+* `tests/central-controls.lp`: the shared activities and their evidence.
+* `tests/cra-guidance.lp`: the CRA guidance in the activities.
+* `tests/home-libraries.lp`: the libraries of the governance programme.
+* `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
+* `tests/home-register-order.lp`: the order of the lists of a programme.
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules.
-* `tests/ai-tools-register.lp`: the register "AI tools".
-* `tests/internal-control.lp`: the assessment of internal controls.
+* `tests/ai-tools-register.lp`: the AI tools list.
+* `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
 * `tests/soa-review.lp`: the review rules of the Statement of Applicability.

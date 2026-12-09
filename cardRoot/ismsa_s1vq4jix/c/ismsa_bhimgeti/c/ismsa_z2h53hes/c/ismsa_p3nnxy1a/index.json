@@ -7,7 +7,7 @@
     "title": "ismsa_internalControlMissingEvidence(Control)",
     "templateCardKey": "base_weu9g7lz",
     "lastUpdated": "2026-12-07T22:08:33.490Z",
-    "base/fieldTypes/category": "Internal controls",
-    "base/fieldTypes/briefDescription": "Planned evidence of a control is missing",
+    "base/fieldTypes/category": "Activities",
+    "base/fieldTypes/briefDescription": "Planned evidence of an activity is missing",
     "lastTransitioned": "2026-12-07T22:08:33.490Z"
 }

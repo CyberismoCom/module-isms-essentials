@@ -1,38 +1,40 @@
-The ISMS home is the start page of the security work for one scope: the whole organisation, a business unit, or one team. A team under an existing ISMS can have a home of its own for the work that the central team does not do for it.
+A governance programme is the place for the security and compliance work of one scope: the whole organisation, a business unit, or one team. It can hold an ISMS and other work, such as the management of AI use. A team under an existing ISMS can have a programme of its own for the work that the central team does not do for it.
 
 == How the cards work together
 
-The template "ISMS home" (`ismsa/templates/moduleHome2`) makes the home card and four registers:
+The template "Governance programme" (`ismsa/templates/moduleHome2`) makes the start page of the programme and four lists:
 
-* The process register, for the processes, policies, and plans of the home.
-* The control register, for the internal controls of the home.
-* The incident register, for the incidents and near misses.
-* The compliance register, for the compliance requirements.
+* Documents, for the processes, policies, and plans of the programme.
+* Activities, for the activities of the programme.
+* Incidents, for the incidents and near misses.
+* Compliance requirements.
 
-The core of the home has no controls. The libraries add the controls, the other registers, and the processes. See xref:ismsa_whrtcmrz.adoc[Libraries of the ISMS home].
+The core of the programme has no activities. The libraries add the activities, the other lists, and the processes. See xref:ismsa_whrtcmrz.adoc[Libraries of the governance programme].
 
-The home keeps one rule. All controls are in the control register. The processes, policies, and plans are in the process register. The other registers hold the records of the work.
+The programme keeps one rule. All activities are in the Activities list. The processes, policies, and plans are in the Documents list. The other lists hold the records of the work.
 
-The content of the home card is the report `ismsa/reports/homeContent`. So a new version of the module also changes the home cards that already exist. The registers and the NIS2 requirements work in the same way, with the reports `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. The only text that you write in a register is where the supplier agreements are kept, in the suppliers register. The documents, reviews, review tasks, and role assignments are ordinary cards, because you write into them.
+The content of the start page is the report `ismsa/reports/homeContent`. So a new version of the module also changes the programmes that already exist. The lists and the NIS2 requirements work in the same way, with the reports `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. The only text that you write in a list is where the supplier agreements are kept, in the Suppliers list. The documents, reviews, review tasks, and role assignments are ordinary cards, because you write into them.
 
-The scope of the home is in the title and in the field "Scope description" (`ismsa/fieldTypes/homeScopeDescription`). The field is not shown in the card metadata. The home card shows it, and you edit it there.
+The scope of the programme is in the title and in the field "Scope description" (`ismsa/fieldTypes/homeScopeDescription`). The field is not shown in the card metadata. The start page shows it, and you edit it there.
+
+A programme made before version 1.15.0 keeps the old titles of its lists, for example "Control register". The texts of the module name the lists by the new titles.
 
 == Owners
 
-A card of the home whose owner is calculated gets the owner of its parent card. So the owner of the home is the owner of the registers, the controls, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
+A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
 
 == What the rules check
 
-"Content ready" on the home card is denied until the title has no "(scope)", the scope description and the owner are set, and the seven questions are answered.
+"Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and the seven questions are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".
 
-The home card has the checklist "Getting started" (`ismsa/reports/gettingStarted`). Its first steps set up the home. The other steps come from the libraries that the home has. Each of these steps ticks itself when its control is OK or out of scope.
+The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups. Each step ticks itself when its activity is OK or not needed.
 
 == What you see
 
-While the home is not set up and has no library, the home card shows the set-up checklist, and the tree shows only the home card. After that, the home card shows a dashboard. The dashboard has progress tiles for each area of work (central work, management, assets and risks, operations, and AI) and for the NIS2 requirements. It also shows the next steps.
+While the programme is not set up and has no library, the start page shows the guided set-up, and the tree shows only the start page. After that, the start page shows a dashboard. The dashboard has progress tiles for each area of work (shared work, management, assets and risks, operations, and AI) and for the NIS2 requirements. It also shows the next steps.
 
-A home with the dashboard does not go back to the set-up view. When a new answer chooses a library, the home card shows a notice with a button that adds what is missing.
+A programme with the dashboard does not go back to the set-up view. When a new answer chooses a library, the start page shows a notice with a button that adds what is missing.
 
-== The old ISMS home
+== The deprecated template
 
-The template "ISMS home (deprecated)" (`ismsa/templates/moduleHome`) makes the old home structure with set-up tasks. It is in the category "Deprecated". It still works, and the homes made from it do not change. Use "ISMS home" for new homes. The old template will be removed in a major version, after a way to move the content of old homes to the new structure is available.
+The template "ISMS home (deprecated)" (`ismsa/templates/moduleHome`) makes the old structure with set-up tasks. It is in the category "Deprecated". It still works, and the programmes made from it do not change. Use "Governance programme" for new programmes. The old template will be removed in a major version, after a way to move the content of old programmes to the new structure is available.

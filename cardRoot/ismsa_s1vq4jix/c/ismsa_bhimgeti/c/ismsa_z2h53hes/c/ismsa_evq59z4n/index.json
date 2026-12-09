@@ -7,7 +7,7 @@
     "title": "ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, EvidenceTitle)",
     "templateCardKey": "base_weu9g7lz",
     "lastUpdated": "2026-12-07T22:08:24.392Z",
-    "base/fieldTypes/category": "Internal controls",
+    "base/fieldTypes/category": "Activities",
     "base/fieldTypes/briefDescription": "Planned evidence of a control",
     "lastTransitioned": "2026-12-07T22:08:24.391Z"
 }

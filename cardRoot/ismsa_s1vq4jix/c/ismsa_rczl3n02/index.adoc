@@ -9,6 +9,57 @@ Documentation:
 
 No migration is needed.
 
+== 1.15.0
+
+This version needs base 1.14.0 or later.
+
+New names:
+
+* The "ISMS home" is now the "Governance programme", and its home card is the start page of the programme. Internal controls are now activities, central controls are shared activities, and registers are lists. For example, the control register is now the Activities list, and the process register is the Documents list.
+* The workflows `ismsa/workflows/internalControl`, `ismsa/workflows/complianceScoping`, and `ismsa/workflows/securityRequirement` have the states "Needed" and "Not needed" in place of "In scope" and "Out of scope". The transitions are "Mark as needed" and "Mark as not needed".
+* The field "Scoping justification" is now "Justification of the need". The stage of a security requirement shows "Needs attention" and "Not needed", like the assessment of base 1.14.0.
+* The template categories are "Governance programme libraries" and "Governance programme evidence".
+* A new programme has the title "Untitled governance programme", and the first set-up step is "Name the governance programme".
+
+The identifiers, predicates, and enum keys do not change.
+
+Migration: the module update moves the cards of a project to the new state names. Existing programmes and cards keep their titles, for example "Control register". The texts of the module name the lists by the new titles. A module that compares the old state or transition names needs a version that uses the new names.
+
+== 1.14.1
+
+This version needs Cyberismo 1.6.0 or later, because the module is now at schema version 9.
+
+* The rules that read the answers of the programme (`ismsa_homeAnswer`) use one rule for each question. A project of about 1,000 cards grounded 39.3 million rules for each query before. It now grounds about 107,000. The tree of the app and `cyberismo export site` are fast again.
+
+No migration is needed.
+
+== 1.14.0
+
+The start page:
+
+* The set-up view opens with a line that says that the page starts with a guided set-up. The checklist heading shows how many of the five steps are done.
+* The button of the last step is "Add the N libraries and finish the set-up".
+* Another module can add its own group of steps with `ismsa_homeStepGroup`, `ismsa_homeStep`, and `ismsa_homeArea`. The groups of this module now have the ranks 10 to 80, with gaps for the groups of other modules.
+* Another module can add a requirement tile to the dashboard with `ismsa_homeRequirementsTile`. The tile "NIS2 requirements" uses the same fact.
+* The section "All steps" (`ismsa/reports/gettingStarted`) shows the groups of every module.
+
+No migration is needed.
+
+== 1.13.2
+
+* Evidence whose assessment is `notApplicable` does not count in the assessment of an internal control (`ismsa/calculations/internalControl`). A control whose linked evidence is all `notApplicable` is "Not started".
+* Planned evidence that is `notApplicable` does not fill the plan of a central control (`ismsa/calculations/centralControls`).
+* An archived controlled document is always `notApplicable`, also when it fails a policy check (`ismsa/calculations/documentAssessment`).
+
+No migration is needed.
+
+== 1.13.1
+
+* The link type "mitigates" (`ismsa/linkTypes/mitigates`) accepts an internal control as the source.
+* The graph model `ismsa/graphModels/assetsRisksControls` and the graph views `ismsa/graphViews/risk` and `ismsa/graphViews/asset` show the internal controls that mitigate a risk.
+
+No migration is needed.
+
 == 1.13.0
 
 ISMS home:

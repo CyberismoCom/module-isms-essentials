@@ -2,11 +2,11 @@ A compliance requirement is an external requirement from a regulation, a standar
 
 == How the cards work together
 
-An assessed compliance requirement (`ismsa/cardTypes/assessedComplianceRequirement`) is in scope when it is created, so a compliance score is available at once. To mark it out of scope, you give a justification.
+An assessed compliance requirement (`ismsa/cardTypes/assessedComplianceRequirement`) is needed when it is created, so a compliance score is available at once. To mark it as not needed, you give a justification.
 
-The controls, tasks, and other cards that implement the requirement are linked to it with the link type "implements". A library can declare the planned controls of a requirement with `ismsa_plannedImplementation`. When the requirement and the control are in the same home, the control is linked to the requirement automatically. While a planned control is not in the home, the requirement is not started.
+The activities, tasks, and other cards that implement the requirement are linked to it with the link type "implements". A library can declare the planned activities of a requirement with `ismsa_plannedImplementation`. When the requirement and the activity are in the same programme, the activity is linked to the requirement automatically. While a planned activity is not in the programme, the requirement is not started.
 
-The NIS2 basics library has the requirements of NIS2 Articles 20, 21, and 23, and each of them has planned controls. The AI use basics library has the requirements of the EU AI Act for an organisation that uses AI.
+The NIS2 basics library has the requirements of NIS2 Articles 20, 21, and 23, and each of them has planned activities. The AI use basics library has the requirements of the EU AI Act for an organisation that uses AI.
 
 == The assessment
 
@@ -14,4 +14,4 @@ The assessment of the requirement is calculated from the cards that implement it
 
 == What you see
 
-The home card lists the open compliance requirements (`ismsa/reports/openRequirements`). The report `ismsa/reports/plannedImplementation` shows the planned controls of a requirement.
+The start page lists the open compliance requirements (`ismsa/reports/openRequirements`). The report `ismsa/reports/plannedImplementation` shows the planned activities of a requirement.

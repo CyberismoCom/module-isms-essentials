@@ -1,14 +1,16 @@
 The ISMS essentials module has the building blocks of an information security management system (ISMS). It is for organisations, business units, and teams that do security work for NIS2, the EU Cyber Resilience Act (CRA), the EU AI Act, or ISO/IEC 27001.
 
-The centre of the module is the ISMS home. A home starts with four registers and no controls. You answer seven questions about the work of the home, and the home offers the libraries that the answers need. A library adds assessed internal controls, registers, and processes. Each control knows its planned evidence, and the module calculates the assessment of the control from that evidence.
+The centre of the module is the governance programme. A programme is the place for the security and compliance work of one organisation, or of one part of it. It starts with four lists and no activities. You answer seven questions about the work of the programme, and the programme offers the libraries that the answers need. A library adds activities, lists, and processes. Each activity knows its planned evidence, and the module calculates the assessment of the activity from that evidence.
 
 The module also has the card types for assets, risks, incidents, near misses, compliance requirements, security requirements, and the Statement of Applicability. The secure development essentials module and the EU CRA module build on it.
+
+The names that users see changed in version 1.15.0. The identifiers, predicates, and enum keys keep the old words. For example, an activity has the card type `ismsa/cardTypes/internalControl`, and the start page of a programme has the identifier `ismsa_home`.
 
 == Status
 
 The ISMS essentials module is open content. You can use it under the Creative Commons Attribution-ShareAlike 4.0 International Public License. The source is in the repository https://github.com/CyberismoCom/module-isms-essentials[module-isms-essentials] on GitHub.
 
-The module needs Cyberismo 1.5.0 or later.
+The module needs Cyberismo 1.6.0 or later.
 
 == Dependencies
 
@@ -18,10 +20,10 @@ The module needs Cyberismo 1.5.0 or later.
 
 == Start here
 
-* xref:ismsa_kjh4wnhu.adoc[Getting started]: install the module and create your ISMS home.
-* xref:ismsa_nejdgx6j.adoc[The ISMS home]: what the home card shows, and how the registers work.
-* xref:ismsa_whrtcmrz.adoc[Libraries of the ISMS home]: the seven questions and the six libraries.
-* xref:ismsa_9wa36kf7.adoc[Assessed internal controls]: how a control gets its assessment from its evidence.
+* xref:ismsa_kjh4wnhu.adoc[Getting started]: install the module and create your governance programme.
+* xref:ismsa_nejdgx6j.adoc[The governance programme]: what the start page shows, and how the lists work.
+* xref:ismsa_whrtcmrz.adoc[Libraries of the governance programme]: the seven questions and the six libraries.
+* xref:ismsa_9wa36kf7.adoc[Activities]: how an activity gets its assessment from its evidence.
 * xref:ismsa_tg81fgm1.adoc[Risks]: risk levels, treatment, and acceptance.
 * xref:ismsa_azwrscmd.adoc[Reference]: all card types, templates, reports, and workflows of the module.
 * xref:ismsa_bhimgeti.adoc[For module authors]: the shared predicates and the extension points.

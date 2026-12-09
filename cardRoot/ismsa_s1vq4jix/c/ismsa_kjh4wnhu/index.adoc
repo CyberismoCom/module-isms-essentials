@@ -8,33 +8,35 @@ cyberismo module install https://github.com/CyberismoCom/module-isms-essentials.
 
 The base module comes with it. When you install the secure development essentials module or the EU CRA module, the ISMS essentials module comes with them.
 
-== Create your ISMS home
+== Create your governance programme
 
-Create a card from the template "ISMS home" (`ismsa/templates/moduleHome2`). In the app, the template is in the category "Start". On the command line, run:
+Create a card from the template "Governance programme" (`ismsa/templates/moduleHome2`). In the app, the template is in the category "Start". On the command line, run:
 
 ----
 cyberismo create card ismsa/templates/moduleHome2
 ----
 
-A home is for the security work that is done once for a scope: the whole organisation, a business unit, or one team. Make one home for each scope.
+A programme is for the security work that is done once for a scope: the whole organisation, a business unit, or one team. Make one programme for each scope.
 
-== Set up the home
+== Do the guided set-up
 
-The home card shows the set-up as a checklist. Do these steps on the home card:
+The start page of a new programme opens with the guided set-up. It has five steps:
 
-. Change "(scope)" in the title to the scope of the home, for example "ISMS home for Acme Ltd".
-. Write the scope description.
-. Set the owner. The owner of the home is also the owner of its registers, controls, evidence, and records, until someone changes the owner of a card.
+. Name the governance programme. Change the title "Untitled governance programme", for example to "Security programme of Acme Ltd".
+. Describe the scope.
+. Set the owner of the programme. The owner of the programme is also the owner of its lists, activities, evidence, and records, until someone changes the owner of a card.
 . Answer the seven questions in the section "Libraries".
-. Click the button that adds the libraries that you chose.
+. Click "Add the libraries and finish the set-up". The button adds the libraries that you chose.
+
+After the last step, the start page shows the dashboard of the programme. If a step before the libraries is still open, the dashboard shows it as a notice.
 
 The buttons work in the app. An exported site or document does not show them.
 
 == Next steps
 
-When the home is set up, the home card shows a dashboard with the progress of each area of work and the next steps.
+The dashboard shows the progress of each area of work and the next steps. The section "All steps" lists every step of the libraries that you added.
 
-. Open each control in the control register, and create its planned evidence with the button in the control. See xref:ismsa_9wa36kf7.adoc[Assessed internal controls].
-. Fill in the asset register and the risk register, if you added the asset and risk management library. See xref:ismsa_2hdy0zgv.adoc[Assets] and xref:ismsa_tg81fgm1.adoc[Risks].
-. Record incidents and near misses in the incident register. See xref:ismsa_y602t038.adoc[Incidents and near misses].
-. Follow the open compliance requirements on the home card. See xref:ismsa_u79kcshn.adoc[Compliance requirements].
+. Open each activity in the Activities list, and create its planned evidence with the button in the activity. See xref:ismsa_9wa36kf7.adoc[Activities].
+. Fill in the Assets list and the Risks list, if you added the asset and risk management library. See xref:ismsa_2hdy0zgv.adoc[Assets] and xref:ismsa_tg81fgm1.adoc[Risks].
+. Record incidents and near misses in the Incidents list. See xref:ismsa_y602t038.adoc[Incidents and near misses].
+. Follow the open compliance requirements on the start page. See xref:ismsa_u79kcshn.adoc[Compliance requirements].

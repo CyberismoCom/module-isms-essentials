@@ -1,12 +1,12 @@
-The asset register lists what the organisation must protect: the primary assets, such as information and services, and the supporting assets, such as systems, devices, and suppliers.
+The Assets list holds what the organisation must protect: the primary assets, such as information and services, and the supporting assets, such as systems, devices, and suppliers.
 
 == How the cards work together
 
-The module has these card types for assets: generic asset, information system, data asset, device, supplier, and AI asset. Each asset has an owner, a criticality, and the field "Risk evaluation needed". A risk is linked to its asset, and the graph views `ismsa/graphViews/asset`, `ismsa/graphViews/risk`, and `ismsa/graphViews/control` show how assets, risks, and controls connect.
+The module has these card types for assets: generic asset, information system, data asset, device, supplier, and AI asset. Each asset has an owner, a criticality, and the field "Risk evaluation needed". A risk is linked to its asset, and the graph views `ismsa/graphViews/asset`, `ismsa/graphViews/risk`, and `ismsa/graphViews/control` show how assets, risks, activities, and controls connect.
 
 The workflow of an asset has the states Draft, Active, and Inactive.
 
-An AI asset is an AI tool or service that the organisation uses, or an AI feature in another service. The AI use basics library puts the register "AI tools" under the supporting assets. An AI asset is also an asset, so the checks of all assets apply to it.
+An AI asset is an AI tool or service that the organisation uses, or an AI feature in another service. The AI use basics library puts the AI tools list under the supporting assets. An AI asset is also an asset, so the checks of all assets apply to it.
 
 == What the rules check
 
@@ -19,4 +19,4 @@ A module can turn off these checks for one asset with `ismsa_disableAssetControl
 
 == What you see
 
-An asset with a missing required field shows the policy check failure and the error status indicator. The asset register shows its progress.
+An asset with a missing required field shows the policy check failure and the error status indicator. The Assets list shows its progress.

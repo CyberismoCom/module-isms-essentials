@@ -6,4 +6,4 @@
 
 == Description
 
-The section "Libraries" of the home card shows these texts, so that the user knows the limits of the home before choosing.
+The section "Libraries" of the start page shows these texts, so that the user knows the limits of the programme before choosing.

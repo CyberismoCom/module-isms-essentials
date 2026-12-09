@@ -7,7 +7,7 @@
     "title": "ismsa_controlInScopeByDefault(ControlIdentifier)",
     "templateCardKey": "base_weu9g7lz",
     "lastUpdated": "2026-12-07T22:08:38.534Z",
-    "base/fieldTypes/category": "Internal controls",
-    "base/fieldTypes/briefDescription": "A control is in scope when it is created",
+    "base/fieldTypes/category": "Activities",
+    "base/fieldTypes/briefDescription": "An activity is needed when it is created",
     "lastTransitioned": "2026-12-07T22:08:38.534Z"
 }

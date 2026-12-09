@@ -10,18 +10,18 @@ A card or an external item is linked to the requirement with one of these link t
 
 A connector can also make these links, for example when a test has the card key of the requirement.
 
-The requirement is in scope by default. Its workflow (`ismsa/workflows/securityRequirement`) has the states In scope and Out of scope. To mark it out of scope, you give a justification.
+The requirement is needed by default. Its workflow (`ismsa/workflows/securityRequirement`) has the states Needed and Not needed. To mark it as not needed, you give a justification.
 
 == The stage
 
 The field "Stage" (`ismsa/fieldTypes/securityRequirementStage`) says where the requirement is in its lifecycle. The rules decide it in this order:
 
-. Out of scope: not applicable.
-. Failed policy checks: not OK.
-. A review asks for changes: not OK.
+. Not needed: not needed.
+. Failed policy checks: needs attention.
+. A review asks for changes: needs attention.
 . No review role has answered: not started.
 . Some review roles have answered, but not all: review in progress.
-. A verification fails or has failed policy checks: not OK.
+. A verification fails or has failed policy checks: needs attention.
 . Implementation work is open: implementation in progress.
 . A verification is not ready: verification in progress.
 . A verification is complete: OK.

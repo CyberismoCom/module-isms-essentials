@@ -1,8 +1,8 @@
 == Parameters
 
 * `Card`: the key of a card in the project
-* `Home`: the key of the nearest home card above it
+* `Home`: the key of the start page of the nearest governance programme above it
 
 == Description
 
-A card can be under more than one home. This predicate gives only the nearest one. Use it to keep the rules of one home apart from the rules of another home, for example to find the evidence of a control in the same home.
+A card can be under more than one programme. This predicate gives only the nearest one. Use it to keep the rules of one programme apart from the rules of another programme, for example to find the evidence of an activity in the same programme.

@@ -1,4 +1,4 @@
-The incident register holds the security incidents and near misses of the home. The incident management process is planned evidence of the control "Notify about vulnerabilities and incidents".
+The Incidents list holds the security incidents and near misses of the programme. The incident management process is planned evidence of the activity "Notify about vulnerabilities and incidents".
 
 == How the cards work together
 
@@ -13,4 +13,4 @@ The workflow of an incident has the states Open, Analysed, Response in progress,
 
 == What you see
 
-The incident register shows its progress.
+The Incidents list shows its progress.

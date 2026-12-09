@@ -1,4 +1,4 @@
-The templates of the ISMS essentials module, with the card types that they create. The categories "ISMS home libraries" and "ISMS home evidence" are for the buttons of the ISMS home. You do not need to use them directly.
+The templates of the ISMS essentials module, with the card types that they create. The categories "Governance programme libraries" and "Governance programme evidence" are for the buttons of the governance programme. You do not need to use them directly.
 
 {{#report}}
   "name": "base/reports/moduleResources",

@@ -1,28 +1,28 @@
-== Libraries of the ISMS home
+== Libraries of the governance programme
 
-A module adds a library to the ISMS home with `ismsa_installableExtension` facts. Each fact names a template and the extension point under which the button of the home card creates it. The extension point is one of these identifiers:
+A module adds a library to the governance programme with `ismsa_installableExtension` facts. Each fact names a template and the extension point under which the button of the start page creates it. The extension point is one of these identifiers:
 
 [cols="2,4"]
 |===
 | Identifier | Use it for
 
 | `ismsa_home`
-| The registers of a library, for example the asset register and the risk register. They go under the home card.
+| The lists of a library, for example the Assets list and the Risks list. They go under the start page.
 
 | `ismsa_register_central-controls`
-| The internal controls of a library. All controls of the home are in this register.
+| The activities of a library. All activities of the programme are in this list, the Activities list.
 
 | `ismsa_register_processes`
-| The processes, policies, and plans of a library. The buttons in the controls also create their planned evidence there.
+| The processes, policies, and plans of a library. They go to the Documents list. The buttons in the activities also create their planned evidence there.
 
 | `ismsa_register_incidents`
-| The records of the incident register.
+| The records of the Incidents list.
 
 | `ismsa_register_compliance`
 | A library of assessed compliance requirements, for example NIS2 or ISO/IEC 27001.
 |===
 
-A library can have a template for each extension point, for example one for its controls and one for its registers. Give each fact of the library the same module description, so that the facts form one library with one button. For example:
+A library can have a template for each extension point, for example one for its activities and one for its lists. Give each fact of the library the same module description, so that the facts form one library with one button. For example:
 
 ----
 ismsa_installableExtension(
@@ -36,20 +36,30 @@ ismsa_installableExtension(
 
 These facts give more information about a library:
 
-* `ismsa_libraryRank`: the order of the libraries on the home card.
+* `ismsa_libraryRank`: the order of the libraries on the start page.
 * `ismsa_libraryIncludes`: the library needs the content of another library.
 * `ismsa_libraryCoverage`: what the library covers, and what it does not cover.
-* `ismsa_libraryForNewHomes`: the library is offered only in homes made from the new template.
+* `ismsa_libraryForNewHomes`: the library is offered only in programmes made from the template "Governance programme".
 * `ismsa_frameworkLibrary`: the library is the requirement checklist of a framework (the CRA or NIS2), and the framework question adds it.
-* `ismsa_homeRegisterOrder`: the place of a register of the library among the registers of the home.
+* `ismsa_homeRegisterOrder`: the place of a list of the library among the lists of the programme.
 
-The old home template (`ismsa/templates/moduleHome`) uses the identifiers `ismsa_register_incidents`, `ismsa_register_compliance`, and `ismsa_register_processes` too. So a library for these registers is offered in the old homes as well, unless it has an `ismsa_libraryForNewHomes` fact. Use a card type as the extension point only if the library also fits the old home template.
+The deprecated template (`ismsa/templates/moduleHome`) uses the identifiers `ismsa_register_incidents`, `ismsa_register_compliance`, and `ismsa_register_processes` too. So a library for these lists is offered in the old programmes as well, unless it has an `ismsa_libraryForNewHomes` fact. Use a card type as the extension point only if the library also fits the deprecated template.
 
-== Controls with planned evidence
+== Steps and tiles of the start page
 
-A module adds planned evidence to its own controls with `ismsa_centralEvidence`, and says where the evidence is created with `ismsa_evidenceLocation`. `ismsa_controlInScopeByDefault` puts a control in scope when it is created. `ismsa_plannedImplementation` links a control to the compliance requirement that it implements.
+A module adds its own group of steps to the section "All steps" and to the dashboard with these facts:
 
-A module that has its own rules for missing evidence declares `ismsa_internalControlMissingEvidence`. The control is then "In progress" while it has some evidence.
+* `ismsa_homeStepGroup`: a group of steps, with a rank and a heading. The groups of this module have the ranks 10 to 80, so another module can put a group between two of them. For example, the EU CRA module adds `ismsa_homeStepGroup("cra", 25, "Prepare for the CRA")`.
+* `ismsa_homeStep`: a step of a group. The step is done when its activity is OK or not needed.
+* `ismsa_homeArea`: the area of the dashboard that shows the progress of the group.
+
+A module adds a tile with the progress of its compliance requirements to the dashboard with `ismsa_homeRequirementsTile`. The tile "NIS2 requirements" of this module uses the same fact.
+
+== Activities with planned evidence
+
+A module adds planned evidence to its own activities with `ismsa_centralEvidence`, and says where the evidence is created with `ismsa_evidenceLocation`. `ismsa_controlInScopeByDefault` makes an activity needed when it is created. `ismsa_plannedImplementation` links an activity to the compliance requirement that it implements.
+
+A module that has its own rules for missing evidence declares `ismsa_internalControlMissingEvidence`. The activity is then "In progress" while it has some evidence.
 
 A module that maps its own cards to the compliance requirements of ismsa declares `ismsa_missingImplementation` for each mapped card that is missing. The requirement is then not "OK" and not "In progress" until the card is in place.
 

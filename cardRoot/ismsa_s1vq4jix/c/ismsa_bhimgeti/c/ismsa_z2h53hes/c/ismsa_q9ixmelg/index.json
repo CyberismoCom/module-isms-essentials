@@ -7,7 +7,7 @@
     "title": "ismsa_internalControlAssessment(Control, Assessment, Explanation)",
     "templateCardKey": "base_weu9g7lz",
     "lastUpdated": "2026-12-07T22:08:32.187Z",
-    "base/fieldTypes/category": "Internal controls",
-    "base/fieldTypes/briefDescription": "The calculated assessment of an internal control",
+    "base/fieldTypes/category": "Activities",
+    "base/fieldTypes/briefDescription": "The calculated assessment of an activity",
     "lastTransitioned": "2026-12-07T22:08:32.187Z"
 }
