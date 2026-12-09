@@ -1,12 +1,12 @@
 {
     "rank": "0|v",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-07T12:26:20.518Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 20: Evidenced by an old failed review and a new passed review",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-07T12:26:20.520Z",
+    "lastUpdated": "2026-12-07T22:04:28.127Z",
     "base/fieldTypes/owner": "owner@example.com"
 }

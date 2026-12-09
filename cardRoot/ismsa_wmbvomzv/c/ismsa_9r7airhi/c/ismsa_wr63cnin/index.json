@@ -1,7 +1,7 @@
 {
     "title": "Internal control 31: Valid evidence and an archived document with a policy check failure",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|o4",
     "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/informationClassification": "internal",

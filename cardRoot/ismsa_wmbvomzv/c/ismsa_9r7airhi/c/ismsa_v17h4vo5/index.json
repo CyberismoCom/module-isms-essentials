@@ -1,7 +1,7 @@
 {
     "title": "Internal control 30: Planned evidence is archived",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|o3",
     "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/informationClassification": "internal",

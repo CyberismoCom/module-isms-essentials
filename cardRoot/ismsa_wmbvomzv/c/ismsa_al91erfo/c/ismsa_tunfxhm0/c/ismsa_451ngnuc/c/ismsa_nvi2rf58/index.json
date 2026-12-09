@@ -1,6 +1,6 @@
 {
     "rank": "0|p",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-23T15:56:35.987Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -11,6 +11,6 @@
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/reviewMonth": "march",
     "base/fieldTypes/identifier": "ismsa_control_exercise-incident-response",
-    "lastUpdated": "2026-11-23T15:56:36.342Z",
+    "lastUpdated": "2026-12-07T22:04:24.033Z",
     "lastTransitioned": "2026-11-23T15:56:36.342Z"
 }

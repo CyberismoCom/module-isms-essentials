@@ -1,11 +1,11 @@
 {
     "rank": "0|t",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-06T19:03:25.510Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 17: Implemented only by an open task",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-06T19:03:25.511Z"
+    "lastUpdated": "2026-12-07T22:04:28.126Z"
 }

@@ -568,3 +568,37 @@ ismsa_fuStoredAndIncluded :-
     ismsa_fuHome("L1", Home),
     ismsa_homeAnswer(Home, "assetRisks", _),
     ismsa_questionIncluded(Home, "assetRisks", _).
+
+%
+% The default title of the governance programme (E16-D11)
+%
+% Step 1 of the set-up is done when the programme has a name. The old default title
+% "ISMS home for (scope)" and the new one "Untitled governance programme" both mean "not
+% named". The fixtures are facts: three new homes that differ only in the title.
+%
+
+ismsa_fuTitleHome("ismsa_test_fu_title_new", "Untitled governance programme", "not named").
+ismsa_fuTitleHome("ismsa_test_fu_title_old", "ISMS home for (scope)", "not named").
+ismsa_fuTitleHome("ismsa_test_fu_title_named", "Governance programme of Example Ltd", "named").
+
+projectCard(Home) :- ismsa_fuTitleHome(Home, _, _).
+card(Home) :- ismsa_fuTitleHome(Home, _, _).
+field(Home, "cardType", "ismsa/cardTypes/moduleHome") :- ismsa_fuTitleHome(Home, _, _).
+field(Home, "base/fieldTypes/identifier", "ismsa_home") :- ismsa_fuTitleHome(Home, _, _).
+field(Home, "title", Title) :- ismsa_fuTitleHome(Home, Title, _).
+
+result(("FAIL step 1 is done for a programme that is not named", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "not named"),
+    ismsa_homeSetUpStepDone(Home, 1).
+
+result(("FAIL no denial of Content ready for a programme that is not named", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "not named"),
+    not transitionDenied(Home, "Content ready", "Name the governance programme").
+
+result(("FAIL step 1 is not done for a named programme", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "named"),
+    not ismsa_homeSetUpStepDone(Home, 1).
+
+result(("FAIL denial of Content ready for a named programme", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "named"),
+    transitionDenied(Home, "Content ready", "Name the governance programme").

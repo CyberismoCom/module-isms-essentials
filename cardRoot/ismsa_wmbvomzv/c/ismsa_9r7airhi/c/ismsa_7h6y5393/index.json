@@ -1,6 +1,6 @@
 {
     "rank": "0|nn",
-    "workflowState": "Out of scope",
+    "workflowState": "Not needed",
     "createdAt": "2026-12-06T19:55:17.228Z",
     "links": [
         {
@@ -14,7 +14,7 @@
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/reviewMonth": "january",
-    "lastUpdated": "2026-12-06T19:55:22.044Z",
+    "lastUpdated": "2026-12-07T22:04:25.154Z",
     "base/fieldTypes/justification": "Some justification",
     "lastTransitioned": "2026-12-06T19:55:20.528Z"
 }

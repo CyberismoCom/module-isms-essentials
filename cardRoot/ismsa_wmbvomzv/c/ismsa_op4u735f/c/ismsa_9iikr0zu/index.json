@@ -1,6 +1,6 @@
 {
     "rank": "0|e",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-23T10:37:26.271Z",
     "links": [
         {
@@ -16,7 +16,7 @@
     "ismsa/fieldTypes/securityReview": "deviation",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-06T11:41:15.234Z",
+    "lastUpdated": "2026-12-07T22:04:32.236Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_changes-needed",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",

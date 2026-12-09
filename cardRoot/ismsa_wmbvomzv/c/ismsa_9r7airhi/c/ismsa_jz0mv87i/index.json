@@ -1,13 +1,13 @@
 {
     "title": "Internal control 8: Out of scope",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "Out of scope",
+    "workflowState": "Not needed",
     "rank": "0|f",
     "base/fieldTypes/owner": "a@example.com",
     "base/fieldTypes/informationClassification": "internal",
     "base/fieldTypes/justification": "Some justification",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
-    "lastUpdated": "2026-09-04T19:18:02.925Z",
+    "lastUpdated": "2026-12-07T22:04:25.155Z",
     "links": [
         {
             "linkType": "ismsa/linkTypes/implements",

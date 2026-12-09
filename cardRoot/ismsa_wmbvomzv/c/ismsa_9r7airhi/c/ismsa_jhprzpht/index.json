@@ -1,7 +1,7 @@
 {
     "title": "Internal control 28: Only an archived document",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|o1",
     "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/informationClassification": "internal",
