@@ -41,6 +41,11 @@ ismsa_test_expectAssessment("Internal control 23: Old failed review and new pass
 ismsa_test_expectAssessment("Internal control 24: Latest review has expired and a superseded review is still valid", "notOk").
 ismsa_test_expectAssessment("Internal control 25: Old review with a policy check failure and new valid review", "ok").
 ismsa_test_expectAssessment("Internal control 26: Failed review and a later review that was reopened", "notOk").
+ismsa_test_expectAssessment("Internal control 27: Valid evidence and an archived document", "ok").
+ismsa_test_expectAssessment("Internal control 28: Only an archived document", "notStarted").
+ismsa_test_expectAssessment("Internal control 29: An archived document and a draft document", "inProgress").
+ismsa_test_expectAssessment("Internal control 30: Planned evidence is archived", "inProgress").
+ismsa_test_expectAssessment("Internal control 31: Valid evidence and an archived document with a policy check failure", "ok").
 
 ismsa_test_expectAssessment("Requirement 1: Nothing has been linked", "notStarted").
 ismsa_test_expectAssessment("Requirement 2: Implemented by a control with valid evidence", "ok").
@@ -73,7 +78,7 @@ ismsa_missingImplementation(Card, "ismsa_test_mapped-card") :-
 
 ismsa_test_failure("Requirement 18", "explanation does not give the missing implementation") :-
     field(Card, "title", "Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing"),
-    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement is in scope, but the planned implementation \"ismsa_test_mapped-card\" is missing").
+    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement is needed, but the planned implementation \"ismsa_test_mapped-card\" is missing").
 
 % External items for requirements 14 and 15. The requirements store the links to
 % the items, and a connector would give these facts. No connector runs in the test.
@@ -113,7 +118,7 @@ ismsa_test_failure(Title, "review is superseded") :-
 ismsa_test_failure(Title, "no policy check failure for expired reviews") :-
     Title = "Internal control 24: Latest review has expired and a superseded review is still valid",
     field(Control, "title", Title),
-    not base_policyCheckFailure(Control, "Internal control", "All linked reviews have expired", _).
+    not base_policyCheckFailure(Control, "Activity", "All linked reviews have expired", _).
 
 ismsa_test_failure(Title, "the valid review is not superseded") :-
     Title = "Old passed review 24 with a long review period",
@@ -131,6 +136,48 @@ ismsa_test_failure(Title, "the superseded review does not keep its policy check 
     Title = "Old review 25 without an owner",
     field(Review, "title", Title),
     not base_policyCheckFailure(Review, _, "Owner is a required field", _).
+
+% Evidence with the assessment "notApplicable", such as an archived document, does not
+% count. In internal controls 27 to 30 the archived document is "notApplicable".
+% Internal controls 27, 28, and 30 fail if this evidence counts again. Internal control 29
+% checks the other direction: a draft still keeps the control "inProgress" when the other
+% evidence does not apply.
+ismsa_test_failure(Title, "the archived document is not notApplicable") :-
+    Title = ("Archived doc 27"; "Archived doc 28"; "Archived doc 29"; "Archived doc 30"),
+    field(Document, "title", Title),
+    not field(Document, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_test_failure(Title, "explanation does not say that no linked evidence applies") :-
+    Title = "Internal control 28: Only an archived document",
+    field(Control, "title", Title),
+    not field(Control, "base/fieldTypes/assessmentExplanation", "The activity is needed, but none of its linked evidence applies").
+
+% An archived document is "notApplicable" also when it fails a policy check. The
+% failure still shows on the document. Internal control 31 is "ok".
+ismsa_test_failure(Title, "the archived document with a failure is not notApplicable") :-
+    Title = "Archived doc 31 without a classification",
+    field(Document, "title", Title),
+    not field(Document, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_test_failure(Title, "the archived document does not keep its policy check failure") :-
+    Title = "Archived doc 31 without a classification",
+    field(Document, "title", Title),
+    not base_policyCheckFailure(Document, _, "Classification is a required field", _).
+
+ismsa_test_failure(Title, "missing") :-
+    Title = "Archived doc 31 without a classification",
+    not field(_, "title", Title).
+
+% Internal control 30 plans a review and a document as its evidence, in the same way as
+% ismsa/calculations/centralControls. The planned document is archived, so it does not
+% count, and planned evidence is missing.
+ismsa_centralEvidence("ismsa_test_planned-evidence-control", "ismsa_test_planned-review", "Planned review").
+ismsa_centralEvidence("ismsa_test_planned-evidence-control", "ismsa_test_planned-document", "Planned document").
+
+ismsa_test_failure(Title, "explanation does not say that planned evidence is missing") :-
+    Title = "Internal control 30: Planned evidence is archived",
+    field(Control, "title", Title),
+    not field(Control, "base/fieldTypes/assessmentExplanation", "The activity is needed, but some of its planned evidence is missing").
 
 % ismsa_test_expectStatus(Title, Status indicator)
 
@@ -150,7 +197,7 @@ ismsa_test_failure(Title, @concatenate("required field check on a card that is o
     base_policyCheckFailure(Card, "ISMS", Check, _),
     Check = ("Owner is a required field"; "Classification is a required field").
 
-ismsa_test_outOfScopeOrNotApplicable(Card) :- field(Card, "workflowState", "Out of scope").
+ismsa_test_outOfScopeOrNotApplicable(Card) :- field(Card, "workflowState", "Not needed").
 ismsa_test_outOfScopeOrNotApplicable(Card) :- field(Card, "workflowState", "Closed as not applicable").
 
 % Fixtures

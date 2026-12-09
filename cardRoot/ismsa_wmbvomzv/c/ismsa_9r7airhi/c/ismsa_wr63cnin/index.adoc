@@ -1,0 +1,5 @@
+This control has a passed review and an archived document without a classification. The archived document fails a policy check, but it does not apply, so the control is OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

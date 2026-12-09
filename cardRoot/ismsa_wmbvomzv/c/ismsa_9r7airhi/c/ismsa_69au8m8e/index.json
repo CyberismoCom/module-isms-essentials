@@ -1,6 +1,6 @@
 {
     "rank": "0|nq",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-07T12:09:15.009Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -9,7 +9,7 @@
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/reviewMonth": "january",
-    "lastUpdated": "2026-12-07T12:09:16.124Z",
+    "lastUpdated": "2026-12-07T22:04:24.067Z",
     "lastTransitioned": "2026-12-07T12:09:16.123Z",
     "base/fieldTypes/owner": "owner@example.com"
 }

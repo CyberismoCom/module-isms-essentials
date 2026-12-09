@@ -265,6 +265,45 @@ result(("FAIL unexpected NIS2 tile", "L6")) :-
     ismsa_fuHome("L6", Home),
     ismsa_homeNis2Progress(Home, _).
 
+% The NIS2 tile comes from the fact table of requirement tiles (E9-D12).
+
+result(("FAIL NIS2 requirement tile missing", "L7")) :-
+    ismsa_fuHome("L7", Home),
+    not ismsa_homeRequirementsProgress(Home, "ismsa_register_nis2", _).
+
+result(("FAIL requirement tile without a register", Id)) :-
+    ismsa_homeRequirementsProgress(Home, Id, _),
+    not ismsa_homeRequirementsRegister(Home, Id, _).
+
+result(("FAIL requirement tile without a label", Id)) :-
+    ismsa_homeRequirementsProgress(_, Id, _),
+    not ismsa_homeRequirementsTile(Id, _, _).
+
+% The groups of steps (E9-D11). Other modules add groups between the groups of ismsa, so the
+% keys of the steps must not collide: each group has its own rank, and each ordinal is below 100.
+
+result(("FAIL two step groups have the same rank", G1, G2)) :-
+    ismsa_homeStepGroup(G1, Rank, _),
+    ismsa_homeStepGroup(G2, Rank, _),
+    G1 < G2.
+
+result(("FAIL step ordinal out of range", Group, Ordinal)) :-
+    ismsa_homeStep(Group, Ordinal, _, _),
+    not 1 <= Ordinal <= 99.
+
+result(("FAIL step group without a rank", Group)) :-
+    ismsa_homeStep(Group, _, _, _),
+    not ismsa_homeStepGroup(Group, _, _).
+
+result(("FAIL step group without an area", Group)) :-
+    ismsa_homeStepGroup(Group, _, _),
+    not ismsa_homeArea(Group, _, _, _).
+
+result(("FAIL two steps have the same key", K)) :-
+    ismsa_homeStepKey(G1, O1, K),
+    ismsa_homeStepKey(G2, O2, K),
+    (G1, O1) < (G2, O2).
+
 %
 % Recommended answers (E10-D17)
 %
@@ -529,3 +568,37 @@ ismsa_fuStoredAndIncluded :-
     ismsa_fuHome("L1", Home),
     ismsa_homeAnswer(Home, "assetRisks", _),
     ismsa_questionIncluded(Home, "assetRisks", _).
+
+%
+% The default title of the governance programme (E16-D11)
+%
+% Step 1 of the set-up is done when the programme has a name. The old default title
+% "ISMS home for (scope)" and the new one "Untitled governance programme" both mean "not
+% named". The fixtures are facts: three new homes that differ only in the title.
+%
+
+ismsa_fuTitleHome("ismsa_test_fu_title_new", "Untitled governance programme", "not named").
+ismsa_fuTitleHome("ismsa_test_fu_title_old", "ISMS home for (scope)", "not named").
+ismsa_fuTitleHome("ismsa_test_fu_title_named", "Governance programme of Example Ltd", "named").
+
+projectCard(Home) :- ismsa_fuTitleHome(Home, _, _).
+card(Home) :- ismsa_fuTitleHome(Home, _, _).
+field(Home, "cardType", "ismsa/cardTypes/moduleHome") :- ismsa_fuTitleHome(Home, _, _).
+field(Home, "base/fieldTypes/identifier", "ismsa_home") :- ismsa_fuTitleHome(Home, _, _).
+field(Home, "title", Title) :- ismsa_fuTitleHome(Home, Title, _).
+
+result(("FAIL step 1 is done for a programme that is not named", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "not named"),
+    ismsa_homeSetUpStepDone(Home, 1).
+
+result(("FAIL no denial of Content ready for a programme that is not named", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "not named"),
+    not transitionDenied(Home, "Content ready", "Name the governance programme").
+
+result(("FAIL step 1 is not done for a named programme", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "named"),
+    not ismsa_homeSetUpStepDone(Home, 1).
+
+result(("FAIL denial of Content ready for a named programme", Title)) :-
+    ismsa_fuTitleHome(Home, Title, "named"),
+    transitionDenied(Home, "Content ready", "Name the governance programme").

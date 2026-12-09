@@ -1,6 +1,6 @@
 {
     "rank": "0|p",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-26T07:13:23.297Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
@@ -11,7 +11,7 @@
     "ismsa/fieldTypes/securityReview": "ok",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-11-26T07:13:23.299Z",
+    "lastUpdated": "2026-12-07T22:04:32.240Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_archived-document",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",

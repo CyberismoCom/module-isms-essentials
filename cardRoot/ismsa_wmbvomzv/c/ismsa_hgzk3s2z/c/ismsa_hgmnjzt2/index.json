@@ -1,11 +1,11 @@
 {
     "rank": "0|tn",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-06T19:35:40.998Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 18: Implemented by a control with valid evidence, and a planned implementation is missing",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-06T19:35:41.000Z"
+    "lastUpdated": "2026-12-07T22:04:28.128Z"
 }

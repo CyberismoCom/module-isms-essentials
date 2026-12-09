@@ -55,27 +55,27 @@
 %
 
 % ismsa_expectLibControl(HomeId, ControlId, Assessment, Explanation, EvidenceLinks)
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The control is in scope and there is valid evidence", 1).
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The control is in scope, but the linked evidence is not ready yet", 2).
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The control is in scope, but some of its planned evidence is missing", 1).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 1).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 2).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_training-and-awareness", "ok", "The training is run by the parent company, and its records were checked on 19 November 2026.", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_continuity-and-recovery", "notApplicable", "The control has been marked out of scope", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_operate-security-monitoring", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-2", "ismsa_control_notify-about-vulnerabilities-and-incidents", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_continuity-and-recovery", "notApplicable", "The activity has been marked as not needed", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_operate-security-monitoring", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-2", "ismsa_control_notify-about-vulnerabilities-and-incidents", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 % All planned evidence is linked, but a check of the register fails
-ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-assets", "notOk", "The control has failed policy checks", 2).
+ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-assets", "notOk", "The activity has failed policy checks", 2).
 % Missing evidence comes before the checks
-ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 % The business context analysis in the process register is the evidence of the scope control
-ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_isms-scope-and-context", "inProgress", "The control is in scope, but the linked evidence is not ready yet", 1).
-ismsa_expectLibControl("ismsa_test_lib_home-5", "ismsa_control_manage-risks", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_isms-scope-and-context", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 1).
+ismsa_expectLibControl("ismsa_test_lib_home-5", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % The controls added on 2026-11-23 (E10-D12), without evidence
-ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-practices", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_manage-vulnerabilities-and-updates", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_manage-supplier-security", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_human-resources-security", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_measure-security-effectiveness", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-practices", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_manage-vulnerabilities-and-updates", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_manage-supplier-security", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_human-resources-security", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_measure-security-effectiveness", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % ismsa_expectInScope(HomeId, ControlId): a library control is in scope when it is created
 ismsa_expectInScope("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-practices").
@@ -102,15 +102,15 @@ ismsa_expectNoCheck("ismsa_test_lib_home-1", "ismsa_control_manage-assets").
 ismsa_expectNoCheck("ismsa_test_lib_home-1", "ismsa_control_manage-risks").
 
 % ismsa_expectRequirement(HomeId, RequirementId, Assessment, Explanation, ImplementsLinks)
-ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-20-2", "ok", "The requirement is in scope and the linked implementation is acceptable", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-b", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 3).
-ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-c", "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-d", "notStarted", "The requirement is in scope, but the planned implementation \"Manage the security of suppliers\" is missing", 0).
-ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-23", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet", 2).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-20-2", "notStarted", "The requirement is in scope, but the planned implementation \"Run security training and awareness\" is missing", 0).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-b", "notStarted", "The requirement is in scope, but the planned implementations \"Exercise incident response\" and 1 more are missing", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-g", "notStarted", "The requirement is in scope, but the planned implementations \"Apply basic security practices\" and 2 more are missing", 0).
-ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-h", "notStarted", "The requirement is in scope, but the planned implementations \"Apply basic security practices\" and 1 more are missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-20-2", "ok", "The requirement is needed, and the linked implementation is acceptable", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-b", "inProgress", "The requirement is needed, but the linked implementation is not ready yet", 3).
+ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-c", "notStarted", "The requirement is needed, but everything that was linked to it is not needed", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-21-2-d", "notStarted", "The requirement is needed, but the planned implementation \"Manage the security of suppliers\" is missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-1", "ismsa_nis2_art-23", "inProgress", "The requirement is needed, but the linked implementation is not ready yet", 2).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-20-2", "notStarted", "The requirement is needed, but the planned implementation \"Run security training and awareness\" is missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-b", "notStarted", "The requirement is needed, but the planned implementations \"Exercise incident response\" and 1 more are missing", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-g", "notStarted", "The requirement is needed, but the planned implementations \"Apply basic security practices\" and 2 more are missing", 0).
+ismsa_expectRequirement("ismsa_test_lib_home-2", "ismsa_nis2_art-21-2-h", "notStarted", "The requirement is needed, but the planned implementations \"Apply basic security practices\" and 1 more are missing", 0).
 
 % ismsa_expectTarget(HomeId, ControlId, EvidenceId, TargetId): where the button creates the
 % evidence. TargetId is the identifier of a register, or of the home for the fallback.
@@ -225,10 +225,10 @@ ismsa_expectComplete("ismsa_test_lib_home-7").
 
 % ismsa_expectReason(HomeId, LibraryTitle, Reason): a reason why the library is required or
 % not needed
-ismsa_expectReason("ismsa_test_lib_home-4", "Security response and compliance basics", "you do the central security work in this home").
-ismsa_expectReason("ismsa_test_lib_home-1", "Security operations basics", "you manage the security of your own IT or cloud services in this home").
-ismsa_expectReason("ismsa_test_lib_home-5", "Information security management basics", "You do not want an ISMS in this home.").
-ismsa_expectReason("ismsa_test_lib_home-5", "Security response and compliance basics", "You do the central security work outside this home.").
+ismsa_expectReason("ismsa_test_lib_home-4", "Security response and compliance basics", "you do the shared work in this programme").
+ismsa_expectReason("ismsa_test_lib_home-1", "Security operations basics", "you manage the security of your own IT or cloud services in this programme").
+ismsa_expectReason("ismsa_test_lib_home-5", "Information security management basics", "You do not want an ISMS in this programme.").
+ismsa_expectReason("ismsa_test_lib_home-5", "Security response and compliance basics", "You do the shared work outside this programme.").
 
 % Recommendations of the frameworks (E10-D11). A framework question adds no other library: in
 % L5, NIS2 and the CRA apply, but the security operations basics library is not needed, because
@@ -300,7 +300,7 @@ result(("FAIL control", HomeId, ControlId)) :-
 
 result(("FAIL not in scope by default", HomeId, ControlId)) :-
     ismsa_expectInScope(HomeId, ControlId),
-    not field(Control, "workflowState", "In scope") : ismsa_testCard(HomeId, ControlId, Control).
+    not field(Control, "workflowState", "Needed") : ismsa_testCard(HomeId, ControlId, Control).
 
 % The stored state shows what happened when the fixture was created. This checks the rule that
 % marks a new control in scope.
@@ -308,7 +308,7 @@ result(("FAIL not in scope by default", HomeId, ControlId)) :-
 result(("FAIL no in-scope rule for a new control", HomeId, ControlId)) :-
     ismsa_expectInScope(HomeId, ControlId),
     ismsa_testCard(HomeId, ControlId, Control),
-    not onTransitionExecuteTransition(Control, "Create", Control, "Mark in scope").
+    not onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed").
 
 result(("MISSING library control", HomeId, ControlId)) :-
     ismsa_expectInScope(HomeId, ControlId),
@@ -655,9 +655,9 @@ result(("FAIL built-in progress differs", Card, Old, New)) :-
 % mutations of L6.
 %
 
-ismsa_homeFillInMessage("Write the scope of the home in the title").
+ismsa_homeFillInMessage("Name the governance programme").
 ismsa_homeFillInMessage("Write the scope description").
-ismsa_homeFillInMessage("Set the owner of the home").
+ismsa_homeFillInMessage("Set the owner of the governance programme").
 ismsa_homeFillInMessage("Answer all questions in the section Libraries").
 
 ismsa_expectHomeDenial("ismsa_test_lib_home-6", "Write the scope description").
@@ -789,7 +789,7 @@ result(("FAIL L10 AI tools register is a part without the asset register")) :-
 % supporting assets. So no card has the notification that tells the user to move the register
 % (tests/ai-tools-register.lp has the other case).
 result(("FAIL notification to move the AI tools register", Card)) :-
-    notification(Card, "ISMS", "Move this register to the supporting assets", _).
+    notification(Card, "ISMS", "Move this list to the supporting assets", _).
 ismsa_expectInstalled("ismsa_test_lib_home-10", "ismsa/templates/aiActRequirements").
 ismsa_expectNotInstalled("ismsa_test_lib_home-10", "ismsa/templates/assetAndRiskManagementControls").
 ismsa_expectNotInstalled("ismsa_test_lib_home-10", "ismsa/templates/assetAndRiskRegisters").
@@ -829,7 +829,7 @@ result(("FAIL L10 control is not OK", Control)) :-
     ismsa_closestHome(Control, ismsa_85xta2fg),
     field(Control, "base/fieldTypes/assessment", "notOk").
 
-ismsa_expectLibControl("ismsa_test_lib_home-10", "ismsa_control_manage-ai-tools", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-10", "ismsa_control_manage-ai-tools", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 ismsa_expectTarget("ismsa_test_lib_home-10", "ismsa_control_manage-ai-tools", "ismsa_review_ai-tools", "ismsa_register_ai-tools").
 ismsa_expectTarget("ismsa_test_lib_home-10", "ismsa_control_ai-policy", "ismsa_document_ai-policy", "ismsa_register_processes").
 ismsa_expectRoleNeeded("ismsa_test_lib_home-10", "ismsa_role_ai-responsible").
@@ -837,19 +837,19 @@ ismsa_expectRoleTarget("ismsa_test_lib_home-10", "ismsa_register_processes").
 
 % Article 26 is out of scope in L10, with a justification. The requirement is then not
 % applicable. L10 also has a high-risk AI tool, so the requirement has a failed check.
-ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-26", "notApplicable", "The requirement has been marked out of scope", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-4", "notStarted", "The requirement is in scope, but nothing that implements it has started yet", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-26", "notApplicable", "The requirement has been marked as not needed", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-10", "ismsa_aiact_art-4", "notStarted", "The requirement is needed, but nothing that implements it has started yet", 1).
 
 result(("FAIL Article 26 check missing in L10")) :-
     field(Requirement, "base/fieldTypes/identifier", "ismsa_aiact_art-26"),
     ismsa_closestHome(Requirement, ismsa_85xta2fg),
-    not policyCheckFailure(Requirement, _, "The home has a high-risk AI tool", _).
+    not policyCheckFailure(Requirement, _, "The governance programme has a high-risk AI tool", _).
 
 % In L8 the requirement is in scope, so it has no such check.
 result(("FAIL Article 26 check in a home where it is in scope", Requirement)) :-
     field(Requirement, "base/fieldTypes/identifier", "ismsa_aiact_art-26"),
-    field(Requirement, "workflowState", "In scope"),
-    policyCheckFailure(Requirement, _, "The home has a high-risk AI tool", _).
+    field(Requirement, "workflowState", "Needed"),
+    policyCheckFailure(Requirement, _, "The governance programme has a high-risk AI tool", _).
 
 % Two homes that exist only in this file, for answers that no fixture home has. Each is a home
 % card with answers and nothing else.
@@ -892,7 +892,7 @@ ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "Som
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "A prohibited use of AI is active").
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-assets", "Some AI assets have not been assessed").
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-risks", "No risks have been identified").
-ismsa_expectLibControl("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % The evidence of the AI controls, and where it is created. The training and awareness plan is
 % the evidence of the AI literacy control too.
@@ -901,10 +901,10 @@ ismsa_expectTarget("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "is
 ismsa_expectTarget("ismsa_test_lib_home-8", "ismsa_control_ai-literacy", "ismsa_document_training-and-awareness-plan", "ismsa_register_processes").
 
 % Each EU AI Act requirement finds its planned controls in L8.
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-4", "notStarted", "The requirement is in scope, but nothing that implements it has started yet", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-5", "notOk", "The requirement is in scope but the linked implementation is not acceptable: Manage the AI tools in use", 2).
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-26", "notOk", "The requirement is in scope but the linked implementation is not acceptable: Manage the AI tools in use", 1).
-ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-50", "notStarted", "The requirement is in scope, but nothing that implements it has started yet", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-4", "notStarted", "The requirement is needed, but nothing that implements it has started yet", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-5", "notOk", "The requirement is needed, but the linked implementation is not acceptable: Manage the AI tools in use", 2).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-26", "notOk", "The requirement is needed, but the linked implementation is not acceptable: Manage the AI tools in use", 1).
+ismsa_expectRequirement("ismsa_test_lib_home-8", "ismsa_aiact_art-50", "notStarted", "The requirement is needed, but nothing that implements it has started yet", 1).
 
 ismsa_expectRoleNeeded("ismsa_test_lib_home-8", "ismsa_role_ai-responsible").
 % L8 has no central security role assignments, so the AI policy control creates the role in the
