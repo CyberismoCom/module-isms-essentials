@@ -1,7 +1,7 @@
 % Run with: cyberismo calc run tests/home-structure.lp
 % The test passes when "results" is empty and "error" is null. Each result is one failure.
 % The rules are in ismsa/calculations/homeStructure and in ismsa_evidenceTarget of
-% ismsa/calculations/centralControls (E20 step 5). The card keys of the fixtures do not change.
+% ismsa/calculations/centralControls. The card keys of the fixtures do not change.
 %
 % The fixture is "Test home S5: cards in the area pages" under "Test content". It is a
 % programme from the template with area pages. The security response and compliance basics
@@ -40,7 +40,7 @@ ismsa_expectMoveCount(ismsa_cqt2nqt9, 7).
 
 result(("FAIL activity move", Control, Page)) :-
     ismsa_expectActivityMove(Control, Page),
-    not ismsa_homeActivityMove(ismsa_cqt2nqt9, Control, Page).
+    not ismsa_activityToMove(ismsa_cqt2nqt9, Control, Page).
 
 result(("FAIL target", Control, Evidence, Card)) :-
     ismsa_expectTarget(Control, Evidence, Card),
@@ -48,17 +48,17 @@ result(("FAIL target", Control, Evidence, Card)) :-
 
 result(("FAIL evidence move", Evidence, Activity)) :-
     ismsa_expectEvidenceMove(Evidence, Activity),
-    not ismsa_homeEvidenceMove(ismsa_cqt2nqt9, Evidence, Activity).
+    not ismsa_evidenceToMove(ismsa_cqt2nqt9, Evidence, Activity).
 
 % A document that is not evidence stays where it is
 result(("FAIL moved a document that is not evidence")) :-
-    ismsa_homeEvidenceMove(_, ismsa_sa1frng0, _).
+    ismsa_evidenceToMove(_, ismsa_sa1frng0, _).
 
 result(("FAIL move count", Home, N)) :-
     ismsa_expectMoveCount(Home, Expected),
     N = #count {
-        Card : ismsa_homeActivityMove(Home, Card, _);
-        Card : ismsa_homeEvidenceMove(Home, Card, _)
+        Card : ismsa_activityToMove(Home, Card, _);
+        Card : ismsa_evidenceToMove(Home, Card, _)
     },
     N != Expected.
 
@@ -90,11 +90,11 @@ result(("FAIL document list progress value", Register, V)) :-
 % A programme without area pages keeps its structure: nothing moves, and the evidence
 % does not go under an activity
 result(("FAIL move in a programme without area pages", Home, Card)) :-
-    ismsa_homeActivityMove(Home, Card, _),
+    ismsa_activityToMove(Home, Card, _),
     not ismsa_homeHasAreaPages(Home).
 
 result(("FAIL move in a programme without area pages", Home, Card)) :-
-    ismsa_homeEvidenceMove(Home, Card, _),
+    ismsa_evidenceToMove(Home, Card, _),
     not ismsa_homeHasAreaPages(Home).
 
 result(("FAIL evidence under an activity without area pages", Control, Evidence)) :-

@@ -22,9 +22,9 @@ Each area of work can have its own page with the status of its activities. Then 
     create(Register, "ismsa/templates/homeAreaPages") :- ismsa_homeAreaPagesTarget({{{cardKey}}}, Register).
     {{/quoted}},
     {{#quoted}}
-    rankFirst(Card) :- ismsa_homeAreaPageRankFirst({{{cardKey}}}, Card).
-    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
-    move(Card, Activity) :- ismsa_homeEvidenceMove({{{cardKey}}}, Card, Activity).
+    rankFirst(Card) :- ismsa_homeAreaPageIndex({{{cardKey}}}, Card, 1).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Activity) :- ismsa_evidenceToMove({{{cardKey}}}, Card, Activity).
     {{/quoted}},
     {{#quoted}}
     rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 2, Card, After).
@@ -54,8 +54,8 @@ The activities of an area are on the page of the area, and the planned evidence 
   "variant": "outlined",
   "actions": [
     {{#quoted}}
-    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
-    move(Card, Activity) :- ismsa_homeEvidenceMove({{{cardKey}}}, Card, Activity).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Activity) :- ismsa_evidenceToMove({{{cardKey}}}, Card, Activity).
     {{/quoted}}
   ]
 {{/action}}

@@ -78,9 +78,9 @@ resultField(result, "homeTitle", Title, "shortText") :-
     ismsa_apArea(Home, _),
     field(Home, "title", Title).
 
-% What needs attention in an active activity: its own policy check failures, the evidence that
-% is not done, and the evidence that is done but fails policy checks, with the number of its
-% failed checks. The keys are tuples, so that they do not collide with the keys of the
+% What needs attention in an active activity: its own policy check failures, the evidence that is
+% not done (order 2), and the evidence that is done but fails policy checks (order 3), with the
+% number of its failed checks. The keys are tuples, so that they do not collide with the keys of the
 % activities or with each other.
 
 childResultCollection(Card, "items") :- ismsa_apActivity(Card, _, "active", _).
@@ -94,14 +94,14 @@ ismsa_apItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, Explan
     ismsa_activityEvidence(Card, Evidence, Assessment, Explanation),
     not ismsa_homeStepDoneValue(Assessment).
 
-ismsa_apItem(Card, ("evidence", Card, Evidence), 2, Evidence, "notOk", "") :-
+ismsa_apItem(Card, ("evidence", Card, Evidence), 3, Evidence, "notOk", "") :-
     ismsa_apActivity(Card, _, "active", _),
     ismsa_activityEvidence(Card, Evidence, Assessment, _),
     ismsa_homeStepDoneValue(Assessment),
     base_policyCheckFailure(Evidence, _, _, _).
 
 resultField(("evidence", Card, Evidence), "failures", Failures, "integer") :-
-    ismsa_apItem(Card, ("evidence", Card, Evidence), _, _, "notOk", ""),
+    ismsa_apItem(Card, ("evidence", Card, Evidence), 3, _, _, _),
     Failures = #count { Title, Message : base_policyCheckFailure(Evidence, _, Title, Message) }.
 
 childResult(Card, Key, "items") :-

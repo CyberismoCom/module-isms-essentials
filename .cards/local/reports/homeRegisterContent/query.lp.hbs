@@ -1,13 +1,13 @@
 result(result).
 
 % The home of the list. The list "Activities" shows the owners and the status of the lists of
-% its home (E20 step 4).
+% its home.
 
 resultField(result, "home", Home, "shortText") :-
     ismsa_closestHome({{cardKey}}, Home).
 
 % In a programme with area pages, the list "Documents" shows the current documents of the whole
-% programme (E20 step 5, ismsa/calculations/homeStructure).
+% programme (ismsa/calculations/homeStructure).
 
 resultField(result, "documentList", "yes", "shortText") :-
     ismsa_homeDocumentList(_, {{cardKey}}).

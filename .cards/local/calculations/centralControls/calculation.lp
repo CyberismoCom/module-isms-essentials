@@ -85,8 +85,8 @@ ismsa_internalControlMissingEvidence(Control) :-
 % Where planned evidence is created
 %
 % In a home with area pages (ismsa_homeHasAreaPages in ismsa/calculations/homeSteps), planned
-% evidence is created under its activity, as in secdeva (E20 step 5,
-% ismsa/calculations/homeStructure). Evidence of two activities, for example the coordinated
+% evidence is created under its activity, as in secdeva
+% (ismsa/calculations/homeStructure). Evidence of two activities, for example the coordinated
 % vulnerability disclosure policy, goes under the activity of the first step. An activity that
 % is in no step comes after the steps.
 %
@@ -118,18 +118,19 @@ ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     ismsa_closestHome(Control, Home).
 
-ismsa_evidenceActivityKey(Control, Key) :-
-    ismsa_homeStepControl(_, Group, Ordinal, Control),
-    ismsa_homeStepKey(Group, Ordinal, Key).
-
-ismsa_evidenceActivityKey(Control, 100000) :-
-    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    not ismsa_homeStepControl(_, _, _, Control).
+% ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity): an activity that plans the
+% evidence, with the key of its step. An activity that is in no step gets a key after all steps.
 
 ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity) :-
     ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
     ismsa_homeHasAreaPages(Home),
-    ismsa_evidenceActivityKey(Activity, Key).
+    ismsa_homeStepControl(_, Group, Ordinal, Activity),
+    ismsa_homeStepKey(Group, Ordinal, Key).
+
+ismsa_evidenceActivity(Home, EvidenceIdentifier, 100000, Activity) :-
+    ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
+    ismsa_homeHasAreaPages(Home),
+    not ismsa_homeStepControl(_, _, _, Activity).
 
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Activity) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),

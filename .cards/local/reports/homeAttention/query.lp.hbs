@@ -17,12 +17,15 @@ childResult(result, ("activity", Control), "activities") :-
 
 resultFields(("activity", Control),
     "card", Control, "shortText",
-    "explanation", Explanation, "shortText",
     "order", Title, "shortText") :-
     ismsa_haHome(Home),
     ismsa_homeActivityAttention(Home, Control),
-    field(Control, "base/fieldTypes/assessmentExplanation", Explanation),
     field(Control, "title", Title).
+
+resultField(("activity", Control), "explanation", Explanation, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeActivityAttention(Home, Control),
+    field(Control, "base/fieldTypes/assessmentExplanation", Explanation).
 
 resultField(result, "activityCount", N, "integer") :-
     ismsa_haHome(Home),
@@ -50,6 +53,8 @@ resultField(result, "incidentCount", N, "integer") :-
     N = #count { Incident : ismsa_homeOpenIncident(Home, Incident) }.
 
 % Risks over the acceptable level
+
+% The levels of base/fieldTypes/riskResidualRisk in lower case, for the middle of a sentence.
 
 ismsa_haRiskLabel("veryLow", "very low").
 ismsa_haRiskLabel("low", "low").

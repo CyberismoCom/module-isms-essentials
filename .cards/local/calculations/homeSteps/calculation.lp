@@ -296,7 +296,7 @@ ismsa_homeAreaControl(Home, Area, Control) :-
     ismsa_homeStepControl(Home, Group, Ordinal, Control).
 
 %
-% Area pages (E20)
+% Area pages
 %
 % Each area of work has a page (ismsa/cardTypes/areaPage) under the Activities list. The page
 % lists the activities of the area with their status (ismsa/reports/areaPage). A new home gets
@@ -328,6 +328,14 @@ ismsa_homeAreaPageCard(Home, Area, Card) :-
 ismsa_homeHasAreaPages(Home) :-
     ismsa_homeAreaPageCard(Home, _, _).
 
+% ismsa_activityAreaPage(Home, Control, Page): the page Page of the area of the activity Control. In
+% a home with area pages, the activity belongs under this page (ismsa/calculations/homeStructure).
+
+ismsa_activityAreaPage(Home, Control, Page) :-
+    ismsa_homeStepControl(Home, Group, _, Control),
+    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeAreaPageCard(Home, Area, Page).
+
 % A tile of the dashboard opens the page of its area. A home without the area pages keeps the
 % earlier target: the first open activity of the area.
 
@@ -339,9 +347,9 @@ ismsa_homeAreaTarget(Home, Area, Control) :-
     ismsa_homeAreaControl(Home, Area, Control),
     not ismsa_homeAreaPageCard(Home, Area, _).
 
-% ismsa_homeAreaPagesTarget(Home, Register): a home with activities and without area pages gets
-% the pages under its Activities list. The button of the dashboard then ranks them first, in the
-% order of the areas. ismsa_homeAreaPageRankFirst(Home, Card) ranks the first page first.
+% ismsa_homeAreaPagesTarget(Home, Register): a home with activities and without area pages gets the
+% pages under its Activities list. The button of the dashboard then ranks them first, in the order
+% of the areas. ismsa_homeAreaPageIndex(Home, Card, N) gives the place N of each page, and
 % ismsa_homeAreaPageRank(Home, N, Card, After) ranks page N after page N - 1. The button runs one
 % program for each N, because the rank effects of one program read the ranks from before the
 % program.
@@ -361,9 +369,6 @@ ismsa_homeAreaPageIndex(Home, Card, N) :-
     ismsa_homeAreaPageOrder(Home, Card, Rank),
     N = #count { R : ismsa_homeAreaPageOrder(Home, _, R), R <= Rank }.
 
-ismsa_homeAreaPageRankFirst(Home, Card) :-
-    ismsa_homeAreaPageIndex(Home, Card, 1).
-
 ismsa_homeAreaPageRank(Home, N, Card, After) :-
     ismsa_homeAreaPageIndex(Home, Card, N),
     ismsa_homeAreaPageIndex(Home, After, N - 1).
@@ -376,16 +381,13 @@ field(Card, "progress", Value) :-
     ismsa_homeAreaProgress(Home, Area, _, _, Value).
 
 % The rule reads only whether the area has a step, and not its progress. The progress depends on
-% the assessments, and these depend on rules that skip hidden cards. A hidden rule that reads the
-% progress makes a cycle through hiddenInTreeView, and the calculation then takes minutes in a
-% large project.
-
-ismsa_homeAreaHasSteps(Home, Area) :-
-    ismsa_homeAreaStep(Home, Area, _).
+% the assessments, and these depend on rules that skip hidden cards. A rule for hiddenInTreeView
+% that reads the progress makes a cycle through hiddenInTreeView, and the calculation then takes
+% minutes in a large project.
 
 hiddenInTreeView(Card) :-
     ismsa_homeAreaPageCandidate(Home, Area, Card),
-    not ismsa_homeAreaHasSteps(Home, Area).
+    not ismsa_homeAreaStep(Home, Area, _).
 
 %
 % Requirement tiles

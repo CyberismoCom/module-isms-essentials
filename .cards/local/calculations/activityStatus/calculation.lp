@@ -12,8 +12,8 @@
 % ismsa_activity(Control) means that Control is an activity in a governance programme
 
 ismsa_activity(Control) :-
-  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  ismsa_closestHome(Control, _).
+    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    ismsa_closestHome(Control, _).
 
 %
 % The status of the evidence
@@ -28,26 +28,26 @@ ismsa_activity(Control) :-
 %
 
 ismsa_activityEvidence(Control, Evidence, Assessment, Explanation) :-
-  ismsa_activity(Control),
-  ismsa_internalControlCountedEvidence(Control, Evidence),
-  field(Evidence, "base/fieldTypes/assessment", Assessment),
-  field(Evidence, "base/fieldTypes/assessmentExplanation", Explanation).
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/assessment", Assessment),
+    field(Evidence, "base/fieldTypes/assessmentExplanation", Explanation).
 
 ismsa_activityEvidence(Control, Evidence, Assessment, "") :-
-  ismsa_activity(Control),
-  ismsa_internalControlCountedEvidence(Control, Evidence),
-  field(Evidence, "base/fieldTypes/assessment", Assessment),
-  not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/assessment", Assessment),
+    not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
 
 ismsa_activityEvidence(Control, Evidence, "", "") :-
-  ismsa_activity(Control),
-  ismsa_internalControlCountedEvidence(Control, Evidence),
-  not field(Evidence, "base/fieldTypes/assessment", _).
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    not field(Evidence, "base/fieldTypes/assessment", _).
 
 ismsa_activityEarlierEvidence(Control, Evidence) :-
-  ismsa_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  not ismsa_internalControlCountedEvidence(Control, Evidence).
+    ismsa_activity(Control),
+    link(Evidence, Control, "ismsa/linkTypes/evidences"),
+    not ismsa_internalControlCountedEvidence(Control, Evidence).
 
 %
 % Planned evidence that is missing
@@ -59,24 +59,24 @@ ismsa_activityEarlierEvidence(Control, Evidence) :-
 %
 
 ismsa_activityHasEvidence(Control, EvidenceIdentifier) :-
-  ismsa_activity(Control),
-  ismsa_internalControlCountedEvidence(Control, Evidence),
-  field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
 
 ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
-  ismsa_activity(Control),
-  field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-  ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, Title),
-  not ismsa_activityHasEvidence(Control, EvidenceIdentifier).
+    ismsa_activity(Control),
+    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, Title),
+    not ismsa_activityHasEvidence(Control, EvidenceIdentifier).
 
 %
 % Templates for creating planned evidence
 %
 % ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel) means that the planned
 % evidence EvidenceIdentifier is created from Template with a button labelled ButtonLabel.
-% The card goes under its activity in a programme with area pages, and otherwise to the
-% register that owns the evidence (ismsa_evidenceTarget in ismsa/calculations/centralControls). Other modules can add facts for their own planned
-% evidence.
+% The card goes under its activity in a programme with area pages, and otherwise to the register
+% that owns the evidence (ismsa_evidenceTarget in ismsa/calculations/centralControls). Other modules
+% can add facts for their own planned evidence.
 %
 
 ismsa_evidenceTemplate("ismsa_document_business-context-analysis", "ismsa/templates/businessContextAnalysis", "Create the business context analysis").
@@ -112,11 +112,11 @@ ismsa_evidenceTemplate("ismsa_review_central-role-assignments", "ismsa/templates
 % from Template, under the card Target of the same programme.
 
 ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target) :-
-  ismsa_activity(Control),
-  field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-  ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-  ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel),
-  ismsa_evidenceTarget(Control, EvidenceIdentifier, Target).
+    ismsa_activity(Control),
+    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
+    ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel),
+    ismsa_evidenceTarget(Control, EvidenceIdentifier, Target).
 
 %
 % The next action for evidence
@@ -126,26 +126,26 @@ ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target)
 %
 
 ismsa_evidenceNextAction(Review, "Do the review, and then mark it as passed or failed.") :-
-  base_projectCardType(Review, "base/cardTypes/review"),
-  field(Review, "workflowState", "Draft").
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "workflowState", "Draft").
 
 ismsa_evidenceNextAction(Review, "Fix what the review found, and then create a new review.") :-
-  base_projectCardType(Review, "base/cardTypes/review"),
-  field(Review, "workflowState", "Failed").
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "workflowState", "Failed").
 
 ismsa_evidenceNextAction(Review, "Open the review and fix its policy check failures.") :-
-  base_projectCardType(Review, "base/cardTypes/review"),
-  field(Review, "workflowState", "Passed"),
-  base_policyCheckFailure(Review, _, _, _).
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "workflowState", "Passed"),
+    base_policyCheckFailure(Review, _, _, _).
 
 ismsa_evidenceNextAction(Document, "Write the document, and then approve it.") :-
-  base_projectCardType(Document, "base/cardTypes/controlledDocument"),
-  field(Document, "workflowState", "Draft").
+    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    field(Document, "workflowState", "Draft").
 
 ismsa_evidenceNextAction(Document, "Open the document and fix its policy check failures.") :-
-  base_projectCardType(Document, "base/cardTypes/controlledDocument"),
-  field(Document, "workflowState", "Approved"),
-  base_policyCheckFailure(Document, _, _, _).
+    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    field(Document, "workflowState", "Approved"),
+    base_policyCheckFailure(Document, _, _, _).
 
 %
 % Tones for the content styles
@@ -196,42 +196,37 @@ ismsa_assessmentOrder("notApplicable", 6).
 % area progress is calculated from the activities, whether the tree shows them or not.
 %
 
-ismsa_activityOnAreaPage(Control) :-
-  ismsa_homeStepControl(Home, Group, _, Control),
-  ismsa_homeArea(Group, Area, _, _),
-  ismsa_homeAreaPageCard(Home, Area, _).
-
 ismsa_hiddenButCounted(Control) :-
-  ismsa_activity(Control),
-  ismsa_activityOnAreaPage(Control).
+    ismsa_activityAreaPage(_, Control, _).
 
 ismsa_evidenceHasWork(Evidence) :-
-  parent(Child, Evidence),
-  not base_projectCardType(Child, "base/cardTypes/reviewTask"),
-  not base_projectCardType(Child, "base/cardTypes/checklistItem").
+    ismsa_activityRecord(Evidence),
+    parent(Child, Evidence),
+    not base_projectCardType(Child, "base/cardTypes/reviewTask"),
+    not base_projectCardType(Child, "base/cardTypes/checklistItem").
 
 ismsa_activityRecord(Evidence) :-
-  ismsa_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  base_projectCardType(Evidence, "base/cardTypes/review").
+    ismsa_activity(Control),
+    link(Evidence, Control, "ismsa/linkTypes/evidences"),
+    base_projectCardType(Evidence, "base/cardTypes/review").
 
 ismsa_activityRecord(Evidence) :-
-  ismsa_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  base_projectCardType(Evidence, "base/cardTypes/controlledDocument"),
-  field(Evidence, "workflowState", "Archived").
+    ismsa_activity(Control),
+    link(Evidence, Control, "ismsa/linkTypes/evidences"),
+    base_projectCardType(Evidence, "base/cardTypes/controlledDocument"),
+    field(Evidence, "workflowState", "Archived").
 
 ismsa_hiddenButCounted(Evidence) :-
-  ismsa_activityRecord(Evidence),
-  ismsa_closestHome(Evidence, _),
-  not ismsa_evidenceHasWork(Evidence).
+    ismsa_activityRecord(Evidence),
+    ismsa_closestHome(Evidence, _),
+    not ismsa_evidenceHasWork(Evidence).
 
 hiddenInTreeView(Card) :-
-  ismsa_hiddenButCounted(Card).
+    ismsa_hiddenButCounted(Card).
 
 ismsa_countedCard(Card) :-
-  base_projectCardType(Card, _),
-  not hiddenInTreeView(Card).
+    base_projectCardType(Card, _),
+    not hiddenInTreeView(Card).
 
 ismsa_countedCard(Card) :-
-  ismsa_hiddenButCounted(Card).
+    ismsa_hiddenButCounted(Card).

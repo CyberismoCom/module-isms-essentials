@@ -28,13 +28,13 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
-    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
-    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}}
   ]
 {{/action}}
@@ -97,13 +97,13 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
-    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
-    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}}
   ]
 {{/action}}

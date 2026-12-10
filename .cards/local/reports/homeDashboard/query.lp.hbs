@@ -59,9 +59,9 @@ resultFields(result,
     "evidenceToMove", Evidence, "integer") :-
     ismsa_hdHome(Home),
     ismsa_homeHasAreaPages(Home),
-    ismsa_homeHasCardsToMove(Home),
-    Activities = #count { Control : ismsa_homeActivityMove(Home, Control, _) },
-    Evidence = #count { Card : ismsa_homeEvidenceMove(Home, Card, _) }.
+    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
+    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
+    Activities + Evidence > 0.
 
 % The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 

@@ -100,7 +100,7 @@ result(("FAIL noAreaPage", Area)) :-
     ismsa_homeArea(_, Area, _, _),
     not ismsa_homeAreaPage(Area, _).
 
-% The tree (step 3 of E20). These test homes have no area pages, so their activities stay
+% The tree. These test homes have no area pages, so their activities stay
 % visible. The reviews are records, so the tree hides them. The current documents stay
 % visible.
 ismsa_expectHidden("ismsa_test_cc_home-a", "ismsa_review_regulation-changes").
