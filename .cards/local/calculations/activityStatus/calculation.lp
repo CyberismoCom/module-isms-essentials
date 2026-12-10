@@ -168,3 +168,66 @@ ismsa_assessmentOrder("notStarted", 3).
 ismsa_assessmentOrder("open", 4).
 ismsa_assessmentOrder("ok", 5).
 ismsa_assessmentOrder("notApplicable", 6).
+
+%
+% The tree
+%
+% The area pages (ismsa/cardTypes/areaPage) are the way in to the activities, so the tree
+% hides an activity when its home has the page of its area. The list "Activities" then shows
+% the area pages, and the activities that are on no area page, for example those of another
+% module.
+%
+% The tree also hides evidence that is a record and not a document that people read: the
+% reviews, and the archived documents. The current policies and processes stay visible in
+% "Documents". A review that has work under it, for example a task for a finding, stays
+% visible, because the tree hides the children of a hidden card.
+%
+% The progress figures and the failure counts do not change. ismsa_hiddenButCounted(Card)
+% names the cards that these rules hide. ismsa_countedCard(Card) is true for each card that
+% the tree shows, and for these cards. Rules that count cards, and that must not skip them,
+% read ismsa_countedCard in place of "not hiddenInTreeView": the progress of the list
+% "Activities" (ismsa/calculations/centralControls) and the failure counts of
+% ismsa/reports/dashboard. ismsa/calculations/processProgress skips hidden documents, but it
+% subtracts the archived documents from the total, so hiding them gives the same result. The
+% area progress is calculated from the activities, whether the tree shows them or not.
+%
+
+ismsa_activityOnAreaPage(Control) :-
+  ismsa_homeStepControl(Home, Group, _, Control),
+  ismsa_homeArea(Group, Area, _, _),
+  ismsa_homeAreaPageCard(Home, Area, _).
+
+ismsa_hiddenButCounted(Control) :-
+  ismsa_activity(Control),
+  ismsa_activityOnAreaPage(Control).
+
+ismsa_evidenceHasWork(Evidence) :-
+  parent(Child, Evidence),
+  not base_projectCardType(Child, "base/cardTypes/reviewTask"),
+  not base_projectCardType(Child, "base/cardTypes/checklistItem").
+
+ismsa_activityRecord(Evidence) :-
+  ismsa_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  base_projectCardType(Evidence, "base/cardTypes/review").
+
+ismsa_activityRecord(Evidence) :-
+  ismsa_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  base_projectCardType(Evidence, "base/cardTypes/controlledDocument"),
+  field(Evidence, "workflowState", "Archived").
+
+ismsa_hiddenButCounted(Evidence) :-
+  ismsa_activityRecord(Evidence),
+  ismsa_closestHome(Evidence, _),
+  not ismsa_evidenceHasWork(Evidence).
+
+hiddenInTreeView(Card) :-
+  ismsa_hiddenButCounted(Card).
+
+ismsa_countedCard(Card) :-
+  base_projectCardType(Card, _),
+  not hiddenInTreeView(Card).
+
+ismsa_countedCard(Card) :-
+  ismsa_hiddenButCounted(Card).

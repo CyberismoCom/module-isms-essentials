@@ -39,13 +39,13 @@ field(Register, "ismsa/fieldTypes/failureCount", Count + Count2) :-
         (Card, Category, Title, Message) :
         base_policyCheckFailure(Card, Category, Title, Message),
         ancestor(Card, Register),
-        not hiddenInTreeView(Card)
+        ismsa_countedCard(Card)
     },
     Count2 = #count {
         (Card, Category, Title, Message) :
         base_policyCheckFailure(Card, Category, Title, Message),
         Card = Register,
-        not hiddenInTreeView(Card)
+        ismsa_countedCard(Card)
     }.
 
 field(Register, "ismsa/fieldTypes/failureCount", Count + Count2) :-
@@ -54,11 +54,11 @@ field(Register, "ismsa/fieldTypes/failureCount", Count + Count2) :-
         (Card, Category, Title, Message) :
         base_policyCheckFailure(Card, Category, Title, Message),
         ancestor(Card, Register),
-        not hiddenInTreeView(Card)
+        ismsa_countedCard(Card)
     },
     Count2 = #count {
         (Card, Category, Title, Message) :
         base_policyCheckFailure(Card, Category, Title, Message),
         Card = Register,
-        not hiddenInTreeView(Card)
+        ismsa_countedCard(Card)
     }.

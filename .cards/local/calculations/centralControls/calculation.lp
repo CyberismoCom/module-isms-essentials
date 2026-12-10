@@ -184,7 +184,7 @@ ismsa_internalControlInRegister(Register, Control) :-
     field(Register, "ismsa/fieldTypes/progress", "internal-control-progress"),
     ancestor(Control, Register),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    not hiddenInTreeView(Control).
+    ismsa_countedCard(Control).
 
 field(Register, "progress", (100 * Done) / Total) :-
     field(Register, "ismsa/fieldTypes/progress", "internal-control-progress"),

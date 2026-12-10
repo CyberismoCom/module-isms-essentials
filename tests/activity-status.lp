@@ -99,3 +99,27 @@ result(("FAIL outsideHome", Control)) :-
 result(("FAIL noAreaPage", Area)) :-
     ismsa_homeArea(_, Area, _, _),
     not ismsa_homeAreaPage(Area, _).
+
+% The tree (step 3 of E20). The test homes have no area pages, so their activities stay
+% visible. The reviews are records, so the tree hides them. The current documents stay
+% visible.
+ismsa_expectHidden("ismsa_test_cc_home-a", "ismsa_review_regulation-changes").
+ismsa_expectHidden("ismsa_test_cc_home-b", "ismsa_review_central-role-assignments").
+ismsa_expectVisible("ismsa_test_cc_home-a", "ismsa_document_incident-management-process").
+ismsa_expectVisible("ismsa_test_cc_home-a", "ismsa_document_cvd-policy").
+ismsa_expectVisible("ismsa_test_cc_home-a", "ismsa_document_authority-contacts").
+ismsa_expectVisible("ismsa_test_cc_home-b", "ismsa_document_incident-management-process").
+
+result(("FAIL hidden", H, Id)) :-
+    ismsa_expectHidden(H, Id),
+    not hiddenInTreeView(Card) : ismsa_tasCard(H, Id, Card).
+result(("FAIL hidden", H, Id)) :-
+    ismsa_expectHidden(H, Id),
+    not ismsa_tasCard(H, Id, _).
+result(("FAIL visible", H, Id)) :-
+    ismsa_expectVisible(H, Id),
+    ismsa_tasCard(H, Id, Card),
+    hiddenInTreeView(Card).
+result(("FAIL visible activity", H, C)) :-
+    ismsa_tasControl(H, C, Control),
+    hiddenInTreeView(Control).
