@@ -1,1 +1,7 @@
 result(result).
+
+% The home of the list. The list "Activities" shows the owners and the status of the lists of
+% its home (E20 step 4).
+
+resultField(result, "home", Home, "shortText") :-
+    ismsa_closestHome({{cardKey}}, Home).

@@ -107,6 +107,7 @@ The test content is in `cardRoot`, under the page "Test content". To run the exe
 cyberismo calc run tests/activity-status.lp
 cyberismo calc run tests/central-controls.lp
 cyberismo calc run tests/cra-guidance.lp
+cyberismo calc run tests/home-attention.lp
 cyberismo calc run tests/home-libraries.lp
 ----
 

@@ -1,0 +1,60 @@
+{{#each results}}
+*Needs attention*
+
+* {{#if this.activityCount}}*{{#if (eq this.activityCount 1)}}One activity needs{{else}}{{this.activityCount}} activities need{{/if}} attention.*{{else}}No activities need attention.{{/if}}
+* {{#if this.incidentCount}}*{{#if (eq this.incidentCount 1)}}One incident is{{else}}{{this.incidentCount}} incidents are{{/if}} open.*{{else}}No incidents are open.{{/if}}
+* {{#if this.riskCount}}*{{#if (eq this.riskCount 1)}}One risk is{{else}}{{this.riskCount}} risks are{{/if}} over the acceptable level.*{{else}}No risks are over the acceptable level.{{/if}}
+* {{#if this.failureCount}}*{{#if (eq this.failureCount 1)}}One policy check fails.{{else}}{{this.failureCount}} policy checks fail.{{/if}}*{{else}}No policy checks fail.{{/if}}
+* {{#if this.reviewCount}}*{{#if (eq this.reviewCount 1)}}One review is{{else}}{{this.reviewCount}} reviews are{{/if}} due.*{{else}}No reviews are due.{{/if}}
+
+{{#if this.activities}}
+.Activities that need attention
+[%collapsible]
+======
+{{#each this.activities}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{{this.explanation}}}
+{{/each}}
+======
+
+{{/if}}
+{{#if this.incidents}}
+.Open incidents
+[%collapsible]
+======
+{{#each this.incidents}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{this.state}}
+{{/each}}
+======
+
+{{/if}}
+{{#if this.risks}}
+.Risks over the acceptable level
+[%collapsible]
+======
+{{#each this.risks}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: the risk level is {{this.level}}, and the acceptable level is {{this.acceptable}}.
+{{/each}}
+======
+
+{{/if}}
+{{#if this.failures}}
+.Failed policy checks
+[%collapsible]
+======
+{{#each this.failures}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{{this.check}}}
+{{/each}}
+======
+
+{{/if}}
+{{#if this.reviews}}
+.Reviews that are due
+[%collapsible]
+======
+{{#each this.reviews}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}, for {{#xref}}"cardKey": "{{this.activity}}"{{/xref}}: the review was done {{this.days}} days ago, and the review period is {{this.period}} days.
+{{/each}}
+======
+
+{{/if}}
+{{/each}}

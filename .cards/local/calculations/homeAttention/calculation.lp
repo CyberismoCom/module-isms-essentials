@@ -1,0 +1,74 @@
+%
+% Needs attention
+%
+% These rules find what needs attention in a governance programme (ismsa_newHome). The block
+% "Needs attention" of the dashboard (ismsa/reports/homeAttention) shows a count and a list
+% for each kind. The rules follow the block of secdeva/reports/projectDashboard.
+%
+
+% ismsa_homeActivityAttention(Home, Control): the activity Control needs attention. Its
+% assessment is "notOk", and its assessment explanation says why.
+
+ismsa_homeActivityAttention(Home, Control) :-
+  ismsa_newHome(Home),
+  ismsa_activity(Control),
+  ismsa_closestHome(Control, Home),
+  field(Control, "base/fieldTypes/assessment", "notOk").
+
+% ismsa_homeOpenIncident(Home, Incident): the incident is not closed.
+
+ismsa_homeOpenIncident(Home, Incident) :-
+  ismsa_newHome(Home),
+  base_projectCardType(Incident, "ismsa/cardTypes/incident"),
+  ismsa_closestHome(Incident, Home),
+  not field(Incident, "workflowStateCategory", "closed").
+
+% ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable): the risk is not closed, and its
+% current level is over the acceptable risk level of the risk list of the home. The current
+% level is the residual risk when the risk has one, and otherwise the initial risk. A risk that
+% the tree hides, for example one of a library that is not used, is not counted.
+
+ismsa_homeRiskLevel(Risk, Level) :-
+  base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+  field(Risk, "ismsa/fieldTypes/riskResidualRisk", Level).
+
+ismsa_homeRiskLevel(Risk, Level) :-
+  base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+  not field(Risk, "ismsa/fieldTypes/riskResidualRisk", _),
+  field(Risk, "ismsa/fieldTypes/riskInitialRisk", Level).
+
+ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
+  ismsa_newHome(Home),
+  base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+  ismsa_closestHome(Risk, Home),
+  not hiddenInTreeView(Risk),
+  not field(Risk, "workflowStateCategory", "closed"),
+  ismsa_homeRiskLevel(Risk, Level),
+  base_projectCardType(Register, "ismsa/cardTypes/riskRegister"),
+  ismsa_closestHome(Register, Home),
+  field(Register, "ismsa/fieldTypes/acceptableRiskLevel", Acceptable),
+  ismsa_riskLessThan(Acceptable, Level).
+
+% ismsa_homePolicyFailure(Home, Card, Title): a policy check of the card fails. The cards that
+% the tree hides for the area pages are counted (ismsa_countedCard in
+% ismsa/calculations/activityStatus). Other hidden cards are not.
+
+ismsa_homePolicyFailure(Home, Card, Title) :-
+  ismsa_newHome(Home),
+  base_policyCheckFailure(Card, _, Title, _),
+  ismsa_closestHome(Card, Home),
+  ismsa_countedCard(Card).
+
+% ismsa_homeReviewDue(Home, Review, Control, Days, Period): the review counts for the activity
+% Control, and its review period has passed. Days is the number of days since the review.
+
+ismsa_homeReviewDue(Home, Review, Control, Days, Period) :-
+  ismsa_newHome(Home),
+  ismsa_activity(Control),
+  ismsa_closestHome(Control, Home),
+  ismsa_internalControlCountedEvidence(Control, Review),
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
+  field(Review, "base/fieldTypes/reviewPeriod", Period),
+  Days = @daysSince(LastReviewed),
+  Days > Period.

@@ -14,6 +14,34 @@ Add an activity of your own, if needed. Link its evidence to it with the link ty
   "template": "ismsa/templates/internalControl",
   "buttonLabel": "Add an activity"
 {{/createCards}}
+{{#if this.home}}
+
+.Owners and status
+[%collapsible]
+======
+The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
+
+{{#report}}
+  "name": "ismsa/reports/homeRegisters",
+  "cardKey": "{{this.home}}"
+{{/report}}
+
+This table shows the lists that have content. The Activities list has all activities of the programme with their assessments.
+
+{{#report}}
+  "name": "ismsa/reports/dashboard",
+  "cardKey": "{{this.home}}",
+  "onlyWithContent": true
+{{/report}}
+
+The open compliance requirements of the programme, with the reason:
+
+{{#report}}
+  "name": "ismsa/reports/openRequirements",
+  "cardKey": "{{this.home}}"
+{{/report}}
+======
+{{/if}}
 {{/if}}
 {{#if (eq ../register "compliance")}}
 This list holds the compliance requirements of the organisation: the requirements of the regulations, standards, and contracts that apply to it. An assessed compliance requirement gets its assessment from the activities that implement it.

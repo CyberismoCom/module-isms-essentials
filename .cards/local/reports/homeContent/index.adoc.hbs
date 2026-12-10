@@ -21,6 +21,10 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
   "name": "ismsa/reports/homeDashboard"
 {{/report}}
 
+{{#report}}
+  "name": "ismsa/reports/homeAttention"
+{{/report}}
+
 .All steps
 [%collapsible]
 ======
@@ -33,29 +37,6 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
   "name": "ismsa/reports/homeLibrarySection"{{#if this.notice}},
   "collapsed": true{{/if}}
 {{/report}}
-
-.Owners and status
-[%collapsible]
-======
-The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
-
-{{#report}}
-  "name": "ismsa/reports/homeRegisters"
-{{/report}}
-
-This table shows the lists that have content. The Activities list has all activities of the programme with their assessments.
-
-{{#report}}
-  "name": "ismsa/reports/dashboard",
-  "onlyWithContent": true
-{{/report}}
-
-The open compliance requirements of the programme, with the reason:
-
-{{#report}}
-  "name": "ismsa/reports/openRequirements"
-{{/report}}
-======
 
 .What this governance programme covers
 [%collapsible]
