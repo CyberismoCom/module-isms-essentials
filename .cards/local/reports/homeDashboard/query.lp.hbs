@@ -50,6 +50,19 @@ resultFields(result,
     ismsa_homeAreaPagesTarget(Home, Register),
     field(Register, "title", Title).
 
+% A home with area pages that still has activities or evidence in the old places gets a button
+% that moves them (ismsa/calculations/homeStructure)
+
+resultFields(result,
+    "moveCards", "yes", "shortText",
+    "activitiesToMove", Activities, "integer",
+    "evidenceToMove", Evidence, "integer") :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasCardsToMove(Home),
+    Activities = #count { Control : ismsa_homeActivityMove(Home, Control, _) },
+    Evidence = #count { Card : ismsa_homeEvidenceMove(Home, Card, _) }.
+
 % The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 
 ismsa_hdRequirements(Id, Rank, Label, Value, Register) :-

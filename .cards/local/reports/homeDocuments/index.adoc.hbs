@@ -1,0 +1,15 @@
+{{#each results}}
+{{#if this.documents}}
+[cols="3,1,3",options="header"]
+|===
+|Document |State |Activity
+{{#each this.documents}}
+|{{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+|{{this.state}}
+|{{#if this.activity}}{{#xref}}"cardKey": "{{this.activity}}"{{/xref}}{{/if}}
+{{/each}}
+|===
+{{else}}
+The programme has no documents yet. Create the planned documents with the buttons of the activities.
+{{/if}}
+{{/each}}

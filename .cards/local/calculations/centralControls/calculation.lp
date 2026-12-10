@@ -84,15 +84,24 @@ ismsa_internalControlMissingEvidence(Control) :-
 %
 % Where planned evidence is created
 %
-% Planned evidence is not created under its control. It is created in the register of the
-% same home that owns its topic, for example the compliance register or the asset register.
-% ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier) names that register. Evidence
-% without this fact is created in the process register of the home. The process register has
-% the same identifier as in the old home template (ismsa/templates/moduleHome).
+% In a home with area pages (ismsa_homeHasAreaPages in ismsa/calculations/homeSteps), planned
+% evidence is created under its activity, as in secdeva (E20 step 5,
+% ismsa/calculations/homeStructure). Evidence of two activities, for example the coordinated
+% vulnerability disclosure policy, goes under the activity of the first step. An activity that
+% is in no step comes after the steps.
+%
+% In an older home, planned evidence is not created under its control. It is created in the
+% register of the same home that owns its topic, for example the compliance register or the
+% asset register. ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier) names that
+% register. Evidence without this fact is created in the process register of the home. The
+% process register has the same identifier as in the old home template
+% (ismsa/templates/moduleHome).
 %
 % ismsa_evidenceTarget(Control, EvidenceIdentifier, Card) gives the card under which the
-% button of ismsa/reports/createEvidence creates the evidence of the control:
+% buttons of ismsa/reports/createEvidence and ismsa/reports/activityStatus create the evidence
+% of the control:
 %
+% 0. in a home with area pages, the activity that owns the evidence
 % 1. the register that owns the evidence, in the same home as the control, if the evidence has
 %    an ismsa_evidenceLocation fact
 % 2. otherwise, or if the home does not have that register, the process register of the home
@@ -108,6 +117,24 @@ ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     ismsa_closestHome(Control, Home).
+
+ismsa_evidenceActivityKey(Control, Key) :-
+    ismsa_homeStepControl(_, Group, Ordinal, Control),
+    ismsa_homeStepKey(Group, Ordinal, Key).
+
+ismsa_evidenceActivityKey(Control, 100000) :-
+    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    not ismsa_homeStepControl(_, _, _, Control).
+
+ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity) :-
+    ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
+    ismsa_homeHasAreaPages(Home),
+    ismsa_evidenceActivityKey(Activity, Key).
+
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Activity) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity),
+    Key = #min { K : ismsa_evidenceActivity(Home, EvidenceIdentifier, K, _) }.
 
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),

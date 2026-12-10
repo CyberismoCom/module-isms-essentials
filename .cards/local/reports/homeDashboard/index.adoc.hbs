@@ -12,7 +12,7 @@
 {{#if this.addAreaPages}}
 [.neutral]
 ====
-Each area of work can have its own page with the status of its activities. Then a click on a tile opens the page of the area. The button adds the pages under xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}].
+Each area of work can have its own page with the status of its activities. Then a click on a tile opens the page of the area. The button adds the pages under xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}]. It moves each activity to the page of its area, and the planned evidence of each activity under the activity. Other documents stay where they are.
 
 {{#action}}
   "buttonLabel": "Add the area pages",
@@ -23,6 +23,8 @@ Each area of work can have its own page with the status of its activities. Then 
     {{/quoted}},
     {{#quoted}}
     rankFirst(Card) :- ismsa_homeAreaPageRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
+    move(Card, Activity) :- ismsa_homeEvidenceMove({{{cardKey}}}, Card, Activity).
     {{/quoted}},
     {{#quoted}}
     rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 2, Card, After).
@@ -35,6 +37,25 @@ Each area of work can have its own page with the status of its activities. Then 
     {{/quoted}},
     {{#quoted}}
     rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 5, Card, After).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
+
+{{/if}}
+{{#if this.moveCards}}
+[.neutral]
+====
+The activities of an area are on the page of the area, and the planned evidence of an activity is under the activity. {{#if this.activitiesToMove}}{{this.activitiesToMove}} {{#if (eq this.activitiesToMove 1)}}activity is{{else}}activities are{{/if}} not on the page of {{#if (eq this.activitiesToMove 1)}}its area{{else}}their areas{{/if}} yet. {{/if}}{{#if this.evidenceToMove}}{{this.evidenceToMove}} {{#if (eq this.evidenceToMove 1)}}card of evidence is{{else}}cards of evidence are{{/if}} not under {{#if (eq this.evidenceToMove 1)}}its activity{{else}}their activities{{/if}} yet. {{/if}}The button moves them. Other documents stay where they are.
+
+{{#action}}
+  "buttonLabel": "Move the cards",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    move(Card, Page) :- ismsa_homeActivityMove({{{cardKey}}}, Card, Page).
+    move(Card, Activity) :- ismsa_homeEvidenceMove({{{cardKey}}}, Card, Activity).
     {{/quoted}}
   ]
 {{/action}}

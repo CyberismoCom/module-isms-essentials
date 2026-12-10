@@ -1,8 +1,14 @@
 {{#each results}}
 {{#if (eq ../register "centralControls")}}
+{{#if this.areaPages}}
+This list holds the activities of the governance programme. Each area of work has a page under this list, and the activities of an area are on its page. Each activity is done once for the scope of the programme, and the security projects in the scope rely on it.
+
+Each activity has planned evidence, which is under the activity. The assessment of an activity is calculated from its evidence. When an activity does not apply to the organisation, mark it as not needed and give a justification.
+{{else}}
 This list holds the activities of the governance programme. Each activity is done once for the scope of the programme, and the security projects in the scope rely on it.
 
 Each activity has planned evidence. The assessment of an activity is calculated from its evidence. When an activity does not apply to the organisation, mark it as not needed and give a justification.
+{{/if}}
 
 {{#report}}
   "name": "ismsa/reports/centralControls"
@@ -56,7 +62,7 @@ This list holds the compliance requirements of the organisation: the requirement
 {{/createCards}}
 {{/if}}
 {{#if (eq ../register "incidents")}}
-This list holds the security incidents and near misses of the organisation. The incident management process in the Documents list describes how they are handled.
+This list holds the security incidents and near misses of the organisation. The incident management process describes how they are handled.
 
 Record a new incident with the incident template. It creates four cards:
 
@@ -100,6 +106,25 @@ If the organisation does not follow NIS2, mark the requirements as not needed wi
 {{/report}}
 {{/if}}
 {{#if (eq ../register "processes")}}
+{{#if this.documentList}}
+This page lists the current policies, processes, and plans of the governance programme, with their state. Each planned document is under its activity, on the page of its area. Create a planned document with the button of its activity. The document is then linked to its activity automatically.
+
+{{#report}}
+  "name": "ismsa/reports/homeDocuments"
+{{/report}}
+
+Add other documents here, as needed:
+
+{{#createCards}}
+  "template": "base/templates/processDescription",
+  "buttonLabel": "Create a process document"
+{{/createCards}}
+
+{{#createCards}}
+  "template": "base/templates/controlledDocument",
+  "buttonLabel": "Create another controlled document"
+{{/createCards}}
+{{else}}
 This list holds the documented processes of the governance programme, and the policies and plans that go with them. The libraries add them here, for example the incident management process, the coordinated vulnerability disclosure policy, the asset management process, and the risk management process.
 
 The planned evidence of the activities is created here, unless another list of the programme owns its topic. For example, the reviews of the Assets list are in the Assets list. Use the buttons in the activities to create the planned evidence. The evidence is then linked to its activity automatically.
@@ -119,6 +144,7 @@ Add other documents, as needed:
   "template": "base/templates/controlledDocument",
   "buttonLabel": "Create another controlled document"
 {{/createCards}}
+{{/if}}
 {{/if}}
 {{#if (eq ../register "securityReviews")}}
 This list holds the management reviews and the other security reviews. Hold security reviews at least once a quarter, and a management review at least once a year. Create a list for the security reviews of each year.

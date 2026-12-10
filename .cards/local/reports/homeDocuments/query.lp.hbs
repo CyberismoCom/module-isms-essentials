@@ -1,0 +1,39 @@
+% The current documents of a governance programme with area pages, on its list "Documents".
+% The documents are under their activities, so the list shows them wherever they are. The rules
+% are in ismsa/calculations/homeStructure.
+
+ismsa_hdocHome(Home) :-
+    ismsa_homeDocumentList(Home, {{cardKey}}).
+
+result(result) :-
+    ismsa_hdocHome(_).
+
+childResultCollection(result, "documents").
+
+childResult(result, ("document", Document), "documents") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document).
+
+resultFields(("document", Document),
+    "card", Document, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document),
+    field(Document, "workflowState", State),
+    field(Document, "title", Title).
+
+% The activity that the document is under. A document that is not under an activity, for example
+% a document of the list itself, has no activity.
+
+resultField(("document", Document), "activity", Activity, "shortText") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document),
+    parent(Document, Activity),
+    base_projectCardType(Activity, "ismsa/cardTypes/internalControl").
+
+resultField(result, "documentCount", N, "integer") :-
+    ismsa_hdocHome(Home),
+    N = #count { Document : ismsa_homeCurrentDocument(Home, Document) }.
+
+order(2, "documents", 1, "order", "ASC").

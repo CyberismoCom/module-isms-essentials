@@ -74,8 +74,8 @@ ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
 %
 % ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel) means that the planned
 % evidence EvidenceIdentifier is created from Template with a button labelled ButtonLabel.
-% The card goes to the register that owns the evidence (ismsa_evidenceTarget in
-% ismsa/calculations/centralControls). Other modules can add facts for their own planned
+% The card goes under its activity in a programme with area pages, and otherwise to the
+% register that owns the evidence (ismsa_evidenceTarget in ismsa/calculations/centralControls). Other modules can add facts for their own planned
 % evidence.
 %
 
@@ -178,9 +178,13 @@ ismsa_assessmentOrder("notApplicable", 6).
 % module.
 %
 % The tree also hides evidence that is a record and not a document that people read: the
-% reviews, and the archived documents. The current policies and processes stay visible in
-% "Documents". A review that has work under it, for example a task for a finding, stays
-% visible, because the tree hides the children of a hidden card.
+% reviews, and the archived documents. In an older programme, the current policies and
+% processes stay visible in "Documents". A review that has work under it, for example a task
+% for a finding, stays visible, because the tree hides the children of a hidden card. In a
+% programme with area pages, the evidence is under its activity
+% (ismsa/calculations/homeStructure), so the tree hides it with the activity. The area page
+% and the activity page show the evidence, and the list "Documents" shows the current
+% documents.
 %
 % The progress figures and the failure counts do not change. ismsa_hiddenButCounted(Card)
 % names the cards that these rules hide. ismsa_countedCard(Card) is true for each card that

@@ -100,7 +100,7 @@ result(("FAIL noAreaPage", Area)) :-
     ismsa_homeArea(_, Area, _, _),
     not ismsa_homeAreaPage(Area, _).
 
-% The tree (step 3 of E20). The test homes have no area pages, so their activities stay
+% The tree (step 3 of E20). These test homes have no area pages, so their activities stay
 % visible. The reviews are records, so the tree hides them. The current documents stay
 % visible.
 ismsa_expectHidden("ismsa_test_cc_home-a", "ismsa_review_regulation-changes").
@@ -122,4 +122,13 @@ result(("FAIL visible", H, Id)) :-
     hiddenInTreeView(Card).
 result(("FAIL visible activity", H, C)) :-
     ismsa_tasControl(H, C, Control),
+    ismsa_closestHome(Control, Home),
+    not ismsa_homeHasAreaPages(Home),
     hiddenInTreeView(Control).
+
+% In a home with area pages (Test home S5, see tests/home-structure.lp), the tree hides each
+% activity of a step, also before the button moves it to its area page.
+result(("FAIL hidden activity", Control)) :-
+    ismsa_homeStepControl(Home, _, _, Control),
+    ismsa_homeHasAreaPages(Home),
+    not hiddenInTreeView(Control).

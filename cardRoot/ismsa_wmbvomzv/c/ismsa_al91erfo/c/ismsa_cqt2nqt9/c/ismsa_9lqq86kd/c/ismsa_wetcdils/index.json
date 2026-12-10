@@ -1,0 +1,16 @@
+{
+    "rank": "0|j",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-10T11:32:16.717Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Protect records",
+    "templateCardKey": "ismsa_pksxekir",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "september",
+    "base/fieldTypes/identifier": "ismsa_control_protect-records",
+    "lastUpdated": "2026-12-10T11:32:17.861Z",
+    "lastTransitioned": "2026-12-10T11:32:17.861Z"
+}

@@ -39,16 +39,18 @@ A governance programme is the place for the security and compliance work of one 
 
 The template "Governance programme" (`ismsa/templates/moduleHome2`) creates a governance programme for the security work that is done once for a scope: the whole organisation, a business unit, or one team. The core of the programme has no activities. It has four lists:
 
-* the Documents list, for the processes, policies, and plans of the programme
-* the Activities list, for the activities of the programme
+* the Documents list, which lists the current processes, policies, and plans of the programme
+* the Activities list, with a page for each area of work and the activities on these pages
 * the Incidents list, for the incidents and near misses
 * the Compliance requirements list.
 
 The libraries add the activities, lists, and processes. So the first step in a new programme is to choose its libraries. A team under an existing ISMS that already does the shared activities leaves out the libraries that it does not need.
 
-The programme keeps one rule: all activities are in the Activities list, the processes, policies, and plans are in the Documents list, and the other lists hold the records of the work. The Documents list has the same identifier as in the deprecated template (`ismsa_register_processes`).
+The cards follow the areas of work, as in the secure development module. Each activity is under the page of its area in the Activities list, and its planned evidence is under the activity. The tree hides the activities and their evidence, so the area page is the way in. The other lists hold the register items, for example the assets, the risks, and the incidents. The Documents list shows the current documents of the whole programme, wherever they are. It has the same identifier as in the deprecated template (`ismsa_register_processes`).
 
-Each activity has planned evidence. The button in the activity creates the evidence in the list that owns its topic, by default the Documents list. The evidence is linked to its activity by identifier, only inside the same programme. The assessment of an activity is calculated from its evidence. When the EU CRA module is installed, the activities also show guidance for the Cyber Resilience Act.
+A library creates its activities in the Activities list, because one library can have activities of more than one area. Its button then moves each activity to the page of its area. A programme that is older than the area pages keeps its structure. The dashboard of such a programme has a button that adds the area pages and moves the activities and their planned evidence to them. The rules are in `ismsa/calculations/homeStructure`.
+
+Each activity has planned evidence. The button in the activity creates the evidence under the activity. Evidence of two activities, for example the coordinated vulnerability disclosure policy, goes under the activity of the first step. In a programme without area pages, the button creates the evidence in the list that owns its topic, by default the Documents list. The evidence is linked to its activity by identifier, only inside the same programme. The assessment of an activity is calculated from its evidence. When the EU CRA module is installed, the activities also show guidance for the Cyber Resilience Act.
 
 The asset and risk management activities also check their lists. Their assessment is "Needs attention" while the list is empty, while an asset is not evaluated, or while a risk is not analysed or has no treatment plan. These checks replace the set-up tasks of the deprecated template.
 
@@ -109,6 +111,7 @@ cyberismo calc run tests/central-controls.lp
 cyberismo calc run tests/cra-guidance.lp
 cyberismo calc run tests/home-attention.lp
 cyberismo calc run tests/home-libraries.lp
+cyberismo calc run tests/home-structure.lp
 ----
 
 The tests pass when `results` is empty and `error` is `null`. The page "Central control assessment tests" shows the assertions of the shared activities in the app. The page "ISMS home library tests" describes the fixtures of the libraries.

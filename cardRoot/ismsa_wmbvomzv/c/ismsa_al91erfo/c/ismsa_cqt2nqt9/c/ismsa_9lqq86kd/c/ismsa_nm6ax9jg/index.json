@@ -1,0 +1,16 @@
+{
+    "rank": "0|f",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-10T11:32:16.717Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Assign the security roles",
+    "templateCardKey": "ismsa_8l7j5h1b",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "base/fieldTypes/identifier": "ismsa_control_assign-central-security-roles",
+    "lastUpdated": "2026-12-10T11:32:17.411Z",
+    "lastTransitioned": "2026-12-10T11:32:17.411Z"
+}
