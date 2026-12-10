@@ -32,9 +32,23 @@ resultField(("tile", Area), "value", Value, "integer") :-
     ismsa_hdHome(Home),
     ismsa_homeAreaProgress(Home, Area, _, _, Value).
 
-resultField(("tile", Area), "cardKey", Control, "shortText") :-
+resultField(("tile", Area), "cardKey", Card, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaControl(Home, Area, Control).
+    ismsa_homeAreaTarget(Home, Area, Card).
+
+resultField(result, "areaPages", "yes", "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaPages(Home).
+
+% A home without area pages gets a button that adds them under its Activities list
+
+resultFields(result,
+    "addAreaPages", "yes", "shortText",
+    "activities", Register, "shortText",
+    "activitiesTitle", Title, "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaPagesTarget(Home, Register),
+    field(Register, "title", Title).
 
 % The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 

@@ -93,3 +93,9 @@ result(("FAIL outsideHome", Control)) :-
     ismsa_activity(Control),
     field(Control, "base/fieldTypes/identifier", _),
     not ismsa_closestHome(Control, _).
+
+% Every area of the dashboard has a page identifier (ismsa_homeAreaPage/2 in
+% ismsa/calculations/homeSteps), so that its tile can open its page
+result(("FAIL noAreaPage", Area)) :-
+    ismsa_homeArea(_, Area, _, _),
+    not ismsa_homeAreaPage(Area, _).

@@ -4,9 +4,42 @@
 {{#report}}
   "name": "base/reports/progressTilesWidget",
   "title": "Progress",
-  "legend": "{{#if this.anyStep}}Activities that are OK or not needed, in each area. Click a tile to open the next activity.{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
+  "legend": "{{#if this.anyStep}}Activities that are OK or not needed, in each area. {{#if this.areaPages}}Click a tile to open the page of the area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
   "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", "cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
+
+{{/if}}
+{{#if this.addAreaPages}}
+[.neutral]
+====
+Each area of work can have its own page with the status of its activities. Then a click on a tile opens the page of the area. The button adds the pages under xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}].
+
+{{#action}}
+  "buttonLabel": "Add the area pages",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    create(Register, "ismsa/templates/homeAreaPages") :- ismsa_homeAreaPagesTarget({{{cardKey}}}, Register).
+    {{/quoted}},
+    {{#quoted}}
+    rankFirst(Card) :- ismsa_homeAreaPageRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 2, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 3, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 4, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeAreaPageRank({{{cardKey}}}, 5, Card, After).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
 
 {{/if}}
 {{#if this.anyStep}}
