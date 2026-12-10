@@ -103,3 +103,22 @@ result(("FAIL evidence under an activity without area pages", Control, Evidence)
     ismsa_closestHome(Control, Home),
     not ismsa_homeHasAreaPages(Home).
 
+
+% The tree hides the page of an area that has no step in the programme (ismsa/calculations/homeSteps).
+% The fixture has only the security response and compliance basics library, so the pages of
+% Assets and risks, Operations, and AI are hidden. The rule must not read the progress of the
+% area: that makes a cycle through hiddenInTreeView, and a large project then takes minutes to
+% calculate.
+ismsa_expectHiddenPage(ismsa_wcpc9gb4).
+ismsa_expectHiddenPage(ismsa_f2z31xqc).
+ismsa_expectHiddenPage(ismsa_otzz5cyy).
+ismsa_expectVisiblePage(ismsa_8l8xiam4).
+ismsa_expectVisiblePage(ismsa_ypd84zjk).
+
+result(("FAIL page not hidden", Page)) :-
+    ismsa_expectHiddenPage(Page),
+    not hiddenInTreeView(Page).
+
+result(("FAIL page hidden", Page)) :-
+    ismsa_expectVisiblePage(Page),
+    hiddenInTreeView(Page).

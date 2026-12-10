@@ -375,8 +375,13 @@ field(Card, "progress", Value) :-
     ismsa_homeAreaPageCard(Home, Area, Card),
     ismsa_homeAreaProgress(Home, Area, _, _, Value).
 
+% The rule reads only whether the area has a step, and not its progress. The progress depends on
+% the assessments, and these depend on rules that skip hidden cards. A hidden rule that reads the
+% progress makes a cycle through hiddenInTreeView, and the calculation then takes minutes in a
+% large project.
+
 ismsa_homeAreaHasSteps(Home, Area) :-
-    ismsa_homeAreaProgress(Home, Area, _, _, _).
+    ismsa_homeAreaStep(Home, Area, _).
 
 hiddenInTreeView(Card) :-
     ismsa_homeAreaPageCandidate(Home, Area, Card),
