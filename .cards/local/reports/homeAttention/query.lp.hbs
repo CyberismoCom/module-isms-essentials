@@ -54,7 +54,8 @@ resultField(result, "incidentCount", N, "integer") :-
 
 % Risks over the acceptable level
 
-% The levels of base/fieldTypes/riskResidualRisk in lower case, for the middle of a sentence.
+% The levels of ismsa/fieldTypes/riskResidualRisk and ismsa/fieldTypes/acceptableRiskLevel in
+% lower case, for the middle of a sentence.
 
 ismsa_haRiskLabel("veryLow", "very low").
 ismsa_haRiskLabel("low", "low").
@@ -141,7 +142,7 @@ resultFields(("review", Review, Control),
 
 resultField(result, "reviewCount", N, "integer") :-
     ismsa_haHome(Home),
-    N = #count { Review, Control : ismsa_homeReviewDue(Home, Review, Control, _, _) }.
+    N = #count { Review : ismsa_homeReviewDue(Home, Review, _, _, _) }.
 
 order(2, "activities", 1, "order", "ASC").
 order(2, "incidents", 1, "order", "ASC").

@@ -6,6 +6,10 @@
 % for each kind. The rules follow the block of secdeva/reports/projectDashboard.
 %
 
+% The rules count the same cards as ismsa_homePolicyFailure: the cards that the tree shows, and
+% the cards that it hides for the area pages (ismsa_countedCard in ismsa/calculations/activityStatus).
+% So an export that hides the test content leaves it out of all the counts.
+
 % ismsa_homeActivityAttention(Home, Control): the activity Control needs attention. Its
 % assessment is "notOk", and its assessment explanation says why.
 
@@ -13,6 +17,7 @@ ismsa_homeActivityAttention(Home, Control) :-
     ismsa_newHome(Home),
     ismsa_activity(Control),
     ismsa_closestHome(Control, Home),
+    ismsa_countedCard(Control),
     field(Control, "base/fieldTypes/assessment", "notOk").
 
 % ismsa_homeOpenIncident(Home, Incident): the incident is not closed.
@@ -21,6 +26,7 @@ ismsa_homeOpenIncident(Home, Incident) :-
     ismsa_newHome(Home),
     base_projectCardType(Incident, "ismsa/cardTypes/incident"),
     ismsa_closestHome(Incident, Home),
+    ismsa_countedCard(Incident),
     not field(Incident, "workflowStateCategory", "closed").
 
 % ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable): the risk is not closed, and its
@@ -28,11 +34,11 @@ ismsa_homeOpenIncident(Home, Incident) :-
 % level is the residual risk when the risk has one, and otherwise the initial risk. A risk that
 % the tree hides, for example one of a library that is not used, is not counted.
 
-ismsa_homeRiskLevel(Risk, Level) :-
+ismsa_riskCurrentLevel(Risk, Level) :-
     base_projectCardType(Risk, "ismsa/cardTypes/risk"),
     field(Risk, "ismsa/fieldTypes/riskResidualRisk", Level).
 
-ismsa_homeRiskLevel(Risk, Level) :-
+ismsa_riskCurrentLevel(Risk, Level) :-
     base_projectCardType(Risk, "ismsa/cardTypes/risk"),
     not field(Risk, "ismsa/fieldTypes/riskResidualRisk", _),
     field(Risk, "ismsa/fieldTypes/riskInitialRisk", Level).
@@ -43,7 +49,7 @@ ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
     ismsa_closestHome(Risk, Home),
     not hiddenInTreeView(Risk),
     not field(Risk, "workflowStateCategory", "closed"),
-    ismsa_homeRiskLevel(Risk, Level),
+    ismsa_riskCurrentLevel(Risk, Level),
     base_projectCardType(Register, "ismsa/cardTypes/riskRegister"),
     ismsa_closestHome(Register, Home),
     field(Register, "ismsa/fieldTypes/acceptableRiskLevel", Acceptable),
@@ -71,6 +77,7 @@ ismsa_homeReviewDue(Home, Review, Control, Days, Period) :-
     ismsa_activity(Control),
     field(Control, "workflowState", "Needed"),
     ismsa_closestHome(Control, Home),
+    ismsa_countedCard(Control),
     ismsa_internalControlCountedEvidence(Control, Review),
     base_projectCardType(Review, "base/cardTypes/review"),
     field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
@@ -81,7 +88,6 @@ ismsa_homeReviewDue(Home, Review, Control, Days, Period) :-
 
 ismsa_homeValidReview(Control) :-
     ismsa_activity(Control),
-    field(Control, "workflowState", "Needed"),
     ismsa_internalControlCountedEvidence(Control, Review),
     base_projectCardType(Review, "base/cardTypes/review"),
     field(Review, "base/fieldTypes/lastReviewed", LastReviewed),

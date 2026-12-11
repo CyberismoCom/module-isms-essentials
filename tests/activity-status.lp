@@ -132,3 +132,31 @@ result(("FAIL hidden activity", Control)) :-
     ismsa_homeStepControl(Home, _, _, Control),
     ismsa_homeHasAreaPages(Home),
     not hiddenInTreeView(Control).
+
+% Evidence without an assessment explanation, and evidence without an assessment, get an empty
+% text. The test links two lists of Test home S5 as evidence of the activity "Follow changes in
+% regulation", and gives one of them an assessment.
+link(ismsa_20ej9oce, ismsa_rqmg1z45, "ismsa/linkTypes/evidences").
+link(ismsa_6g3tzew9, ismsa_rqmg1z45, "ismsa/linkTypes/evidences").
+field(ismsa_20ej9oce, "base/fieldTypes/assessment", "ok").
+
+result(("FAIL evidence without an explanation", ismsa_20ej9oce)) :-
+    not ismsa_activityEvidence(ismsa_rqmg1z45, ismsa_20ej9oce, "ok", "").
+
+result(("FAIL evidence without an assessment", ismsa_6g3tzew9)) :-
+    not ismsa_activityEvidence(ismsa_rqmg1z45, ismsa_6g3tzew9, "", "").
+
+% An archived document of S5 is earlier evidence of the activity "Protect records"
+result(("FAIL earlier evidence", ismsa_wetcdils, ismsa_8r2tjcv8)) :-
+    not ismsa_activityEarlierEvidence(ismsa_wetcdils, ismsa_8r2tjcv8).
+
+% The next action of each kind of evidence that is not OK yet. The cards are in S5.
+ismsa_expectCardNextAction(ismsa_9of4jhhg, "Do the review, and then mark it as passed or failed.").
+ismsa_expectCardNextAction(ismsa_egq56tqz, "Fix what the review found, and then create a new review.").
+ismsa_expectCardNextAction(ismsa_l0pvmy8z, "Open the review and fix its policy check failures.").
+ismsa_expectCardNextAction(ismsa_ku5uom2r, "Write the document, and then approve it.").
+ismsa_expectCardNextAction(ismsa_sa1frng0, "Open the document and fix its policy check failures.").
+
+result(("FAIL next action", Card, Text)) :-
+    ismsa_expectCardNextAction(Card, Text),
+    not ismsa_evidenceNextAction(Card, Text).

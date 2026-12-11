@@ -39,13 +39,21 @@ ismsa_activityToMove(Home, Control, Page) :-
 % example an old review, moves too, so that all the records of an activity are under it.
 
 % The target is an activity only in a home with area pages (level 0 of ismsa_evidenceTarget).
+% Only reviews and controlled documents move. Other planned evidence, for example a list that
+% another module plans as evidence, stays where it is.
+
+ismsa_movableEvidence(Evidence) :-
+    base_projectCardType(Evidence, "base/cardTypes/review").
+
+ismsa_movableEvidence(Evidence) :-
+    base_projectCardType(Evidence, "base/cardTypes/controlledDocument").
 
 ismsa_evidenceToMove(Home, Evidence, Activity) :-
     ismsa_newHome(Home),
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
+    ismsa_movableEvidence(Evidence),
     ismsa_closestHome(Evidence, Home),
-    link(Evidence, Control, "ismsa/linkTypes/evidences"),
     ismsa_evidenceTarget(Control, EvidenceIdentifier, Activity),
     base_projectCardType(Activity, "ismsa/cardTypes/internalControl"),
     not parent(Evidence, Activity).

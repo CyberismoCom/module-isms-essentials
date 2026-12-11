@@ -88,7 +88,7 @@ resultFields(("missing", Identifier),
     "target", Target, "shortText",
     "targetTitle", TargetTitle, "shortText") :-
     ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
-    ismsa_evidenceTarget({{cardKey}}, Identifier, Target),
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, Target),
     field(Target, "title", TargetTitle).
 
 order(2, "missing", 1, "title", "ASC").

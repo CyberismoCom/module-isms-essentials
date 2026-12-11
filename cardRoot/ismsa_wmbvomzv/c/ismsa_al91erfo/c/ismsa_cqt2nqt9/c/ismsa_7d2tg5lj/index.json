@@ -1,0 +1,13 @@
+{
+    "rank": "0|f",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-11T16:49:04.171Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Test Security reviews S5: a review",
+    "templateCardKey": "ismsa_cd388icw",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-11T16:49:04.173Z",
+    "base/fieldTypes/identifier": "ismsa_register_security-reviews"
+}
