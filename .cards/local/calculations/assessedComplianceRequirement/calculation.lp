@@ -114,6 +114,26 @@ ismsa_missingImplementationText(Requirement, @concatenate("the planned implement
   ismsa_missingImplementationFirst(Requirement, Name).
 
 %
+% External implementation
+%
+% ismsa_externalImplementation(Requirement, Identifier) says that a governance
+% programme in another workspace assesses a part of the requirement (see
+% ismsa/calculations/programme). The requirement is assessed on the rest of its
+% implementation. A requirement with nothing else, linked or missing, is external
+% as a whole: its assessment is "Open", and the compliance scores leave it out
+% through ismsa_assessedRequirementExternal, not through the value.
+%
+
+ismsa_assessedRequirementExternalPart(Requirement) :-
+  ismsa_assessedRequirement(Requirement),
+  ismsa_externalImplementation(Requirement, _).
+
+ismsa_assessedRequirementExternal(Requirement) :-
+  ismsa_assessedRequirementExternalPart(Requirement),
+  not ismsa_requirementImplementation(Requirement, _),
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
+
+%
 % The cards that a requirement is assessed against: the cards that implement it and
 % the evidence that has been linked to it directly. A superseded review does not
 % count (see ismsa/calculations/supersededReview).
@@ -246,8 +266,8 @@ ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is ne
 
 % Not started, because a card that is planned to implement the requirement is
 % missing, for example a planned control that is not in the home of the
-% requirement. "Open" means that the requirement is not scoped yet, so a
-% requirement in scope is never open.
+% requirement. A requirement in scope is "Open" only when a governance programme
+% in another workspace assesses all of it (see the rule above).
 
 ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The requirement is needed, but ", Text)) :-
   ismsa_assessedRequirementInScope(Requirement),
@@ -255,13 +275,22 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The
   not ismsa_requirementImplementationFailing(Requirement, _),
   ismsa_missingImplementationText(Requirement, Text).
 
+% Open, because a governance programme in another workspace assesses the whole
+% requirement
+
+ismsa_assessedRequirementAssessment(Requirement, "open", "The requirement is needed. The governance programme in another workspace assesses it") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  ismsa_assessedRequirementExternal(Requirement).
+
 % Not started, because nothing has been linked to the requirement yet
 
 ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but nothing has been linked to implement it yet") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementation(Requirement, _),
-  not ismsa_assessedRequirementMissingImplementation(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement),
+  not ismsa_assessedRequirementExternal(Requirement).
 
 % In progress, because something has been linked and has started, but it is not
 % ready yet
@@ -321,8 +350,24 @@ fieldCalculated(Requirement, "base/fieldTypes/assessment", Assessment) :-
 % is attested manually. Without this condition the card would show the overridden
 % assessment next to an explanation of a different one.
 
-fieldCalculated(Requirement, "base/fieldTypes/assessmentExplanation", Explanation) :-
+ismsa_assessedRequirementExplanation(Requirement, Explanation) :-
   ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
+  not ismsa_assessedRequirementExternalPart(Requirement).
+
+ismsa_assessedRequirementExplanation(Requirement, Explanation) :-
+  ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
+  ismsa_assessedRequirementExternal(Requirement).
+
+% A requirement with an external part and other implementation gets a sentence
+% that says who assesses the rest.
+
+ismsa_assessedRequirementExplanation(Requirement, @concatenate(Explanation, ". The governance programme in another workspace assesses the rest")) :-
+  ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
+  ismsa_assessedRequirementExternalPart(Requirement),
+  not ismsa_assessedRequirementExternal(Requirement).
+
+fieldCalculated(Requirement, "base/fieldTypes/assessmentExplanation", Explanation) :-
+  ismsa_assessedRequirementExplanation(Requirement, Explanation),
   not fieldOverride(Requirement, "base/fieldTypes/assessment", _).
 
 policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenate("Requirement is acceptable: ", Explanation)) :-
