@@ -1,0 +1,13 @@
+{
+    "rank": "0|m",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-10T11:32:07.225Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "Test home S5: cards in the area pages",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-12-10T11:32:07.226Z"
+}

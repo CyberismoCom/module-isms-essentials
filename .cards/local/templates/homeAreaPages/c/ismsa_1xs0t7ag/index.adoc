@@ -1,0 +1,5 @@
+The shared work is what the organisation does once for all its products and teams: how security issues are reported and notified, the contacts with the authorities, the records, and the changes in regulation.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

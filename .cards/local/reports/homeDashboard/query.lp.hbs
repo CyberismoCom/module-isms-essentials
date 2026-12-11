@@ -32,9 +32,36 @@ resultField(("tile", Area), "value", Value, "integer") :-
     ismsa_hdHome(Home),
     ismsa_homeAreaProgress(Home, Area, _, _, Value).
 
-resultField(("tile", Area), "cardKey", Control, "shortText") :-
+resultField(("tile", Area), "cardKey", Card, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaControl(Home, Area, Control).
+    ismsa_homeAreaTarget(Home, Area, Card).
+
+resultField(result, "areaPages", "yes", "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaPages(Home).
+
+% A home without area pages gets a button that adds them under its Activities list
+
+resultFields(result,
+    "addAreaPages", "yes", "shortText",
+    "activities", Register, "shortText",
+    "activitiesTitle", Title, "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaPagesTarget(Home, Register),
+    field(Register, "title", Title).
+
+% A home with area pages that still has activities or evidence in the old places gets a button
+% that moves them (ismsa/calculations/homeStructure)
+
+resultFields(result,
+    "moveCards", "yes", "shortText",
+    "activitiesToMove", Activities, "integer",
+    "evidenceToMove", Evidence, "integer") :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaPages(Home),
+    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
+    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
+    Activities + Evidence > 0.
 
 % The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 

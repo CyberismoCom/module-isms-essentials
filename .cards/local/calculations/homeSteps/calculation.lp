@@ -296,6 +296,100 @@ ismsa_homeAreaControl(Home, Area, Control) :-
     ismsa_homeStepControl(Home, Group, Ordinal, Control).
 
 %
+% Area pages
+%
+% Each area of work has a page (ismsa/cardTypes/areaPage) under the Activities list. The page
+% lists the activities of the area with their status (ismsa/reports/areaPage). A new home gets
+% the pages from its template. An older home gets them with the button of the dashboard
+% (ismsa/templates/homeAreaPages).
+%
+% ismsa_homeAreaPage(Area, Identifier): the identifier of the page of the area
+%
+
+ismsa_homeAreaPage("central", "ismsa_area_central").
+ismsa_homeAreaPage("management", "ismsa_area_management").
+ismsa_homeAreaPage("assetsRisks", "ismsa_area_assetsRisks").
+ismsa_homeAreaPage("operations", "ismsa_area_operations").
+ismsa_homeAreaPage("ai", "ismsa_area_ai").
+
+% ismsa_homeAreaPageCard(Home, Area, Card): the page of the area in the home. If a home has two
+% pages with the same identifier, the first card key is used.
+
+ismsa_homeAreaPageCandidate(Home, Area, Card) :-
+    ismsa_homeAreaPage(Area, Identifier),
+    base_projectCardType(Card, "ismsa/cardTypes/areaPage"),
+    field(Card, "base/fieldTypes/identifier", Identifier),
+    ismsa_closestHome(Card, Home).
+
+ismsa_homeAreaPageCard(Home, Area, Card) :-
+    ismsa_homeAreaPageCandidate(Home, Area, _),
+    Card = #min { C : ismsa_homeAreaPageCandidate(Home, Area, C) }.
+
+ismsa_homeHasAreaPages(Home) :-
+    ismsa_homeAreaPageCard(Home, _, _).
+
+% ismsa_activityAreaPage(Home, Control, Page): the page Page of the area of the activity Control. In
+% a home with area pages, the activity belongs under this page (ismsa/calculations/homeStructure).
+
+ismsa_activityAreaPage(Home, Control, Page) :-
+    ismsa_homeStepControl(Home, Group, _, Control),
+    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeAreaPageCard(Home, Area, Page).
+
+% A tile of the dashboard opens the page of its area. A home without the area pages keeps the
+% earlier target: the first open activity of the area.
+
+ismsa_homeAreaTarget(Home, Area, Card) :-
+    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaPageCard(Home, Area, Card).
+
+ismsa_homeAreaTarget(Home, Area, Control) :-
+    ismsa_homeAreaControl(Home, Area, Control),
+    not ismsa_homeAreaPageCard(Home, Area, _).
+
+% ismsa_homeAreaPagesTarget(Home, Register): a home with activities and without area pages gets the
+% pages under its Activities list. The button of the dashboard then ranks them first, in the order
+% of the areas. ismsa_homeAreaPageIndex(Home, Card, N) gives the place N of each page, and
+% ismsa_homeAreaPageRank(Home, N, Card, After) ranks page N after page N - 1. The button runs one
+% program for each N, because the rank effects of one program read the ranks from before the
+% program.
+
+ismsa_homeAreaPagesTarget(Home, Register) :-
+    ismsa_newHome(Home),
+    ismsa_homeStepControl(Home, _, _, _),
+    not ismsa_homeHasAreaPages(Home),
+    field(Register, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_closestHome(Register, Home).
+
+ismsa_homeAreaPageOrder(Home, Card, Rank) :-
+    ismsa_homeAreaPageCard(Home, Area, Card),
+    ismsa_homeArea(_, Area, Rank, _).
+
+ismsa_homeAreaPageIndex(Home, Card, N) :-
+    ismsa_homeAreaPageOrder(Home, Card, Rank),
+    N = #count { R : ismsa_homeAreaPageOrder(Home, _, R), R <= Rank }.
+
+ismsa_homeAreaPageRank(Home, N, Card, After) :-
+    ismsa_homeAreaPageIndex(Home, Card, N),
+    ismsa_homeAreaPageIndex(Home, After, N - 1).
+
+% The tree shows the progress of the area on its page, and hides the page of an area that has
+% no activities in the home, for example the AI area before the AI use basics library is added.
+
+field(Card, "progress", Value) :-
+    ismsa_homeAreaPageCard(Home, Area, Card),
+    ismsa_homeAreaProgress(Home, Area, _, _, Value).
+
+% The rule reads only whether the area has a step, and not its progress. The progress depends on
+% the assessments, and these depend on rules that skip hidden cards. A rule for hiddenInTreeView
+% that reads the progress makes a cycle through hiddenInTreeView, and the calculation then takes
+% minutes in a large project.
+
+hiddenInTreeView(Card) :-
+    ismsa_homeAreaPageCandidate(Home, Area, Card),
+    not ismsa_homeAreaStep(Home, Area, _).
+
+%
 % Requirement tiles
 %
 % When the home has a register of assessed compliance requirements that is listed here, the

@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-10T11:32:07.226Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Documents",
+    "templateCardKey": "ismsa_npkbwvfc",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/progress": "process-progress",
+    "base/fieldTypes/identifier": "ismsa_register_processes",
+    "lastUpdated": "2026-12-10T11:32:07.228Z"
+}

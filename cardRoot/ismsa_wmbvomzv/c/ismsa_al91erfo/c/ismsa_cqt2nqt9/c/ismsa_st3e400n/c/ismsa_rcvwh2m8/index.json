@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-11T16:49:02.217Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Test list of an earlier year, empty",
+    "templateCardKey": "ismsa_cd388icw",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-11T16:49:02.218Z"
+}

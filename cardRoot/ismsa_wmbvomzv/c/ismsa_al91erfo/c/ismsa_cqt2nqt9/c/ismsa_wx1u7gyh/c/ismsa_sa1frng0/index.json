@@ -1,0 +1,12 @@
+{
+    "rank": "0|c",
+    "workflowState": "Approved",
+    "createdAt": "2026-12-10T11:32:20.038Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "Test document that is not evidence",
+    "templateCardKey": "base_5",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-10T11:32:20.039Z"
+}

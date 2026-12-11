@@ -1,0 +1,5 @@
+Management assigns the security roles, sets the scope and the policy of the governance programme, plans and reviews it, and takes care of training, people, and the measurement of security.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

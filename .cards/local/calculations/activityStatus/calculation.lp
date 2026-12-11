@@ -1,0 +1,270 @@
+%
+% Activity status
+%
+% These rules explain why an activity (ismsa/cardTypes/internalControl) of a governance
+% programme has its assessment. The status block of the activity page
+% (ismsa/reports/activityStatus) uses them to show what needs attention, without a visit
+% to each evidence card. The rules follow secdeva/calculations/activityStatus.
+%
+% Only activities in a governance programme (ismsa_closestHome) are covered.
+%
+
+% ismsa_activity(Control) means that Control is an activity in a governance programme
+
+ismsa_activity(Control) :-
+    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    ismsa_closestHome(Control, _).
+
+%
+% The status of the evidence
+%
+% ismsa_activityEvidence(Control, Evidence, Assessment, Explanation): Evidence counts for
+% Control (ismsa_internalControlCountedEvidence in ismsa/calculations/internalControl), and
+% has the assessment Assessment with the explanation Explanation. Assessment and
+% Explanation are "" when the evidence has none.
+%
+% ismsa_activityEarlierEvidence(Control, Evidence): Evidence is linked to Control, but it
+% does not count, for example a superseded review or an archived document.
+%
+
+ismsa_activityEvidence(Control, Evidence, Assessment, Explanation) :-
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/assessment", Assessment),
+    field(Evidence, "base/fieldTypes/assessmentExplanation", Explanation).
+
+ismsa_activityEvidence(Control, Evidence, Assessment, "") :-
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/assessment", Assessment),
+    not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
+
+ismsa_activityEvidence(Control, Evidence, "", "") :-
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    not field(Evidence, "base/fieldTypes/assessment", _).
+
+ismsa_activityEarlierEvidence(Control, Evidence) :-
+    ismsa_activity(Control),
+    link(Evidence, Control, "ismsa/linkTypes/evidences"),
+    not ismsa_internalControlCountedEvidence(Control, Evidence).
+
+%
+% Planned evidence that is missing
+%
+% ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) means that the
+% programme has no counted card for the planned evidence EvidenceIdentifier of Control
+% (ismsa_centralEvidence in ismsa/calculations/centralControls). Evidence that does not
+% count does not fill the plan.
+%
+
+ismsa_activityHasEvidence(Control, EvidenceIdentifier) :-
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
+
+ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
+    ismsa_activity(Control),
+    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, Title),
+    not ismsa_activityHasEvidence(Control, EvidenceIdentifier).
+
+%
+% Templates for creating planned evidence
+%
+% ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel) means that the planned
+% evidence EvidenceIdentifier is created from Template with a button labelled ButtonLabel.
+% The card goes under its activity in a programme with area pages, and otherwise to the register
+% that owns the evidence (ismsa_evidenceTarget in ismsa/calculations/centralControls). Other modules
+% can add facts for their own planned evidence.
+%
+
+ismsa_evidenceTemplate("ismsa_document_business-context-analysis", "ismsa/templates/businessContextAnalysis", "Create the business context analysis").
+ismsa_evidenceTemplate("ismsa_document_information-security-policy", "ismsa/templates/informationSecurityPolicy", "Create the information security policy").
+ismsa_evidenceTemplate("ismsa_document_cryptography-rules", "ismsa/templates/cryptographyRules", "Create the cryptography rules").
+ismsa_evidenceTemplate("ismsa_document_training-and-awareness-plan", "ismsa/templates/trainingAndAwarenessPlan", "Create the training and awareness plan").
+ismsa_evidenceTemplate("ismsa_review_management-review", "ismsa/templates/managementReview", "Create a management review").
+ismsa_evidenceTemplate("ismsa_review_human-resources-security", "ismsa/templates/humanResourcesSecurityReview", "Create a human resources security review").
+ismsa_evidenceTemplate("ismsa_review_security-metrics", "ismsa/templates/securityMetricsReport", "Create a security metrics report").
+ismsa_evidenceTemplate("ismsa_document_asset-management-process", "ismsa/templates/assetManagementProcess", "Create the asset management process").
+ismsa_evidenceTemplate("ismsa_review_asset-register", "ismsa/templates/assetRegisterReview", "Create a review of the Assets list").
+ismsa_evidenceTemplate("ismsa_document_risk-management-process", "ismsa/templates/riskManagementProcess", "Create the risk management process").
+ismsa_evidenceTemplate("ismsa_review_risk-register", "ismsa/templates/riskRegisterReview", "Create a review of the Risks list").
+ismsa_evidenceTemplate("ismsa_review_supplier-security", "ismsa/templates/supplierSecurityReview", "Create a supplier security review").
+ismsa_evidenceTemplate("ismsa_document_security-monitoring-plan", "ismsa/templates/securityMonitoringPlan", "Create the security monitoring plan").
+ismsa_evidenceTemplate("ismsa_review_incident-response-exercise", "ismsa/templates/incidentResponseExercise", "Create an incident response exercise").
+ismsa_evidenceTemplate("ismsa_document_continuity-and-recovery-plan", "ismsa/templates/continuityAndRecoveryPlan", "Create the business continuity and recovery plan").
+ismsa_evidenceTemplate("ismsa_review_recovery-test", "ismsa/templates/recoveryTest", "Create a recovery test").
+ismsa_evidenceTemplate("ismsa_review_access-rights", "ismsa/templates/accessRightsReview", "Create an access rights review").
+ismsa_evidenceTemplate("ismsa_review_basic-security-practices", "ismsa/templates/basicSecurityPracticesReview", "Create a basic security practices review").
+ismsa_evidenceTemplate("ismsa_document_vulnerability-and-update-management-process", "ismsa/templates/vulnerabilityAndUpdateManagementProcess", "Create the process for managing vulnerabilities and updates").
+ismsa_evidenceTemplate("ismsa_document_ai-policy", "ismsa/templates/aiPolicy", "Create the AI policy").
+ismsa_evidenceTemplate("ismsa_review_ai-tools", "ismsa/templates/aiToolReview", "Create a review of the AI tools").
+ismsa_evidenceTemplate("ismsa_document_cvd-policy", "ismsa/templates/coordinatedVulnerabilityDisclosurePolicy", "Create a coordinated vulnerability disclosure policy").
+ismsa_evidenceTemplate("ismsa_document_incident-management-process", "ismsa/templates/incidentManagementProcess", "Create the incident management process").
+ismsa_evidenceTemplate("ismsa_document_authority-contacts", "ismsa/templates/authorityContacts", "Create the authority contacts").
+ismsa_evidenceTemplate("ismsa_review_regulation-changes", "ismsa/templates/regulationReview", "Create a review of changes in regulation").
+ismsa_evidenceTemplate("ismsa_document_records-retention-plan", "ismsa/templates/recordsRetentionPlan", "Create a records retention plan").
+ismsa_evidenceTemplate("ismsa_review_central-role-assignments", "ismsa/templates/centralRoleAssignments", "Create the security role assignments").
+
+% ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target) means that
+% a button labelled ButtonLabel creates the planned evidence EvidenceIdentifier of Control
+% from Template, under the card Target of the same programme.
+
+ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target) :-
+    ismsa_activity(Control),
+    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
+    ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel),
+    ismsa_evidenceTarget(Control, EvidenceIdentifier, Target).
+
+%
+% The next action for evidence
+%
+% ismsa_evidenceNextAction(Evidence, Text) tells the user what to do next with a piece of
+% evidence that is not OK yet.
+%
+
+ismsa_evidenceNextAction(Review, "Do the review, and then mark it as passed or failed.") :-
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "workflowState", "Draft").
+
+ismsa_evidenceNextAction(Review, "Fix what the review found, and then create a new review.") :-
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "workflowState", "Failed").
+
+ismsa_evidenceNextAction(Review, "Open the review and fix its policy check failures.") :-
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "workflowState", "Passed"),
+    base_policyCheckFailure(Review, _, _, _).
+
+ismsa_evidenceNextAction(Document, "Write the document, and then approve it.") :-
+    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    field(Document, "workflowState", "Draft").
+
+ismsa_evidenceNextAction(Document, "Open the document and fix its policy check failures.") :-
+    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    field(Document, "workflowState", "Approved"),
+    base_policyCheckFailure(Document, _, _, _).
+
+%
+% Tones for the content styles
+%
+% ismsa_assessmentTone(Assessment, Tone) maps an assessment value to the role that the
+% reports use to show it. ismsa_assessmentOrder(Assessment, Order) puts the values that
+% need attention first.
+%
+
+ismsa_assessmentTone("notOk", "danger").
+ismsa_assessmentTone("inProgress", "warning").
+ismsa_assessmentTone("notStarted", "neutral").
+ismsa_assessmentTone("open", "neutral").
+ismsa_assessmentTone("ok", "success").
+ismsa_assessmentTone("notApplicable", "neutral").
+
+ismsa_assessmentOrder("notOk", 1).
+ismsa_assessmentOrder("inProgress", 2).
+ismsa_assessmentOrder("notStarted", 3).
+ismsa_assessmentOrder("open", 4).
+ismsa_assessmentOrder("ok", 5).
+ismsa_assessmentOrder("notApplicable", 6).
+
+%
+% The tree
+%
+% The area pages (ismsa/cardTypes/areaPage) are the way in to the activities, so the tree
+% hides an activity when its home has the page of its area. The list "Activities" then shows
+% the area pages, and the activities that are on no area page, for example those of another
+% module.
+%
+% The tree also hides evidence that is a record and not a document that people read: the
+% reviews, and the archived documents. In an older programme, the current policies and
+% processes stay visible in "Documents". A review that has work under it, for example a task
+% for a finding, stays visible, because the tree hides the children of a hidden card. In a
+% programme with area pages, the evidence is under its activity
+% (ismsa/calculations/homeStructure), so the tree hides it with the activity. The area page
+% and the activity page show the evidence, and the list "Documents" shows the current
+% documents.
+%
+% The progress figures and the failure counts do not change. ismsa_hiddenButCounted(Card)
+% names the cards that these rules hide. ismsa_countedCard(Card) is true for each card that
+% the tree shows, and for these cards. The tree also hides the cards under them, for example a
+% document under its activity, or a review task under its review. These cards are counted too,
+% unless the tree hides them for their own reason (ismsa_hiddenForOwnReason): the checklist
+% items, and the test content in an export. The cards that these rules hide are not counted
+% either when they are in test content in an export. Rules that count cards, and that must not skip them,
+% read ismsa_countedCard in place of "not hiddenInTreeView": the progress of the list
+% "Activities" (ismsa/calculations/centralControls) and the failure counts of
+% ismsa/reports/dashboard. ismsa/calculations/processProgress skips hidden documents, but it
+% subtracts the archived documents from the total, so hiding them gives the same result. The
+% area progress is calculated from the activities, whether the tree shows them or not.
+%
+
+ismsa_hiddenButCounted(Control) :-
+    ismsa_activityAreaPage(_, Control, _).
+
+ismsa_evidenceHasWork(Evidence) :-
+    ismsa_activityRecord(Evidence),
+    parent(Child, Evidence),
+    not base_projectCardType(Child, "base/cardTypes/reviewTask"),
+    not base_projectCardType(Child, "base/cardTypes/checklistItem").
+
+% ismsa_activityRecord(Evidence): the review or archived document is evidence of an activity in
+% the same programme. A record linked only to an activity of another programme stays visible in
+% its own programme.
+
+ismsa_activityRecord(Evidence) :-
+    ismsa_activity(Control),
+    link(Evidence, Control, "ismsa/linkTypes/evidences"),
+    base_projectCardType(Evidence, "base/cardTypes/review"),
+    ismsa_closestHome(Control, Home),
+    ismsa_closestHome(Evidence, Home).
+
+ismsa_activityRecord(Evidence) :-
+    ismsa_activity(Control),
+    link(Evidence, Control, "ismsa/linkTypes/evidences"),
+    base_projectCardType(Evidence, "base/cardTypes/controlledDocument"),
+    field(Evidence, "workflowState", "Archived"),
+    ismsa_closestHome(Control, Home),
+    ismsa_closestHome(Evidence, Home).
+
+ismsa_hiddenButCounted(Evidence) :-
+    ismsa_activityRecord(Evidence),
+    not ismsa_evidenceHasWork(Evidence).
+
+hiddenInTreeView(Card) :-
+    ismsa_hiddenButCounted(Card).
+
+ismsa_countedCard(Card) :-
+    base_projectCardType(Card, _),
+    not hiddenInTreeView(Card).
+
+ismsa_countedCard(Card) :-
+    ismsa_hiddenButCounted(Card),
+    not ismsa_hiddenForOwnReason(Card).
+
+ismsa_countedCard(Card) :-
+    parent(Card, Parent),
+    hiddenInTreeView(Parent),
+    ismsa_countedCard(Parent),
+    not ismsa_hiddenForOwnReason(Card).
+
+ismsa_hiddenForOwnReason(Card) :-
+    base_projectCardType(Card, "base/cardTypes/checklistItem").
+
+ismsa_hiddenForOwnReason(Card) :-
+    ismsa_hiddenTestContent(Card).
+
+% An export hides the test content and the cards under it (base/calculations/moduleDocumentation).
+
+ismsa_hiddenTestContent(Card) :-
+    base_testContent(Card),
+    exportedSite.
+
+ismsa_hiddenTestContent(Card) :-
+    base_testContent(Card),
+    exportedDocument.
+
+ismsa_hiddenTestContent(Card) :-
+    parent(Card, Parent),
+    ismsa_hiddenTestContent(Parent).

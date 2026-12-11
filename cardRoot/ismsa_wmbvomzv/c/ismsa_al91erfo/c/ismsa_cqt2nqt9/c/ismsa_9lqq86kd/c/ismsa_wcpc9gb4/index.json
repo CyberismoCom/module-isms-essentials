@@ -1,0 +1,11 @@
+{
+    "rank": "0|c",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-10T11:32:07.226Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/areaPage",
+    "title": "Assets and risks",
+    "templateCardKey": "ismsa_80lza4sd",
+    "base/fieldTypes/identifier": "ismsa_area_assetsRisks",
+    "lastUpdated": "2026-12-10T11:32:07.228Z"
+}
