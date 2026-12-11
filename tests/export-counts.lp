@@ -52,3 +52,25 @@ ismsa_expectFixture(ismsa_ku5uom2r).
 result(("FAIL fixture missing", Card)) :-
     ismsa_expectFixture(Card),
     not card(Card).
+
+% The reviews of "Reviews that are due" count only when they are not in the test content. The
+% test marks two reviews of home L1 as test content and links them to needed activities of L1,
+% which are not in the test content:
+% - the expired review ismsa_cqkryq33 is the only review of "ismsa_klij0r88", so it is not due
+% - the valid review ismsa_l48mr87l and the expired review ismsa_ng7qzwze are the reviews of
+%   "ismsa_8ppvaopx". The valid review does not count, so the expired review is due.
+label(ismsa_cqkryq33, "test-content").
+label(ismsa_l48mr87l, "test-content").
+link(ismsa_cqkryq33, ismsa_klij0r88, "ismsa/linkTypes/evidences").
+link(ismsa_l48mr87l, ismsa_8ppvaopx, "ismsa/linkTypes/evidences").
+link(ismsa_ng7qzwze, ismsa_8ppvaopx, "ismsa/linkTypes/evidences").
+
+result(("FAIL review due in the test content", ismsa_cqkryq33)) :-
+    ismsa_homeReviewDue(_, ismsa_cqkryq33, _, _, _).
+
+result(("FAIL review not due when the valid review is in the test content", ismsa_ng7qzwze)) :-
+    not ismsa_homeReviewDue(ismsa_g04dsanv, ismsa_ng7qzwze, ismsa_8ppvaopx, _, _).
+
+ismsa_expectFixture(ismsa_cqkryq33).
+ismsa_expectFixture(ismsa_l48mr87l).
+ismsa_expectFixture(ismsa_klij0r88).

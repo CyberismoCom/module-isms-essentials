@@ -80,6 +80,7 @@ ismsa_homeReviewDue(Home, Review, Control, Days, Period) :-
     ismsa_countedCard(Control),
     ismsa_internalControlCountedEvidence(Control, Review),
     base_projectCardType(Review, "base/cardTypes/review"),
+    ismsa_countedCard(Review),
     field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
     field(Review, "base/fieldTypes/reviewPeriod", Period),
     Days = @daysSince(LastReviewed),
@@ -90,6 +91,7 @@ ismsa_homeValidReview(Control) :-
     ismsa_activity(Control),
     ismsa_internalControlCountedEvidence(Control, Review),
     base_projectCardType(Review, "base/cardTypes/review"),
+    ismsa_countedCard(Review),
     field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
     field(Review, "base/fieldTypes/reviewPeriod", Period),
     @daysSince(LastReviewed) <= Period.
