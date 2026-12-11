@@ -92,19 +92,22 @@ childResultCollection(result, "failures").
 
 childResult(result, ("failure", Card, Title), "failures") :-
     ismsa_haHome(Home),
-    ismsa_homePolicyFailure(Home, Card, Title).
+    ismsa_homePolicyFailure(Home, Card, _, Title, _).
 
 resultFields(("failure", Card, Title),
     "card", Card, "shortText",
     "check", Title, "shortText",
     "order", CardTitle, "shortText") :-
     ismsa_haHome(Home),
-    ismsa_homePolicyFailure(Home, Card, Title),
+    ismsa_homePolicyFailure(Home, Card, _, Title, _),
     field(Card, "title", CardTitle).
 
 resultField(result, "failureCount", N, "integer") :-
     ismsa_haHome(Home),
-    N = #count { Card, Title : ismsa_homePolicyFailure(Home, Card, Title) }.
+    N = #count {
+        Card, Category, Title, Message :
+        ismsa_homePolicyFailure(Home, Card, Category, Title, Message)
+    }.
 
 % Reviews that are due
 

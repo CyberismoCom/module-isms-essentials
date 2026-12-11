@@ -49,13 +49,14 @@ ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
     field(Register, "ismsa/fieldTypes/acceptableRiskLevel", Acceptable),
     ismsa_riskLessThan(Acceptable, Level).
 
-% ismsa_homePolicyFailure(Home, Card, Title): a policy check of the card fails. The cards that
+% ismsa_homePolicyFailure(Home, Card, Category, Title, Message): a policy check of the card
+% fails. A card can have several failures with the same title and other messages. The cards that
 % the tree hides for the area pages are counted (ismsa_countedCard in
 % ismsa/calculations/activityStatus). Other hidden cards are not.
 
-ismsa_homePolicyFailure(Home, Card, Title) :-
+ismsa_homePolicyFailure(Home, Card, Category, Title, Message) :-
     ismsa_newHome(Home),
-    base_policyCheckFailure(Card, _, Title, _),
+    base_policyCheckFailure(Card, Category, Title, Message),
     ismsa_closestHome(Card, Home),
     ismsa_countedCard(Card).
 

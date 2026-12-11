@@ -34,7 +34,7 @@ result(("FAIL incidentCount", N)) :-
 
 result(("FAIL failure", H, C, T)) :-
     ismsa_expectFailure(H, C, T),
-    not ismsa_homePolicyFailure(H, C, T).
+    not ismsa_homePolicyFailure(H, C, _, T, _).
 
 % A review is due only when more days than its review period have passed. The fixtures do
 % not test a due review, because the result depends on the date of the test run.

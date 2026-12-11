@@ -44,6 +44,7 @@ ismsa_evidenceToMove(Home, Evidence, Activity) :-
     ismsa_newHome(Home),
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
+    ismsa_closestHome(Evidence, Home),
     link(Evidence, Control, "ismsa/linkTypes/evidences"),
     ismsa_evidenceTarget(Control, EvidenceIdentifier, Activity),
     base_projectCardType(Activity, "ismsa/cardTypes/internalControl"),
