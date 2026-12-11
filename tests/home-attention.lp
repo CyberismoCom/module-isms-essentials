@@ -36,6 +36,13 @@ result(("FAIL failure", H, C, T)) :-
     ismsa_expectFailure(H, C, T),
     not ismsa_homePolicyFailure(H, C, _, T, _).
 
+% A review is due only for an activity in the state "Needed". The business continuity activity
+% of the fixture is not needed and has a recovery test from 2020, so this check does not depend
+% on the date.
+result(("FAIL review due for an activity that is not needed", Review, Control)) :-
+    ismsa_homeReviewDue(_, Review, Control, _, _),
+    not field(Control, "workflowState", "Needed").
+
 % A review is due only when more days than its review period have passed. The fixtures do
 % not test a due review, because the result depends on the date of the test run.
 result(("FAIL reviewDue", R)) :-

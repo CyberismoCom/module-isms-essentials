@@ -61,11 +61,14 @@ ismsa_homePolicyFailure(Home, Card, Category, Title, Message) :-
     ismsa_countedCard(Card).
 
 % ismsa_homeReviewDue(Home, Review, Control, Days, Period): the review counts for the activity
-% Control, and its review period has passed. Days is the number of days since the review.
+% Control, and its review period has passed. Days is the number of days since the review. Only
+% an activity in the state "Needed" counts, as in the policy check "All linked reviews have
+% expired" (ismsa/calculations/internalControl).
 
 ismsa_homeReviewDue(Home, Review, Control, Days, Period) :-
     ismsa_newHome(Home),
     ismsa_activity(Control),
+    field(Control, "workflowState", "Needed"),
     ismsa_closestHome(Control, Home),
     ismsa_internalControlCountedEvidence(Control, Review),
     base_projectCardType(Review, "base/cardTypes/review"),

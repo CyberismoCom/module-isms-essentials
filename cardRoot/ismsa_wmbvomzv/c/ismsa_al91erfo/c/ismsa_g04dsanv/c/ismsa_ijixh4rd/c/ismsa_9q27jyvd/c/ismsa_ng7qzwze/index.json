@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Passed",
+    "createdAt": "2026-12-11T10:36:11.022Z",
+    "links": [],
+    "cardType": "base/cardTypes/review",
+    "title": "Test recovery test of an activity that is not needed (expired)",
+    "templateCardKey": "ismsa_nj0ilq95",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/identifier": "ismsa_review_recovery-test",
+    "lastUpdated": "2026-12-11T10:36:11.025Z",
+    "base/fieldTypes/lastReviewed": "2020-01-01"
+}

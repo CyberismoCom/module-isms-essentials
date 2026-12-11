@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-11T10:34:52.033Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "Test document under its activity",
+    "templateCardKey": "base_5",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-11T10:34:52.035Z"
+}

@@ -7,7 +7,8 @@
 % programme from the template with area pages. The security response and compliance basics
 % library is in the list "Activities", and the coordinated vulnerability disclosure policy and a
 % document that is not evidence are in the list "Documents". So the cards are in the places of
-% an older programme, and the button of the dashboard has work to do.
+% an older programme, and the button of the dashboard has work to do. The activity "Protect
+% records" has a document with a review task under it, as after the move.
 
 % The activities move to the pages of their areas: "Assign the security roles" (the step "Get
 % started") to Management, and the others to Shared work
@@ -29,12 +30,18 @@ ismsa_expectTarget(ismsa_rqmg1z45, "ismsa_review_regulation-changes", ismsa_rqmg
 
 ismsa_expectEvidenceMove(ismsa_ku5uom2r, ismsa_m72tyk05).
 
-% The list "Documents" counts the current documents of the whole programme: the policy and
-% the other document
+% The list "Documents" counts the current documents of the whole programme: the policy, the
+% other document, and the document under its activity
 ismsa_expectDocumentList(ismsa_cqt2nqt9, ismsa_wx1u7gyh).
 ismsa_expectCurrentDocument(ismsa_cqt2nqt9, ismsa_ku5uom2r).
 ismsa_expectCurrentDocument(ismsa_cqt2nqt9, ismsa_sa1frng0).
-ismsa_expectCurrentDocumentCount(ismsa_cqt2nqt9, 2).
+ismsa_expectCurrentDocument(ismsa_cqt2nqt9, ismsa_mnxaqf7y).
+ismsa_expectCurrentDocumentCount(ismsa_cqt2nqt9, 3).
+
+% The tree hides the document and its review task with the activity, but the counts include
+% them (ismsa_countedCard in ismsa/calculations/activityStatus)
+ismsa_expectHiddenAndCounted(ismsa_mnxaqf7y).
+ismsa_expectHiddenAndCounted(ismsa_66hp2hjp).
 
 ismsa_expectMoveCount(ismsa_cqt2nqt9, 7).
 
@@ -69,6 +76,14 @@ result(("FAIL document list", Home, Register)) :-
 result(("FAIL current document", Home, Document)) :-
     ismsa_expectCurrentDocument(Home, Document),
     not ismsa_homeCurrentDocument(Home, Document).
+
+result(("FAIL hidden and counted", Card)) :-
+    ismsa_expectHiddenAndCounted(Card),
+    not hiddenInTreeView(Card).
+
+result(("FAIL hidden and counted", Card)) :-
+    ismsa_expectHiddenAndCounted(Card),
+    not ismsa_countedCard(Card).
 
 result(("FAIL current document count", Home, N)) :-
     ismsa_expectCurrentDocumentCount(Home, Expected),

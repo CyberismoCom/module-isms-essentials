@@ -8,7 +8,8 @@
 % - Test home L1 (ismsa_test_lib_home-1) has the core and all libraries. All its controls are in
 %   the control register, and its processes are in the process register. Its access
 %   rights review is passed, its review of the risk register is a draft, the training control
-%   has an overridden assessment, and the business continuity control is out of scope. Its risk
+%   has an overridden assessment, and the business continuity control is out of scope, with an
+%   expired recovery test (for tests/home-attention.lp). Its risk
 %   has a treatment plan and its asset is evaluated, so the checks of the asset and risk
 %   controls pass.
 % - Test home L2 (ismsa_test_lib_home-2) has the core without the incident register, and the
@@ -59,7 +60,7 @@ ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rig
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_training-and-awareness", "ok", "The training is run by the parent company, and its records were checked on 19 November 2026.", 0).
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_continuity-and-recovery", "notApplicable", "The activity has been marked as not needed", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_continuity-and-recovery", "notApplicable", "The activity has been marked as not needed", 1).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_operate-security-monitoring", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 ismsa_expectLibControl("ismsa_test_lib_home-2", "ismsa_control_notify-about-vulnerabilities-and-incidents", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 % All planned evidence is linked, but a check of the register fails
