@@ -9,7 +9,8 @@
 %   the control register, and its processes are in the process register. Its access
 %   rights review is passed, its review of the risk register is a draft, the training control
 %   has an overridden assessment, and the business continuity control is out of scope, with an
-%   expired recovery test (for tests/home-attention.lp). Its risk
+%   expired recovery test (for tests/home-attention.lp). Its access rights activity also has an
+%   older review, linked by hand, that has expired (for tests/home-attention.lp). Its risk
 %   has a treatment plan and its asset is evaluated, so the checks of the asset and risk
 %   controls pass.
 % - Test home L2 (ismsa_test_lib_home-2) has the core without the incident register, and the
@@ -56,7 +57,7 @@
 %
 
 % ismsa_expectLibControl(HomeId, ControlId, Assessment, Explanation, EvidenceLinks)
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 1).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_training-and-awareness", "ok", "The training is run by the parent company, and its records were checked on 19 November 2026.", 0).

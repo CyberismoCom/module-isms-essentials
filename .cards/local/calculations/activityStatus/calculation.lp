@@ -209,20 +209,27 @@ ismsa_evidenceHasWork(Evidence) :-
     not base_projectCardType(Child, "base/cardTypes/reviewTask"),
     not base_projectCardType(Child, "base/cardTypes/checklistItem").
 
+% ismsa_activityRecord(Evidence): the review or archived document is evidence of an activity in
+% the same programme. A record linked only to an activity of another programme stays visible in
+% its own programme.
+
 ismsa_activityRecord(Evidence) :-
     ismsa_activity(Control),
     link(Evidence, Control, "ismsa/linkTypes/evidences"),
-    base_projectCardType(Evidence, "base/cardTypes/review").
+    base_projectCardType(Evidence, "base/cardTypes/review"),
+    ismsa_closestHome(Control, Home),
+    ismsa_closestHome(Evidence, Home).
 
 ismsa_activityRecord(Evidence) :-
     ismsa_activity(Control),
     link(Evidence, Control, "ismsa/linkTypes/evidences"),
     base_projectCardType(Evidence, "base/cardTypes/controlledDocument"),
-    field(Evidence, "workflowState", "Archived").
+    field(Evidence, "workflowState", "Archived"),
+    ismsa_closestHome(Control, Home),
+    ismsa_closestHome(Evidence, Home).
 
 ismsa_hiddenButCounted(Evidence) :-
     ismsa_activityRecord(Evidence),
-    ismsa_closestHome(Evidence, _),
     not ismsa_evidenceHasWork(Evidence).
 
 hiddenInTreeView(Card) :-

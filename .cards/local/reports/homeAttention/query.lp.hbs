@@ -90,17 +90,25 @@ resultField(result, "riskCount", N, "integer") :-
 
 childResultCollection(result, "failures").
 
-childResult(result, ("failure", Card, Title), "failures") :-
-    ismsa_haHome(Home),
-    ismsa_homePolicyFailure(Home, Card, _, Title, _).
+% One row for each failure, as in the count. A card can have several failures with the same
+% title and other messages, so the row shows the message too.
 
-resultFields(("failure", Card, Title),
+childResult(result, ("failure", Card, Category, Title, Message), "failures") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
+
+resultFields(("failure", Card, Category, Title, Message),
     "card", Card, "shortText",
     "check", Title, "shortText",
     "order", CardTitle, "shortText") :-
     ismsa_haHome(Home),
-    ismsa_homePolicyFailure(Home, Card, _, Title, _),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
     field(Card, "title", CardTitle).
+
+resultField(("failure", Card, Category, Title, Message), "message", Message, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
+    Message != Title.
 
 resultField(result, "failureCount", N, "integer") :-
     ismsa_haHome(Home),

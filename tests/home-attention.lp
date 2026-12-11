@@ -43,6 +43,14 @@ result(("FAIL review due for an activity that is not needed", Review, Control)) 
     ismsa_homeReviewDue(_, Review, Control, _, _),
     not field(Control, "workflowState", "Needed").
 
+% A review is due only when the policy check "All linked reviews have expired" fails for its
+% activity. In home L1, "Review access rights" has a valid review and an older review, linked by
+% hand, that has expired. So the activity has no due review. The check compares two rules, so
+% it does not depend on the date.
+result(("FAIL review due, but the policy check passes", Review, Control)) :-
+    ismsa_homeReviewDue(_, Review, Control, _, _),
+    not base_policyCheckFailure(Control, _, "All linked reviews have expired", _).
+
 % A review is due only when more days than its review period have passed. The fixtures do
 % not test a due review, because the result depends on the date of the test run.
 result(("FAIL reviewDue", R)) :-

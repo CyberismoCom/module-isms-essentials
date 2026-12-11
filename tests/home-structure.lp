@@ -8,7 +8,8 @@
 % library is in the list "Activities", and the coordinated vulnerability disclosure policy and a
 % document that is not evidence are in the list "Documents". So the cards are in the places of
 % an older programme, and the button of the dashboard has work to do. The activity "Protect
-% records" has a document with a review task under it, as after the move.
+% records" has a document with a review task under it, as after the move. "Documents" has a
+% review without an identifier, which is not evidence in this programme.
 
 % The activities move to the pages of their areas: "Assign the security roles" (the step "Get
 % started") to Management, and the others to Shared work
@@ -84,6 +85,13 @@ result(("FAIL hidden and counted", Card)) :-
 result(("FAIL hidden and counted", Card)) :-
     ismsa_expectHiddenAndCounted(Card),
     not ismsa_countedCard(Card).
+
+% A review that is linked only to an activity of another programme stays visible in its own
+% programme. The test adds the link to the activity "Review access rights" of home L1.
+link(ismsa_9of4jhhg, ismsa_1v2fdbqi, "ismsa/linkTypes/evidences").
+
+result(("FAIL hid a review of another programme", ismsa_9of4jhhg)) :-
+    hiddenInTreeView(ismsa_9of4jhhg).
 
 result(("FAIL current document count", Home, N)) :-
     ismsa_expectCurrentDocumentCount(Home, Expected),
