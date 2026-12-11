@@ -112,6 +112,7 @@ cyberismo calc run tests/cra-guidance.lp
 cyberismo calc run tests/home-attention.lp
 cyberismo calc run tests/home-libraries.lp
 cyberismo calc run tests/home-structure.lp
+cyberismo calc run -c exportedSite tests/export-counts.lp
 ----
 
 The tests pass when `results` is empty and `error` is `null`. The page "Central control assessment tests" shows the assertions of the shared activities in the app. The page "ISMS home library tests" describes the fixtures of the libraries.

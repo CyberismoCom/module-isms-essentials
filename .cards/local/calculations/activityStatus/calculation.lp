@@ -191,7 +191,8 @@ ismsa_assessmentOrder("notApplicable", 6).
 % the tree shows, and for these cards. The tree also hides the cards under them, for example a
 % document under its activity, or a review task under its review. These cards are counted too,
 % unless the tree hides them for their own reason (ismsa_hiddenForOwnReason): the checklist
-% items, and the test content in an export. Rules that count cards, and that must not skip them,
+% items, and the test content in an export. The cards that these rules hide are not counted
+% either when they are in test content in an export. Rules that count cards, and that must not skip them,
 % read ismsa_countedCard in place of "not hiddenInTreeView": the progress of the list
 % "Activities" (ismsa/calculations/centralControls) and the failure counts of
 % ismsa/reports/dashboard. ismsa/calculations/processProgress skips hidden documents, but it
@@ -232,7 +233,8 @@ ismsa_countedCard(Card) :-
     not hiddenInTreeView(Card).
 
 ismsa_countedCard(Card) :-
-    ismsa_hiddenButCounted(Card).
+    ismsa_hiddenButCounted(Card),
+    not ismsa_hiddenForOwnReason(Card).
 
 ismsa_countedCard(Card) :-
     parent(Card, Parent),
@@ -244,9 +246,18 @@ ismsa_hiddenForOwnReason(Card) :-
     base_projectCardType(Card, "base/cardTypes/checklistItem").
 
 ismsa_hiddenForOwnReason(Card) :-
+    ismsa_hiddenTestContent(Card).
+
+% An export hides the test content and the cards under it (base/calculations/moduleDocumentation).
+
+ismsa_hiddenTestContent(Card) :-
     base_testContent(Card),
     exportedSite.
 
-ismsa_hiddenForOwnReason(Card) :-
+ismsa_hiddenTestContent(Card) :-
     base_testContent(Card),
     exportedDocument.
+
+ismsa_hiddenTestContent(Card) :-
+    parent(Card, Parent),
+    ismsa_hiddenTestContent(Parent).
