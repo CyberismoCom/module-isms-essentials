@@ -11,26 +11,63 @@
 %    project to the only programme of the workspace.
 %
 % The tree wins: a card inside a programme does not get a second programme
-% through a link. Use ismsa_programmeOf, and not ismsa_closestHome, in rules that
-% connect a card of a project to the programme, for example a central control
-% that implements a requirement of the project. Rules that connect the cards of
-% one programme to each other keep ismsa_closestHome.
+% through a link. Among the links, the nearest one wins: the link of the card
+% itself, or else the link of the closest card above it that has one. A card with
+% links to several programmes is a conflict: it gets a policy check failure, and
+% neither it nor the cards inside it get a programme through those links.
+%
+% Use ismsa_programmeOf, and not ismsa_closestHome, in rules that connect a card
+% of a project to the programme, for example a central control that implements a
+% requirement of the project. Rules that connect the cards of one programme to
+% each other keep ismsa_closestHome.
 %
 
 ismsa_programmeOf(Card, Home) :-
   ismsa_closestHome(Card, Home).
 
-ismsa_governedCard(Source, Home) :-
+ismsa_governedLink(Source, Home) :-
   link(Source, Home, "ismsa/linkTypes/governedBy"),
   base_projectCardType(Home, "ismsa/cardTypes/moduleHome").
 
-ismsa_governedCard(Card, Home) :-
-  ismsa_governedCard(Source, Home),
+ismsa_governedSource(Source) :-
+  ismsa_governedLink(Source, _).
+
+ismsa_governedLinkConflict(Source) :-
+  ismsa_governedLink(Source, Home),
+  ismsa_governedLink(Source, Other),
+  Home != Other.
+
+% ismsa_governedBySource(Card, Source): Source is Card itself or a card above it,
+% and Source has a "governed by" link.
+
+ismsa_governedBySource(Source, Source) :-
+  ismsa_governedSource(Source).
+
+ismsa_governedBySource(Card, Source) :-
+  ismsa_governedSource(Source),
   ancestor(Card, Source).
 
+% A source is not the nearest when another source is between it and the card.
+
+ismsa_governedBySourceHidden(Card, Source) :-
+  ismsa_governedBySource(Card, Source),
+  ismsa_governedBySource(Card, Nearer),
+  ancestor(Nearer, Source).
+
 ismsa_programmeOf(Card, Home) :-
-  ismsa_governedCard(Card, Home),
+  ismsa_governedBySource(Card, Source),
+  not ismsa_governedBySourceHidden(Card, Source),
+  not ismsa_governedLinkConflict(Source),
+  ismsa_governedLink(Source, Home),
   not ismsa_closestHome(Card, _).
+
+policyCheckFailure(
+  Source,
+  "Governance programme",
+  "Several governance programmes linked",
+  "The card is linked to several governance programmes with 'governed by'. A card can have only one governance programme. Remove the links that are not right."
+) :-
+  ismsa_governedLinkConflict(Source).
 
 %
 % Organisation-level implementations

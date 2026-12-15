@@ -1,6 +1,6 @@
-%* Assertion tests for the compliance score and for requirements that a
-governance programme in another workspace assesses
-(ismsa/calculations/complianceProgress, ismsa/calculations/programme, and
+%* Assertion tests for the compliance score, for requirements that a
+governance programme in another workspace assesses, and for the "governed by"
+links (ismsa/calculations/complianceProgress, ismsa/calculations/programme, and
 ismsa/calculations/assessedComplianceRequirement)
 
 Run from the project root:
@@ -13,13 +13,24 @@ requirement assessment tests". The register has the label
 "compliance-score". Requirements 8 and 11 are out of scope, and the other 18
 requirements are in scope. Seven of them are OK.
 
-The test gives three facts that change the fixtures:
+The test gives facts that change the fixtures:
 - Requirement 1 has nothing linked. Its only implementation is external, as
   secdeva says for a shared activity when the governance programme is in
   another workspace. The other workspace assesses all of it.
 - Requirement 2 is OK, and it also has an external implementation. The other
   workspace assesses a part of it.
+- Requirement 8 is not needed. It gets an external implementation and a link
+  from an open task. Nothing is left to assess, so it has no external part.
+- Requirement 12 is linked only to a task closed as not applicable, and it gets
+  an external implementation. The excluded task does not count, so the other
+  workspace assesses all of it.
 - Requirement 13 is OK, and it is hidden in the tree. The score leaves it out.
+- "governed by" links between cards outside the homes and "Test home A" and
+  "Test home B": the register of the requirements has links to both homes, and
+  so has a conflict. Requirement 3 inside it has a link of its own to "Test home
+  A". "Central controls outside a home" has a link to "Test home A", and the card
+  "C1: Receive notifications, not in a home" inside it has a link to "Test home
+  B".
 
 These facts change the scores of the register, so the tests are in their own
 file and not in tests/internal-control.lp.
@@ -27,6 +38,9 @@ file and not in tests/internal-control.lp.
 
 ismsa_test_title(1, "Requirement 1: Nothing has been linked").
 ismsa_test_title(2, "Requirement 2: Implemented by a control with valid evidence").
+ismsa_test_title(3, "Requirement 3: Implemented by a control that has no evidence").
+ismsa_test_title(8, "Requirement 8: Out of scope with a justification").
+ismsa_test_title(12, "Requirement 12: Implemented only by a task closed as not applicable").
 ismsa_test_title(13, "Requirement 13: Implemented by a task closed as done").
 
 ismsa_test_requirement(N, Card) :-
@@ -42,7 +56,30 @@ ismsa_test_register(Card) :-
 
 ismsa_externalImplementation(Card, "ismsa_test_shared-activity") :- ismsa_test_requirement(1, Card).
 ismsa_externalImplementation(Card, "ismsa_test_shared-activity") :- ismsa_test_requirement(2, Card).
+ismsa_externalImplementation(Card, "ismsa_test_shared-activity") :- ismsa_test_requirement(8, Card).
+ismsa_externalImplementation(Card, "ismsa_test_shared-activity") :- ismsa_test_requirement(12, Card).
+link(Task, Card, "ismsa/linkTypes/implements") :-
+    ismsa_test_requirement(8, Card),
+    field(Task, "title", "Compliance requirement test: open task").
 hiddenInTreeView(Card) :- ismsa_test_requirement(13, Card).
+
+ismsa_test_card(Name, Card) :-
+    Name = ("Test home A"; "Test home B"; "Central controls outside a home"; "C1: Receive notifications, not in a home"),
+    field(Card, "title", Name).
+
+link(Register, Home, "ismsa/linkTypes/governedBy") :-
+    ismsa_test_register(Register),
+    ismsa_test_card(Name, Home),
+    Name = ("Test home A"; "Test home B").
+link(Card, Home, "ismsa/linkTypes/governedBy") :-
+    ismsa_test_requirement(3, Card),
+    ismsa_test_card("Test home A", Home).
+link(Card, Home, "ismsa/linkTypes/governedBy") :-
+    ismsa_test_card("Central controls outside a home", Card),
+    ismsa_test_card("Test home A", Home).
+link(Card, Home, "ismsa/linkTypes/governedBy") :-
+    ismsa_test_card("C1: Receive notifications, not in a home", Card),
+    ismsa_test_card("Test home B", Home).
 
 % Fixtures
 
@@ -52,6 +89,10 @@ ismsa_test_failure(Title, "missing") :-
 
 ismsa_test_failure("Compliance requirement assessment tests", "missing") :-
     not ismsa_test_register(_).
+
+ismsa_test_failure(Name, "missing") :-
+    Name = ("Test home A"; "Test home B"; "Central controls outside a home"; "C1: Receive notifications, not in a home"),
+    not ismsa_test_card(Name, _).
 
 % A requirement that the other workspace assesses completely is Open, with an
 % explanation. It is external, and it is not missing.
@@ -87,33 +128,59 @@ ismsa_test_failure("Requirement 2", "not external in part") :-
     ismsa_test_requirement(2, Card),
     not ismsa_assessedRequirementExternalPart(Card).
 
+% A requirement that is not needed has no external part, and it keeps its
+% explanation.
+
+ismsa_test_failure("Requirement 8", "has an external part") :-
+    ismsa_test_requirement(8, Card),
+    ismsa_assessedRequirementExternalPart(Card).
+
+ismsa_test_failure("Requirement 8", "explanation is not the one of a requirement that is not needed") :-
+    ismsa_test_requirement(8, Card),
+    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement has been marked as not needed").
+
+% A linked task closed as not applicable does not count. The other workspace
+% assesses all of requirement 12.
+
+ismsa_test_failure("Requirement 12", "assessment is not open") :-
+    ismsa_test_requirement(12, Card),
+    not field(Card, "base/fieldTypes/assessment", "open").
+
+ismsa_test_failure("Requirement 12", "assessment count") :-
+    ismsa_test_requirement(12, Card),
+    #count { A : field(Card, "base/fieldTypes/assessment", A) } != 1.
+
+ismsa_test_failure("Requirement 12", "not external") :-
+    ismsa_test_requirement(12, Card),
+    not ismsa_assessedRequirementExternal(Card).
+
 % The score leaves out a requirement that is hidden in the tree.
 
 ismsa_test_failure("Requirement 13", "hidden requirement counts in the score") :-
     ismsa_test_requirement(13, Card),
     ismsa_scoreRequirement(_, Card).
 
-% The scores of the register. Two requirements are external, so the register
-% has no total score. The score of the project work counts the 16 requirements
-% that are in scope, not hidden, and not external as a whole. Six of them are
-% OK (requirements 2, 7, 9, 10, 14, and 20): 100 * 6 / 16 = 37. The progress
-% of the register is the score of the project work.
+% The scores of the register. Three requirements are external (1, 2, and 12),
+% so the register has no total score. The score of the project work counts the
+% 15 requirements that are in scope, not hidden, and not external as a whole.
+% Six of them are OK (requirements 2, 7, 9, 10, 14, and 20): 100 * 6 / 15 = 40.
+% The progress of the register is the score of the project work.
 
-ismsa_test_failure("Register", "external count is not 2") :-
+ismsa_test_failure("Register", "external count is not 3") :-
     ismsa_test_register(Register),
-    not ismsa_scoreExternalCount(Register, 2).
+    not ismsa_scoreExternalCount(Register, 3).
 
 ismsa_test_failure("Register", "has a total score") :-
     ismsa_test_register(Register),
     ismsa_scoreTotal(Register, _).
 
-ismsa_test_failure("Register", "score of the project work is not 37") :-
+ismsa_test_failure("Register", "score of the project work is not 40") :-
     ismsa_test_register(Register),
-    not ismsa_scoreProject(Register, 37).
+    not ismsa_scoreProject(Register, 40).
 
-ismsa_test_failure("Register", "progress is not 37") :-
+ismsa_test_failure("Register", "progress is not 40") :-
     ismsa_test_register(Register),
-    not field(Register, "base/fieldTypes/progress", 37).
+    not field(Register, "base/fieldTypes/progress", 40).
 
 % Every other card with the label "compliance-score" has no external
 % requirements. Its total score is the score of the project work.
@@ -126,5 +193,55 @@ ismsa_test_failure(Title, "total score is not the score of the project work") :-
 
 ismsa_test_failure("Score", "no other card with a score") :-
     not ismsa_scoreProject(Card, _) : ismsa_scoreScope(Card), not ismsa_test_register(Card).
+
+% "governed by" links. The register links to two programmes: a conflict. It gets
+% a policy check failure and no programme, and the requirements inside it get
+% none through its links. Requirement 3 has its own link, and the nearest link
+% wins.
+
+ismsa_test_failure("Register", "no policy check failure for several programmes") :-
+    ismsa_test_register(Register),
+    not base_policyCheckFailure(Register, "Governance programme", "Several governance programmes linked", _).
+
+ismsa_test_failure("Register", "has a programme") :-
+    ismsa_test_register(Register),
+    ismsa_programmeOf(Register, _).
+
+ismsa_test_failure("Requirement 1", "has a programme through the links of the register") :-
+    ismsa_test_requirement(1, Card),
+    ismsa_programmeOf(Card, _).
+
+ismsa_test_failure("Requirement 3", "programme is not only Test home A") :-
+    ismsa_test_requirement(3, Card),
+    not 1 = #count { H : ismsa_programmeOf(Card, H) }.
+
+ismsa_test_failure("Requirement 3", "programme is not Test home A") :-
+    ismsa_test_requirement(3, Card),
+    ismsa_test_card("Test home A", Home),
+    not ismsa_programmeOf(Card, Home).
+
+ismsa_test_failure("Requirement 3", "policy check failure for several programmes") :-
+    ismsa_test_requirement(3, Card),
+    base_policyCheckFailure(Card, "Governance programme", _, _).
+
+% A link of a card inside a linked card wins over the link above it.
+
+ismsa_test_failure("Central controls outside a home", "programme is not Test home A") :-
+    ismsa_test_card("Central controls outside a home", Card),
+    ismsa_test_card("Test home A", Home),
+    not ismsa_programmeOf(Card, Home).
+
+ismsa_test_failure("Central controls outside a home", "programme is not only Test home A") :-
+    ismsa_test_card("Central controls outside a home", Card),
+    not 1 = #count { H : ismsa_programmeOf(Card, H) }.
+
+ismsa_test_failure("C1: Receive notifications, not in a home", "programme is not Test home B") :-
+    ismsa_test_card("C1: Receive notifications, not in a home", Card),
+    ismsa_test_card("Test home B", Home),
+    not ismsa_programmeOf(Card, Home).
+
+ismsa_test_failure("C1: Receive notifications, not in a home", "programme is not only Test home B") :-
+    ismsa_test_card("C1: Receive notifications, not in a home", Card),
+    not 1 = #count { H : ismsa_programmeOf(Card, H) }.
 
 result((Subject, Reason)) :- ismsa_test_failure(Subject, Reason).

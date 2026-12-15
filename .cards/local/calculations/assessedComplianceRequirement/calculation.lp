@@ -119,18 +119,28 @@ ismsa_missingImplementationText(Requirement, @concatenate("the planned implement
 % ismsa_externalImplementation(Requirement, Identifier) says that a governance
 % programme in another workspace assesses a part of the requirement (see
 % ismsa/calculations/programme). The requirement is assessed on the rest of its
-% implementation. A requirement with nothing else, linked or missing, is external
-% as a whole: its assessment is "Open", and the compliance scores leave it out
-% through ismsa_assessedRequirementExternal, not through the value.
+% implementation. Only a requirement that is needed has an external part: a
+% requirement that is not needed leaves nothing to assess. A requirement with
+% nothing else that counts, linked or missing, is external as a whole: its
+% assessment is "Open", and the compliance scores leave it out through
+% ismsa_assessedRequirementExternal, not through the value. A linked
+% implementation that is excluded (see below) does not count, in the same way as
+% it neither raises nor lowers the assessment. A failing implementation always
+% counts, even when it is excluded.
 %
 
 ismsa_assessedRequirementExternalPart(Requirement) :-
-  ismsa_assessedRequirement(Requirement),
+  ismsa_assessedRequirementInScope(Requirement),
   ismsa_externalImplementation(Requirement, _).
+
+ismsa_requirementImplementationCounted(Requirement) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  not ismsa_requirementImplementationExcluded(Requirement, Card).
 
 ismsa_assessedRequirementExternal(Requirement) :-
   ismsa_assessedRequirementExternalPart(Requirement),
-  not ismsa_requirementImplementation(Requirement, _),
+  not ismsa_requirementImplementationCounted(Requirement),
+  not ismsa_requirementImplementationFailing(Requirement, _),
   not ismsa_assessedRequirementMissingImplementation(Requirement).
 
 %
@@ -324,7 +334,8 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not ismsa_requirementImplementationPending(Requirement, _),
   not ismsa_requirementImplementationComplete(Requirement, _),
   ismsa_requirementImplementation(Requirement, _),
-  not ismsa_assessedRequirementMissingImplementation(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement),
+  not ismsa_assessedRequirementExternal(Requirement).
 
 % OK, because the requirement is in scope and everything that implements it is ready
 
