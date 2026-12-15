@@ -24,6 +24,11 @@ The test gives facts that change the fixtures:
 - Requirement 12 is linked only to a task closed as not applicable, and it gets
   an external implementation. The excluded task does not count, so the other
   workspace assesses all of it.
+- Requirement 5 is linked to a control that is out of scope. It gets an
+  external implementation and a link from "Archived doc 31 without a
+  classification", a document that does not apply and fails a policy check. A
+  failing implementation counts even when it does not apply, so the requirement
+  is "Not OK", and not external as a whole.
 - Requirement 13 is OK, and it is hidden in the tree. The score leaves it out.
 - "governed by" links between cards outside the homes and "Test home A" and
   "Test home B": the register of the requirements has links to both homes, and
@@ -39,6 +44,7 @@ file and not in tests/internal-control.lp.
 ismsa_test_title(1, "Requirement 1: Nothing has been linked").
 ismsa_test_title(2, "Requirement 2: Implemented by a control with valid evidence").
 ismsa_test_title(3, "Requirement 3: Implemented by a control that has no evidence").
+ismsa_test_title(5, "Requirement 5: Implemented by a control that is out of scope").
 ismsa_test_title(8, "Requirement 8: Out of scope with a justification").
 ismsa_test_title(12, "Requirement 12: Implemented only by a task closed as not applicable").
 ismsa_test_title(13, "Requirement 13: Implemented by a task closed as done").
@@ -61,6 +67,10 @@ ismsa_externalImplementation(Card, "ismsa_test_shared-activity") :- ismsa_test_r
 link(Task, Card, "ismsa/linkTypes/implements") :-
     ismsa_test_requirement(8, Card),
     field(Task, "title", "Compliance requirement test: open task").
+ismsa_externalImplementation(Card, "ismsa_test_shared-activity") :- ismsa_test_requirement(5, Card).
+link(Document, Card, "ismsa/linkTypes/implements") :-
+    ismsa_test_requirement(5, Card),
+    field(Document, "title", "Archived doc 31 without a classification").
 hiddenInTreeView(Card) :- ismsa_test_requirement(13, Card).
 
 ismsa_test_card(Name, Card) :-
@@ -154,21 +164,53 @@ ismsa_test_failure("Requirement 12", "not external") :-
     ismsa_test_requirement(12, Card),
     not ismsa_assessedRequirementExternal(Card).
 
+% A failing implementation counts even when it does not apply. Requirement 5 is
+% "Not OK", with one assessment, and it is not external as a whole.
+
+ismsa_test_failure("Archived doc 31 without a classification", "fixture is not failing and excluded") :-
+    not 1 { field(Document, "base/fieldTypes/assessment", "notApplicable") : base_policyCheckFailure(Document, _, _, _), field(Document, "title", "Archived doc 31 without a classification") }.
+
+ismsa_test_failure("Requirement 5", "assessment is not notOk") :-
+    ismsa_test_requirement(5, Card),
+    not field(Card, "base/fieldTypes/assessment", "notOk").
+
+ismsa_test_failure("Requirement 5", "assessment count") :-
+    ismsa_test_requirement(5, Card),
+    #count { A : field(Card, "base/fieldTypes/assessment", A) } != 1.
+
+ismsa_test_failure("Requirement 5", "external as a whole") :-
+    ismsa_test_requirement(5, Card),
+    ismsa_assessedRequirementExternal(Card).
+
+% The shared activities of ismsa (ismsa_centralEvidence) are organisation-level.
+% Another identifier is not.
+
+ismsa_test_failure("Central evidence", "no shared activity in the test content") :-
+    not ismsa_centralEvidence(_, _, _).
+
+ismsa_test_failure(Control, "shared activity is not organisation-level") :-
+    ismsa_centralEvidence(Control, _, _),
+    not ismsa_organisationImplementation(Control).
+
+ismsa_test_failure("ismsa_test_shared-activity", "organisation-level") :-
+    ismsa_organisationImplementation("ismsa_test_shared-activity").
+
 % The score leaves out a requirement that is hidden in the tree.
 
 ismsa_test_failure("Requirement 13", "hidden requirement counts in the score") :-
     ismsa_test_requirement(13, Card),
     ismsa_scoreRequirement(_, Card).
 
-% The scores of the register. Three requirements are external (1, 2, and 12),
-% so the register has no total score. The score of the project work counts the
-% 15 requirements that are in scope, not hidden, and not external as a whole.
-% Six of them are OK (requirements 2, 7, 9, 10, 14, and 20): 100 * 6 / 15 = 40.
-% The progress of the register is the score of the project work.
+% The scores of the register. Four requirements have an external part (1, 2, 5,
+% and 12), so the register has no total score. Requirements 1 and 12 are
+% external as a whole. The score of the project work counts the 15 requirements
+% that are in scope, not hidden, and not external as a whole. Six of them are OK
+% (requirements 2, 7, 9, 10, 14, and 20): 100 * 6 / 15 = 40. The progress of the
+% register is the score of the project work.
 
-ismsa_test_failure("Register", "external count is not 3") :-
+ismsa_test_failure("Register", "external count is not 4") :-
     ismsa_test_register(Register),
-    not ismsa_scoreExternalCount(Register, 3).
+    not ismsa_scoreExternalCount(Register, 4).
 
 ismsa_test_failure("Register", "has a total score") :-
     ismsa_test_register(Register),
