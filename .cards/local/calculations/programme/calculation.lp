@@ -25,75 +25,76 @@
 ismsa_programmeOf(Card, Home) :-
   ismsa_closestHome(Card, Home).
 
-ismsa_governedLink(Source, Home) :-
-  link(Source, Home, "ismsa/linkTypes/governedBy"),
+ismsa_governedByLink(Card, Home) :-
+  link(Card, Home, "ismsa/linkTypes/governedBy"),
   base_projectCardType(Home, "ismsa/cardTypes/moduleHome").
 
-ismsa_governedSource(Source) :-
-  ismsa_governedLink(Source, _).
-
-ismsa_governedLinkConflict(Source) :-
-  ismsa_governedLink(Source, Home),
-  ismsa_governedLink(Source, Other),
+ismsa_governedByConflict(Card) :-
+  ismsa_governedByLink(Card, Home),
+  ismsa_governedByLink(Card, Other),
   Home != Other.
 
-% ismsa_governedBySource(Card, Source): Source is Card itself or a card above it,
-% and Source has a "governed by" link.
+% ismsa_governedByCandidate(Card, Linked): Linked is Card itself or a card above
+% it, and Linked has a "governed by" link.
 
-ismsa_governedBySource(Source, Source) :-
-  ismsa_governedSource(Source).
+ismsa_governedByCandidate(Linked, Linked) :-
+  ismsa_governedByLink(Linked, _).
 
-ismsa_governedBySource(Card, Source) :-
-  ismsa_governedSource(Source),
-  ancestor(Card, Source).
+ismsa_governedByCandidate(Card, Linked) :-
+  ismsa_governedByLink(Linked, _),
+  ancestor(Card, Linked).
 
-% A source is not the nearest when another source is between it and the card.
+% ismsa_governedByFarther(Card, Linked): another candidate is between Linked and
+% Card, so the link of Linked does not apply to Card.
 
-ismsa_governedBySourceHidden(Card, Source) :-
-  ismsa_governedBySource(Card, Source),
-  ismsa_governedBySource(Card, Nearer),
-  ancestor(Nearer, Source).
+ismsa_governedByFarther(Card, Linked) :-
+  ismsa_governedByCandidate(Card, Linked),
+  ismsa_governedByCandidate(Card, Nearer),
+  ancestor(Nearer, Linked).
 
 ismsa_programmeOf(Card, Home) :-
-  ismsa_governedBySource(Card, Source),
-  not ismsa_governedBySourceHidden(Card, Source),
-  not ismsa_governedLinkConflict(Source),
-  ismsa_governedLink(Source, Home),
+  ismsa_governedByCandidate(Card, Linked),
+  not ismsa_governedByFarther(Card, Linked),
+  not ismsa_governedByConflict(Linked),
+  ismsa_governedByLink(Linked, Home),
   not ismsa_closestHome(Card, _).
 
 policyCheckFailure(
-  Source,
+  Card,
   "Governance programme",
   "Several governance programmes linked",
   "The card is linked to several governance programmes with 'governed by'. A card can have only one governance programme. Remove the links that are not right."
 ) :-
-  ismsa_governedLinkConflict(Source).
+  ismsa_governedByConflict(Card).
 
 %
-% Organisation-level implementations
+% Programme implementations
 %
-% ismsa_organisationImplementation(Identifier) says that the card with the
+% ismsa_programmeImplementation(Identifier) says that the card with the
 % identifier belongs to the governance programme and not to a project. The
-% shared activities of ismsa (ismsa_centralEvidence) are organisation-level.
+% central evidence of ismsa (ismsa_centralEvidence) belongs to the programme.
 % Other modules can add facts for their own shared activities.
 %
 
-ismsa_organisationImplementation(ControlIdentifier) :-
+ismsa_programmeImplementation(ControlIdentifier) :-
   ismsa_centralEvidence(ControlIdentifier, _, _).
 
 %
 % A programme in another workspace
 %
-% ismsa_programmeExternal(Card) says that the governance programme of Card is in
-% another workspace, so the organisation-level implementations of the
-% requirements under Card are assessed there. The module that owns the card
-% derives the fact, for example secdeva from the field "Governance programme" of
-% a security project. A programme in this workspace wins: ismsa ignores the fact
-% for a card that has a programme here.
+% ismsa_programmeExternalDeclared(Card) says that the module that owns Card
+% declares the governance programme of Card to be in another workspace. For
+% example secdeva derives it from the field "Governance programme" of a security
+% project.
 %
-% ismsa_externalImplementation(Requirement, Identifier) says that the
-% organisation-level card with the identifier implements the requirement, and
-% that the programme in another workspace assesses it. The module that maps the
+% ismsa_programmeExternal(Card) says that the declaration holds: Card has no
+% programme in this workspace, because a programme here wins. The programme
+% implementations of the requirements under Card are then assessed in the other
+% workspace. Rules read ismsa_programmeExternal, not the declaration.
+%
+% ismsa_externalImplementation(Requirement, Identifier) says that the programme
+% implementation with the identifier implements the requirement, and that the
+% programme in another workspace assesses it. The module that maps the
 % requirement derives the fact in place of ismsa_missingImplementation, for
 % example secdeva/calculations/requirementMapping. ismsa decides the effect (see
 % ismsa/calculations/assessedComplianceRequirement): the requirement is assessed
@@ -101,6 +102,6 @@ ismsa_organisationImplementation(ControlIdentifier) :-
 % assessed in the other workspace as a whole.
 %
 
-ismsa_programmeExternalActive(Card) :-
-  ismsa_programmeExternal(Card),
+ismsa_programmeExternal(Card) :-
+  ismsa_programmeExternalDeclared(Card),
   not ismsa_programmeOf(Card, _).

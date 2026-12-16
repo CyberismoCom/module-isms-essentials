@@ -129,7 +129,7 @@ ismsa_test_failure("Requirement 1", "explanation does not say that the governanc
 
 ismsa_test_failure("Requirement 1", "not external") :-
     ismsa_test_requirement(1, Card),
-    not ismsa_assessedRequirementExternal(Card).
+    not ismsa_assessedRequirementWhollyExternal(Card).
 
 % A requirement that the other workspace assesses in part keeps the assessment of
 % the project part. The explanation says that the programme assesses the rest.
@@ -144,18 +144,18 @@ ismsa_test_failure("Requirement 2", "explanation does not say that the governanc
 
 ismsa_test_failure("Requirement 2", "external as a whole") :-
     ismsa_test_requirement(2, Card),
-    ismsa_assessedRequirementExternal(Card).
+    ismsa_assessedRequirementWhollyExternal(Card).
 
 ismsa_test_failure("Requirement 2", "not external in part") :-
     ismsa_test_requirement(2, Card),
-    not ismsa_assessedRequirementExternalPart(Card).
+    not ismsa_assessedRequirementExternalImplementation(Card).
 
 % A requirement that is not needed has no external part, and it keeps its
 % explanation.
 
 ismsa_test_failure("Requirement 8", "has an external part") :-
     ismsa_test_requirement(8, Card),
-    ismsa_assessedRequirementExternalPart(Card).
+    ismsa_assessedRequirementExternalImplementation(Card).
 
 ismsa_test_failure("Requirement 8", "explanation is not the one of a requirement that is not needed") :-
     ismsa_test_requirement(8, Card),
@@ -174,7 +174,7 @@ ismsa_test_failure("Requirement 12", "assessment count") :-
 
 ismsa_test_failure("Requirement 12", "not external") :-
     ismsa_test_requirement(12, Card),
-    not ismsa_assessedRequirementExternal(Card).
+    not ismsa_assessedRequirementWhollyExternal(Card).
 
 % A failing implementation counts even when it does not apply. Requirement 5 is
 % "Not OK", with one assessment, and it is not external as a whole.
@@ -192,7 +192,7 @@ ismsa_test_failure("Requirement 5", "assessment count") :-
 
 ismsa_test_failure("Requirement 5", "external as a whole") :-
     ismsa_test_requirement(5, Card),
-    ismsa_assessedRequirementExternal(Card).
+    ismsa_assessedRequirementWhollyExternal(Card).
 
 % An overridden assessment keeps a requirement in the score, with its
 % assessment. Requirements 9 and 10 have an external part, but neither is
@@ -207,40 +207,40 @@ ismsa_test_failure(Title, "fixture has no overridden assessment") :-
 ismsa_test_failure(Title, "no external part") :-
     ismsa_test_requirement(N, Card),
     N = (9; 10),
-    not ismsa_assessedRequirementExternalPart(Card),
+    not ismsa_assessedRequirementExternalImplementation(Card),
     ismsa_test_title(N, Title).
 
 ismsa_test_failure(Title, "external as a whole") :-
     ismsa_test_requirement(N, Card),
     N = (9; 10),
-    ismsa_assessedRequirementExternal(Card),
+    ismsa_assessedRequirementWhollyExternal(Card),
     ismsa_test_title(N, Title).
 
 ismsa_test_failure(Title, "not in the score") :-
     ismsa_test_requirement(N, Card),
     N = (9; 10),
     ismsa_test_register(Register),
-    not ismsa_scoreRequirement(Register, Card),
+    not ismsa_scoredRequirement(Register, Card),
     ismsa_test_title(N, Title).
 
-% The shared activities of ismsa (ismsa_centralEvidence) are organisation-level.
-% Another identifier is not.
+% The central evidence of ismsa (ismsa_centralEvidence) is a programme
+% implementation. Another identifier is not.
 
 ismsa_test_failure("Central evidence", "no shared activity in the test content") :-
     not ismsa_centralEvidence(_, _, _).
 
-ismsa_test_failure(Control, "shared activity is not organisation-level") :-
+ismsa_test_failure(Control, "central evidence is not a programme implementation") :-
     ismsa_centralEvidence(Control, _, _),
-    not ismsa_organisationImplementation(Control).
+    not ismsa_programmeImplementation(Control).
 
-ismsa_test_failure("ismsa_test_shared-activity", "organisation-level") :-
-    ismsa_organisationImplementation("ismsa_test_shared-activity").
+ismsa_test_failure("ismsa_test_shared-activity", "a programme implementation") :-
+    ismsa_programmeImplementation("ismsa_test_shared-activity").
 
 % The score leaves out a requirement that is hidden in the tree.
 
 ismsa_test_failure("Requirement 13", "hidden requirement counts in the score") :-
     ismsa_test_requirement(13, Card),
-    ismsa_scoreRequirement(_, Card).
+    ismsa_scoredRequirement(_, Card).
 
 % The scores of the register. Six requirements have an external part (1, 2, 5,
 % 9, 10, and 12), so the register has no total score. Requirements 1 and 12 are
@@ -251,7 +251,7 @@ ismsa_test_failure("Requirement 13", "hidden requirement counts in the score") :
 
 ismsa_test_failure("Register", "external count is not 6") :-
     ismsa_test_register(Register),
-    not ismsa_scoreExternalCount(Register, 6).
+    not ismsa_scoreExternalPartCount(Register, 6).
 
 ismsa_test_failure("Register", "has a total score") :-
     ismsa_test_register(Register),
@@ -259,7 +259,7 @@ ismsa_test_failure("Register", "has a total score") :-
 
 ismsa_test_failure("Register", "score of the project work is not 40") :-
     ismsa_test_register(Register),
-    not ismsa_scoreProject(Register, 40).
+    not ismsa_scoreProjectWork(Register, 40).
 
 ismsa_test_failure("Register", "progress is not 40") :-
     ismsa_test_register(Register),
@@ -269,13 +269,13 @@ ismsa_test_failure("Register", "progress is not 40") :-
 % requirements. Its total score is the score of the project work.
 
 ismsa_test_failure(Title, "total score is not the score of the project work") :-
-    ismsa_scoreProject(Card, Score),
+    ismsa_scoreProjectWork(Card, Score),
     not ismsa_test_register(Card),
     not ismsa_scoreTotal(Card, Score),
     field(Card, "title", Title).
 
 ismsa_test_failure("Score", "no other card with a score") :-
-    not ismsa_scoreProject(Card, _) : ismsa_scoreScope(Card), not ismsa_test_register(Card).
+    not ismsa_scoreProjectWork(Card, _) : ismsa_scoredCard(Card), not ismsa_test_register(Card).
 
 % "governed by" links. The register links to two programmes: a conflict. It gets
 % a policy check failure and no programme, and the requirements inside it get

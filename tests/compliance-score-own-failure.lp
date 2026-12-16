@@ -33,16 +33,16 @@ ismsa_test_failure("Requirement 1", "missing") :-
 
 ismsa_test_failure("Requirement 1", "no external part") :-
     ismsa_test_requirement(Card),
-    not ismsa_assessedRequirementExternalPart(Card).
+    not ismsa_assessedRequirementExternalImplementation(Card).
 
 ismsa_test_failure("Requirement 1", "external as a whole") :-
     ismsa_test_requirement(Card),
-    ismsa_assessedRequirementExternal(Card).
+    ismsa_assessedRequirementWhollyExternal(Card).
 
 ismsa_test_failure("Requirement 1", "not in the score") :-
     ismsa_test_requirement(Card),
     ismsa_test_register(Register),
-    not ismsa_scoreRequirement(Register, Card).
+    not ismsa_scoredRequirement(Register, Card).
 
 ismsa_test_failure("Requirement 1", "assessment is not notOk") :-
     ismsa_test_requirement(Card),

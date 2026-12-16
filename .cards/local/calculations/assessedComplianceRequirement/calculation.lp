@@ -127,10 +127,11 @@ ismsa_missingImplementationText(Requirement, @concatenate("the planned implement
 % requirement that is not needed leaves nothing to assess. A requirement with
 % nothing else that counts, linked or missing, is external as a whole: its
 % assessment is "Open", and the compliance scores leave it out through
-% ismsa_assessedRequirementExternal, not through the value. A linked
-% implementation that is excluded (see below) does not count, in the same way as
-% it neither raises nor lowers the assessment. A failing implementation always
-% counts, even when it is excluded.
+% ismsa_assessedRequirementWhollyExternal, not through the value. A linked
+% implementation counts only when it is included
+% (ismsa_requirementImplementationIncluded): an excluded one (see below) does not
+% count, in the same way as it neither raises nor lowers the assessment. A
+% failing implementation always counts, even when it is excluded.
 %
 % A requirement is not external as a whole when somebody has overridden its
 % assessment, or when the requirement itself fails a policy check. The compliance
@@ -138,17 +139,17 @@ ismsa_missingImplementationText(Requirement, @concatenate("the planned implement
 % and a failure gets attention.
 %
 
-ismsa_assessedRequirementExternalPart(Requirement) :-
+ismsa_assessedRequirementExternalImplementation(Requirement) :-
   ismsa_assessedRequirementInScope(Requirement),
   ismsa_externalImplementation(Requirement, _).
 
-ismsa_requirementImplementationCounted(Requirement) :-
+ismsa_requirementImplementationIncluded(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
   not ismsa_requirementImplementationExcluded(Requirement, Card).
 
-ismsa_assessedRequirementExternal(Requirement) :-
-  ismsa_assessedRequirementExternalPart(Requirement),
-  not ismsa_requirementImplementationCounted(Requirement),
+ismsa_assessedRequirementWhollyExternal(Requirement) :-
+  ismsa_assessedRequirementExternalImplementation(Requirement),
+  not ismsa_requirementImplementationIncluded(Requirement, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
   not ismsa_assessedRequirementMissingImplementation(Requirement),
   not fieldOverride(Requirement, "base/fieldTypes/assessment", _),
@@ -302,7 +303,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The
 ismsa_assessedRequirementAssessment(Requirement, "open", "The requirement is needed. The governance programme in another workspace assesses it") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
-  ismsa_assessedRequirementExternal(Requirement).
+  ismsa_assessedRequirementWhollyExternal(Requirement).
 
 % Not started, because nothing has been linked to the requirement yet
 
@@ -311,7 +312,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementation(Requirement, _),
   not ismsa_assessedRequirementMissingImplementation(Requirement),
-  not ismsa_assessedRequirementExternal(Requirement).
+  not ismsa_assessedRequirementWhollyExternal(Requirement).
 
 % In progress, because something has been linked and has started, but it is not
 % ready yet
@@ -346,7 +347,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not ismsa_requirementImplementationComplete(Requirement, _),
   ismsa_requirementImplementation(Requirement, _),
   not ismsa_assessedRequirementMissingImplementation(Requirement),
-  not ismsa_assessedRequirementExternal(Requirement).
+  not ismsa_assessedRequirementWhollyExternal(Requirement).
 
 % OK, because the requirement is in scope and everything that implements it is ready
 
@@ -374,19 +375,19 @@ fieldCalculated(Requirement, "base/fieldTypes/assessment", Assessment) :-
 
 ismsa_assessedRequirementExplanation(Requirement, Explanation) :-
   ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
-  not ismsa_assessedRequirementExternalPart(Requirement).
+  not ismsa_assessedRequirementExternalImplementation(Requirement).
 
 ismsa_assessedRequirementExplanation(Requirement, Explanation) :-
   ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
-  ismsa_assessedRequirementExternal(Requirement).
+  ismsa_assessedRequirementWhollyExternal(Requirement).
 
 % A requirement with an external part and other implementation gets a sentence
 % that says who assesses the rest.
 
 ismsa_assessedRequirementExplanation(Requirement, @concatenate(Explanation, ". The governance programme in another workspace assesses the rest")) :-
   ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
-  ismsa_assessedRequirementExternalPart(Requirement),
-  not ismsa_assessedRequirementExternal(Requirement).
+  ismsa_assessedRequirementExternalImplementation(Requirement),
+  not ismsa_assessedRequirementWhollyExternal(Requirement).
 
 fieldCalculated(Requirement, "base/fieldTypes/assessmentExplanation", Explanation) :-
   ismsa_assessedRequirementExplanation(Requirement, Explanation),
