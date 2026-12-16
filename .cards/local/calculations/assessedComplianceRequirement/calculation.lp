@@ -34,12 +34,16 @@ ismsa_assessedRequirementOutOfScope(Requirement) :-
 % planned control is not in the home of the requirement, the requirement stays open, so that a
 % partial implementation is not assessed as OK.
 %
+% The home of the requirement is its governance programme (ismsa_programmeOf): the home that
+% the requirement is in, or else the home of the nearest "governed by" link. A requirement in a
+% project outside the homes then finds the controls of the programme that governs the project.
+%
 
 ismsa_plannedControlInHome(Requirement, ControlIdentifier, Control) :-
   ismsa_assessedRequirement(Requirement),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
-  ismsa_closestHome(Requirement, Home),
+  ismsa_programmeOf(Requirement, Home),
   field(Control, "base/fieldTypes/identifier", ControlIdentifier),
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   ismsa_closestHome(Control, Home).
@@ -128,6 +132,11 @@ ismsa_missingImplementationText(Requirement, @concatenate("the planned implement
 % it neither raises nor lowers the assessment. A failing implementation always
 % counts, even when it is excluded.
 %
+% A requirement is not external as a whole when somebody has overridden its
+% assessment, or when the requirement itself fails a policy check. The compliance
+% scores then count it with its assessment, so that a manual attestation counts
+% and a failure gets attention.
+%
 
 ismsa_assessedRequirementExternalPart(Requirement) :-
   ismsa_assessedRequirementInScope(Requirement),
@@ -141,7 +150,9 @@ ismsa_assessedRequirementExternal(Requirement) :-
   ismsa_assessedRequirementExternalPart(Requirement),
   not ismsa_requirementImplementationCounted(Requirement),
   not ismsa_requirementImplementationFailing(Requirement, _),
-  not ismsa_assessedRequirementMissingImplementation(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement),
+  not fieldOverride(Requirement, "base/fieldTypes/assessment", _),
+  not base_policyCheckFailure(Requirement, _, _, _).
 
 %
 % The cards that a requirement is assessed against: the cards that implement it and
