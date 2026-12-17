@@ -87,16 +87,21 @@ ismsa_programmeImplementation(ControlIdentifier) :-
 % example secdeva derives it from the field "Governance programme" of a security
 % project.
 %
-% ismsa_programmeExternal(Card) says that the declaration holds: Card has no
-% programme in this workspace, because a programme here wins. The programme
-% implementations of the requirements under Card are then assessed in the other
-% workspace. Rules read ismsa_programmeExternal, not the declaration.
+% ismsa_programmeExternal(Card) says that the governance programme of Card is in
+% another workspace: Card, or a card above it, has the declaration, and Card has
+% no programme in this workspace, because a programme here wins. It covers the
+% cards inside a declared card in the same way as ismsa_programmeOf covers the
+% cards inside a linked card. The programme implementations of a requirement
+% with ismsa_programmeExternal are assessed in the other workspace. Rules read
+% ismsa_programmeExternal, not the declaration.
 %
 % ismsa_externalImplementation(Requirement, Identifier) says that the programme
 % implementation with the identifier implements the requirement, and that the
 % programme in another workspace assesses it. The module that maps the
-% requirement derives the fact in place of ismsa_missingImplementation, for
-% example secdeva/calculations/requirementMapping. ismsa decides the effect (see
+% requirement derives the fact in place of ismsa_missingImplementation: ismsa for
+% its planned controls (ismsa/calculations/assessedComplianceRequirement), and
+% secdeva for its shared activities (secdeva/calculations/requirementMapping).
+% ismsa decides the effect (see
 % ismsa/calculations/assessedComplianceRequirement): the requirement is assessed
 % on the rest of its implementation, and a requirement with nothing else is
 % assessed in the other workspace as a whole.
@@ -104,4 +109,9 @@ ismsa_programmeImplementation(ControlIdentifier) :-
 
 ismsa_programmeExternal(Card) :-
   ismsa_programmeExternalDeclared(Card),
+  not ismsa_programmeOf(Card, _).
+
+ismsa_programmeExternal(Card) :-
+  ismsa_programmeExternalDeclared(Declared),
+  ancestor(Card, Declared),
   not ismsa_programmeOf(Card, _).

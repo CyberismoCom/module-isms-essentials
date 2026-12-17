@@ -47,6 +47,13 @@ resultField(("planned", ControlIdentifier), "assessment", Name, "shortText") :-
     field(Control, "base/fieldTypes/assessment", Assessment),
     ismsa_piAssessmentName(Assessment, Name).
 
+% When the programme is in another workspace, the planned activities are there.
+
+resultField(("planned", ControlIdentifier), "external", "yes", "shortText") :-
+    ismsa_piRequirement(Requirement),
+    ismsa_plannedImplementation(Requirement, ControlIdentifier),
+    ismsa_programmeExternal({{cardKey}}).
+
 resultField(result, "missing", "yes", "shortText") :-
     ismsa_assessedRequirementMissingPlannedControl({{cardKey}}).
 

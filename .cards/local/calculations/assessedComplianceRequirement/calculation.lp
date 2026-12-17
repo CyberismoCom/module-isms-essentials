@@ -38,6 +38,10 @@ ismsa_assessedRequirementOutOfScope(Requirement) :-
 % the requirement is in, or else the home of the nearest "governed by" link. A requirement in a
 % project outside the homes then finds the controls of the programme that governs the project.
 %
+% When the programme of the requirement is in another workspace (ismsa_programmeExternal), the
+% planned controls are there. They are external implementations, not missing ones: every
+% planned control belongs to a home, so it is a programme implementation.
+%
 
 ismsa_plannedControlInHome(Requirement, ControlIdentifier, Control) :-
   ismsa_assessedRequirement(Requirement),
@@ -55,7 +59,14 @@ ismsa_missingPlannedControl(Requirement, ControlIdentifier) :-
   ismsa_assessedRequirement(Requirement),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
-  not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
+  not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _),
+  not ismsa_programmeExternal(Requirement).
+
+ismsa_externalImplementation(Requirement, ControlIdentifier) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
+  ismsa_programmeExternal(Requirement).
 
 ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
   ismsa_missingPlannedControl(Requirement, _).
