@@ -7,7 +7,7 @@ A module adds a library to the governance programme with `ismsa_installableExten
 | Identifier | Use it for
 
 | `ismsa_home`
-| The lists of a library, for example the Assets list and the Risks list. The button creates them under the start page. In a programme with area cards, it then moves the Assets list and the Risks list under their area cards.
+| The lists of a library, for example the Assets list and the Risks list. The button creates them under the start page. In a programme with area cards, it then moves each list under its area card.
 
 | `ismsa_register_central-controls`
 | The activities of a library. The button creates them in this list, the list "Activities" of Foundation, and then moves each activity of a step to the list of its area card. An activity in no step stays in this list.

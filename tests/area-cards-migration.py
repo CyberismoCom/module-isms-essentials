@@ -13,6 +13,8 @@ cyberismo command-line tool. Then it checks the programme:
 - the programme has five area cards (E20-D18), and nothing is left to move or to rank
 - each activity of a step is in the list "Activities" of its area, and these
   lists are hidden
+- each list is under the area card that owns it, and only Tasks and Documents
+  stay at the top (E20-D19)
 - the progress of the areas, the assessments of the activities, "Needs
   attention", and the due reviews are the same as before the click.
 
@@ -67,6 +69,19 @@ result(("step activity has no list", C)) :-
 result(("area card without its list", P)) :-
     ismsa_homeAreaPageCard(HOME, _, P),
     not ismsa_areaActivityList(P, _).
+result(("list not under its area card", L)) :-
+    ismsa_listArea(I, A),
+    field(L, "base/fieldTypes/identifier", I),
+    ismsa_closestHome(L, HOME),
+    ismsa_homeAreaPageCard(HOME, A, P),
+    not parent(L, P).
+result(("list at the top", L, I)) :-
+    parent(L, HOME),
+    base_projectCardType(L, T),
+    T != "ismsa/cardTypes/areaPage",
+    field(L, "base/fieldTypes/identifier", I),
+    I != "ismsa_register_isms-tasks",
+    I != "ismsa_register_processes".
 result(("area list shown", L)) :-
     ismsa_areaActivityList(P, L),
     parent(P, HOME),

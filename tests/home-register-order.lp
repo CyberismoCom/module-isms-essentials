@@ -486,8 +486,9 @@ result(("FAIL registers of a template are not in the order to reach", Card1, Car
     N1 < N2,
     Rank1 >= Rank2.
 
-% The area cards and the three core lists of the home template have a place. The list
-% "Activities" of Foundation is under its area card (E20-D12, E20-D18).
+% The area cards and the list Documents of the home template have a place. The list
+% "Activities" of Foundation is under its area card (E20-D12, E20-D18). The lists Incidents and
+% Compliance requirements are under their area cards (E20-D19).
 
 ismsa_roCoreRegister("ismsa_area_foundation").
 ismsa_roCoreRegister("ismsa_area_assets").
@@ -495,8 +496,22 @@ ismsa_roCoreRegister("ismsa_area_risks").
 ismsa_roCoreRegister("ismsa_area_operations").
 ismsa_roCoreRegister("ismsa_area_evaluation").
 ismsa_roCoreRegister("ismsa_register_processes").
-ismsa_roCoreRegister("ismsa_register_incidents").
-ismsa_roCoreRegister("ismsa_register_compliance").
+
+ismsa_roAreaList("ismsa_register_incidents", "ismsa_area_operations").
+ismsa_roAreaList("ismsa_register_compliance", "ismsa_area_foundation").
+
+result(("FAIL list of the home template is not under its area card", Identifier)) :-
+    ismsa_roAreaList(Identifier, AreaIdentifier),
+    not ismsa_roTemplateAreaList(Identifier, AreaIdentifier).
+
+ismsa_roTemplateAreaList(Identifier, AreaIdentifier) :-
+    card(List),
+    not projectCard(List),
+    field(List, "base/fieldTypes/identifier", Identifier),
+    parent(List, Area),
+    field(Area, "base/fieldTypes/identifier", AreaIdentifier),
+    parent(Area, Home),
+    field(Home, "base/fieldTypes/identifier", "ismsa_home").
 
 result(("FAIL core register of the home template has no place", Identifier)) :-
     ismsa_roCoreRegister(Identifier),

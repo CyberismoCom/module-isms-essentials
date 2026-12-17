@@ -22,8 +22,8 @@ import tempfile
 CHECKS = [
     ('homeDashboard', 'ismsa_nq41qqwn', '4 cards of evidence are not in their places yet',
      'the dashboard of N1 shows the notice of the button "Move the cards"'),
-    ('homeDashboard', 'ismsa_nq41qqwn', '1 list is not under its area card yet',
-     'the notice counts the Risks list that is still on the home'),
+    ('homeDashboard', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',
+     'the notice counts the lists Risks, Incidents, and Compliance requirements that are still on the home'),
     ('areaPage', 'ismsa_ci61mi74', 'activity_ismsa_egy50w0a',
      'the Risks card shows the activity of its list that is in no step'),
     ('areaPage', 'ismsa_ci61mi74', 'Add an activity',

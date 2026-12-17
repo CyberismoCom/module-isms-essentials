@@ -7,7 +7,7 @@
 % - each activity of a step is in the list "Activities" of its area card
 % - the planned evidence of an activity is under its area card, or under the list that it belongs
 %   to (ismsa_evidenceTarget in ismsa/calculations/centralControls)
-% - the lists Assets and Risks are under their area cards
+% - each list is under the area card that owns it, except Tasks and Documents
 % - the list "Documents" shows the current documents of the whole programme, wherever they are.
 %
 % The tree hides the lists "Activities" (ismsa/calculations/activityStatus). An activity that is
@@ -66,9 +66,12 @@ ismsa_evidenceToMove(Home, Evidence, Activity) :-
 %
 % Lists under their area cards
 %
-% ismsa_listToMove(Home, List, Card): in a home with area cards, the lists "Assets" and "Risks"
-% belong under the area cards Assets and Risks (E20-D13). The button of a library creates them on
-% the home card, and the same button then moves them. The rules that order the cards of the home
+% ismsa_listToMove(Home, List, Card): in a home with area cards, each list belongs under the
+% area card that owns it (E20-D13, E20-D19): Security targets and Compliance requirements under
+% Foundation, Assets under Assets, Risks under Risks, Incidents under Operations, and Security
+% reviews under Evaluation and improvement. Tasks and Documents stay at the top, because they
+% cross the areas. The button of a library creates its lists on the home card, and the same
+% button then moves them. The rules that order the cards of the home
 % leave these lists out (ismsa/calculations/homeRegisterOrder).
 %
 
@@ -81,8 +84,12 @@ ismsa_centralListToMove(Home, List, Card) :-
     ismsa_homeAreaPageCard(Home, "foundation", Card),
     not parent(List, Card).
 
+ismsa_listArea("ismsa_register_security-targets", "foundation").
+ismsa_listArea("ismsa_register_compliance", "foundation").
 ismsa_listArea("ismsa_register_assets", "assets").
 ismsa_listArea("ismsa_register_risks", "risks").
+ismsa_listArea("ismsa_register_incidents", "operations").
+ismsa_listArea("ismsa_register_security-reviews", "evaluation").
 
 ismsa_listToMove(Home, List, Card) :-
     ismsa_newHome(Home),

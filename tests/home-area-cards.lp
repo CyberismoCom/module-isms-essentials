@@ -173,12 +173,19 @@ result(("FAIL test fixture: supplier activity", ismsa_o4oqjadr)) :-
 %
 % N1 has the asset and risk lists. The list "Assets" (ismsa_lgmx3kjw) is under the Assets card.
 % The list "Risks" (ismsa_bvx7rhub) is still on the home card, where the button of the library
-% creates it.
+% creates it. The lists Incidents and Compliance requirements are still on the home card, as in a
+% programme made before E20-D19, so they move to Operations and Foundation.
 %
 
 ismsa_acFixture(ismsa_lgmx3kjw; ismsa_bvx7rhub; ismsa_4c00ahul; ismsa_ci61mi74).
 
 ismsa_acExpectListMove(ismsa_bvx7rhub, ismsa_ci61mi74).
+ismsa_acExpectListMove(ismsa_sroc2weo, ismsa_ka7t8rzr).
+ismsa_acExpectListMove(ismsa_rqgukpw0, ismsa_jjkvc6qu).
+
+% The test below gives the list Incidents also the identifier of "Security reviews", so the
+% list has a second target: Evaluation and improvement.
+ismsa_acExpectListMove(ismsa_rqgukpw0, ismsa_k9mijr9j).
 
 result(("FAIL list not moved to its area card", List, Card)) :-
     ismsa_acExpectListMove(List, Card),
