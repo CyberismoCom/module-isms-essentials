@@ -7,8 +7,9 @@
 %
 
 % The rules count the same cards as ismsa_homePolicyFailure: the cards that the tree shows, and
-% the cards that it hides for the area cards (ismsa_countedCard in ismsa/calculations/activityStatus).
-% So an export that hides the test content leaves it out of all the counts.
+% the cards that it hides for the area cards and area pages (ismsa_countedCard in
+% ismsa/calculations/activityStatus). So an export that hides the test content leaves it out of all
+% the counts.
 
 % ismsa_homeActivityAttention(Home, Control): the activity Control needs attention. Its
 % assessment is "notOk", and its assessment explanation says why.
@@ -60,7 +61,7 @@ ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
 
 % ismsa_homePolicyFailure(Home, Card, Category, Title, Message): a policy check of the card
 % fails. A card can have several failures with the same title and other messages. The cards that
-% the tree hides for the area pages are counted (ismsa_countedCard in
+% the tree hides for the area cards and area pages are counted (ismsa_countedCard in
 % ismsa/calculations/activityStatus). Other hidden cards are not.
 
 ismsa_homePolicyFailure(Home, Card, Category, Title, Message) :-

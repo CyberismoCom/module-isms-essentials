@@ -22,8 +22,8 @@ ismsa_registerItem(Register, Document) :-
     ismsa_homeDocumentList(Home, Register),
     ismsa_homeCurrentDocument(Home, Document).
 
-% The tree hides the activities on the area pages and the records of activities, but they still
-% count as content (ismsa_countedCard in ismsa/calculations/activityStatus).
+% The tree hides the activities of the area cards and area pages, and the records of activities,
+% but they still count as content (ismsa_countedCard in ismsa/calculations/activityStatus).
 
 ismsa_registerHasContent(Register) :-
     ismsa_registerItem(Register, Card),

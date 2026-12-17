@@ -65,8 +65,8 @@ ismsa_dashboardCard(Card, Register) :-
     ismsa_dashboardDocumentCard(Card, Register).
 
 % With the parameter onlyWithContent, a list is shown only when it includes a card that is not
-% a list. The cards that the tree hides for the area pages are content too (ismsa_countedCard
-% in ismsa/calculations/activityStatus).
+% a list. The cards that the tree hides for the area cards and area pages are content too
+% (ismsa_countedCard in ismsa/calculations/activityStatus).
 
 ismsa_dashboardHasContent(Register) :-
     parent(Register, {{cardKey}}),
