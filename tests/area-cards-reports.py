@@ -5,15 +5,17 @@ Run from the project root:
 
     python3 tests/area-cards-reports.py
 
-The test renders reports of test home N1 (ismsa_nq41qqwn) with the
-cyberismo command-line tool, and checks that the output has the expected
-text. The .lp tests check the calculations, but they cannot see what a
+The test renders reports of test homes N1 (ismsa_nq41qqwn) and C1
+(ismsa_yt892ym6) with the cyberismo command-line tool, and checks that the
+output has the expected text. The .lp tests check the calculations, but they cannot see what a
 report renders. The test does not change the project.
 
 The test passes when it prints "PASS" and exits with 0.
 """
+import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -34,17 +36,53 @@ CHECKS = [
      'the home card shows "Owners and status", because the Activities lists are hidden'),
     ('homeDocuments', 'ismsa_z2b44k4i', 'ismsa_lfrehnrd',
      'the Documents list shows the activity of a document under an area card'),
+    ('homeDocuments', 'ismsa_z2b44k4i', 'ismsa_4c00ahul',
+     'the Documents list shows the area card that a document is under'),
+    # Home C1 (ismsa_yt892ym6): the content measures of Assets and Risks (E20-D15, E20-D16)
+    ('homeDashboard', 'ismsa_yt892ym6', 'Assets: 33%',
+     'the tile Assets shows the share of the assets that are evaluated'),
+    ('homeDashboard', 'ismsa_yt892ym6', 'Risks: 33%, 1 too high',
+     'the tile Risks shows the share of the open risks with a treatment plan, and the risks over the acceptable level'),
+    ('areaContentSummary', 'ismsa_lqjfube6', '1 of 3 assets evaluated',
+     'the card Assets shows the summary of the assets'),
+    ('areaContentSummary', 'ismsa_lqjfube6', 'No classification',
+     'the card Assets shows that a draft asset is not classified'),
+    ('areaContentSummary', 'ismsa_lqjfube6', '1 failed check',
+     'the card Assets shows the asset with a failed policy check'),
+    ('areaContentSummary', 'ismsa_lqjfube6', '1 inactive asset is not counted',
+     'the card Assets counts the inactive assets apart'),
+    ('areaContentSummary', 'ismsa_6omm3oo3', '1 of 3 open risks have a treatment plan',
+     'the card Risks shows the summary of the risks'),
+    ('areaContentSummary', 'ismsa_6omm3oo3', 'Over the acceptable level (Low)',
+     'the card Risks lists the risks over the acceptable level'),
+    ('areaContentSummary', 'ismsa_6omm3oo3', '(Analysed)',
+     'the card Risks lists the analysed risk without a treatment plan'),
+    ('areaPage', 'ismsa_lqjfube6', 'Write a policy, a process, or a plan of this area here',
+     'an area card has the buttons that create documents (E20-D16 (2)); the command line leaves out the buttons'),
+    ('homeDocuments', 'ismsa_6zjh4vyd', 'has no current documents yet',
+     'the empty Documents card says where the documents are'),
+]
+
+# (report, card, parameters, text that the output must not contain, what the check means)
+ABSENT = [
+    ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
+     'the Documents card of a programme with area cards has no buttons that create documents'),
 ]
 
 
-def render(report, card, folder):
+def render(report, card, folder, parameters=None):
     params = os.path.join(folder, 'params.json')
     with open(params, 'w') as f:
         json.dump({'name': 'ismsa/reports/' + report,
-                   'parameters': {'cardKey': card}}, f)
+                   'parameters': {'cardKey': card, **(parameters or {})}}, f)
     r = subprocess.run(['cyberismo', 'report', params],
                        capture_output=True, text=True)
-    return r.stdout + r.stderr
+    out = r.stdout + r.stderr
+    # The widgets are SVG images. Their labels are in the aria-label attributes.
+    for image in re.findall(r'base64,([A-Za-z0-9+/=]+)', out):
+        out += '\n' + '\n'.join(re.findall(r'aria-label="([^"]*)"',
+                                            base64.b64decode(image).decode()))
+    return out
 
 
 def main():
@@ -61,6 +99,12 @@ def main():
                 failures.append(f'{report} on {card}: the output has an error')
             if text not in cache[key]:
                 failures.append(f'{report} on {card}: {meaning} ("{text}" not found)')
+        for report, card, parameters, text, meaning in ABSENT:
+            out = render(report, card, folder, parameters)
+            if 'rror' in out:
+                failures.append(f'{report} on {card}: the output has an error')
+            if text in out:
+                failures.append(f'{report} on {card}: {meaning} ("{text}" found)')
     for failure in failures:
         print('FAIL', failure)
     if failures:

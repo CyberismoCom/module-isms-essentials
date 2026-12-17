@@ -4,8 +4,8 @@
 {{#report}}
   "name": "base/reports/progressTilesWidget",
   "title": "Progress",
-  "legend": "{{#if this.anyStep}}Activities that are OK or not needed, in each area. {{#if this.areaPages}}Click a tile to open its area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
-  "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", "cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+  "legend": "{{#if this.anyStep}}Activities that are OK or not needed, in each area. {{#if this.measures}}Assets shows the assets that are evaluated. Risks shows the open risks that have a treatment plan, and the number of risks over the acceptable level. {{/if}}{{#if this.areaPages}}Click a tile to open its area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
+  "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", {{#if this.text}}"text": "{{{jsonEscape this.text}}}", {{/if}}{{#if this.overAcceptable}}"text": "{{this.value}}%, {{this.overAcceptable}} too high", "colour": "red", {{/if}}"cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 
 {{/if}}

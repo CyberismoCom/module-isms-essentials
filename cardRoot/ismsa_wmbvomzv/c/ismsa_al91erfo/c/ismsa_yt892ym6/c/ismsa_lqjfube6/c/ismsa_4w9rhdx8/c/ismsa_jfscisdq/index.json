@@ -1,0 +1,14 @@
+{
+    "rank": "0|e",
+    "workflowState": "Inactive",
+    "createdAt": "2026-12-17T21:50:39.979Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/asset",
+    "title": "Test asset C1: inactive",
+    "templateCardKey": "ismsa_eezz5laa",
+    "lastUpdated": "2026-12-17T21:50:39.980Z",
+    "base/fieldTypes/owner": "a@example.com",
+    "ismsa/fieldTypes/assetCriticalityForOperations": "low",
+    "ismsa/fieldTypes/assetRiskEvaluationNeeded": "no",
+    "base/fieldTypes/informationClassification": "internal"
+}

@@ -1,0 +1,12 @@
+{
+    "rank": "0|zi",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-17T21:57:32.169Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_areaMeasure(Area, EmptyText)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-17T21:57:32.170Z",
+    "base/fieldTypes/category": "Governance programme start page",
+    "base/fieldTypes/briefDescription": "The tile of an area shows a content measure"
+}

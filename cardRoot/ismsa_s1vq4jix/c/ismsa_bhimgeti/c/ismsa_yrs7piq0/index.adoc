@@ -5,6 +5,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/central-controls.lp`: the shared activities and their evidence.
 * `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
 * `tests/home-area-cards.lp`: the area cards at the top of a new programme, the hidden list "Activities" of each area, and the page "Assets and risks" of an older programme.
+* `tests/area-cards-content.lp`: the content measures of the tiles Assets and Risks, and the place of a new role in a programme with area cards.
 * `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
 * `tests/home-attention.lp`: the block "Needs attention" of the dashboard.
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
@@ -45,7 +46,7 @@ The test `tests/area-cards-migration.py` copies the project to a temporary folde
 python3 tests/area-cards-migration.py
 ----
 
-The test `tests/area-cards-reports.py` renders reports of the test programme N1, which has area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", and the activity of a document in the Documents list. It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
+The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Assets and Risks, the summaries on the cards Assets and Risks, and that the card Documents has no buttons that create documents. It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
 
 ----
 python3 tests/area-cards-reports.py

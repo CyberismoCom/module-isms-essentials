@@ -7,7 +7,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Library | Added to | Content
 
 | Security response and compliance basics
-| The Activities list and the Documents list
+| The Activities list
 | Six shared activities: assign the security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
 
 | Information security management basics
@@ -15,7 +15,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Activities for the scope and context, the information security policy, training and awareness, the planning and review of the ISMS, and the nonconformities and improvements. The lists Security targets, Security reviews, Tasks, and Improvements. A new programme has the Improvements list already
 
 | Asset and risk management
-| The Activities list, the start page, and the Documents list
+| The Activities list and the start page
 | Activities for asset management, supplier security, and risk management. The Assets list and the Risks list. The asset management process and the risk management process
 
 | Security operations basics

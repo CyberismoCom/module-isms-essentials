@@ -13,7 +13,7 @@ A module adds a library to the governance programme with `ismsa_installableExten
 | The activities of a library. The button creates them in this list, the list "Activities" of Foundation, and then moves each activity of a step to the list of its area card. An activity in no step stays in this list.
 
 | `ismsa_register_processes`
-| The processes, policies, and plans of a library. They go to the Documents list. In a programme without area cards or area pages, the buttons in the activities also create their planned evidence there.
+| The processes, policies, and plans of a library in a programme of an earlier version. In a programme with area cards, the card Documents has no children. There, plan the documents of a library as the planned evidence of its activities (`ismsa_centralEvidence`), so that they go under the area cards. In a programme without area cards or area pages, the buttons in the activities also create their planned evidence in the Documents list.
 
 | `ismsa_register_incidents`
 | The records of the Incidents list.

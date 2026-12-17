@@ -93,5 +93,20 @@ Add an activity of your own to this area, if needed. Link its evidence to it wit
   "cardKey": "{{this.activityList}}",
   "variant": "outlined"
 {{/createCards}}
+
+Write a policy, a process, or a plan of this area here, if no activity plans it. The card "Documents" of the programme lists the current documents of all areas.
+
+{{#createCards}}
+  "template": "base/templates/processDescription",
+  "buttonLabel": "Create a process document",
+  "variant": "outlined"
+{{/createCards}}
+
+{{#createCards}}
+  "template": "base/templates/controlledDocument",
+  "buttonLabel": "Create another controlled document",
+  "variant": "outlined"
+{{/createCards}}
+
 {{/if}}
 {{/each}}

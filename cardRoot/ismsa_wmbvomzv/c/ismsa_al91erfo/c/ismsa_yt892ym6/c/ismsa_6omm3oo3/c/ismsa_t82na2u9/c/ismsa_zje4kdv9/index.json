@@ -1,0 +1,15 @@
+{
+    "rank": "0|e",
+    "workflowState": "Closed as accepted",
+    "createdAt": "2026-12-17T21:50:44.040Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/risk",
+    "title": "Test risk C1: closed as accepted",
+    "templateCardKey": "ismsa_cu9vhbb0",
+    "lastUpdated": "2026-12-17T21:50:44.041Z",
+    "base/fieldTypes/owner": "r@example.com",
+    "ismsa/fieldTypes/riskInitialLikelihood": "low",
+    "ismsa/fieldTypes/riskInitialImpact": "low",
+    "ismsa/fieldTypes/riskMitigationStrategy": "accept",
+    "base/fieldTypes/informationClassification": "internal"
+}

@@ -108,11 +108,22 @@ If the organisation does not follow NIS2, mark the requirements as not needed wi
 {{/if}}
 {{#if (eq ../register "processes")}}
 {{#if this.documentList}}
-This list shows the current policies, processes, and plans of the governance programme, with their state. {{#if this.areaCards}}Each planned document is under the card of its area, or under the list that it belongs to.{{else}}Each planned document is under its activity, on the page of its area.{{/if}} Create a planned document with the button of its activity. The document is then linked to its activity automatically.
+{{#if this.areaCards}}
+This card shows the current policies, processes, and plans of the governance programme, with their state. The documents are not under this card. Each document is under the card of its area, or under the list that it belongs to.
+
+Create a planned document with the button of its activity on the card of its area. The document is then linked to its activity automatically. To write another document, open the card of the area of its topic, and use the buttons at the end of the card.
+{{#if this.ownDocuments}}
+
+Some documents are still under this card, from an earlier version of the governance programme. They stay here until you move them to the card of their area.
+{{/if}}
+{{else}}
+This list shows the current policies, processes, and plans of the governance programme, with their state. Each planned document is under its activity, on the page of its area. Create a planned document with the button of its activity. The document is then linked to its activity automatically.
+{{/if}}
 
 {{#report}}
   "name": "ismsa/reports/homeDocuments"
 {{/report}}
+{{#unless this.areaCards}}
 
 Add other documents here, as needed:
 
@@ -125,6 +136,8 @@ Add other documents here, as needed:
   "template": "base/templates/controlledDocument",
   "buttonLabel": "Create another controlled document"
 {{/createCards}}
+
+{{/unless}}
 {{else}}
 This list holds the documented processes of the governance programme, and the policies and plans that go with them. The libraries add them here, for example the incident management process, the coordinated vulnerability disclosure policy, the asset management process, and the risk management process.
 

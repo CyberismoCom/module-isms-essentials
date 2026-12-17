@@ -289,26 +289,114 @@ ismsa_homeAreaStepDone(Home, Area, Key) :-
     ismsa_homeStepKey(Group, Ordinal, Key),
     ismsa_homeStepDone(Home, Group, Ordinal).
 
-% ismsa_homeAreaProgress(Home, Area, Rank, Label, Value): the share of the steps that are done, in
-% per cent.
+% ismsa_homeAreaActivityProgress(Home, Area, Value): the share of the steps of the area that are
+% done, in per cent.
 
-ismsa_homeAreaProgress(Home, Area, Rank, Label, Value) :-
+ismsa_homeAreaActivityProgress(Home, Area, Value) :-
     ismsa_homeAreaStep(Home, Area, _),
-    ismsa_homeArea(_, Area, Rank, Label),
     Total = #count { K : ismsa_homeAreaStep(Home, Area, K) },
     Done = #count { K : ismsa_homeAreaStepDone(Home, Area, K) },
     Value = 100 * Done / Total.
+
+% ismsa_homeAreaProgress(Home, Area, Rank, Label, Value): the value of the tile of an area that has
+% a step in the home, in per cent. The tile shows the content measure of the area, if it has one,
+% and otherwise the progress of its activities (E20-D15).
+
+ismsa_homeAreaProgress(Home, Area, Rank, Label, Value) :-
+    ismsa_homeAreaActivityProgress(Home, Area, Value),
+    ismsa_homeArea(_, Area, Rank, Label),
+    not ismsa_areaMeasure(Area, _).
+
+ismsa_homeAreaProgress(Home, Area, Rank, Label, Value) :-
+    ismsa_homeAreaActivityProgress(Home, Area, _),
+    ismsa_homeArea(_, Area, Rank, Label),
+    ismsa_homeAreaMeasure(Home, Area, Value).
+
+%
+% Content measures (E20-D15 and E20-D16)
+%
+% The tiles of Assets and Risks show how much of the content of the area is done, and not the
+% progress of their few activities. A card with a failed policy check is not done.
+%
+% ismsa_areaMeasure(Area, EmptyText): the tile of the area shows a content measure. EmptyText is
+% the text of the tile when the home has no cards to measure.
+% ismsa_homeAreaMeasuredCard(Home, Area, Card): the content measure of the area counts the card:
+% an asset that is not inactive, or a risk that is not closed.
+% ismsa_homeAreaMeasuredCardDone(Home, Area, Card): the measured card is done: the asset is
+% evaluated, or the risk has a treatment plan.
+% ismsa_homeAreaMeasure(Home, Area, Value): the share of the measured cards that are done, in per
+% cent. It is 0 when the home has no cards to measure.
+%
+
+ismsa_areaMeasure("assets", "No assets").
+ismsa_areaMeasure("risks", "No open risks").
+
+ismsa_homeAreaMeasuredCard(Home, "assets", Asset) :-
+    ismsa_asset(Asset),
+    ismsa_closestHome(Asset, Home),
+    ismsa_countedCard(Asset),
+    not field(Asset, "workflowState", "Inactive").
+
+ismsa_homeAreaMeasuredCard(Home, "risks", Risk) :-
+    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+    ismsa_closestHome(Risk, Home),
+    ismsa_countedCard(Risk),
+    not field(Risk, "workflowStateCategory", "closed").
+
+ismsa_homeAreaMeasuredCardDone(Home, "assets", Asset) :-
+    ismsa_homeAreaMeasuredCard(Home, "assets", Asset),
+    ismsa_assetEvaluated(Asset).
+
+ismsa_homeAreaMeasuredCardDone(Home, "risks", Risk) :-
+    ismsa_homeAreaMeasuredCard(Home, "risks", Risk),
+    ismsa_riskTreatmentPlanned(Risk).
+
+ismsa_homeAreaMeasure(Home, Area, 100 * Done / Total) :-
+    ismsa_newHome(Home),
+    ismsa_areaMeasure(Area, _),
+    Total = #count { Card : ismsa_homeAreaMeasuredCard(Home, Area, Card) },
+    Total > 0,
+    Done = #count { Card : ismsa_homeAreaMeasuredCardDone(Home, Area, Card) }.
+
+ismsa_homeAreaMeasure(Home, Area, 0) :-
+    ismsa_newHome(Home),
+    ismsa_areaMeasure(Area, _),
+    not ismsa_homeAreaMeasuredCard(Home, Area, _).
+
+% ismsa_assetEvaluated(Asset): the asset is classified, it has an owner, and it passes its policy
+% checks. The policy checks require the overall criticality and the other fields of its kind
+% (ismsa/calculations/assetControl).
+
+ismsa_assetEvaluated(Asset) :-
+    ismsa_asset(Asset),
+    field(Asset, "base/fieldTypes/informationClassification", _),
+    field(Asset, "base/fieldTypes/owner", _),
+    not base_policyCheckFailure(Asset, _, _, _).
+
+% ismsa_riskTreatmentPlanned(Risk): the risk is analysed and has a treatment plan, and it passes its
+% policy checks. The states after "Analysed" have a treatment plan.
+
+ismsa_riskTreatmentPlanState("Treatment planned").
+ismsa_riskTreatmentPlanState("Treatment in progress").
+ismsa_riskTreatmentPlanState("Treatment complete").
+ismsa_riskTreatmentPlanState("Needs monitoring").
+
+ismsa_riskTreatmentPlanned(Risk) :-
+    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+    field(Risk, "workflowState", State),
+    ismsa_riskTreatmentPlanState(State),
+    not base_policyCheckFailure(Risk, _, _, _).
 
 % The control that a tile opens: the first open control of the area, or its first control when all
 % are done.
 
 ismsa_homeAreaKey(Home, Area, Key) :-
-    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaActivityProgress(Home, Area, _),
     Key = #min { K : ismsa_homeAreaStep(Home, Area, K), not ismsa_homeAreaStepDone(Home, Area, K) },
     Key != #sup.
 
 ismsa_homeAreaKey(Home, Area, Key) :-
-    ismsa_homeAreaProgress(Home, Area, _, _, 100),
+    ismsa_homeAreaActivityProgress(Home, Area, 100),
     Key = #min { K : ismsa_homeAreaStep(Home, Area, K) }.
 
 ismsa_homeAreaControl(Home, Area, Control) :-

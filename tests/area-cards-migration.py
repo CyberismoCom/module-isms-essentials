@@ -82,6 +82,11 @@ result(("list at the top", L, I)) :-
     field(L, "base/fieldTypes/identifier", I),
     I != "ismsa_register_isms-tasks",
     I != "ismsa_register_processes".
+result(("old area page shown", P)) :-
+    base_projectCardType(P, "ismsa/cardTypes/areaPage"),
+    ismsa_closestHome(P, HOME),
+    not parent(P, HOME),
+    not hiddenInTreeView(P).
 result(("area list shown", L)) :-
     ismsa_areaActivityList(P, L),
     parent(P, HOME),

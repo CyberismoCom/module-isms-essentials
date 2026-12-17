@@ -36,6 +36,28 @@ resultField(("tile", Area), "cardKey", Card, "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeAreaTarget(Home, Area, Card).
 
+% The tiles of Assets and Risks show content measures (ismsa_areaMeasure in
+% ismsa/calculations/homeSteps). Such a tile has a text when the home has nothing to measure. The
+% tile of Risks also counts the open risks over the acceptable level
+% (ismsa/calculations/homeAttention).
+
+resultField(result, "measures", "yes", "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_areaMeasure(Area, _).
+
+resultField(("tile", Area), "text", Text, "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_areaMeasure(Area, Text),
+    not ismsa_homeAreaMeasuredCard(Home, Area, _).
+
+resultField(("tile", "risks"), "overAcceptable", N, "integer") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaProgress(Home, "risks", _, _, _),
+    N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) },
+    N > 0.
+
 resultField(result, "areaPages", "yes", "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeHasAreaPages(Home).

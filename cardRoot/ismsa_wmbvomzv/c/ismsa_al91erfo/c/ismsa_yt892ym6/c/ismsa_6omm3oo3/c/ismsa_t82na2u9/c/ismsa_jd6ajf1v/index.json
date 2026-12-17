@@ -1,0 +1,15 @@
+{
+    "rank": "0|c",
+    "workflowState": "Analysed",
+    "createdAt": "2026-12-17T21:50:42.005Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/risk",
+    "title": "Test risk C1: analysed, no treatment plan",
+    "templateCardKey": "ismsa_cu9vhbb0",
+    "lastUpdated": "2026-12-17T21:50:42.006Z",
+    "base/fieldTypes/owner": "r@example.com",
+    "ismsa/fieldTypes/riskInitialLikelihood": "low",
+    "ismsa/fieldTypes/riskInitialImpact": "low",
+    "ismsa/fieldTypes/riskMitigationStrategy": "mitigate",
+    "base/fieldTypes/informationClassification": "internal"
+}

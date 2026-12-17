@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:50:35.644Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/riskRegister",
+    "title": "Risks",
+    "templateCardKey": "ismsa_cd388icw",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-17T21:50:35.645Z",
+    "base/fieldTypes/identifier": "ismsa_register_risks",
+    "ismsa/fieldTypes/acceptableRiskLevel": "low"
+}

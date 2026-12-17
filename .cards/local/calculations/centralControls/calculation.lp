@@ -324,11 +324,19 @@ ismsa_roleNeeded(Home, RoleIdentifier) :-
 
 % ismsa_roleTarget(Home, Card): where a control creates a role that the home needs, when the home
 % has no central security role assignments, for example a home with only the AI use basics
-% library. The role goes to the process register, or to the home card if there is none. With
-% the role assignments, the button is in the role assignments (ismsa/reports/securityRoles).
+% library. The role goes to the area card Foundation, to the process register, or to the home card
+% if there is neither. With the role assignments, the button is in the role assignments
+% (ismsa/reports/securityRoles).
 
 ismsa_homeHasRoleAssignments(Home) :-
     ismsa_identifierInHome(Home, "ismsa_review_central-role-assignments").
+
+% In a programme with area cards, the role goes under the area card Foundation, because the card
+% Documents has no children (E20-D16 (2)).
+
+ismsa_roleTargetCandidate(Home, 0, Card) :-
+    ismsa_homeHasAreaCards(Home),
+    ismsa_homeAreaPageCard(Home, "foundation", Card).
 
 ismsa_roleTargetCandidate(Home, 1, Register) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),

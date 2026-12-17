@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Active",
+    "createdAt": "2026-12-17T21:50:36.746Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/asset",
+    "title": "Test asset C1: evaluated",
+    "templateCardKey": "ismsa_eezz5laa",
+    "lastUpdated": "2026-12-17T21:50:36.748Z",
+    "base/fieldTypes/owner": "a@example.com",
+    "ismsa/fieldTypes/assetCriticalityForOperations": "high",
+    "ismsa/fieldTypes/assetRiskEvaluationNeeded": "no",
+    "base/fieldTypes/informationClassification": "internal"
+}

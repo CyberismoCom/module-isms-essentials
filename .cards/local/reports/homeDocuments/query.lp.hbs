@@ -46,6 +46,19 @@ resultField(("document", Document), "activity", Activity, "shortText") :-
     ismsa_hdocActivity(Document, _),
     Activity = #min { A : ismsa_hdocActivity(Document, A) }.
 
+% The area card that the document is under. A document that is still under the list "Documents"
+% of an older programme has no area.
+
+resultField(("document", Document), "area", Page, "shortText") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document),
+    ismsa_homeAreaPageCard(Home, _, Page),
+    ancestor(Document, Page).
+
+resultField(result, "areaCards", "yes", "shortText") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeHasAreaCards(Home).
+
 resultField(result, "documentCount", N, "integer") :-
     ismsa_hdocHome(Home),
     N = #count { Document : ismsa_homeCurrentDocument(Home, Document) }.

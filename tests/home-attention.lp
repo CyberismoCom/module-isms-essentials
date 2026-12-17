@@ -4,10 +4,12 @@
 % cardRoot, under "Test content" (see tests/home-libraries.lp). The card keys of the fixtures
 % do not change.
 
-% Risks over the acceptable level "low": two open risks with the level "moderate"
+% Risks over the acceptable level "low": two open risks with the level "moderate", and one with
+% the level "high" in home C1 (tests/area-cards-content.lp)
 ismsa_expectRisk(ismsa_l866q2o1, ismsa_w7znzrm5, "moderate", "low").
 ismsa_expectRisk(ismsa_g04dsanv, ismsa_jse9dl12, "moderate", "low").
-ismsa_expectRiskCount(2).
+ismsa_expectRisk(ismsa_yt892ym6, ismsa_9cox1qby, "high", "low").
+ismsa_expectRiskCount(3).
 
 % Open incidents: Test home S5 has one incident in the state Open. The open incident of Test
 % home L6 is not counted: the tree hides the lists of L6 until its set-up is done, and the
