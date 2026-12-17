@@ -63,6 +63,14 @@ A module that has its own rules for missing evidence declares `ismsa_internalCon
 
 A module that maps its own cards to the compliance requirements of ismsa declares `ismsa_missingImplementation` for each mapped card that is missing. The requirement is then not "OK" and not "In progress" until the card is in place.
 
+== A governance programme in another workspace
+
+A module with project cards, such as the security projects of the secure development essentials module, can declare that the governance programme of a card is in another workspace. It declares `ismsa_programmeExternalDeclared` for the card. Rules read `ismsa_programmeExternal`. It also covers the cards inside the declared card, and it leaves out a card with a programme in this workspace.
+
+The shared activities of `ismsa_centralEvidence` are programme implementations (`ismsa_programmeImplementation`). A module can declare its own shared activities in the same way. A module that maps programme implementations to compliance requirements declares `ismsa_externalImplementation` in place of `ismsa_missingImplementation` when the requirement has `ismsa_programmeExternal`. The requirement is then assessed on the rest of its implementation.
+
+A report shows the compliance scores of a card with `ismsa_scoredCard`, `ismsa_scoreProjectWork`, `ismsa_scoreTotal`, and `ismsa_scoreExternalPartCount`.
+
 == Assets
 
 A module can turn off the asset checks for one asset with `ismsa_disableAssetControl`, and declare its own card type as an AI asset with `ismsa_aiAsset`.

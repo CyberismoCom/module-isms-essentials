@@ -1,0 +1,15 @@
+== Parameters
+
+* `Card`: the key of a card in the project
+* `Home`: the key of the start page of the governance programme of the card
+
+== Description
+
+A card has a governance programme in two ways:
+
+* The programme is above the card in the tree. This is the programme of `ismsa_closestHome`.
+* The card, or a card above it, is linked to the programme with "governed by" (`ismsa/linkTypes/governedBy`). For example, a security project at the root of the workspace. The link can be a calculated link.
+
+The tree wins: a card inside a programme does not get a second programme through a link. Among the links, the nearest one wins. A card with links to several programmes fails the policy check "Several governance programmes linked". It and the cards inside it get no programme through these links.
+
+Use this predicate in rules that connect a card of a project to the programme, for example a shared activity that implements a requirement of the project. Rules that connect the cards of one programme to each other use `ismsa_closestHome`.

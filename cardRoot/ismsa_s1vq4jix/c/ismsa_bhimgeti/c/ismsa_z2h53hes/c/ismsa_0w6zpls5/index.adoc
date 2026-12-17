@@ -1,0 +1,8 @@
+== Parameters
+
+* `Card`: the key of a card with `ismsa_scoredCard`
+* `Percent`: the score, from 0 to 100
+
+== Description
+
+The total score exists only when no counted requirement has an external part (`ismsa_scoreExternalPartCount` is 0). It is then the same number as `ismsa_scoreProjectWork`. When another workspace assesses a part of the work, this workspace cannot calculate the total score.

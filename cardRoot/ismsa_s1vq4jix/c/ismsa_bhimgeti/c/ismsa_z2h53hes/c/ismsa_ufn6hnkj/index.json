@@ -1,0 +1,13 @@
+{
+    "rank": "0|zh",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-17T16:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_scoreExternalPartCount(Card, Count)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-17T16:00:00.000Z",
+    "base/fieldTypes/category": "Compliance scores",
+    "base/fieldTypes/briefDescription": "The number of requirements with an external part",
+    "lastTransitioned": "2026-12-17T16:00:00.000Z"
+}

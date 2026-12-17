@@ -1,0 +1,9 @@
+== Parameters
+
+* `Identifier`: the identifier of an activity or another card
+
+== Description
+
+This module derives the fact for the activities of `ismsa_centralEvidence`. Another module can declare it for its own shared activities.
+
+When the governance programme of a requirement is in another workspace (`ismsa_programmeExternal`), the programme implementations of the requirement are assessed in the other workspace.
