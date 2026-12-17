@@ -14,8 +14,8 @@ ismsa_apArea(Home, Area) :-
 
 ismsa_apStep(Home, Card, Group, Ordinal, Key) :-
     ismsa_apArea(Home, Area),
-    ismsa_homeArea(Group, Area, _, _),
     ismsa_homeStepControl(Home, Group, Ordinal, Card),
+    ismsa_homeStepArea(Group, Ordinal, Area),
     ismsa_homeStepKey(Group, Ordinal, Key).
 
 ismsa_apActivity(Card, Assessment, "done", Key) :-

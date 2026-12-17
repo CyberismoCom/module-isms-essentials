@@ -23,12 +23,11 @@
 % In a new home, the area cards come first (E20-D12), and "Documents" is the last card, because it
 % only sums up the documents of the areas.
 
-ismsa_homeRegisterOrder("ismsa_area_central", 11).
-ismsa_homeRegisterOrder("ismsa_area_management", 12).
-ismsa_homeRegisterOrder("ismsa_area_assets", 13).
-ismsa_homeRegisterOrder("ismsa_area_risks", 14).
-ismsa_homeRegisterOrder("ismsa_area_operations", 15).
-ismsa_homeRegisterOrder("ismsa_area_ai", 16).
+ismsa_homeRegisterOrder("ismsa_area_foundation", 11).
+ismsa_homeRegisterOrder("ismsa_area_assets", 12).
+ismsa_homeRegisterOrder("ismsa_area_risks", 13).
+ismsa_homeRegisterOrder("ismsa_area_operations", 14).
+ismsa_homeRegisterOrder("ismsa_area_evaluation", 15).
 ismsa_homeRegisterOrder("ismsa_register_processes", 95).
 ismsa_homeRegisterOrder("ismsa_register_assets", 20).
 ismsa_homeRegisterOrder("ismsa_register_risks", 30).

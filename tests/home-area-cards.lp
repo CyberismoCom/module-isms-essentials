@@ -6,7 +6,7 @@
 % Home N1 (ismsa_nq41qqwn) is made from ismsa/templates/moduleHome2. Its area cards are at the top
 % of the programme, and each area card has a hidden list "Activities". The home has the asset
 % and risk management library. "Manage the assets of the organisation" is in the list of Assets.
-% The two other activities are still in the list of Shared work, where the button of the library
+% The two other activities are still in the list of Foundation, where the button of the library
 % creates them.
 %
 % Home S5 (ismsa_cqt2nqt9) is older: its area pages are under the list "Activities", and its
@@ -39,9 +39,13 @@ result(("FAIL area cards in an older programme", ismsa_cqt2nqt9)) :-
 result(("FAIL area cards target in a programme with area cards", ismsa_nq41qqwn)) :-
     ismsa_homeAreaCardsTarget(ismsa_nq41qqwn).
 
-% Each of the six areas has its card in N1
+% Each of the five areas has its card in N1 (E20-D18)
 
-ismsa_acArea("central"; "management"; "assets"; "risks"; "operations"; "ai").
+ismsa_acArea("foundation"; "assets"; "risks"; "operations"; "evaluation").
+
+result(("FAIL more than five areas", Area)) :-
+    ismsa_homeArea(_, Area, _, _),
+    not ismsa_acArea(Area).
 
 result(("FAIL area without a card", Area)) :-
     ismsa_acArea(Area),
@@ -69,7 +73,7 @@ result(("FAIL activity placed elsewhere", Control, Other)) :-
     ismsa_activityAreaPage(ismsa_nq41qqwn, Control, Other),
     not ismsa_acExpectPlace(Control, Other).
 
-% The two activities in the list of Shared work are moved. The activity that is already in its
+% The two activities in the list of Foundation are moved. The activity that is already in its
 % list is not.
 
 ismsa_acExpectMove(ismsa_6wl0uf6b, ismsa_yb6z74qb).
@@ -106,7 +110,7 @@ result(("FAIL area card hidden", Card)) :-
     hiddenInTreeView(Card).
 
 result(("FAIL area card without activities not hidden", Card)) :-
-    Card = (ismsa_k9mijr9j; ismsa_jjkvc6qu; ismsa_ekqpiyp2),
+    Card = (ismsa_k9mijr9j; ismsa_jjkvc6qu),
     not hiddenInTreeView(Card).
 
 result(("FAIL no progress on the area card", Card)) :-
@@ -150,16 +154,16 @@ result(("FAIL old page has no progress", ismsa_wcpc9gb4)) :-
 
 
 
-% The test makes the page also the page of the AI area, which has no steps in S5. A page is
-% hidden only when none of its areas has a step.
+% The test makes the page also the page of a test area, which has no steps. A page is hidden only
+% when none of its areas has a step.
 
-ismsa_homeAreaPage("ai", "ismsa_area_assetsRisks").
+ismsa_homeAreaPage("acTestArea", "ismsa_area_assetsRisks").
 
 result(("FAIL old page hidden when one of its areas has no step", ismsa_wcpc9gb4)) :-
     hiddenInTreeView(ismsa_wcpc9gb4).
 
-result(("FAIL test fixture: AI has steps in S5")) :-
-    ismsa_homeAreaStep(ismsa_cqt2nqt9, "ai", _).
+result(("FAIL test fixture: the test area has steps in S5")) :-
+    ismsa_homeAreaStep(ismsa_cqt2nqt9, "acTestArea", _).
 
 result(("FAIL test fixture: supplier activity", ismsa_o4oqjadr)) :-
     not field(ismsa_o4oqjadr, "base/fieldTypes/identifier", "ismsa_control_manage-supplier-security").
@@ -291,8 +295,8 @@ ismsa_acFixture(ismsa_3bh8baq5).
 % Area cards with content (E20-D12)
 %
 % An area card whose area has no step is hidden only while it holds nothing but its empty
-% Activities lists. In N1, Shared work has no step, but its list holds two activities that the
-% button has not moved yet. Management has no step and holds only its empty list.
+% Activities lists. In N1, Foundation has no step, but its list holds two activities that the
+% button has not moved yet. Evaluation and improvement has no step and holds only its empty list.
 %
 
 result(("FAIL area card with content hidden", ismsa_ka7t8rzr)) :-
@@ -314,3 +318,34 @@ field(ismsa_st3e400n, "base/fieldTypes/identifier", "ismsa_register_assets").
 
 result(("FAIL list moved in a home without area cards", List, Target)) :-
     ismsa_listToMove(ismsa_cqt2nqt9, List, Target).
+
+%
+% The area of each step (E20-D18)
+%
+% Each step has one area. The steps whose area is not the area of their group have the areas of
+% the structure plan: the notifications go to Operations, training and the security of people
+% to Foundation, and the AI tools to Assets.
+
+result(("FAIL step without one area", Group, Ordinal, N)) :-
+    ismsa_homeStep(Group, Ordinal, _, _),
+    N = #count { Area : ismsa_homeStepArea(Group, Ordinal, Area) },
+    N != 1.
+
+ismsa_acExpectStepArea("ismsa_control_assign-central-security-roles", "foundation").
+ismsa_acExpectStepArea("ismsa_control_receive-security-issue-notifications", "operations").
+ismsa_acExpectStepArea("ismsa_control_notify-about-vulnerabilities-and-incidents", "operations").
+ismsa_acExpectStepArea("ismsa_control_contact-with-authorities", "foundation").
+ismsa_acExpectStepArea("ismsa_control_follow-changes-in-regulation", "foundation").
+ismsa_acExpectStepArea("ismsa_control_manage-supplier-security", "assets").
+ismsa_acExpectStepArea("ismsa_control_ai-policy", "foundation").
+ismsa_acExpectStepArea("ismsa_control_manage-ai-tools", "assets").
+ismsa_acExpectStepArea("ismsa_control_ai-literacy", "foundation").
+ismsa_acExpectStepArea("ismsa_control_training-and-awareness", "foundation").
+ismsa_acExpectStepArea("ismsa_control_human-resources-security", "foundation").
+ismsa_acExpectStepArea("ismsa_control_measure-security-effectiveness", "evaluation").
+ismsa_acExpectStepArea("ismsa_control_plan-and-review-isms", "evaluation").
+
+result(("FAIL step area", Identifier, Area)) :-
+    ismsa_acExpectStepArea(Identifier, Area),
+    ismsa_homeStep(Group, Ordinal, Identifier, _),
+    not ismsa_homeStepArea(Group, Ordinal, Area).

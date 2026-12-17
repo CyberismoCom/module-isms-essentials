@@ -149,9 +149,9 @@ ismsa_evidenceOwner(Home, EvidenceIdentifier, Activity) :-
 % list "Activities" holds it.
 
 ismsa_activityAreaCard(Activity, Card) :-
-    ismsa_homeStepControl(Home, Group, _, Activity),
+    ismsa_homeStepControl(Home, Group, Ordinal, Activity),
     ismsa_homeHasAreaCards(Home),
-    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeStepArea(Group, Ordinal, Area),
     ismsa_homeAreaPageCard(Home, Area, Card).
 
 ismsa_activityAreaCard(Activity, Card) :-

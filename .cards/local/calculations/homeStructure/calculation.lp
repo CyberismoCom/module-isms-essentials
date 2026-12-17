@@ -73,12 +73,12 @@ ismsa_evidenceToMove(Home, Evidence, Activity) :-
 %
 
 % ismsa_centralListToMove(Home, List, Card): the old list "Activities" of the home belongs under
-% the area card Shared work, when that card has no list of its own.
+% the area card Foundation, when that card has no list of its own.
 
 ismsa_centralListToMove(Home, List, Card) :-
     ismsa_newHome(Home),
-    ismsa_homeAreaList(Home, "central", List),
-    ismsa_homeAreaPageCard(Home, "central", Card),
+    ismsa_homeAreaList(Home, "foundation", List),
+    ismsa_homeAreaPageCard(Home, "foundation", Card),
     not parent(List, Card).
 
 ismsa_listArea("ismsa_register_assets", "assets").

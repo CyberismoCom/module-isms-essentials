@@ -243,24 +243,44 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 % Areas of work
 %
 % The dashboard shows one progress tile for each area of work that has a step in the home. The
-% areas follow the libraries, so that a typical home has at most six tiles. Assets and Risks are
-% two areas (E20-D13), and the suppliers belong to Assets.
+% five areas follow the order of the work in ISO/IEC 27001 (E20-D18): Foundation (clauses 4, 5,
+% 6.2, and 7), Assets, Risks, Operations (clause 8), and Evaluation and improvement (clauses 9 and
+% 10). The suppliers and the AI tools belong to Assets (E20-D13).
 %
-% ismsa_homeArea(Group, Area, Rank, Label)
+% ismsa_homeArea(Group, Area, Rank, Label): the area of the steps of a group.
+% ismsa_homeStepAreaOverride(Group, Ordinal, Area): a step that belongs to another area than its
+% group. Another module can use these facts for its own groups and steps.
 %
 
-ismsa_homeArea("central", "central", 1, "Shared work").
-ismsa_homeArea("start", "management", 2, "Management").
-ismsa_homeArea("improvement", "management", 2, "Management").
-ismsa_homeArea("assets", "assets", 3, "Assets").
-ismsa_homeArea("suppliers", "assets", 3, "Assets").
-ismsa_homeArea("risks", "risks", 4, "Risks").
-ismsa_homeArea("operations", "operations", 5, "Operations").
-ismsa_homeArea("ai", "ai", 6, "AI").
+ismsa_homeArea("start", "foundation", 1, "Foundation").
+ismsa_homeArea("central", "foundation", 1, "Foundation").
+ismsa_homeArea("ai", "foundation", 1, "Foundation").
+ismsa_homeArea("assets", "assets", 2, "Assets").
+ismsa_homeArea("suppliers", "assets", 2, "Assets").
+ismsa_homeArea("risks", "risks", 3, "Risks").
+ismsa_homeArea("operations", "operations", 4, "Operations").
+ismsa_homeArea("improvement", "evaluation", 5, "Evaluation and improvement").
+
+ismsa_homeStepAreaOverride("central", 1, "operations").
+ismsa_homeStepAreaOverride("central", 2, "operations").
+ismsa_homeStepAreaOverride("ai", 2, "assets").
+ismsa_homeStepAreaOverride("improvement", 1, "foundation").
+ismsa_homeStepAreaOverride("improvement", 2, "foundation").
+
+% ismsa_homeStepArea(Group, Ordinal, Area): the area of a step.
+
+ismsa_homeStepArea(Group, Ordinal, Area) :-
+    ismsa_homeStep(Group, Ordinal, _, _),
+    ismsa_homeStepAreaOverride(Group, Ordinal, Area).
+
+ismsa_homeStepArea(Group, Ordinal, Area) :-
+    ismsa_homeStep(Group, Ordinal, _, _),
+    ismsa_homeArea(Group, Area, _, _),
+    not ismsa_homeStepAreaOverride(Group, Ordinal, _).
 
 ismsa_homeAreaStep(Home, Area, Key) :-
     ismsa_homeStepControl(Home, Group, Ordinal, _),
-    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeStepArea(Group, Ordinal, Area),
     ismsa_homeStepKey(Group, Ordinal, Key).
 
 ismsa_homeAreaStepDone(Home, Area, Key) :-
@@ -310,22 +330,29 @@ ismsa_homeAreaControl(Home, Area, Control) :-
 % ismsa_homeAreaPage(Area, Identifier): the identifier of the page of the area
 %
 
-ismsa_homeAreaPage("central", "ismsa_area_central").
-ismsa_homeAreaPage("management", "ismsa_area_management").
+ismsa_homeAreaPage("foundation", "ismsa_area_foundation").
 ismsa_homeAreaPage("assets", "ismsa_area_assets").
 ismsa_homeAreaPage("risks", "ismsa_area_risks").
+ismsa_homeAreaPage("operations", "ismsa_area_operations").
+ismsa_homeAreaPage("evaluation", "ismsa_area_evaluation").
+
+% The pages of a development version before 1.17.0 had other areas. Until the button of the
+% dashboard adds the area cards, their activities use the nearest page. The page "AI" keeps an
+% area without steps, so that the tree hides it when it is empty.
+
+ismsa_homeAreaPage("foundation", "ismsa_area_central").
+ismsa_homeAreaPage("ai", "ismsa_area_ai").
+ismsa_homeAreaPage("evaluation", "ismsa_area_management").
 ismsa_homeAreaPage("assets", "ismsa_area_assetsRisks").
 ismsa_homeAreaPage("risks", "ismsa_area_assetsRisks").
-ismsa_homeAreaPage("operations", "ismsa_area_operations").
-ismsa_homeAreaPage("ai", "ismsa_area_ai").
 
 % ismsa_homeAreaPageCard(Home, Area, Card): the page of the area in the home. If a home has two
 % pages with the same identifier, the first card key is used.
 %
 % ismsa_homeHasAreaCards(Home): the home has area cards at the top of the programme. Then only
 % the area cards are pages. The pages of an older programme stay in its old list "Activities"
-% when the button of the dashboard adds the area cards, and that list is hidden under Shared
-% work.
+% when the button of the dashboard adds the area cards, and that list is hidden under
+% Foundation.
 
 ismsa_homeAreaPageAny(Home, Area, Card) :-
     ismsa_homeAreaPage(Area, Identifier),
@@ -352,8 +379,8 @@ ismsa_homeAreaPageCard(Home, Area, Card) :-
 ismsa_homeHasAreaPages(Home) :-
     ismsa_homeAreaPageCard(Home, _, _).
 
-% ismsa_areaActivityList(Page, List): the list "Activities" of an area card. The list of Shared
-% work has the identifier of the old list "Activities", because the buttons of the libraries
+% ismsa_areaActivityList(Page, List): the list "Activities" of an area card. The list of
+% Foundation has the identifier of the old list "Activities", because the buttons of the libraries
 % create the activities in it.
 
 ismsa_activityListIdentifier("ismsa_register_central-controls").
@@ -371,8 +398,8 @@ ismsa_areaActivityList(Page, List) :-
 % the page of the area in an older home.
 
 % ismsa_homeAreaList(Home, Area, List): the list "Activities" of the area card. While the button
-% of the dashboard adds the area cards to an older programme, Shared work has no list yet. Then
-% its list is the old list "Activities" of the home, which the button moves under Shared work
+% of the dashboard adds the area cards to an older programme, Foundation has no list yet. Then
+% its list is the old list "Activities" of the home, which the button moves under Foundation
 % (ismsa_centralListToMove in ismsa/calculations/homeStructure).
 
 ismsa_homeAreaList(Home, Area, List) :-
@@ -386,22 +413,22 @@ ismsa_homeCentralList(Home, List) :-
     base_projectCardType(List, "ismsa/cardTypes/register"),
     ismsa_closestHome(List, Home).
 
-ismsa_homeAreaList(Home, "central", List) :-
+ismsa_homeAreaList(Home, "foundation", List) :-
     ismsa_homeHasAreaCards(Home),
-    ismsa_homeAreaPageCard(Home, "central", Page),
+    ismsa_homeAreaPageCard(Home, "foundation", Page),
     not ismsa_areaActivityList(Page, _),
     ismsa_homeCentralList(Home, _),
     List = #min { L : ismsa_homeCentralList(Home, L) }.
 
 ismsa_activityAreaPage(Home, Control, List) :-
-    ismsa_homeStepControl(Home, Group, _, Control),
-    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeStepControl(Home, Group, Ordinal, Control),
+    ismsa_homeStepArea(Group, Ordinal, Area),
     ismsa_homeAreaList(Home, Area, List).
 
 ismsa_activityAreaPage(Home, Control, Page) :-
-    ismsa_homeStepControl(Home, Group, _, Control),
+    ismsa_homeStepControl(Home, Group, Ordinal, Control),
     not ismsa_homeHasAreaCards(Home),
-    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeStepArea(Group, Ordinal, Area),
     ismsa_homeAreaPageCard(Home, Area, Page).
 
 % A tile of the dashboard opens the page of its area. A home without the area pages keeps the
@@ -428,7 +455,8 @@ ismsa_homeAreaCardsTarget(Home) :-
     not ismsa_homeHasAreaCards(Home).
 
 % The tree shows the progress of the area on its page, and hides the page of an area that has
-% no activities in the home, for example the AI area before the AI use basics library is added.
+% no activities in the home, for example the area Assets before the asset and risk management
+% library is added.
 
 field(Card, "progress", Value) :-
     ismsa_homeAreaPageCard(Home, _, Card),

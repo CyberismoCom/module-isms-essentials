@@ -185,10 +185,10 @@ ismsa_fuIncidentRegister(Home) :-
 % Dashboard (E10-D15)
 %
 
-% L1 has the controls of five areas, and no AI controls.
+% L1 has the controls of the five areas, and no AI controls (E20-D18).
 
-ismsa_fuExpectArea("L1", "central").
-ismsa_fuExpectArea("L1", "management").
+ismsa_fuExpectArea("L1", "foundation").
+ismsa_fuExpectArea("L1", "evaluation").
 ismsa_fuExpectArea("L1", "assets").
 ismsa_fuExpectArea("L1", "risks").
 ismsa_fuExpectArea("L1", "operations").

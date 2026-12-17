@@ -10,7 +10,7 @@ runs the programs of the button of the dashboard (ismsa/reports/homeDashboard)
 one after the other, as the app does, and applies their effects with the
 cyberismo command-line tool. Then it checks the programme:
 
-- the programme has six area cards, and nothing is left to move or to rank
+- the programme has five area cards (E20-D18), and nothing is left to move or to rank
 - each activity of a step is in the list "Activities" of its area, and these
   lists are hidden
 - the progress of the areas, the assessments of the activities, "Needs
@@ -49,7 +49,7 @@ result(("due", R)) :- ismsa_homeReviewDue(HOME, R, _, _, _).
 # Facts that show a fault after the click
 INVARIANTS = '''
 result(("no area cards")) :- not ismsa_homeHasAreaCards(HOME).
-result(("area cards", N)) :- N = #count { P : ismsa_homeAreaPageCard(HOME, _, P) }, N != 6.
+result(("area cards", N)) :- N = #count { P : ismsa_homeAreaPageCard(HOME, _, P) }, N != 5.
 result(("still a target")) :- ismsa_homeAreaCardsTarget(HOME).
 result(("activity to move", C, T)) :- ismsa_activityToMove(HOME, C, T).
 result(("list to move", C, T)) :- ismsa_listToMove(HOME, C, T).

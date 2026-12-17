@@ -1,9 +1,9 @@
 {
-    "title": "Management",
+    "title": "Evaluation and improvement",
     "cardType": "ismsa/cardTypes/areaPage",
     "workflowState": "",
     "links": [],
-    "rank": "0|b",
+    "rank": "0|f",
     "lastUpdated": "2026-12-09T21:48:27.032Z",
-    "base/fieldTypes/identifier": "ismsa_area_management"
+    "base/fieldTypes/identifier": "ismsa_area_evaluation"
 }

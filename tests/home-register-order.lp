@@ -487,14 +487,13 @@ result(("FAIL registers of a template are not in the order to reach", Card1, Car
     Rank1 >= Rank2.
 
 % The area cards and the three core lists of the home template have a place. The list
-% "Activities" of Shared work is under its area card (E20-D12).
+% "Activities" of Foundation is under its area card (E20-D12, E20-D18).
 
-ismsa_roCoreRegister("ismsa_area_central").
-ismsa_roCoreRegister("ismsa_area_management").
+ismsa_roCoreRegister("ismsa_area_foundation").
 ismsa_roCoreRegister("ismsa_area_assets").
 ismsa_roCoreRegister("ismsa_area_risks").
 ismsa_roCoreRegister("ismsa_area_operations").
-ismsa_roCoreRegister("ismsa_area_ai").
+ismsa_roCoreRegister("ismsa_area_evaluation").
 ismsa_roCoreRegister("ismsa_register_processes").
 ismsa_roCoreRegister("ismsa_register_incidents").
 ismsa_roCoreRegister("ismsa_register_compliance").

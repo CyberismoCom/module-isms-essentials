@@ -10,13 +10,15 @@
 % an older programme, and the button of the dashboard has work to do. The activity "Protect
 % records" has a document with a review task under it, as after the move. "Documents" has a
 % review without an identifier, which is not evidence in this programme. The activity "Assign
-% the security roles" is already on its page (Management), as after the move.
+% the security roles" is on the page Management.
 
-% The activities move to the pages of their areas: the activities of the step "Shared work" to
-% Shared work. "Assign the security roles" (the step "Get started") is already on Management, so
-% it does not move.
-ismsa_expectActivityMove(ismsa_m72tyk05, ismsa_8l8xiam4).
-ismsa_expectActivityMove(ismsa_kw2h7vr9, ismsa_8l8xiam4).
+% The activities move to the pages of their areas (E20-D18). The old page "Shared work" is the
+% page of Foundation, and the old page "Management" is the page of Evaluation and improvement.
+% The two activities of notifications go to Operations. "Assign the security roles" (the step
+% "Get started") goes from Management to Foundation.
+ismsa_expectActivityMove(ismsa_m72tyk05, ismsa_f2z31xqc).
+ismsa_expectActivityMove(ismsa_kw2h7vr9, ismsa_f2z31xqc).
+ismsa_expectActivityMove(ismsa_nm6ax9jg, ismsa_8l8xiam4).
 ismsa_expectActivityMove(ismsa_yiikr5w1, ismsa_8l8xiam4).
 ismsa_expectActivityMove(ismsa_wetcdils, ismsa_8l8xiam4).
 ismsa_expectActivityMove(ismsa_rqmg1z45, ismsa_8l8xiam4).
@@ -45,7 +47,7 @@ ismsa_expectCurrentDocumentCount(ismsa_cqt2nqt9, 3).
 ismsa_expectHiddenAndCounted(ismsa_mnxaqf7y).
 ismsa_expectHiddenAndCounted(ismsa_66hp2hjp).
 
-ismsa_expectMoveCount(ismsa_cqt2nqt9, 6).
+ismsa_expectMoveCount(ismsa_cqt2nqt9, 7).
 
 result(("FAIL activity move", Control, Page)) :-
     ismsa_expectActivityMove(Control, Page),
@@ -217,10 +219,10 @@ result(("FAIL list with only a hidden list is not empty", ismsa_st3e400n)) :-
 % activity of the area. The button "Add the area pages" puts them in the list "Activities" of a
 % programme that has activities and no pages, and ranks each page after the page before it.
 
-ismsa_expectAreaTarget(ismsa_cqt2nqt9, "central", ismsa_8l8xiam4).
-ismsa_expectAreaTarget(ismsa_cqt2nqt9, "management", ismsa_ypd84zjk).
-ismsa_expectAreaTarget(ismsa_g04dsanv, "management", ismsa_a5lhc901).
-ismsa_expectAreaTarget(ismsa_g04dsanv, "central", ismsa_owq3iyol).
+ismsa_expectAreaTarget(ismsa_cqt2nqt9, "foundation", ismsa_8l8xiam4).
+ismsa_expectAreaTarget(ismsa_cqt2nqt9, "operations", ismsa_f2z31xqc).
+ismsa_expectAreaTarget(ismsa_g04dsanv, "foundation", ismsa_a5lhc901).
+ismsa_expectAreaTarget(ismsa_g04dsanv, "operations", ismsa_owq3iyol).
 
 result(("FAIL area target", H, A, C)) :-
     ismsa_expectAreaTarget(H, A, C),
@@ -233,8 +235,12 @@ result(("FAIL no area cards target", Home)) :-
     Home = (ismsa_g04dsanv; ismsa_cqt2nqt9),
     not ismsa_homeAreaCardsTarget(Home).
 
+% The old page Management has no step of Evaluation and improvement in S5. It stays visible
+% without progress while it holds the activity "Assign the security roles", which the button
+% moves to Foundation.
 result(("FAIL no progress on the page", Page)) :-
     ismsa_expectVisiblePage(Page),
+    Page != ismsa_ypd84zjk,
     not field(Page, "progress", _).
 
 % An activity in no step gets the key 100000 for its evidence (ismsa_evidenceActivity in
@@ -281,12 +287,13 @@ result(("FAIL evidence under an activity without area pages", Control, Evidence)
 
 % The tree hides the page of an area that has no step in the programme (ismsa/calculations/homeSteps).
 % The fixture has the security response and compliance basics library and the asset and risk
-% management library, so the pages of Operations and AI are hidden. The page "Assets and risks"
+% management library. Operations has the two activities of notifications (E20-D18), so its page
+% is visible. The page AI is hidden. The page "Assets and risks"
 % of this older programme is the page of the two areas Assets and Risks, and it is visible. The
 % rule must not read the progress of the area: that makes a cycle through hiddenInTreeView, and
 % a large project then takes minutes to calculate.
 ismsa_expectVisiblePage(ismsa_wcpc9gb4).
-ismsa_expectHiddenPage(ismsa_f2z31xqc).
+ismsa_expectVisiblePage(ismsa_f2z31xqc).
 ismsa_expectHiddenPage(ismsa_otzz5cyy).
 ismsa_expectVisiblePage(ismsa_8l8xiam4).
 ismsa_expectVisiblePage(ismsa_ypd84zjk).
