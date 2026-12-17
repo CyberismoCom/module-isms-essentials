@@ -45,6 +45,10 @@ flowchart TB
 {{#each this.nis2Libraries}}
         nis2Other{{@index}}["`**{{this.title}}**`"]:::{{this.state}}
 {{/each}}
+{{#each this.isoLibraries}}
+        iso{{@index}}["`**{{this.title}}**
+        The ISO/IEC 27001 requirements and the work for certification`"]:::{{this.state}}
+{{/each}}
         aiUse["`**AI use basics**
         AI policy, AI tools, and the EU AI Act`"]:::{{this.stateAiUse}}
     end
@@ -108,6 +112,11 @@ Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @la
 | Do you want to manage the security of your own IT or cloud services in this governance programme?
 | {{#field}}"field": "ismsa/fieldTypes/homeOwnServices", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultOwnServices}} (recommended){{/if}}{{#if this.againstOwnServices}} +
 Recommended: yes, because {{#each this.recOwnServices}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
+{{#if this.isoQuestion}}
+
+| Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?
+| {{#field}}"field": "ismsa/fieldTypes/homeIso27001", "display": "inline", "showLabel": false{{/field}}
+{{/if}}
 |===
 
 {{#report}}

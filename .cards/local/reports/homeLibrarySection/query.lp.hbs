@@ -62,6 +62,13 @@ resultField(result, "assetRisksIncluded", In, "shortText") :-
 
 ismsa_hlsFramework("cra", "craLibraries").
 ismsa_hlsFramework("nis2", "nis2Libraries").
+ismsa_hlsFramework("iso27001", "isoLibraries").
+
+% The question about ISO/IEC 27001 shows only when a module gives it a library
+% (ismsa_homeQuestion/2 in ismsa/calculations/libraryChoice).
+
+resultField(result, "isoQuestion", "yes", "shortText") :-
+    ismsa_homeQuestion("iso27001", _).
 
 childResult(result, ("framework", Library), Collection) :-
     ismsa_hlsFramework(Framework, Collection),

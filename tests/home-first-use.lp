@@ -571,6 +571,17 @@ ismsa_fuStoredAndIncluded :-
     ismsa_homeAnswer(Home, "assetRisks", _),
     ismsa_questionIncluded(Home, "assetRisks", _).
 
+% The question about ISO/IEC 27001 shows only when a module gives it a library (E20-D22). No
+% module of this project gives one, so the home asks seven questions, and L1 and L8 stay set up.
+% tests/framework-library.lp tests the question with a library.
+
+result(("FAIL ISO/IEC 27001 question without a library")) :-
+    ismsa_homeQuestion("iso27001", _).
+
+result(("FAIL ISO/IEC 27001 question in the set-up without a library", Id)) :-
+    ismsa_fuHome(Id, Home),
+    ismsa_homeQuestionDone(Home, "iso27001").
+
 %
 % The default title of the governance programme (E16-D11)
 %

@@ -1,7 +1,8 @@
 %
 % Choosing the libraries of an ISMS home
 %
-% The home card asks seven yes or no questions. The answers are hidden fields of the home card
+% The home card asks seven yes or no questions, and an eighth when a module gives a library for
+% ISO/IEC 27001. The answers are hidden fields of the home card
 % type, edited with field macros in the section "Libraries" (ismsa/reports/homeLibrarySection).
 % These rules decide which libraries the home needs, and why the other libraries are not needed.
 %
@@ -19,6 +20,10 @@
 %   risks.
 % - The checklist of a framework can come from another module. That module declares
 %   ismsa_frameworkLibrary/3 (see below), for example eucra for the CRA.
+% - The question about ISO/IEC 27001 certification is a framework question too. Only another
+%   module gives it a library: ismsb gives the ISO/IEC 27001 library (E20-D22). Without such a
+%   library the answer changes nothing, so the home asks the question only when a module gives
+%   it a library. The homes made before the question do not get an open question.
 %
 
 % ismsa_homeQuestion(Question, Field)
@@ -30,6 +35,8 @@ ismsa_homeQuestion("assetRisks", "ismsa/fieldTypes/homeAssetRisks").
 ismsa_homeQuestion("ownServices", "ismsa/fieldTypes/homeOwnServices").
 ismsa_homeQuestion("nis2", "ismsa/fieldTypes/homeNis2").
 ismsa_homeQuestion("aiUse", "ismsa/fieldTypes/homeAiUse").
+ismsa_homeQuestion("iso27001", "ismsa/fieldTypes/homeIso27001") :-
+    ismsa_frameworkLibrary("iso27001", _, _).
 
 % ismsa_homeAnswer(Home, Question, Answer)
 %
@@ -63,6 +70,9 @@ ismsa_homeAnswer(Home, "nis2", Answer) :-
 ismsa_homeAnswer(Home, "aiUse", Answer) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
     field(Home, "ismsa/fieldTypes/homeAiUse", Answer).
+ismsa_homeAnswer(Home, "iso27001", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeIso27001", Answer).
 
 % A question is included in another question when a "yes" to the other question already adds
 % its libraries. The home card shows "Yes, included in ..." in place of the answer, and the
@@ -130,7 +140,7 @@ ismsa_questionAdds(Question, Included, Reason) :-
 % Framework libraries of other modules
 %
 % ismsa_frameworkLibrary(Framework, Library, Title): a "yes" to the framework question adds the
-% library of another module. Framework is "cra" or "nis2". Library is the library name in the
+% library of another module. Framework is "cra", "nis2", or "iso27001". Library is the library name in the
 % ismsa_installableExtension facts of the module, and Title is the name on the home card. The
 % module also declares ismsa_libraryRank/2 and ismsa_libraryCoverage/3 for the library.
 % Example, from eucra:
@@ -141,6 +151,8 @@ ismsa_questionAdds(Question, Included, Reason) :-
 
 ismsa_frameworkApplies("cra", "the CRA applies", "The CRA does not apply.").
 ismsa_frameworkApplies("nis2", "you follow NIS2", "You do not follow NIS2.").
+ismsa_frameworkApplies("iso27001", "you aim for ISO/IEC 27001 certification",
+        "You do not aim for ISO/IEC 27001 certification.").
 
 ismsa_choiceLibrary(Library, Title) :-
     ismsa_frameworkLibrary(_, Library, Title).
