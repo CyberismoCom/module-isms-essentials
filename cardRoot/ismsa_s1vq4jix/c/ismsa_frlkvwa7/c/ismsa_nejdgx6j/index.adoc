@@ -23,6 +23,17 @@ A programme made before version 1.15.0 keeps the old titles of its lists, for ex
 
 A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
 
+== Security projects
+
+A security project of the secure development essentials module uses the shared activities of a governance programme. The programme of a project is one of these:
+
+* The programme above the project in the tree.
+* The programme that the project is linked to with the link type "governed by" (`ismsa/linkTypes/governedBy`), when no programme is above the project.
+
+The tree wins over a link. A card inside a linked project has the programme of the nearest link above it, or of its own link. When the workspace has only one programme, the secure development essentials module links a project at the root of the workspace to it automatically. A card with links to several programmes fails the policy check "Several governance programmes linked". It and the cards inside it then get no programme through these links.
+
+The programme of a project can also be in another workspace. Then the other workspace assesses the shared activities, and the compliance score of the project counts only the project work. See xref:ismsa_u79kcshn.adoc[Compliance requirements].
+
 == What the rules check
 
 "Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and the seven questions are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".

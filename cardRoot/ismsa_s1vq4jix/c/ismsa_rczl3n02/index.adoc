@@ -7,6 +7,16 @@ Documentation:
 * The documentation of the module is in the card root. The README has only the copyright, the licence, how to contribute, and how to install.
 * The page "Test content" has the label `test-content`, so exported sites and documents leave it out.
 
+Governance programme and compliance scores:
+
+* The new link type `ismsa/linkTypes/governedBy` ("governed by" and "governs") links a security project to the governance programme that does the central work for it. The nearest link wins. A card with links to several programmes fails the new policy check "Several governance programmes linked", and it and the cards inside it get no programme through these links.
+* The new calculation `ismsa/calculations/programme` has the shared predicates `ismsa_programmeOf`, `ismsa_programmeImplementation`, and `ismsa_programmeExternal`. Other modules declare `ismsa_programmeExternalDeclared` and `ismsa_externalImplementation`. See xref:ismsa_3oeldbny.adoc[Extension points].
+* `ismsa/calculations/assessedComplianceRequirement` finds the planned activities of a requirement in its governance programme (`ismsa_programmeOf`), also through a "governed by" link. When the programme is in another workspace, the planned activities are external, and not missing.
+* A requirement that a governance programme in another workspace assesses as a whole gets the assessment "Open". When the programme assesses a part, the explanation ends with "The governance programme in another workspace assesses the rest". A requirement whose assessment is overridden, or that fails a policy check of its own, is not external as a whole. The new shared predicates are `ismsa_assessedRequirementExternalImplementation` and `ismsa_assessedRequirementWhollyExternal`.
+* `ismsa/calculations/complianceProgress`: the progress of a list with the progress label "compliance-score" is the score of the project work. It leaves out the requirements that another workspace assesses as a whole. Without such requirements, the number is the same as before. The new shared predicates are `ismsa_scoredCard`, `ismsa_scoredRequirement`, `ismsa_scoreProjectWork`, `ismsa_scoreTotal`, and `ismsa_scoreExternalPartCount`.
+* `ismsa/reports/plannedImplementation` finds the planned activities in the governance programme of the requirement. When the programme is in another workspace, it shows them as "In the governance programme in another workspace".
+* New tests: `tests/compliance-score.lp`, `tests/compliance-score-own-failure.lp`, and `tests/programme-external.lp`.
+
 No migration is needed.
 
 == 1.15.2

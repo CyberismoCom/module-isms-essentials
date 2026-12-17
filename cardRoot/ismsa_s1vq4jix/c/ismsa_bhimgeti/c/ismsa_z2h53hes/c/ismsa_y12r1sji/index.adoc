@@ -1,0 +1,8 @@
+== Parameters
+
+* `Card`: the key of a card with `ismsa_scoredCard`
+* `Requirement`: the key of an assessed compliance requirement below the card
+
+== Description
+
+The requirement is needed, and it is not hidden in the tree. A requirement that is not needed is left out, so that marking a requirement as not needed does not raise the score.
