@@ -1,6 +1,6 @@
 The changes in each version, newest first.
 
-== Unreleased
+== 1.16.0
 
 Documentation:
 
