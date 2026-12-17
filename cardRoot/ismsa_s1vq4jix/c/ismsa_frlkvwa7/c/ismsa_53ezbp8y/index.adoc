@@ -10,24 +10,26 @@ A card or an external item is linked to the requirement with one of these link t
 
 A connector can also make these links, for example when a test has the card key of the requirement.
 
+A requirement can also mitigate a risk, with the link type "mitigates" (`ismsa/linkTypes/mitigates`). The diagrams of the risk and of its assets then show the requirement.
+
 The requirement is needed by default. Its workflow (`ismsa/workflows/securityRequirement`) has the states Needed and Not needed. To mark it as not needed, you give a justification.
 
 == The stage
 
-The field "Stage" (`ismsa/fieldTypes/securityRequirementStage`) says where the requirement is in its lifecycle. The rules decide it in this order:
+The field "Stage" (`ismsa/fieldTypes/securityRequirementStage`) says where the requirement is in its lifecycle. The rules check these cases in order. The first case that applies gives the stage:
 
 . Not needed: not needed.
 . Failed policy checks: needs attention.
-. A review asks for changes: needs attention.
-. No review role has answered: not started.
-. Some review roles have answered, but not all: review in progress.
+. A review asks for changes: needs attention. Only with the reviews.
+. No review role has answered: not started. Only with the reviews.
+. Some review roles have answered, but not all: review in progress. Only with the reviews.
 . A verification fails or has failed policy checks: needs attention.
 . Implementation work is open: implementation in progress.
 . A verification is not ready: verification in progress.
 . A verification is complete: OK.
 . The implementation work is done: to be verified.
-. Everything that verifies the requirement is not applicable: content ready.
-. Nothing implements or verifies the requirement, or the only work on it is not applicable: content ready.
+. Everything that verifies the requirement is not applicable: content ready. Without the reviews: not started.
+. Nothing implements or verifies the requirement, or the only work on it is not applicable: content ready. Without the reviews: not started.
 
 The assessment follows from the stage. You can override the stage, and the override also changes the assessment. A team without a connector can track the stage by hand in this way.
 
@@ -37,4 +39,4 @@ The review of a requirement is optional, and it is not in use by default. To use
 
 The report `ismsa/reports/securityRequirementReviews` shows the reviews as a table in the card. In the app, the button "Approve" records the result "Approved" and the date of today. The button "Reopen reviews" starts a new review round, for example after the text of the requirement has changed. It sets the results back to "Not reviewed", and it clears the reviewers and the dates.
 
-Without the reviews, steps 3 to 5 do not apply, and steps 11 and 12 give "not started".
+Without the reviews, nothing approves the content of the requirement. So a new requirement that nobody has worked on is "not started", and the stage "content ready" does not occur.

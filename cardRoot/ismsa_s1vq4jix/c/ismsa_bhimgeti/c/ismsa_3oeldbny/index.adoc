@@ -43,7 +43,7 @@ These facts give more information about a library:
 * `ismsa_frameworkLibrary`: the library is the requirement checklist of a framework (the CRA or NIS2), and the framework question adds it.
 * `ismsa_homeRegisterOrder`: the place of a list of the library among the lists of the programme.
 
-The deprecated template (`ismsa/templates/moduleHome`) uses the identifiers `ismsa_register_incidents`, `ismsa_register_compliance`, and `ismsa_register_processes` too. So a library for these lists is offered in the old programmes as well, unless it has an `ismsa_libraryForNewHomes` fact. Use a card type as the extension point only if the library also fits the deprecated template.
+The deprecated template (`ismsa/templates/moduleHome`) uses the identifiers `ismsa_register_incidents`, `ismsa_register_compliance`, and `ismsa_register_processes` too. So a library for these lists is offered in the old programmes as well, unless it has an `ismsa_libraryForNewHomes` fact. The first parameter of `ismsa_installableExtension` can also be a card type in place of an identifier. Both templates use the same card types, so such a library is offered in the programmes of both templates. Use a card type only if the library also fits the deprecated template.
 
 == Steps and tiles of the start page
 
@@ -69,7 +69,7 @@ A module can turn off the asset checks for one asset with `ismsa_disableAssetCon
 
 == Security requirements
 
-Other modules add links to assessed security requirements, and not rules. The predicates of the calculation `ismsa/calculations/assessedSecurityRequirement` are internal. See xref:ismsa_53ezbp8y.adoc[Security requirements].
+Other modules link their cards to assessed security requirements. They do not add rules of their own. The predicates of the calculation `ismsa/calculations/assessedSecurityRequirement` are internal. See xref:ismsa_53ezbp8y.adoc[Security requirements].
 
 == Extensions that modules register
 

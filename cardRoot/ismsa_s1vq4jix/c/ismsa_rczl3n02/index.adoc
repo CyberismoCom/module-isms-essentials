@@ -9,6 +9,18 @@ Documentation:
 
 No migration is needed.
 
+== 1.15.2
+
+* An assessed compliance requirement is "Not started" when all the activities that implement it are Open or Not started. Before this version, an Open activity made the requirement "In progress". An Open activity is not decided yet, so no work on it has started (`ismsa/calculations/assessedComplianceRequirement`).
+
+No migration is needed.
+
+== 1.15.1
+
+* The risk diagram and the asset diagram show the assessed security requirements (`ismsa/cardTypes/assessedSecurityRequirement`) that mitigate a risk (`ismsa/graphViews/risk`, `ismsa/graphViews/asset`, and `ismsa/graphModels/assetsRisksControls`). They still show the requirements of the deprecated type `secdeva/cardTypes/requirement`.
+
+No migration is needed.
+
 == 1.15.0
 
 This version needs base 1.14.0 or later.

@@ -17,7 +17,7 @@ A risk has an initial likelihood and an initial impact. The initial risk level i
 
 The residual risk level is calculated in the same way from the residual likelihood and impact. The initial likelihood and impact are calculated fields that you can override, so another module can calculate them from a risk assessment method.
 
-The Risks list (`ismsa/cardTypes/riskRegister`) has the field "Acceptable risk level". Activities, controls, and tasks that lower the risk are linked to it with the link type "mitigates".
+The Risks list (`ismsa/cardTypes/riskRegister`) has the field "Acceptable risk level". Activities, controls, tasks, and security requirements that lower the risk are linked to it with the link type "mitigates" (`ismsa/linkTypes/mitigates`). The diagram of the risk (`ismsa/graphViews/risk`) shows them.
 
 The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment in progress, Treatment complete, and Needs monitoring. A risk can also be closed as accepted, transferred, avoided, duplicate, or not applicable.
 

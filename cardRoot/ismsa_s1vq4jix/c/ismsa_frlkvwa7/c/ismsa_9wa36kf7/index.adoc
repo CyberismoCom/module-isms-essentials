@@ -12,7 +12,7 @@ When the EU CRA module is installed, the activities also show guidance for the C
 
 == The assessment
 
-The workflow of an activity has the states Open, Needed, and Not needed. The activities of a library are needed when they are created, because to add a library is the decision to do its activities.
+The workflow of an activity has the states Open, Needed, and Not needed. The activities of a library are needed when they are created, because when you add a library, you decide to do its activities.
 
 The assessment of an activity is:
 
