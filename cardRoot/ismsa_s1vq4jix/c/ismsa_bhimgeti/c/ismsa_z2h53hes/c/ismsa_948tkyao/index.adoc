@@ -1,0 +1,9 @@
+== Parameters
+
+* `Requirement`: the key of an assessed compliance requirement
+
+== Description
+
+The requirement has an external part, and nothing else counts: no implementation of the project, no failing implementation, and no missing one. Its assessment is "Open". The compliance scores leave it out.
+
+A requirement is not external as a whole when somebody has overridden its assessment, or when the requirement fails a policy check of its own. Then the scores count it with its assessment.

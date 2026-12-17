@@ -1,0 +1,8 @@
+== Parameters
+
+* `ModuleDescription`: the name of the library
+* `IncludedModuleDescription`: the name of the library that it needs
+
+== Description
+
+An answer that adds the library also adds the included library. The button of the library adds both, and the library counts as added only when the included library is added.

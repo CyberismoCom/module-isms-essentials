@@ -1,0 +1,10 @@
+== Parameters
+
+* `RequirementIdentifier`: the identifier of an assessed compliance requirement
+* `ControlIdentifier`: the identifier of the activity
+
+== Description
+
+When the activity is in the governance programme of the requirement (`ismsa_programmeOf`), the activity is linked to the requirement automatically. The programme can be the programme above the requirement, or the programme that its project is linked to with "governed by". While the activity is not in the programme, the requirement is not started.
+
+When the programme of the requirement is in another workspace (`ismsa_programmeExternal`), the activity is external, and not missing. This module derives `ismsa_externalImplementation` for it.

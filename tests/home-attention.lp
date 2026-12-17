@@ -38,7 +38,7 @@ ismsa_expectAttentionCount(2).
 % A due review: the activity "Assign the security roles" of S5 is needed, and its only review is
 % from 2020 with a review period of 365 days. The review is due on any date of a test run.
 ismsa_expectReviewDue(ismsa_cqt2nqt9, ismsa_l0pvmy8z, ismsa_nm6ax9jg).
-ismsa_expectReviewDueCount(1).
+ismsa_expectReviewDueCount(2).
 
 result(("FAIL risk", H, R)) :-
     ismsa_expectRisk(H, R, L, A),
@@ -70,9 +70,15 @@ result(("FAIL review due for an activity that is not needed", Review, Control)) 
 % A review is due only when the policy check "All linked reviews have expired" fails for its
 % activity. In home L1, "Review access rights" has a valid review and an older review, linked by
 % hand, that has expired. So the activity has no due review. The check compares two rules, so
-% it does not depend on the date.
+% it does not depend on the date. The policy check also reads the reviews in the test content, so
+% the check skips an activity that has such a review (see the end of this file).
+ismsa_hatTestReview(Control) :-
+    link(Review, Control, "ismsa/linkTypes/evidences"),
+    ismsa_hiddenTestContent(Review).
+
 result(("FAIL review due, but the policy check passes", Review, Control)) :-
     ismsa_homeReviewDue(_, Review, Control, _, _),
+    not ismsa_hatTestReview(Control),
     not base_policyCheckFailure(Control, _, "All linked reviews have expired", _).
 
 % A review is due only when more days than its review period have passed
@@ -123,3 +129,24 @@ result(("FAIL reviewDueCount", N)) :-
     ismsa_expectReviewDueCount(E),
     N = #count { R, C : ismsa_homeReviewDue(_, R, C, _, _) },
     N != E.
+
+% The reviews of "Reviews that are due" count only when they are not in the test content of an
+% export. Every fixture is test content in an export, so the test marks two reviews of home L1 as
+% hidden test content (ismsa_hiddenTestContent in ismsa/calculations/activityStatus), and links
+% them to needed activities of L1:
+% - the expired review ismsa_cqkryq33 is the only review of "ismsa_klij0r88", so it is not due
+% - the valid review ismsa_l48mr87l and the expired review ismsa_ng7qzwze are the reviews of
+%   "ismsa_8ppvaopx". The valid review does not count, so the expired review is due.
+ismsa_hiddenTestContent(ismsa_cqkryq33).
+ismsa_hiddenTestContent(ismsa_l48mr87l).
+link(ismsa_cqkryq33, ismsa_klij0r88, "ismsa/linkTypes/evidences").
+link(ismsa_l48mr87l, ismsa_8ppvaopx, "ismsa/linkTypes/evidences").
+link(ismsa_ng7qzwze, ismsa_8ppvaopx, "ismsa/linkTypes/evidences").
+ismsa_expectReviewDue(ismsa_g04dsanv, ismsa_ng7qzwze, ismsa_8ppvaopx).
+
+result(("FAIL review due in the test content", ismsa_cqkryq33)) :-
+    ismsa_homeReviewDue(_, ismsa_cqkryq33, _, _, _).
+
+result(("FAIL review fixture missing", C)) :-
+    C = (ismsa_cqkryq33; ismsa_l48mr87l; ismsa_klij0r88),
+    not card(C).

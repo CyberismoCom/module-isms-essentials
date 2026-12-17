@@ -1,0 +1,30 @@
+Other modules and the rules of this module find cards by the field "Identifier" (`base/fieldTypes/identifier`). These identifiers do not change in a minor version.
+
+== The governance programme
+
+* `ismsa_home`: the start page of the programme.
+* `ismsa_register_processes`: the Documents list.
+* `ismsa_register_central-controls`: the Activities list.
+* `ismsa_register_incidents`: the Incidents list.
+* `ismsa_register_compliance`: the Compliance requirements list.
+
+== The lists of the libraries
+
+* `ismsa_register_assets`, `ismsa_register_primary-assets`, `ismsa_register_supporting-assets`, and `ismsa_register_suppliers`: the Assets list and its parts.
+* `ismsa_register_risks`: the Risks list.
+* `ismsa_register_security-targets`, `ismsa_register_security-reviews`, and `ismsa_register_isms-tasks`: the lists of the information security management basics library. In the deprecated template (`ismsa/templates/moduleHome`), the task list has the identifier `ismsa_register_tasks`.
+* `ismsa_register_nis2`: the NIS2 requirements.
+* `ismsa_register_ai-tools` and `ismsa_register_ai-act`: the AI tools and the EU AI Act requirements.
+
+== Activities, evidence, and requirements
+
+The identifiers of the other cards of the libraries have a prefix for each kind of card:
+
+* `ismsa_control_`: the activities, for example `ismsa_control_manage-risks`.
+* `ismsa_document_`: the planned documents, for example `ismsa_document_risk-management-process`.
+* `ismsa_review_`: the planned reviews, for example `ismsa_review_risk-register`.
+* `ismsa_role_`: the security roles, for example `ismsa_role_security-lead`.
+* `ismsa_nis2_`: the NIS2 requirements, for example `ismsa_nis2_art-21-2-a`.
+* `ismsa_aiact_`: the EU AI Act requirements, for example `ismsa_aiact_art-4`.
+
+The templates of the libraries have the full list.

@@ -1,0 +1,9 @@
+== Parameters
+
+* `Card`: the key of a card, for example a security project
+
+== Description
+
+The module that owns the card declares this fact. For example, the secure development essentials module declares it for a security project whose field "Governance programme" is "In another workspace".
+
+Rules do not read this fact. They read `ismsa_programmeExternal`, which also covers the cards inside the declared card.

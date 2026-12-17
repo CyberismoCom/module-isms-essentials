@@ -1,0 +1,7 @@
+== Parameters
+
+* `Card`: the key of an AI asset
+
+== Description
+
+The module declares this for `ismsa/cardTypes/aiAsset`. Another module can declare it for its own card type. An AI asset is also an asset, so the checks of all assets apply to it.

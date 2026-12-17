@@ -1,0 +1,9 @@
+== Parameters
+
+* `Card`: the key of a card
+
+== Description
+
+The card, or a card above it, has the fact `ismsa_programmeExternalDeclared`, and the card has no governance programme in this workspace (`ismsa_programmeOf`). A programme in this workspace wins.
+
+Use it to decide that a programme implementation of a requirement is external, and not missing. This module uses it for the planned activities of `ismsa_plannedImplementation`.

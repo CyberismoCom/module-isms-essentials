@@ -1,0 +1,13 @@
+{
+    "rank": "0|t",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:06.853Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_libraryCoverage(ModuleDescription, Covers, NotCovered)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:39.773Z",
+    "base/fieldTypes/category": "Governance programme libraries",
+    "base/fieldTypes/briefDescription": "What a library covers",
+    "lastTransitioned": "2026-12-07T22:08:39.773Z"
+}

@@ -1,0 +1,13 @@
+{
+    "rank": "0|bd",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-17T16:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_programmeImplementation(Identifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-17T16:00:00.000Z",
+    "base/fieldTypes/category": "Cards",
+    "base/fieldTypes/briefDescription": "A card that belongs to the governance programme and not to a project",
+    "lastTransitioned": "2026-12-17T16:00:00.000Z"
+}

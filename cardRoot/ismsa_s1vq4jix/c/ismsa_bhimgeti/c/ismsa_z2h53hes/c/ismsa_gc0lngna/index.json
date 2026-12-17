@@ -1,0 +1,13 @@
+{
+    "rank": "0|f",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:48.535Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_aiAsset(Card)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:37.297Z",
+    "base/fieldTypes/category": "Assets",
+    "base/fieldTypes/briefDescription": "An AI tool, an AI service, or an AI feature",
+    "lastTransitioned": "2026-12-07T22:08:37.297Z"
+}

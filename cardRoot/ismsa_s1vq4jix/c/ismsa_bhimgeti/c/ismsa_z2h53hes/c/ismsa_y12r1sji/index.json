@@ -1,0 +1,13 @@
+{
+    "rank": "0|zb",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-17T16:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_scoredRequirement(Card, Requirement)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-17T16:00:00.000Z",
+    "base/fieldTypes/category": "Compliance scores",
+    "base/fieldTypes/briefDescription": "A requirement that the scores of a card count",
+    "lastTransitioned": "2026-12-17T16:00:00.000Z"
+}

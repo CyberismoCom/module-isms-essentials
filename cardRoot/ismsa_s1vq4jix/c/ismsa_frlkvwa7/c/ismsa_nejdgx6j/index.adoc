@@ -1,0 +1,55 @@
+A governance programme is the place for the security and compliance work of one scope: the whole organisation, a business unit, or one team. It can hold an ISMS and other work, such as the management of AI use. A team under an existing ISMS can have a programme of its own for the work that the central team does not do for it.
+
+== How the cards work together
+
+The template "Governance programme" (`ismsa/templates/moduleHome2`) makes the start page of the programme and four lists:
+
+* Documents, which lists the current processes, policies, and plans of the programme.
+* Activities, with a page for each area of work and the activities on these pages.
+* Incidents, for the incidents and near misses.
+* Compliance requirements.
+
+The core of the programme has no activities. The libraries add the activities, the other lists, and the processes. See xref:ismsa_whrtcmrz.adoc[Libraries of the governance programme].
+
+The cards follow the areas of work, as in the secure development module. Each activity is under the page of its area in the Activities list, and its planned evidence is under the activity. The tree hides the activities and their evidence, so the area page is the way in. The other lists hold the register items, for example the assets, the risks, and the incidents. The Documents list shows the current documents of the whole programme, wherever they are. It has the same identifier as in the deprecated template (`ismsa_register_processes`).
+
+A library creates its activities in the Activities list, because one library can have activities of more than one area. Its button then moves each activity to the page of its area. A programme that is older than the area pages keeps its structure. Its dashboard has a button that adds the area pages and moves the activities and their planned evidence to them. The rules are in `ismsa/calculations/homeStructure`.
+
+Each activity has planned evidence. The button in the activity creates the evidence under the activity. Evidence of two activities, for example the coordinated vulnerability disclosure policy, goes under the activity of the first step. In a programme without area pages, the button creates the evidence in the list that owns its topic, by default the Documents list. The evidence is linked to its activity by identifier, only inside the same programme.
+
+The content of the start page is the report `ismsa/reports/homeContent`. So a new version of the module also changes the programmes that already exist. The lists and the NIS2 requirements work in the same way, with the reports `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. The only text that you write in a list is where the supplier agreements are kept, in the Suppliers list. The documents, reviews, review tasks, and role assignments are ordinary cards, because you write into them.
+
+The scope of the programme is in the title and in the field "Scope description" (`ismsa/fieldTypes/homeScopeDescription`). The field is not shown in the card metadata. The start page shows it, and you edit it there.
+
+A programme made before version 1.15.0 keeps the old titles of its lists, for example "Control register". The texts of the module name the lists by the new titles.
+
+== Owners
+
+A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
+
+== Security projects
+
+A security project of the secure development essentials module uses the shared activities of a governance programme. The programme of a project is one of these:
+
+* The programme above the project in the tree.
+* The programme that the project is linked to with the link type "governed by" (`ismsa/linkTypes/governedBy`), when no programme is above the project.
+
+The tree wins over a link. A card inside a linked project has the programme of the nearest link above it, or of its own link. When the workspace has only one programme, the secure development essentials module links a project at the root of the workspace to it automatically. A card with links to several programmes fails the policy check "Several governance programmes linked". It and the cards inside it then get no programme through these links.
+
+The programme of a project can also be in another workspace. Then the other workspace assesses the shared activities, and the compliance score of the project counts only the project work. See xref:ismsa_u79kcshn.adoc[Compliance requirements].
+
+== What the rules check
+
+"Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and the seven questions are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".
+
+The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups. Each step ticks itself when its activity is OK or not needed.
+
+== What you see
+
+While the programme is not set up and has no library, the start page shows the guided set-up, and the tree shows only the start page. After that, the start page shows a dashboard. The dashboard has progress tiles for each area of work (shared work, management, assets and risks, operations, and AI) and for the NIS2 requirements. It also shows the next steps.
+
+A programme with the dashboard does not go back to the set-up view. When a new answer chooses a library, the start page shows a notice with a button that adds what is missing.
+
+== The deprecated template
+
+The template "ISMS home (deprecated)" (`ismsa/templates/moduleHome`) makes the old structure with set-up tasks. It is in the category "Deprecated". It still works, and the programmes made from it do not change. Use "Governance programme" for new programmes. The old template will be removed in a major version, after a way to move the content of old programmes to the new structure is available.

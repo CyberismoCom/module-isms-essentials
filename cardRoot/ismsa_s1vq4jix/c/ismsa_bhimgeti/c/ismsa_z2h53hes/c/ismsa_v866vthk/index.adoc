@@ -1,0 +1,9 @@
+== Parameters
+
+* `RegisterIdentifier`: the identifier of a list of assessed compliance requirements
+* `Rank`: the place of the tile on the dashboard. A smaller rank comes first
+* `Label`: the label of the tile
+
+== Description
+
+When the programme has the list, the dashboard shows the share of its needed requirements that are OK. This module declares `ismsa_homeRequirementsTile("ismsa_register_nis2", 9, "NIS2 requirements").` The rules of the tiles, for example `ismsa_homeRequirementsProgress/3`, are in `ismsa/calculations/homeSteps`.

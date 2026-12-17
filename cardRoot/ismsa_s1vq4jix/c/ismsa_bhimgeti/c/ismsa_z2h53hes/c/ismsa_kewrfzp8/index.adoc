@@ -1,0 +1,7 @@
+== Parameters
+
+* `Requirement`: the key of an assessed compliance requirement
+
+== Description
+
+The requirement is needed, and it has at least one `ismsa_externalImplementation`. The explanation of its assessment ends with "The governance programme in another workspace assesses the rest", unless the requirement is external as a whole.
