@@ -174,10 +174,11 @@ ismsa_assessmentOrder("notApplicable", 6).
 %
 % The tree
 %
-% The area pages (ismsa/cardTypes/areaPage) are the way in to the activities, so the tree
-% hides an activity when its home has the page of its area. In an older home, the list
-% "Activities" then shows the area pages, and the activities that are on no area page, for example
-% those of another module. In a new home, the tree hides the list "Activities" of each area card.
+% The area cards (ismsa/cardTypes/areaPage) are the way in to the activities, so the tree hides an
+% activity when its home has the area card or the area page of its area (ismsa_activityParent in
+% ismsa/calculations/homeSteps). In a home with area pages, the list "Activities" then shows the
+% area pages, and the activities that are on no area page, for example those of another module.
+% In a home with area cards, the tree hides the list "Activities" of each area card.
 %
 % The tree also hides the closed records of an activity (E20-D14): a review that passed, a
 % review that a later review replaces (ismsa_supersededReview), and an archived document. The
@@ -205,15 +206,15 @@ ismsa_assessmentOrder("notApplicable", 6).
 %
 
 ismsa_hiddenButCounted(Control) :-
-    ismsa_activityAreaPage(_, Control, _).
+    ismsa_activityParent(_, Control, _).
 
 % In a home with area cards, the tree hides the list "Activities" of each area card, and so all the
 % activities in it, also those that are in no step (E20-D12). The area card shows them.
 
 ismsa_hiddenButCounted(List) :-
-    ismsa_areaActivityList(Page, List),
-    ismsa_closestHome(Page, Home),
-    parent(Page, Home).
+    ismsa_areaActivityList(Card, List),
+    ismsa_closestHome(Card, Home),
+    parent(Card, Home).
 
 % The work can be deeper in the tree, for example a task under a review task of the record.
 

@@ -408,7 +408,7 @@ result(("FAIL unexpected rank in the test home", Home, Identifier, AfterIdentifi
 result(("FAIL register of the test home has no place", Home, Identifier)) :-
     ismsa_roCardExpect(Home, _, _),
     ismsa_homeRegisterOrder(Identifier, _),
-    not ismsa_homeAreaPage(_, Identifier),
+    not ismsa_areaCardIdentifier(Identifier, _),
     not ismsa_roCardPlaced(Home, Identifier).
 
 ismsa_roCardPlaced(Home, Identifier) :-
@@ -521,3 +521,33 @@ ismsa_roTemplateRegister(Identifier) :-
     ismsa_roTemplateCard(Card, Parent, _, _),
     field(Parent, "base/fieldTypes/identifier", "ismsa_home"),
     field(Card, "base/fieldTypes/identifier", Identifier).
+
+%
+% The place of "Documents"
+%
+% In a home with area cards, "Documents" is the last card, because it only sums up the documents of
+% the areas. A home without area cards keeps the order of 1.16.0, in which "Documents" holds the
+% documents and comes first. So a library button does not move it in an older programme.
+%
+
+ismsa_roDocuments(Home, Card, N, AreaCards) :-
+    ismsa_homeOrderCard(Home, Card, (N, Card), _),
+    projectCard(Card),
+    field(Card, "base/fieldTypes/identifier", "ismsa_register_processes"),
+    AreaCards = #count { 1 : ismsa_homeHasAreaCards(Home) }.
+
+result(("FAIL Documents is not last in a home with area cards", Home, N)) :-
+    ismsa_roDocuments(Home, _, N, 1),
+    N != 95.
+
+result(("FAIL Documents is not first in a home without area cards", Home, N)) :-
+    ismsa_roDocuments(Home, _, N, 0),
+    N != 10.
+
+result(("FAIL Documents moved in a home without area cards", Home)) :-
+    ismsa_roDocuments(Home, Card, _, 0),
+    not ismsa_homeOrderInPlace(Home, Card).
+
+result(("FAIL test fixture: no home with Documents", AreaCards)) :-
+    AreaCards = (0; 1),
+    not ismsa_roDocuments(_, _, _, AreaCards).

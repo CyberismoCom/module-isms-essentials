@@ -5,7 +5,8 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/central-controls.lp`: the shared activities and their evidence.
 * `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
 * `tests/home-area-cards.lp`: the area cards at the top of a new programme, the hidden list "Activities" of each area, and the page "Assets and risks" of an older programme.
-* `tests/area-cards-content.lp`: the content measures of the tiles Assets and Risks, and the place of a new role in a programme with area cards.
+* `tests/area-cards-content.lp`: the content measures of the tiles Assets and Risks, the same value in the tree, and the place of a new role in a programme with area cards.
+* `tests/area-cards-conditions.lp`: conditions of the rules of the area cards that the test programmes do not reach. The test adds its own cards as facts.
 * `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
 * `tests/home-attention.lp`: the block "Needs attention" of the dashboard.
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.

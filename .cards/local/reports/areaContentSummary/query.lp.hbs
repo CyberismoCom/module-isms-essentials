@@ -1,10 +1,10 @@
 % A summary of the content of an area card with a content measure: the assets on the card Assets,
 % and the risks on the card Risks (E20-D15). The measures are the same as on the tiles of the
-% dashboard (ismsa_areaMeasure in ismsa/calculations/homeSteps).
+% dashboard (ismsa_measuredArea in ismsa/calculations/homeSteps).
 
 ismsa_acsArea(Home, Area) :-
-    ismsa_homeAreaPageCard(Home, Area, {{cardKey}}),
-    ismsa_areaMeasure(Area, _).
+    ismsa_homeAreaCard(Home, Area, {{cardKey}}),
+    ismsa_measuredArea(Area, _).
 
 result(result) :- ismsa_acsArea(_, _).
 
@@ -24,21 +24,7 @@ resultField(result, "value", Value, "integer") :-
 
 resultField(result, "otherCount", N, "integer") :-
     ismsa_acsArea(Home, Area),
-    N = #count { Card : ismsa_acsOther(Home, Area, Card) }.
-
-ismsa_acsOther(Home, "assets", Asset) :-
-    ismsa_acsArea(Home, "assets"),
-    ismsa_asset(Asset),
-    ismsa_closestHome(Asset, Home),
-    ismsa_countedCard(Asset),
-    not ismsa_homeAreaMeasuredCard(Home, "assets", Asset).
-
-ismsa_acsOther(Home, "risks", Risk) :-
-    ismsa_acsArea(Home, "risks"),
-    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
-    ismsa_closestHome(Risk, Home),
-    ismsa_countedCard(Risk),
-    not ismsa_homeAreaMeasuredCard(Home, "risks", Risk).
+    N = #count { Card : ismsa_homeAreaContent(Home, Area, Card), not ismsa_homeAreaMeasuredCard(Home, Area, Card) }.
 
 % The list of the area, for example the list Assets (ismsa_listArea in
 % ismsa/calculations/homeStructure)

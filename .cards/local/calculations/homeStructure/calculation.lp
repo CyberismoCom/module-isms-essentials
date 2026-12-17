@@ -11,8 +11,8 @@
 % - the list "Documents" shows the current documents of the whole programme, wherever they are.
 %
 % The tree hides the lists "Activities" (ismsa/calculations/activityStatus). An activity that is
-% in no step, for example an activity of another module, stays in the list "Activities" of Shared
-% work, and the area card shows it.
+% in no step, for example an activity of another module, stays in the list "Activities" of
+% Foundation, and the area card shows it.
 %
 % A programme of a development version before 1.17.0 has area pages under the list
 % "Activities", and the activities are under the pages. An older programme has neither. Both keep
@@ -23,30 +23,21 @@
 %
 % Cards to move
 %
-% ismsa_activityToMove(Home, Control, Page): the activity Control of a step is not under Page, the
-% list "Activities" of its area card or the area page (ismsa_activityAreaPage in
-% ismsa/calculations/homeSteps). The button of the
-% dashboard, the button that finishes the set-up (ismsa/reports/homeSetUp), and the buttons of the
-% libraries (ismsa/reports/installLibraries) move it there. A library creates its activities in the
-% list "Activities", because one library can have activities of more than one area.
+% ismsa_activityToMove(Home, Activity, Parent): the activity of a step is not under Parent, the list
+% "Activities" of its area card or its area page (ismsa_activityParent in
+% ismsa/calculations/homeSteps). The button of the dashboard, the button that finishes the set-up
+% (ismsa/reports/homeSetUp), and the buttons of the libraries (ismsa/reports/installLibraries) move
+% it there. A library creates its activities in the list "Activities", because one library can
+% have activities of more than one area.
 %
 
-ismsa_activityToMove(Home, Control, Page) :-
+ismsa_activityToMove(Home, Activity, Parent) :-
     ismsa_newHome(Home),
-    ismsa_activityAreaPage(Home, Control, Page),
-    not parent(Control, Page).
+    ismsa_activityParent(Home, Activity, Parent),
+    not parent(Activity, Parent).
 
-% ismsa_evidenceToMove(Home, Evidence, Activity): the planned evidence Evidence is not under
-% the activity Activity that owns it. Only the evidence that the identifiers link to an activity
-% moves (ismsa_centralEvidence). Other documents stay where they are. Earlier evidence, for
-% example an old review, moves too, so that all the records of an activity are under it.
-
-% The evidence moves only in a home with area cards or area pages (levels 0 and 1 of
-% ismsa_evidenceTarget). In a home with area cards, the target is the list that owns the
-% evidence or the area card of its activity. In a home with area pages, it is the activity.
-% Activity names the target in both cases.
-% Only reviews and controlled documents move. Other planned evidence, for example a list that
-% another module plans as evidence, stays where it is.
+% ismsa_movableEvidence(Evidence): only reviews and controlled documents move. Other planned
+% evidence, for example a list that another module plans as evidence, stays where it is.
 
 ismsa_movableEvidence(Evidence) :-
     base_projectCardType(Evidence, "base/cardTypes/review").
@@ -54,35 +45,32 @@ ismsa_movableEvidence(Evidence) :-
 ismsa_movableEvidence(Evidence) :-
     base_projectCardType(Evidence, "base/cardTypes/controlledDocument").
 
-ismsa_evidenceToMove(Home, Evidence, Activity) :-
+% ismsa_evidenceToMove(Home, Evidence, Target): the planned evidence Evidence is not under its
+% target. Only the evidence that the identifiers link to an activity moves (ismsa_centralEvidence).
+% Other documents stay where they are. Earlier evidence, for example an old review, moves too, so
+% that all the records of an activity are together. The evidence moves only in a home with area
+% cards or area pages (levels 0 and 1 of ismsa_evidenceTarget). In a home with area cards, the
+% target is the list that owns the evidence or the area card of its activity. In a home with area
+% pages, it is the activity.
+
+ismsa_evidenceToMove(Home, Evidence, Target) :-
     ismsa_newHome(Home),
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
     ismsa_movableEvidence(Evidence),
     ismsa_closestHome(Evidence, Home),
-    ismsa_evidenceTargetInStructure(Control, EvidenceIdentifier, Activity),
-    not parent(Evidence, Activity).
+    ismsa_evidenceTargetInStructure(Control, EvidenceIdentifier, Target),
+    not parent(Evidence, Target).
 
 %
 % Lists under their area cards
 %
-% ismsa_listToMove(Home, List, Card): in a home with area cards, each list belongs under the
-% area card that owns it (E20-D13, E20-D19): Security targets and Compliance requirements under
-% Foundation, Assets under Assets, Risks under Risks, Incidents under Operations, and Security
-% reviews and Improvements under Evaluation and improvement (E20-D20). Tasks and Documents stay at the top, because they
-% cross the areas. The button of a library creates its lists on the home card, and the same
-% button then moves them. The rules that order the cards of the home
-% leave these lists out (ismsa/calculations/homeRegisterOrder).
+% ismsa_listArea(Identifier, Area): the list with the identifier belongs under the area card of the
+% area (E20-D13, E20-D19): Security targets and Compliance requirements under Foundation, Assets
+% under Assets, Risks under Risks, Incidents under Operations, and Security reviews and
+% Improvements under Evaluation and improvement (E20-D20). Tasks and Documents stay at the top,
+% because they cross the areas. Another module uses the same fact for its own lists.
 %
-
-% ismsa_centralListToMove(Home, List, Card): the old list "Activities" of the home belongs under
-% the area card Foundation, when that card has no list of its own.
-
-ismsa_centralListToMove(Home, List, Card) :-
-    ismsa_newHome(Home),
-    ismsa_homeAreaList(Home, "foundation", List),
-    ismsa_homeAreaPageCard(Home, "foundation", Card),
-    not parent(List, Card).
 
 ismsa_listArea("ismsa_register_security-targets", "foundation").
 ismsa_listArea("ismsa_register_compliance", "foundation").
@@ -92,20 +80,34 @@ ismsa_listArea("ismsa_register_incidents", "operations").
 ismsa_listArea("ismsa_register_security-reviews", "evaluation").
 ismsa_listArea("ismsa_register_improvements", "evaluation").
 
+% ismsa_listToMove(Home, List, Card): in a home with area cards, the list is not under the area
+% card Card that owns it. The button of a library creates its lists on the home card, and the same
+% button then moves them. The rules that order the cards of the home leave these lists out
+% (ismsa/calculations/homeRegisterOrder).
+
 ismsa_listToMove(Home, List, Card) :-
     ismsa_newHome(Home),
     ismsa_homeHasAreaCards(Home),
     ismsa_listArea(Identifier, Area),
     field(List, "base/fieldTypes/identifier", Identifier),
     ismsa_closestHome(List, Home),
-    ismsa_homeAreaPageCard(Home, Area, Card),
+    ismsa_homeAreaCard(Home, Area, Card),
+    not parent(List, Card).
+
+% ismsa_centralListToMove(Home, List, Card): the old list "Activities" of the home belongs under
+% the area card Foundation, when that card has no list of its own.
+
+ismsa_centralListToMove(Home, List, Card) :-
+    ismsa_newHome(Home),
+    ismsa_homeAreaActivityList(Home, "foundation", List),
+    ismsa_homeAreaCard(Home, "foundation", Card),
     not parent(List, Card).
 
 %
 % The list "Documents"
 %
-% ismsa_homeDocumentList(Home, Register): the list "Documents" of a programme with area pages.
-% It shows the current documents of the programme (ismsa_homeCurrentDocument), and its
+% ismsa_homeDocumentList(Home, Register): the list "Documents" of a programme with area cards or
+% area pages. It shows the current documents of the programme (ismsa_homeCurrentDocument), and its
 % progress counts them, wherever they are in the programme. A document that the tree hides for
 % another reason, for example in an unused library, is not counted. The progress is the share of
 % the approved documents. The rules of ismsa/calculations/processProgress do not cover this list.
@@ -115,7 +117,7 @@ ismsa_homeDocumentList(Home, Register) :-
     field(Register, "base/fieldTypes/identifier", "ismsa_register_processes"),
     ismsa_closestHome(Register, Home),
     ismsa_newHome(Home),
-    ismsa_homeHasAreaPages(Home).
+    ismsa_homeHasAreaCardsOrPages(Home).
 
 ismsa_homeCurrentDocument(Home, Document) :-
     ismsa_homeDocumentList(Home, _),
@@ -151,5 +153,5 @@ hiddenInTreeView(Register) :-
     field(Register, "base/fieldTypes/identifier", "ismsa_register_security-reviews"),
     ismsa_closestHome(Register, Home),
     ismsa_newHome(Home),
-    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasAreaCardsOrPages(Home),
     not ismsa_homeSecurityReviewsInUse(Register).

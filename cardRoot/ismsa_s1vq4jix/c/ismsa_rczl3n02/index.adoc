@@ -17,7 +17,8 @@ The structure of the governance programme:
 The dashboard:
 
 * A tile for each area opens its area card. The tiles of Foundation, Operations, and Evaluation and improvement show the share of the activities that are OK or not needed.
-* The tile Assets shows the share of the assets in use that are evaluated: classified, with an owner, and with no failed policy checks. The tile Risks shows the share of the open risks that are analysed and have a treatment plan, with no failed policy checks. When open risks are over the acceptable level, the tile Risks is red and shows their number. The cards Assets and Risks show a summary of their content. Another module can measure an area of its own with `ismsa_areaMeasure`.
+* The tree and the table "Owners and status" show the value of the tile on each area card.
+* The tile Assets shows the share of the assets in use that are evaluated: classified, with an owner, and with no failed policy checks. The tile Risks shows the share of the open risks that are analysed and have a treatment plan, with no failed policy checks. When open risks are over the acceptable level, the tile Risks is red and shows their number. The cards Assets and Risks show a summary of their content. Another module can give a content measure to another area with `ismsa_measuredArea`.
 * The block "Needs attention" lists the activities that need attention, the open incidents, the risks over the acceptable level, the failed policy checks, and the reviews that are due.
 * "Owners and status" is on the start page, with a row for each area card.
 
@@ -37,6 +38,8 @@ Migration:
 * The area pages of a development version before 1.17.0 map to the nearest area until you click "Add the area cards". The empty area pages stay in the hidden old list. You can remove them.
 * A programme of the deprecated template "ISMS home (deprecated)" does not change.
 * A module that adds a list to the programme declares `ismsa_listArea`, so that the buttons move its list under its area card. Without the fact, the list stays on the start page.
+* `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_groupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_groupArea` with one of the five areas. A group without it has no tile and no area card.
+* In a programme without area cards, Documents stays the first list. The library buttons do not move it.
 
 == 1.16.0
 

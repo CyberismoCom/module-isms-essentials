@@ -52,7 +52,7 @@ A module adds its own group of steps to the section "All steps" and to the dashb
 
 * `ismsa_homeStepGroup`: a group of steps, with a rank and a heading. The groups of this module have the ranks 10 to 80, so another module can put a group between two of them. For example, the EU CRA module adds `ismsa_homeStepGroup("cra", 25, "Prepare for the CRA")`.
 * `ismsa_homeStep`: a step of a group. The step is done when its activity is OK or not needed.
-* `ismsa_homeArea`: the area of the dashboard that shows the progress of the group.
+* `ismsa_groupArea`: the area of the group, one of the five areas of `ismsa_area`: "foundation", "assets", "risks", "operations", or "evaluation". The tile of the area shows the progress of the steps, and the area card holds their activities. `ismsa_homeStepAreaOverride` puts one step of the group into another area.
 
 A module adds a tile with the progress of its compliance requirements to the dashboard with `ismsa_homeRequirementsTile`. The tile "NIS2 requirements" of this module uses the same fact.
 

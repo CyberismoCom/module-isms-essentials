@@ -84,7 +84,7 @@ ismsa_internalControlMissingEvidence(Control) :-
 %
 % Where planned evidence is created
 %
-% In a home with area pages (ismsa_homeHasAreaPages in ismsa/calculations/homeSteps), planned
+% In a home with area pages (ismsa_homeHasAreaCardsOrPages in ismsa/calculations/homeSteps), planned
 % evidence is created under its activity, as in secdeva
 % (ismsa/calculations/homeStructure). Evidence of two activities, for example the coordinated
 % vulnerability disclosure policy, goes under the activity of the first step. An activity that
@@ -104,9 +104,9 @@ ismsa_internalControlMissingEvidence(Control) :-
 % 0. in a home with area cards (ismsa_homeHasAreaCards), the list that owns the evidence, if the
 %    evidence has an ismsa_evidenceLocation fact and the home has that list (E20-D16). The list
 %    "Security reviews" is left out: a new home does not use it.
-% 1. in a home with area cards, the area card of the activity that owns the evidence
-%    (E20-D12). In a home with area pages under the list "Activities", the activity that owns
-%    the evidence.
+% 1. in a home with area cards, the area card of the first activity that plans the evidence
+%    (E20-D12, ismsa_activityAreaCard in ismsa/calculations/homeSteps). In a home with area pages
+%    under the list "Activities", that activity.
 % 2. the register that owns the evidence, in the same home as the control, if the evidence has
 %    an ismsa_evidenceLocation fact
 % 3. otherwise, or if the home does not have that register, the process register of the home
@@ -128,39 +128,21 @@ ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
 
 ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity) :-
     ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
-    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasAreaCardsOrPages(Home),
     ismsa_homeStepControl(_, Group, Ordinal, Activity),
     ismsa_homeStepKey(Group, Ordinal, Key).
 
 ismsa_evidenceActivity(Home, EvidenceIdentifier, 100000, Activity) :-
     ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
-    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasAreaCardsOrPages(Home),
     not ismsa_homeStepControl(_, _, _, Activity).
 
-% ismsa_evidenceOwner(Home, EvidenceIdentifier, Activity): the activity that owns the evidence,
-% the activity of the first step that plans it.
+% ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity): the activity of the first step
+% that plans the evidence (level 1 of ismsa_evidenceTarget).
 
-ismsa_evidenceOwner(Home, EvidenceIdentifier, Activity) :-
+ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity) :-
     ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity),
     Key = #min { K : ismsa_evidenceActivity(Home, EvidenceIdentifier, K, _) }.
-
-% ismsa_activityAreaCard(Activity, Card): the area card of the activity. An activity of a step
-% belongs to the area of the step. An activity that is in no step belongs to the area card whose
-% list "Activities" holds it.
-
-ismsa_activityAreaCard(Activity, Card) :-
-    ismsa_homeStepControl(Home, Group, Ordinal, Activity),
-    ismsa_homeHasAreaCards(Home),
-    ismsa_homeStepArea(Group, Ordinal, Area),
-    ismsa_homeAreaPageCard(Home, Area, Card).
-
-ismsa_activityAreaCard(Activity, Card) :-
-    base_projectCardType(Activity, "ismsa/cardTypes/internalControl"),
-    not ismsa_homeStepControl(_, _, _, Activity),
-    parent(Activity, List),
-    ismsa_areaActivityList(Card, List),
-    ismsa_closestHome(Card, Home),
-    ismsa_homeHasAreaCards(Home).
 
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
@@ -173,13 +155,13 @@ ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Card) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     ismsa_homeHasAreaCards(Home),
-    ismsa_evidenceOwner(Home, EvidenceIdentifier, Activity),
+    ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity),
     ismsa_activityAreaCard(Activity, Card).
 
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Activity) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     not ismsa_homeHasAreaCards(Home),
-    ismsa_evidenceOwner(Home, EvidenceIdentifier, Activity).
+    ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity).
 
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 2, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
@@ -336,7 +318,7 @@ ismsa_homeHasRoleAssignments(Home) :-
 
 ismsa_roleTargetCandidate(Home, 0, Card) :-
     ismsa_homeHasAreaCards(Home),
-    ismsa_homeAreaPageCard(Home, "foundation", Card).
+    ismsa_homeAreaCard(Home, "foundation", Card).
 
 ismsa_roleTargetCandidate(Home, 1, Register) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),

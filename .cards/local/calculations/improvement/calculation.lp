@@ -18,9 +18,9 @@ ismsa_improvementList(List) :-
     base_projectCardType(List, "ismsa/cardTypes/register"),
     field(List, "base/fieldTypes/identifier", "ismsa_register_improvements").
 
-% ismsa_listImprovement(List, Card): the improvement Card is in the list List.
+% ismsa_improvementListItem(List, Card): the improvement Card is in the list List.
 
-ismsa_listImprovement(List, Card) :-
+ismsa_improvementListItem(List, Card) :-
     ismsa_improvementList(List),
     parent(Card, List),
     base_projectCardType(Card, "ismsa/cardTypes/improvement").
@@ -60,16 +60,16 @@ transitionDenied(Card, "Close", "To close a nonconformity, record the effectiven
 %
 
 ismsa_improvementListAssessment(List, "notOk", "A nonconformity in the list is open after its due date") :-
-    ismsa_listImprovement(List, Card),
+    ismsa_improvementListItem(List, Card),
     ismsa_overdueNonconformity(Card).
 
 ismsa_improvementListAssessment(List, "ok", "The list has improvements, and no nonconformity is open after its due date") :-
-    ismsa_listImprovement(List, _),
-    not ismsa_overdueNonconformity(Card) : ismsa_listImprovement(List, Card).
+    ismsa_improvementListItem(List, _),
+    not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
 ismsa_improvementListAssessment(List, "open", "The list has no improvements yet") :-
     ismsa_improvementList(List),
-    not ismsa_listImprovement(List, _).
+    not ismsa_improvementListItem(List, _).
 
 field(List, "base/fieldTypes/assessment", Assessment) :-
     ismsa_improvementListAssessment(List, Assessment, _).

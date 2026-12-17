@@ -59,6 +59,10 @@ CHECKS = [
      'the card Risks lists the analysed risk without a treatment plan'),
     ('areaPage', 'ismsa_lqjfube6', 'Write a policy, a process, or a plan of this area here',
      'an area card has the buttons that create documents (E20-D16 (2)); the command line leaves out the buttons'),
+    ('installLibraries', 'ismsa_nq41qqwn', 'The lists go to their area cards',
+     'the library button says where its lists go'),
+    ('homeDashboard', 'ismsa_9tkdylid', 'Activities that are OK or not needed',
+     'I1 has the tile Evaluation and improvement, which shows the progress of its activities, so the legend names them'),
     ('homeDocuments', 'ismsa_6zjh4vyd', 'has no current documents yet',
      'the empty Documents card says where the documents are'),
 ]
@@ -67,6 +71,10 @@ CHECKS = [
 ABSENT = [
     ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
      'the Documents card of a programme with area cards has no buttons that create documents'),
+    ('installLibraries', 'ismsa_nq41qqwn', {}, 'area cards Assets and Risks',
+     'the lists of the information security management library go to Foundation and to Evaluation and improvement, so the text does not name Assets and Risks'),
+    ('homeDashboard', 'ismsa_yt892ym6', {}, 'Activities that are OK or not needed',
+     'C1 has only the tiles Assets and Risks, which measure content, so the legend does not name activities'),
 ]
 
 
@@ -78,10 +86,12 @@ def render(report, card, folder, parameters=None):
     r = subprocess.run(['cyberismo', 'report', params],
                        capture_output=True, text=True)
     out = r.stdout + r.stderr
-    # The widgets are SVG images. Their labels are in the aria-label attributes.
+    # The widgets are SVG images. Their labels are in the aria-label attributes, and the legend
+    # is in text elements.
     for image in re.findall(r'base64,([A-Za-z0-9+/=]+)', out):
-        out += '\n' + '\n'.join(re.findall(r'aria-label="([^"]*)"',
-                                            base64.b64decode(image).decode()))
+        svg = base64.b64decode(image).decode()
+        out += '\n' + '\n'.join(re.findall(r'aria-label="([^"]*)"', svg))
+        out += '\n' + '\n'.join(re.findall(r'>([^<>]+)<', svg))
     return out
 
 

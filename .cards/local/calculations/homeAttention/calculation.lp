@@ -7,7 +7,7 @@
 %
 
 % The rules count the same cards as ismsa_homePolicyFailure: the cards that the tree shows, and
-% the cards that it hides for the area pages (ismsa_countedCard in ismsa/calculations/activityStatus).
+% the cards that it hides for the area cards (ismsa_countedCard in ismsa/calculations/activityStatus).
 % So an export that hides the test content leaves it out of all the counts.
 
 % ismsa_homeActivityAttention(Home, Control): the activity Control needs attention. Its
@@ -29,10 +29,17 @@ ismsa_homeOpenIncident(Home, Incident) :-
     ismsa_countedCard(Incident),
     not field(Incident, "workflowStateCategory", "closed").
 
-% ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable): the risk is not closed, and its
-% current level is over the acceptable risk level of the risk list of the home. The current
-% level is the residual risk when the risk has one, and otherwise the initial risk. A risk that
-% the tree hides, for example one of a library that is not used, is not counted.
+% ismsa_homeOpenRisk(Home, Risk): the risk is not closed. The tile Risks and the card Risks use the
+% same open risks (ismsa_homeAreaContent in ismsa/calculations/homeSteps).
+
+ismsa_homeOpenRisk(Home, Risk) :-
+    ismsa_newHome(Home),
+    ismsa_homeAreaContent(Home, "risks", Risk),
+    not field(Risk, "workflowStateCategory", "closed").
+
+% ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable): the risk is open, and its current
+% level is over the acceptable risk level of the risk list of the home. The current level is the
+% residual risk when the risk has one, and otherwise the initial risk.
 
 ismsa_riskCurrentLevel(Risk, Level) :-
     base_projectCardType(Risk, "ismsa/cardTypes/risk"),
@@ -44,11 +51,7 @@ ismsa_riskCurrentLevel(Risk, Level) :-
     field(Risk, "ismsa/fieldTypes/riskInitialRisk", Level).
 
 ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
-    ismsa_newHome(Home),
-    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
-    ismsa_closestHome(Risk, Home),
-    not hiddenInTreeView(Risk),
-    not field(Risk, "workflowStateCategory", "closed"),
+    ismsa_homeOpenRisk(Home, Risk),
     ismsa_riskCurrentLevel(Risk, Level),
     base_projectCardType(Register, "ismsa/cardTypes/riskRegister"),
     ismsa_closestHome(Register, Home),

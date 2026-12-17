@@ -23,7 +23,9 @@
 % - The question about ISO/IEC 27001 certification is a framework question too. Only another
 %   module gives it a library: ismsb gives the ISO/IEC 27001 library (E20-D22). Without such a
 %   library the answer changes nothing, so the home asks the question only when a module gives
-%   it a library. The homes made before the question do not get an open question.
+%   it a library. Without such a library, the homes made before the question do not get an open
+%   question. When a module gives the library, every home that is set up gets the open question,
+%   and its dashboard shows the notice of open steps until the question is answered.
 %
 
 % ismsa_homeQuestion(Question, Field)

@@ -24,6 +24,16 @@ result(("FAIL list not moved to its area card", ismsa_anydtrd3)) :-
 result(("FAIL activity not moved to its area", ismsa_aecgj8l7)) :-
     not ismsa_activityToMove(ismsa_9tkdylid, ismsa_aecgj8l7, ismsa_ox2jx3b3).
 
+% Until it moves, the activity is in the list of Foundation. Its area card is still Evaluation and
+% improvement (ismsa_cy7zzbjt), the card of its step, so its evidence goes there.
+
+result(("FAIL activity of a step has the area card of the list that holds it", Card)) :-
+    ismsa_activityAreaCard(ismsa_aecgj8l7, Card),
+    Card != ismsa_cy7zzbjt.
+
+result("FAIL activity has no area card") :-
+    not ismsa_activityAreaCard(ismsa_aecgj8l7, ismsa_cy7zzbjt).
+
 % A programme that has the earlier parts of the library gets the new activity from the button of
 % the library. Test home L4 has the information security management activities of 2026-11.
 
@@ -113,3 +123,37 @@ ismsa_expectFixture(ismsa_9tkdylid).
 result(("FAIL fixture missing", Card)) :-
     ismsa_expectFixture(Card),
     not base_projectCardType(Card, _).
+
+%
+% The card types of the rules
+%
+% The cards below are not in the project. The test adds them, so that each card type condition
+% of ismsa/calculations/improvement has a case that fails when the condition is removed.
+%
+% - ismsa_tstnotlist has the identifier of the list, but it is not a list.
+% - ismsa_tsttask is a card under the empty list (ismsa_c4q26606), but it is not an improvement. The
+%   list stays "open".
+% - ismsa_tstnotimprovement has the fields of a nonconformity after its due date, without an
+%   effectiveness review, but it is not an improvement.
+%
+
+projectCard(ismsa_tstnotlist; ismsa_tsttask; ismsa_tstnotimprovement).
+field(ismsa_tstnotlist, "cardType", "base/cardTypes/page").
+field(ismsa_tstnotlist, "base/fieldTypes/identifier", "ismsa_register_improvements").
+field(ismsa_tsttask, "cardType", "base/cardTypes/task").
+parent(ismsa_tsttask, ismsa_c4q26606).
+field(ismsa_tstnotimprovement, "cardType", "base/cardTypes/page").
+field(ismsa_tstnotimprovement, "ismsa/fieldTypes/improvementKind", "nonconformity").
+field(ismsa_tstnotimprovement, "base/fieldTypes/dueDate", "2020-01-31").
+
+result("FAIL a card that is not a list is a list Improvements") :-
+    ismsa_improvementList(ismsa_tstnotlist).
+
+result("FAIL a task is an item of the list Improvements") :-
+    ismsa_improvementListItem(ismsa_c4q26606, ismsa_tsttask).
+
+result("FAIL a card that is not an improvement is an overdue nonconformity") :-
+    ismsa_overdueNonconformity(ismsa_tstnotimprovement).
+
+result("FAIL a card that is not an improvement cannot close") :-
+    transitionDenied(ismsa_tstnotimprovement, "Close", _).

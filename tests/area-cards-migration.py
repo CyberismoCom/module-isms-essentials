@@ -39,7 +39,7 @@ BUTTON = 'Add the area cards'
 
 # Facts that must not change when the button moves the cards
 SNAPSHOT = '''
-result(("progress", A, V)) :- ismsa_homeAreaProgress(HOME, A, _, _, V).
+result(("progress", A, V)) :- ismsa_homeAreaProgress(HOME, A, V).
 result(("assessment", C, V)) :-
     ismsa_closestHome(C, HOME),
     base_projectCardType(C, "ismsa/cardTypes/internalControl"),
@@ -51,8 +51,8 @@ result(("due", R)) :- ismsa_homeReviewDue(HOME, R, _, _, _).
 # Facts that show a fault after the click
 INVARIANTS = '''
 result(("no area cards")) :- not ismsa_homeHasAreaCards(HOME).
-result(("area cards", N)) :- N = #count { P : ismsa_homeAreaPageCard(HOME, _, P) }, N != 5.
-result(("still a target")) :- ismsa_homeAreaCardsTarget(HOME).
+result(("area cards", N)) :- N = #count { P : ismsa_homeAreaCard(HOME, _, P) }, N != 5.
+result(("still a target")) :- ismsa_homeNeedsAreaCards(HOME).
 result(("activity to move", C, T)) :- ismsa_activityToMove(HOME, C, T).
 result(("list to move", C, T)) :- ismsa_listToMove(HOME, C, T).
 result(("central list to move", C, T)) :- ismsa_centralListToMove(HOME, C, T).
@@ -61,19 +61,19 @@ result(("rank pending", C, A)) :- ismsa_homeRegisterRank(HOME, C, A).
 result(("rank first pending", C)) :- ismsa_homeRegisterRankFirst(HOME, C).
 result(("step activity not in its list", C)) :-
     ismsa_homeStepControl(HOME, _, _, C),
-    ismsa_activityAreaPage(HOME, C, L),
+    ismsa_activityParent(HOME, C, L),
     not parent(C, L).
 result(("step activity has no list", C)) :-
     ismsa_homeStepControl(HOME, _, _, C),
-    not ismsa_activityAreaPage(HOME, C, _).
+    not ismsa_activityParent(HOME, C, _).
 result(("area card without its list", P)) :-
-    ismsa_homeAreaPageCard(HOME, _, P),
+    ismsa_homeAreaCard(HOME, _, P),
     not ismsa_areaActivityList(P, _).
 result(("list not under its area card", L)) :-
     ismsa_listArea(I, A),
     field(L, "base/fieldTypes/identifier", I),
     ismsa_closestHome(L, HOME),
-    ismsa_homeAreaPageCard(HOME, A, P),
+    ismsa_homeAreaCard(HOME, A, P),
     not parent(L, P).
 result(("list at the top", L, I)) :-
     parent(L, HOME),

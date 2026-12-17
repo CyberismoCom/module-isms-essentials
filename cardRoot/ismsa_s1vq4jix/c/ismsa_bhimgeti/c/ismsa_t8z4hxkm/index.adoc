@@ -6,7 +6,8 @@ Other modules and the rules of this module find cards by the field "Identifier" 
 * `ismsa_register_processes`: the Documents list.
 * `ismsa_register_central-controls`: the list "Activities" of Foundation. The buttons of the libraries create the activities in it, and then move each activity of a step to the list of its area card.
 * `ismsa_register_area-activities`: the list "Activities" of the other area cards.
-* `ismsa_area_central`, `ismsa_area_management`, `ismsa_area_assets`, `ismsa_area_risks`, `ismsa_area_operations`, and `ismsa_area_ai`: the area cards.
+* `ismsa_area_foundation`, `ismsa_area_assets`, `ismsa_area_risks`, `ismsa_area_operations`, and `ismsa_area_evaluation`: the area cards Foundation, Assets, Risks, Operations, and Evaluation and improvement.
+* `ismsa_area_central`, `ismsa_area_management`, `ismsa_area_assetsRisks`, and `ismsa_area_ai`: the area pages of a development version before 1.17.0. They stay in the old list "Activities" until you remove them.
 * `ismsa_register_incidents`: the Incidents list.
 * `ismsa_register_improvements`: the Improvements list, under the area card Evaluation and improvement.
 * `ismsa_register_compliance`: the Compliance requirements list.

@@ -52,7 +52,7 @@ resultField(("document", Document), "activity", Activity, "shortText") :-
 resultField(("document", Document), "area", Page, "shortText") :-
     ismsa_hdocHome(Home),
     ismsa_homeCurrentDocument(Home, Document),
-    ismsa_homeAreaPageCard(Home, _, Page),
+    ismsa_homeAreaCard(Home, _, Page),
     ancestor(Document, Page).
 
 resultField(result, "areaCards", "yes", "shortText") :-

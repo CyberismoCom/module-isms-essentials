@@ -229,11 +229,11 @@ result(("FAIL area target", H, A, C)) :-
     not ismsa_homeAreaTarget(H, A, C).
 
 % The button of the dashboard adds the area cards to the programmes without them: the older
-% programme L1, and S5 with the area pages of a development version before 1.17.0 (ismsa_homeAreaCardsTarget).
+% programme L1, and S5 with the area pages of a development version before 1.17.0 (ismsa_homeNeedsAreaCards).
 
 result(("FAIL no area cards target", Home)) :-
     Home = (ismsa_g04dsanv; ismsa_cqt2nqt9),
-    not ismsa_homeAreaCardsTarget(Home).
+    not ismsa_homeNeedsAreaCards(Home).
 
 % The old page Management has no step of Evaluation and improvement in S5. It stays visible
 % without progress while it holds the activity "Assign the security roles", which the button
@@ -272,17 +272,17 @@ result(("FAIL document list progress value", Register, V)) :-
 % does not go under an activity
 result(("FAIL move in a programme without area pages", Home, Card)) :-
     ismsa_activityToMove(Home, Card, _),
-    not ismsa_homeHasAreaPages(Home).
+    not ismsa_homeHasAreaCardsOrPages(Home).
 
 result(("FAIL move in a programme without area pages", Home, Card)) :-
     ismsa_evidenceToMove(Home, Card, _),
-    not ismsa_homeHasAreaPages(Home).
+    not ismsa_homeHasAreaCardsOrPages(Home).
 
 result(("FAIL evidence under an activity without area pages", Control, Evidence)) :-
     ismsa_evidenceTarget(Control, Evidence, Card),
     base_projectCardType(Card, "ismsa/cardTypes/internalControl"),
     ismsa_closestHome(Control, Home),
-    not ismsa_homeHasAreaPages(Home).
+    not ismsa_homeHasAreaCardsOrPages(Home).
 
 
 % The tree hides the page of an area that has no step in the programme (ismsa/calculations/homeSteps).

@@ -54,16 +54,16 @@ ismsa_cmTile(ismsa_nq41qqwn, "risks", 0).
 
 result(("FAIL tile value", Home, Area, Value)) :-
     ismsa_cmTile(Home, Area, Value),
-    not ismsa_homeAreaProgress(Home, Area, _, _, Value).
+    not ismsa_homeAreaProgress(Home, Area, Value).
 
 result(("FAIL tile has more than one value", Home, Area)) :-
     ismsa_cmTile(Home, Area, _),
-    #count { V : ismsa_homeAreaProgress(Home, Area, _, _, V) } > 1.
+    #count { V : ismsa_homeAreaProgress(Home, Area, V) } > 1.
 
 % The other tiles keep the progress of their activities
 
 result(("FAIL tile of Foundation is not the progress of its activities", Value)) :-
-    ismsa_homeAreaProgress(ismsa_yt892ym6, "foundation", _, _, Value),
+    ismsa_homeAreaProgress(ismsa_yt892ym6, "foundation", Value),
     not ismsa_homeAreaActivityProgress(ismsa_yt892ym6, "foundation", Value).
 
 % A tile still opens the card of its area, and the activity of an area does not depend on the
@@ -95,3 +95,81 @@ result(("FAIL role does not go under Foundation", Target)) :-
 
 result(("FAIL role has no place")) :-
     not ismsa_roleTarget(ismsa_yt892ym6, _).
+
+%
+% The tree and the row of ismsa/reports/dashboard show the value of the tile on the area card
+%
+
+result(("FAIL tree and tile differ", Card, Progress, Value)) :-
+    ismsa_homeHasAreaCards(Home),
+    ismsa_homeAreaCard(Home, Area, Card),
+    ismsa_homeAreaProgress(Home, Area, Value),
+    field(Card, "progress", Progress),
+    Progress != Value.
+
+result(("FAIL area card does not show the content measure", Card)) :-
+    Card = (ismsa_lqjfube6; ismsa_6omm3oo3),
+    not field(Card, "progress", 33).
+
+%
+% The conditions of the content measures
+%
+% The cards below are not in the project. The test adds them, so that each condition has a case
+% that fails when the condition is removed.
+%
+
+% A card that the tree hides is not content of its area: a hidden asset in the list Assets of C1,
+% and a hidden risk in its list Risks
+
+ismsa_cmHidden(ismsa_tsthiddenasset; ismsa_tsthiddenrisk).
+projectCard(C) :- ismsa_cmHidden(C).
+hiddenInTreeView(C) :- ismsa_cmHidden(C).
+field(ismsa_tsthiddenasset, "cardType", "ismsa/cardTypes/asset").
+parent(ismsa_tsthiddenasset, ismsa_4w9rhdx8).
+field(ismsa_tsthiddenrisk, "cardType", "ismsa/cardTypes/risk").
+parent(ismsa_tsthiddenrisk, ismsa_t82na2u9).
+
+result(("FAIL hidden card is content of the area", Card)) :-
+    ismsa_cmHidden(Card),
+    ismsa_homeAreaContent(_, _, Card).
+
+result(("FAIL test card is not in C1", Card)) :-
+    ismsa_cmHidden(Card),
+    not ismsa_closestHome(Card, ismsa_yt892ym6).
+
+% An asset is evaluated only when it has an owner. The policy check of the owner skips a draft
+% asset, so the test uses two draft assets outside a programme, with and without an owner.
+
+ismsa_cmDraftAsset(ismsa_tstownedasset; ismsa_tstunownedasset).
+projectCard(C) :- ismsa_cmDraftAsset(C).
+field(C, "cardType", "ismsa/cardTypes/asset") :- ismsa_cmDraftAsset(C).
+field(C, "workflowState", "Draft") :- ismsa_cmDraftAsset(C).
+field(C, "base/fieldTypes/informationClassification", "internal") :- ismsa_cmDraftAsset(C).
+field(C, "ismsa/fieldTypes/assetCriticalityForOperations", "high") :- ismsa_cmDraftAsset(C).
+field(C, "ismsa/fieldTypes/assetRiskEvaluationNeeded", "no") :- ismsa_cmDraftAsset(C).
+field(ismsa_tstownedasset, "base/fieldTypes/owner", "a@example.com").
+
+result("FAIL draft asset with an owner is not evaluated") :-
+    not ismsa_assetEvaluated(ismsa_tstownedasset).
+
+result("FAIL asset without an owner is evaluated") :-
+    ismsa_assetEvaluated(ismsa_tstunownedasset).
+
+% A risk in each state after "Analysed" has a treatment plan
+
+ismsa_cmRiskState(ismsa_tstrisk1, "Treatment planned").
+ismsa_cmRiskState(ismsa_tstrisk2, "Treatment in progress").
+ismsa_cmRiskState(ismsa_tstrisk3, "Treatment complete").
+ismsa_cmRiskState(ismsa_tstrisk4, "Needs monitoring").
+projectCard(C) :- ismsa_cmRiskState(C, _).
+field(C, "cardType", "ismsa/cardTypes/risk") :- ismsa_cmRiskState(C, _).
+field(C, "workflowState", State) :- ismsa_cmRiskState(C, State).
+field(C, "base/fieldTypes/owner", "r@example.com") :- ismsa_cmRiskState(C, _).
+field(C, "ismsa/fieldTypes/riskInitialLikelihood", "low") :- ismsa_cmRiskState(C, _).
+field(C, "ismsa/fieldTypes/riskInitialImpact", "low") :- ismsa_cmRiskState(C, _).
+field(C, "ismsa/fieldTypes/riskMitigationStrategy", "mitigate") :- ismsa_cmRiskState(C, _).
+field(C, "base/fieldTypes/informationClassification", "internal") :- ismsa_cmRiskState(C, _).
+
+result(("FAIL risk has no treatment plan", State)) :-
+    ismsa_cmRiskState(Risk, State),
+    not ismsa_riskTreatmentPlanned(Risk).

@@ -94,11 +94,11 @@ result(("FAIL outsideHome", Control)) :-
     field(Control, "base/fieldTypes/identifier", _),
     not ismsa_closestHome(Control, _).
 
-% Every area of the dashboard has a page identifier (ismsa_homeAreaPage/2 in
-% ismsa/calculations/homeSteps), so that its tile can open its page
-result(("FAIL noAreaPage", Area)) :-
-    ismsa_homeArea(_, Area, _, _),
-    not ismsa_homeAreaPage(Area, _).
+% Every area of the dashboard has an area card identifier (ismsa_areaCardIdentifier/2 in
+% ismsa/calculations/homeSteps), so that its tile can open its area card
+result(("FAIL noAreaCard", Area)) :-
+    ismsa_area(Area, _, _),
+    not ismsa_areaCardIdentifier(_, Area).
 
 % The tree. These test homes have no area pages, so their activities stay
 % visible. The reviews are records, so the tree hides them. The current documents stay
@@ -123,14 +123,14 @@ result(("FAIL visible", H, Id)) :-
 result(("FAIL visible activity", H, C)) :-
     ismsa_tasControl(H, C, Control),
     ismsa_closestHome(Control, Home),
-    not ismsa_homeHasAreaPages(Home),
+    not ismsa_homeHasAreaCardsOrPages(Home),
     hiddenInTreeView(Control).
 
 % In a home with area pages (Test home S5, see tests/home-structure.lp), the tree hides each
 % activity of a step, also before the button moves it to its area page.
 result(("FAIL hidden activity", Control)) :-
     ismsa_homeStepControl(Home, _, _, Control),
-    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasAreaCardsOrPages(Home),
     not hiddenInTreeView(Control).
 
 % Evidence without an assessment explanation, and evidence without an assessment, get an empty

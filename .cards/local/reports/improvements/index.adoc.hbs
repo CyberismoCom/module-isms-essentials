@@ -5,7 +5,7 @@
 | Improvement | Kind | Source | Owner | Due date | State
 
 {{#each results}}
-|xref:{{this.key}}.adoc[{{{this.title}}}]
+|{{#xref}}"cardKey": "{{this.key}}"{{/xref}}
 |{{this.[ismsa/fieldTypes/improvementKind].displayValue}}
 |{{this.[ismsa/fieldTypes/improvementSource].displayValue}}
 |{{this.[base/fieldTypes/owner]}}

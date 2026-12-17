@@ -37,22 +37,37 @@ result(("FAIL area cards in an older programme", ismsa_cqt2nqt9)) :-
     ismsa_homeHasAreaCards(ismsa_cqt2nqt9).
 
 result(("FAIL area cards target in a programme with area cards", ismsa_nq41qqwn)) :-
-    ismsa_homeAreaCardsTarget(ismsa_nq41qqwn).
+    ismsa_homeNeedsAreaCards(ismsa_nq41qqwn).
 
 % Each of the five areas has its card in N1 (E20-D18)
 
 ismsa_acArea("foundation"; "assets"; "risks"; "operations"; "evaluation").
 
 result(("FAIL more than five areas", Area)) :-
-    ismsa_homeArea(_, Area, _, _),
+    ismsa_area(Area, _, _),
     not ismsa_acArea(Area).
+
+% Each group names one of the areas, and each area has one rank and one label (E20-D18). A group of
+% another module that names an area that does not exist gets no tile and no area card.
+
+result(("FAIL group of an area that does not exist", Group, Area)) :-
+    ismsa_groupArea(Group, Area),
+    not ismsa_area(Area, _, _).
+
+result(("FAIL group has more than one area", Group)) :-
+    ismsa_groupArea(Group, _),
+    #count { A : ismsa_groupArea(Group, A) } > 1.
+
+result(("FAIL area has more than one rank or label", Area)) :-
+    ismsa_area(Area, _, _),
+    #count { R, L : ismsa_area(Area, R, L) } > 1.
 
 result(("FAIL area without a card", Area)) :-
     ismsa_acArea(Area),
     not ismsa_acAreaCardAtTop(Area).
 
 ismsa_acAreaCardAtTop(Area) :-
-    ismsa_homeAreaPageCard(ismsa_nq41qqwn, Area, Card),
+    ismsa_homeAreaCard(ismsa_nq41qqwn, Area, Card),
     parent(Card, ismsa_nq41qqwn),
     ismsa_areaActivityList(Card, _).
 
@@ -67,10 +82,10 @@ ismsa_acExpectPlace(ismsa_8xhe1nv1, ismsa_2rl9b4j4).
 
 result(("FAIL activity not placed in the list of its area", Control, List)) :-
     ismsa_acExpectPlace(Control, List),
-    not ismsa_activityAreaPage(ismsa_nq41qqwn, Control, List).
+    not ismsa_activityParent(ismsa_nq41qqwn, Control, List).
 
 result(("FAIL activity placed elsewhere", Control, Other)) :-
-    ismsa_activityAreaPage(ismsa_nq41qqwn, Control, Other),
+    ismsa_activityParent(ismsa_nq41qqwn, Control, Other),
     not ismsa_acExpectPlace(Control, Other).
 
 % The two activities in the list of Foundation are moved. The activity that is already in its
@@ -126,7 +141,7 @@ result(("FAIL tile does not open the area card", Area, Card)) :-
 % The suppliers belong to Assets (E20-D13)
 
 result(("FAIL suppliers not in Assets")) :-
-    not ismsa_homeArea("suppliers", "assets", _, _).
+    not ismsa_groupArea("suppliers", "assets").
 
 %
 % The page "Assets and risks" of an older programme
@@ -134,7 +149,7 @@ result(("FAIL suppliers not in Assets")) :-
 
 result(("FAIL old page is not the page of both areas", Area)) :-
     Area = ("assets"; "risks"),
-    not ismsa_homeAreaPageCard(ismsa_cqt2nqt9, Area, ismsa_wcpc9gb4).
+    not ismsa_homeAreaCard(ismsa_cqt2nqt9, Area, ismsa_wcpc9gb4).
 
 % The page has three steps: two of Assets (manage the assets, and the security of the
 % suppliers) and one of Risks. The test marks the step of the suppliers as done, so the areas
@@ -157,7 +172,7 @@ result(("FAIL old page has no progress", ismsa_wcpc9gb4)) :-
 % The test makes the page also the page of a test area, which has no steps. A page is hidden only
 % when none of its areas has a step.
 
-ismsa_homeAreaPage("acTestArea", "ismsa_area_assetsRisks").
+ismsa_areaCardIdentifier("ismsa_area_assetsRisks", "acTestArea").
 
 result(("FAIL old page hidden when one of its areas has no step", ismsa_wcpc9gb4)) :-
     hiddenInTreeView(ismsa_wcpc9gb4).
@@ -356,3 +371,19 @@ result(("FAIL step area", Identifier, Area)) :-
     ismsa_acExpectStepArea(Identifier, Area),
     ismsa_homeStep(Group, Ordinal, Identifier, _),
     not ismsa_homeStepArea(Group, Ordinal, Area).
+
+% A programme of the deprecated template "ISMS home (deprecated)" does not change (release notes
+% 1.17.0). Test homes ismsa_w3dawss4 and ismsa_0yp0y2y5 are of that template, and they have
+% activities of steps and an old list "Activities".
+
+result(("FAIL deprecated home needs the area cards", Home)) :-
+    ismsa_homeNeedsAreaCards(Home),
+    not ismsa_newHome(Home).
+
+result(("FAIL test fixture: deprecated home without activities or list", Home)) :-
+    Home = (ismsa_w3dawss4; ismsa_0yp0y2y5),
+    not ismsa_homeStepControl(Home, _, _, _).
+
+result(("FAIL test fixture: deprecated home without activities or list", Home)) :-
+    Home = (ismsa_w3dawss4; ismsa_0yp0y2y5),
+    not ismsa_homeCentralList(Home, _).

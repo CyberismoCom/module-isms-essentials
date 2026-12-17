@@ -196,24 +196,24 @@ ismsa_fuExpectArea("L1", "operations").
 result(("FAIL area missing", Id, Area)) :-
     ismsa_fuExpectArea(Id, Area),
     ismsa_fuHome(Id, Home),
-    not ismsa_homeAreaProgress(Home, Area, _, _, _).
+    not ismsa_homeAreaProgress(Home, Area, _).
 
 result(("FAIL unexpected area", Id, Area)) :-
     ismsa_fuHome(Id, Home),
     Id = "L1",
-    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaProgress(Home, Area, _),
     not ismsa_fuExpectArea(Id, Area).
 
 result(("FAIL area value out of range", Id, Area, Value)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeAreaProgress(Home, Area, _, _, Value),
+    ismsa_homeAreaProgress(Home, Area, Value),
     not 0 <= Value <= 100.
 
 % Each tile opens a control of its area, in the same home.
 
 result(("FAIL tile has no control", Id, Area)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaProgress(Home, Area, _),
     not ismsa_fuAreaControl(Home, Area).
 
 ismsa_fuAreaControl(Home, Area) :-
@@ -298,7 +298,7 @@ result(("FAIL step group without a rank", Group)) :-
 
 result(("FAIL step group without an area", Group)) :-
     ismsa_homeStepGroup(Group, _, _),
-    not ismsa_homeArea(Group, _, _, _).
+    not ismsa_groupArea(Group, _).
 
 result(("FAIL two steps have the same key", K)) :-
     ismsa_homeStepKey(G1, O1, K),

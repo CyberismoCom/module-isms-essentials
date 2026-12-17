@@ -20,8 +20,9 @@
 % no fact is not moved.
 %
 
-% In a new home, the area cards come first (E20-D12), and "Documents" is the last card, because it
-% only sums up the documents of the areas.
+% In a home with area cards, the area cards come first (E20-D12), and "Documents" is the last card,
+% because it only sums up the documents of the areas. A home without area cards keeps the order
+% of 1.16.0 (ismsa_olderHomeRegisterOrder below).
 
 ismsa_homeRegisterOrder("ismsa_area_foundation", 11).
 ismsa_homeRegisterOrder("ismsa_area_assets", 12).
@@ -38,6 +39,12 @@ ismsa_homeRegisterOrder("ismsa_register_isms-tasks", 70).
 ismsa_homeRegisterOrder("ismsa_register_incidents", 80).
 ismsa_homeRegisterOrder("ismsa_register_compliance", 90).
 
+% ismsa_olderHomeRegisterOrder(Identifier, N): an earlier place of a register in a home without
+% area cards. N is smaller than the place in ismsa_homeRegisterOrder. There, "Documents" holds the
+% documents of the programme, and it stays first.
+
+ismsa_olderHomeRegisterOrder("ismsa_register_processes", 10).
+
 %
 % ismsa_homeOrderCard(Home, Card, Key, Position): a card of the home that has a place.
 % Key is its place in the order to reach, and Position is its place in the tree now. Both are
@@ -50,9 +57,21 @@ ismsa_homeOrderCard(Home, Card, (N, Card), (Rank, Card)) :-
     parent(Card, Home),
     not ismsa_listToMove(Home, Card, _),
     field(Card, "base/fieldTypes/identifier", Identifier),
-    ismsa_homeRegisterOrder(Identifier, _),
-    N = #min { M : ismsa_homeRegisterOrder(Identifier, M) },
+    ismsa_homeRegisterPlace(Home, Identifier, _),
+    N = #min { M : ismsa_homeRegisterPlace(Home, Identifier, M) },
     field(Card, "rank", Rank).
+
+% ismsa_homeRegisterPlace(Home, Identifier, N): a place of a register in the home. The smallest
+% place of a register applies, so a home without area cards uses the earlier place.
+
+ismsa_homeRegisterPlace(Home, Identifier, N) :-
+    ismsa_newHome(Home),
+    ismsa_homeRegisterOrder(Identifier, N).
+
+ismsa_homeRegisterPlace(Home, Identifier, N) :-
+    ismsa_newHome(Home),
+    not ismsa_homeHasAreaCards(Home),
+    ismsa_olderHomeRegisterOrder(Identifier, N).
 
 %
 % The cards that stay

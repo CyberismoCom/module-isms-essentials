@@ -33,6 +33,12 @@ CHECKS = [
     ('improvements', 'ismsa_anydtrd3', {},
      '|2999-12-31', True,
      'the table shows the due date of the other nonconformity without a mark'),
+    ('improvements', 'ismsa_x63t0ukk', {},
+     '|<<ismsa_dopb9aqe>>', True,
+     'the table names an improvement by its card key, so that the "|" in its title does not break the table'),
+    ('improvements', 'ismsa_x63t0ukk', {},
+     'observation | after', False,
+     'the title with a "|" is not in the table text'),
     ('improvements', 'ismsa_c4q26606', {},
      'The list has no improvements yet.', True,
      'an empty list says that it has no improvements'),
@@ -49,7 +55,7 @@ CHECKS = [
      'Replace evidence', False,
      'the activity has no button that creates a second Improvements list'),
     ('homeRegisterContent', 'ismsa_anydtrd3', {'register': 'improvements'},
-     'Improvement I1-A', True,
+     '|<<ismsa_yv0b2ykc>>', True,
      'the list shows its improvements'),
 ]
 
