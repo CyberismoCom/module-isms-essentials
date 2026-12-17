@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The security team follows the changes in the regulations and standards that apply to the organisation. It updates the Compliance requirements list, the activities, the process descriptions, and the templates when needed.
 
 == How to decide if this activity is needed
@@ -12,13 +16,6 @@ This activity is needed when the organisation is in the scope of security regula
 . Review the changes at least once a year. Record the changes that affect the organisation, and the actions.
 . Update the Compliance requirements list, the activities, the process descriptions, and the templates. Create a task for each larger change.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_regulation-changes",
-  "template": "ismsa/templates/regulationReview",
-  "buttonLabel": "Create a review of changes in regulation"
-{{/report}}
-
 Check that the review was done within the review period, that its results are recorded, and that the Compliance requirements list shows the results.
 
 {{#if this.craGuidance}}
@@ -26,12 +23,6 @@ Check that the review was done within the review period, that its results are re
 
 Follow the delegated and implementing acts of the CRA (Regulation (EU) 2024/2847), the harmonised standards, and the guidance of the European Commission and ENISA. The reporting obligations apply from 11 September 2026, and the other obligations of manufacturers apply from 11 December 2027.
 {{/if}}
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

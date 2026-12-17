@@ -3,6 +3,10 @@
 The assertion tests are in the folder `tests` of the module repository:
 
 * `tests/central-controls.lp`: the shared activities and their evidence.
+* `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
+* `tests/home-structure.lp`: the area pages, the moves, the Documents list, and what the tree hides and the counts include.
+* `tests/home-attention.lp`: the block "Needs attention" of the dashboard.
+* `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
 * `tests/home-libraries.lp`: the libraries of the governance programme.
 * `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
@@ -20,6 +24,7 @@ Go to the root of the repository and run a test, for example:
 
 ----
 cyberismo calc run tests/central-controls.lp
+cyberismo calc run -c exportedSite tests/export-counts.lp
 ----
 
 The tests pass when the "results" array is empty and "error" is null. Each result is one failed assertion.

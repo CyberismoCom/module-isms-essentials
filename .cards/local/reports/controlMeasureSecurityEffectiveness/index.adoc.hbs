@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation measures whether its security measures work, and the management uses the results to improve them.
 
 == How to decide if this activity is needed
@@ -15,20 +19,7 @@ Choose three to five metrics that show whether the most important measures work.
 * the share of the people who completed the security training
 * the time from the detection of a significant incident to the first notification.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_security-metrics",
-  "template": "ismsa/templates/securityMetricsReport",
-  "buttonLabel": "Create a security metrics report"
-{{/report}}
-
 Check that the report of the year is done, and that the management review handled the results.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

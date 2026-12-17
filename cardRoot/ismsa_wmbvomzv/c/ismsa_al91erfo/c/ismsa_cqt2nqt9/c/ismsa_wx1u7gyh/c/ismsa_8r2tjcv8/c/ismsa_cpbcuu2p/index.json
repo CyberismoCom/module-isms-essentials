@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-11T16:49:22.432Z",
+    "links": [],
+    "cardType": "base/cardTypes/reviewTask",
+    "title": "Document review - Records retention plan",
+    "templateCardKey": "ismsa_dc9fiv4x",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-11T16:49:22.433Z"
+}

@@ -1,0 +1,5 @@
+This area makes the use of AI safe: the AI policy, the AI tools in use, and AI literacy.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

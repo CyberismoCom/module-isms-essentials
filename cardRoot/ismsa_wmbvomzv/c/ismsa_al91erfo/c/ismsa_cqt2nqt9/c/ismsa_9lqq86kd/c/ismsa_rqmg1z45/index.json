@@ -1,0 +1,16 @@
+{
+    "rank": "0|k",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-10T11:32:16.717Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Follow changes in regulation",
+    "templateCardKey": "ismsa_pyyr1tdm",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "november",
+    "base/fieldTypes/identifier": "ismsa_control_follow-changes-in-regulation",
+    "lastUpdated": "2026-12-10T11:32:17.639Z",
+    "lastTransitioned": "2026-12-10T11:32:17.639Z"
+}

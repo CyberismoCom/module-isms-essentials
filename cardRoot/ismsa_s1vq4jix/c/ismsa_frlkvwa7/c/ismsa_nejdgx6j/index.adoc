@@ -4,14 +4,18 @@ A governance programme is the place for the security and compliance work of one 
 
 The template "Governance programme" (`ismsa/templates/moduleHome2`) makes the start page of the programme and four lists:
 
-* Documents, for the processes, policies, and plans of the programme.
-* Activities, for the activities of the programme.
+* Documents, which lists the current processes, policies, and plans of the programme.
+* Activities, with a page for each area of work and the activities on these pages.
 * Incidents, for the incidents and near misses.
 * Compliance requirements.
 
 The core of the programme has no activities. The libraries add the activities, the other lists, and the processes. See xref:ismsa_whrtcmrz.adoc[Libraries of the governance programme].
 
-The programme keeps one rule. All activities are in the Activities list. The processes, policies, and plans are in the Documents list. The other lists hold the records of the work.
+The cards follow the areas of work, as in the secure development module. Each activity is under the page of its area in the Activities list, and its planned evidence is under the activity. The tree hides the activities and their evidence, so the area page is the way in. The other lists hold the register items, for example the assets, the risks, and the incidents. The Documents list shows the current documents of the whole programme, wherever they are. It has the same identifier as in the deprecated template (`ismsa_register_processes`).
+
+A library creates its activities in the Activities list, because one library can have activities of more than one area. Its button then moves each activity to the page of its area. A programme that is older than the area pages keeps its structure. Its dashboard has a button that adds the area pages and moves the activities and their planned evidence to them. The rules are in `ismsa/calculations/homeStructure`.
+
+Each activity has planned evidence. The button in the activity creates the evidence under the activity. Evidence of two activities, for example the coordinated vulnerability disclosure policy, goes under the activity of the first step. In a programme without area pages, the button creates the evidence in the list that owns its topic, by default the Documents list. The evidence is linked to its activity by identifier, only inside the same programme.
 
 The content of the start page is the report `ismsa/reports/homeContent`. So a new version of the module also changes the programmes that already exist. The lists and the NIS2 requirements work in the same way, with the reports `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. The only text that you write in a list is where the supplier agreements are kept, in the Suppliers list. The documents, reviews, review tasks, and role assignments are ordinary cards, because you write into them.
 

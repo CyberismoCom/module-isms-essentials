@@ -1,0 +1,13 @@
+{
+    "rank": "0|f",
+    "workflowState": "Failed",
+    "createdAt": "2026-12-11T16:53:15.481Z",
+    "links": [],
+    "cardType": "base/cardTypes/review",
+    "title": "Test review S5: failed, not evidence",
+    "templateCardKey": "ismsa_kqhxbuxw",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-11T16:53:15.482Z",
+    "base/fieldTypes/lastReviewed": "2026-12-01"
+}

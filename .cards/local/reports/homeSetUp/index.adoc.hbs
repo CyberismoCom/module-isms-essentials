@@ -34,11 +34,13 @@ The lists, activities, and records of the programme get this owner.
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}}
   ]
 {{/action}}
@@ -102,11 +104,13 @@ The lists, activities, and records of the programme get this owner.{{/unless}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
     {{/quoted}}
   ]
 {{/action}}

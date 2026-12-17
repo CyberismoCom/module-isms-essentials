@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation sets security targets each year, follows the activities through the year, and the management reviews the ISMS at least once a year.
 
 == How to decide if this activity is needed
@@ -9,13 +13,6 @@ This activity is needed when the organisation runs an ISMS. NIS2 requires polici
 
 Set the security targets of the year in the Security targets list. Follow the annual wheel: each activity has a review month, and the owner reviews the activity in that month. Hold a management review at least once a year.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_management-review",
-  "template": "ismsa/templates/managementReview",
-  "buttonLabel": "Create a management review"
-{{/report}}
-
 The annual wheel of this governance programme:
 
 {{#report}}
@@ -23,12 +20,6 @@ The annual wheel of this governance programme:
 {{/report}}
 
 Check that the management review of the year has passed, and that its actions are followed up.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

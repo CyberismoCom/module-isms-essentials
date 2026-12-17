@@ -1,0 +1,18 @@
+{
+    "rank": "0|b",
+    "workflowState": "Passed",
+    "createdAt": "2026-12-11T12:07:36.516Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_1v2fdbqi"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "L1 older access rights review, linked by hand (expired)",
+    "templateCardKey": "ismsa_cn92wa8j",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-11T12:07:38.039Z",
+    "base/fieldTypes/lastReviewed": "2020-01-01"
+}

@@ -1,0 +1,13 @@
+{
+    "rank": "0|c",
+    "workflowState": "Open",
+    "createdAt": "2026-12-11T16:53:13.500Z",
+    "links": [],
+    "cardType": "base/cardTypes/reviewTask",
+    "title": "Test review task of an expired review",
+    "templateCardKey": "base_wp19dy3m",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-11T16:53:13.501Z"
+}

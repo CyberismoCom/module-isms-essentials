@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation identifies, analyses, and treats the information security risks of its assets with a documented process, and the risk owners accept the residual risks.
 
 == How to decide if this activity is needed
@@ -18,29 +22,9 @@ Include the risks of the use of AI, for example:
 
 Review the Risks list at least once a year, and after significant changes or incidents.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_risk-management-process",
-  "template": "ismsa/templates/riskManagementProcess",
-  "buttonLabel": "Create the risk management process"
-{{/report}}
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_risk-register",
-  "template": "ismsa/templates/riskRegisterReview",
-  "buttonLabel": "Create a review of the Risks list"
-{{/report}}
-
 Check that the process is approved, and that the review of the Risks list has passed.
 
 The activity also checks the Risks list of this governance programme. The activity needs attention while the list has no risks, while a risk is still open, or while a risk is analysed but its treatment is not planned.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

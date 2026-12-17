@@ -1,0 +1,12 @@
+{
+    "rank": "0|h",
+    "workflowState": "Closed as accepted",
+    "createdAt": "2026-12-11T16:51:20.202Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/risk",
+    "title": "L1 risk, closed as accepted, moderate",
+    "templateCardKey": "ismsa_cu9vhbb0",
+    "lastUpdated": "2026-12-11T16:51:20.203Z",
+    "ismsa/fieldTypes/riskInitialLikelihood": "moderate",
+    "ismsa/fieldTypes/riskInitialImpact": "moderate"
+}

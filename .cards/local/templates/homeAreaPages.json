@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/homeAreaPages",
+    "displayName": "Area pages of a governance programme",
+    "description": "One page for each area of work of a governance programme. The progress tiles of the dashboard open these pages.",
+    "category": "Governance programme parts"
+}

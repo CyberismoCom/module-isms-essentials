@@ -1,0 +1,151 @@
+% The block "Needs attention" of the dashboard of a governance programme. The rules are in
+% ismsa/calculations/homeAttention. The report is shown on the home card.
+
+ismsa_haHome({{cardKey}}) :-
+    ismsa_newHome({{cardKey}}).
+
+result(result) :-
+    ismsa_haHome(_).
+
+% Activities that need attention
+
+childResultCollection(result, "activities").
+
+childResult(result, ("activity", Control), "activities") :-
+    ismsa_haHome(Home),
+    ismsa_homeActivityAttention(Home, Control).
+
+resultFields(("activity", Control),
+    "card", Control, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeActivityAttention(Home, Control),
+    field(Control, "title", Title).
+
+resultField(("activity", Control), "explanation", Explanation, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeActivityAttention(Home, Control),
+    field(Control, "base/fieldTypes/assessmentExplanation", Explanation).
+
+resultField(result, "activityCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count { Control : ismsa_homeActivityAttention(Home, Control) }.
+
+% Open incidents
+
+childResultCollection(result, "incidents").
+
+childResult(result, ("incident", Incident), "incidents") :-
+    ismsa_haHome(Home),
+    ismsa_homeOpenIncident(Home, Incident).
+
+resultFields(("incident", Incident),
+    "card", Incident, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeOpenIncident(Home, Incident),
+    field(Incident, "workflowState", State),
+    field(Incident, "title", Title).
+
+resultField(result, "incidentCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count { Incident : ismsa_homeOpenIncident(Home, Incident) }.
+
+% Risks over the acceptable level
+
+% The levels of ismsa/fieldTypes/riskResidualRisk and ismsa/fieldTypes/acceptableRiskLevel in
+% lower case, for the middle of a sentence.
+
+ismsa_haRiskLabel("veryLow", "very low").
+ismsa_haRiskLabel("low", "low").
+ismsa_haRiskLabel("moderate", "moderate").
+ismsa_haRiskLabel("high", "high").
+ismsa_haRiskLabel("veryHigh", "very high").
+
+childResultCollection(result, "risks").
+
+childResult(result, ("risk", Risk), "risks") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskOverAcceptable(Home, Risk, _, _).
+
+resultFields(("risk", Risk),
+    "card", Risk, "shortText",
+    "level", LevelLabel, "shortText",
+    "acceptable", AcceptableLabel, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable),
+    ismsa_haRiskLabel(Level, LevelLabel),
+    ismsa_haRiskLabel(Acceptable, AcceptableLabel).
+
+resultField(("risk", Risk), "order", Title, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskOverAcceptable(Home, Risk, _, _),
+    field(Risk, "title", Title).
+
+resultField(result, "riskCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) }.
+
+% Failed policy checks
+
+childResultCollection(result, "failures").
+
+% One row for each failure, as in the count. A card can have several failures with the same
+% title and other messages, so the row shows the message too.
+
+childResult(result, ("failure", Card, Category, Title, Message), "failures") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
+
+resultFields(("failure", Card, Category, Title, Message),
+    "card", Card, "shortText",
+    "check", Title, "shortText",
+    "order", CardTitle, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
+    field(Card, "title", CardTitle).
+
+resultField(("failure", Card, Category, Title, Message), "message", Message, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
+    Message != Title.
+
+resultField(result, "failureCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count {
+        Card, Category, Title, Message :
+        ismsa_homePolicyFailure(Home, Card, Category, Title, Message)
+    }.
+
+% Reviews that are due
+
+childResultCollection(result, "reviews").
+
+childResult(result, ("review", Review, Control), "reviews") :-
+    ismsa_haHome(Home),
+    ismsa_homeReviewDue(Home, Review, Control, _, _).
+
+resultFields(("review", Review, Control),
+    "card", Review, "shortText",
+    "activity", Control, "shortText",
+    "days", Days, "integer") :-
+    ismsa_haHome(Home),
+    ismsa_homeReviewDue(Home, Review, Control, Days, _).
+
+resultFields(("review", Review, Control),
+    "period", Period, "integer",
+    "order", Title, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeReviewDue(Home, Review, Control, _, Period),
+    field(Review, "title", Title).
+
+resultField(result, "reviewCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count { Review : ismsa_homeReviewDue(Home, Review, _, _, _) }.
+
+order(2, "activities", 1, "order", "ASC").
+order(2, "incidents", 1, "order", "ASC").
+order(2, "risks", 1, "order", "ASC").
+order(2, "failures", 1, "order", "ASC").
+order(2, "reviews", 1, "order", "ASC").
