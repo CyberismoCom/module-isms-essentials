@@ -4,7 +4,7 @@ An activity (`ismsa/cardTypes/internalControl`) is a piece of security work that
 
 Evidence is a card that is linked to the activity with the link type "evidences" (`ismsa/linkTypes/evidences`). It can be a controlled document, a review, a task, or another card with an assessment.
 
-Each activity of a library has planned evidence. The button in the activity creates the evidence in the list that owns its topic, by default the Documents list of the programme. The evidence is linked to its activity by identifier, only inside the same programme. So the links work in every copy of the programme.
+Each activity of a library has planned evidence. The button in the activity creates the evidence under the area card of the activity, or in the list that the evidence belongs to, for example the review of the Assets list in the Assets list. In a programme of an earlier version without area cards, the button creates the evidence in the list that owns its topic, by default the Documents list. The evidence is linked to its activity by identifier, only inside the same programme. So the links work in every copy of the programme.
 
 An activity can also mitigate a risk. Link it to the risk with the link type "mitigates" (`ismsa/linkTypes/mitigates`). The graphs of the risk and of its assets then show the activity.
 

@@ -13,15 +13,23 @@
 
 %
 % ismsa_homeRegisterOrder(Identifier, N): the place of a register among the cards directly
-% under the home card. A register with a smaller N comes first. The order follows the old home
-% template (ismsa/templates/moduleHome).
+% under the home card. A register with a smaller N comes first.
 %
 % An extension module can give a place to its own register with a fact of its own, for example
 % ismsa_homeRegisterOrder("mymodule_register_audits", 85). A card under the home card that has
 % no fact is not moved.
 %
 
-ismsa_homeRegisterOrder("ismsa_register_processes", 10).
+% In a new home, the area cards come first (E20-D12), and "Documents" is the last card, because it
+% only sums up the documents of the areas.
+
+ismsa_homeRegisterOrder("ismsa_area_central", 11).
+ismsa_homeRegisterOrder("ismsa_area_management", 12).
+ismsa_homeRegisterOrder("ismsa_area_assets", 13).
+ismsa_homeRegisterOrder("ismsa_area_risks", 14).
+ismsa_homeRegisterOrder("ismsa_area_operations", 15).
+ismsa_homeRegisterOrder("ismsa_area_ai", 16).
+ismsa_homeRegisterOrder("ismsa_register_processes", 95).
 ismsa_homeRegisterOrder("ismsa_register_assets", 20).
 ismsa_homeRegisterOrder("ismsa_register_risks", 30).
 ismsa_homeRegisterOrder("ismsa_register_central-controls", 40).
@@ -41,6 +49,7 @@ ismsa_homeRegisterOrder("ismsa_register_compliance", 90).
 ismsa_homeOrderCard(Home, Card, (N, Card), (Rank, Card)) :-
     ismsa_newHome(Home),
     parent(Card, Home),
+    not ismsa_listToMove(Home, Card, _),
     field(Card, "base/fieldTypes/identifier", Identifier),
     ismsa_homeRegisterOrder(Identifier, _),
     N = #min { M : ismsa_homeRegisterOrder(Identifier, M) },
@@ -111,12 +120,16 @@ ismsa_homeOrderInPlace(Home, Card) :-
 % that has no process register.
 %
 % A card whose card before it is also moved waits for the next program, which is solved after
-% the ranks of this program. Each program puts at least one more card in place. The buttons
-% run the program three times, with the creation of the missing parts. This is enough for a
-% home whose registers were in this order before the click: the new registers go after the
-% incident register and the compliance register, and the longest row of moved cards has two
-% cards. A home with another order can need more programs. Then the click moves the registers
-% nearer to the order, and the next click continues.
+% the ranks of this program. Each program puts at least one more card in place. The buttons of
+% the libraries run the program three times with the creation of the missing parts, and then
+% three times alone. The ranks of a program see only the cards that exist before the program,
+% so the new registers are ranked in the later programs. In a new home, the new registers go
+% after the compliance register, and "Documents" moves after them. A home with another order can
+% need more programs. Then the click moves the registers
+% nearer to the order, and the next click continues. The button that adds the area cards
+% (ismsa/reports/homeDashboard) runs the program eight times, because the area cards and
+% "Documents" change their places in every older programme, and the longest row of moved cards
+% can have seven cards.
 %
 
 ismsa_homeOrderBefore(Home, Card, Before) :-

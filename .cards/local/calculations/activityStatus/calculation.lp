@@ -173,17 +173,19 @@ ismsa_assessmentOrder("notApplicable", 6).
 % The tree
 %
 % The area pages (ismsa/cardTypes/areaPage) are the way in to the activities, so the tree
-% hides an activity when its home has the page of its area. The list "Activities" then shows
-% the area pages, and the activities that are on no area page, for example those of another
-% module.
+% hides an activity when its home has the page of its area. In an older home, the list
+% "Activities" then shows the area pages, and the activities that are on no area page, for example
+% those of another module. In a new home, the tree hides the list "Activities" of each area card.
 %
-% The tree also hides evidence that is a record and not a document that people read: the
-% reviews, and the archived documents. In an older programme, the current policies and
-% processes stay visible in "Documents". A review that has work under it, for example a task
-% for a finding, stays visible, because the tree hides the children of a hidden card. In a
-% programme with area pages, the evidence is under its activity
-% (ismsa/calculations/homeStructure), so the tree hides it with the activity. The area page
-% and the activity page show the evidence, and the list "Documents" shows the current
+% The tree also hides the closed records of an activity (E20-D14): a review that passed, a
+% review that a later review replaces (ismsa_supersededReview), and an archived document. The
+% same rule is in secdeva. The current documents, the draft reviews, and a failed review that no
+% later review replaces stay visible, because people work on them. A closed record that has work
+% under it, for example a task for a finding, stays visible, because the tree hides the children
+% of a hidden card. In a programme with area cards, the evidence is under the area card or its
+% list. In a programme with area pages under the list "Activities", the evidence is under its
+% activity (ismsa/calculations/homeStructure), so the tree hides it with the activity. The area
+% page and the activity page show the evidence, and the list "Documents" shows the current
 % documents.
 %
 % The progress figures and the failure counts do not change. ismsa_hiddenButCounted(Card)
@@ -203,20 +205,38 @@ ismsa_assessmentOrder("notApplicable", 6).
 ismsa_hiddenButCounted(Control) :-
     ismsa_activityAreaPage(_, Control, _).
 
+% In a home with area cards, the tree hides the list "Activities" of each area card, and so all the
+% activities in it, also those that are in no step (E20-D12). The area card shows them.
+
+ismsa_hiddenButCounted(List) :-
+    ismsa_areaActivityList(Page, List),
+    ismsa_closestHome(Page, Home),
+    parent(Page, Home).
+
+% The work can be deeper in the tree, for example a task under a review task of the record.
+
 ismsa_evidenceHasWork(Evidence) :-
     ismsa_activityRecord(Evidence),
-    parent(Child, Evidence),
+    ancestor(Child, Evidence),
     not base_projectCardType(Child, "base/cardTypes/reviewTask"),
     not base_projectCardType(Child, "base/cardTypes/checklistItem").
 
-% ismsa_activityRecord(Evidence): the review or archived document is evidence of an activity in
-% the same programme. A record linked only to an activity of another programme stays visible in
-% its own programme.
+% ismsa_activityRecord(Evidence): the closed review or archived document is evidence of an
+% activity in the same programme. A record linked only to an activity of another programme stays
+% visible in its own programme.
+
+ismsa_closedReview(Control, Review) :-
+    field(Review, "workflowState", "Passed"),
+    link(Review, Control, "ismsa/linkTypes/evidences").
+
+ismsa_closedReview(Control, Review) :-
+    ismsa_supersededReview(Control, Review).
 
 ismsa_activityRecord(Evidence) :-
     ismsa_activity(Control),
     link(Evidence, Control, "ismsa/linkTypes/evidences"),
     base_projectCardType(Evidence, "base/cardTypes/review"),
+    ismsa_closedReview(Control, Evidence),
     ismsa_closestHome(Control, Home),
     ismsa_closestHome(Evidence, Home).
 

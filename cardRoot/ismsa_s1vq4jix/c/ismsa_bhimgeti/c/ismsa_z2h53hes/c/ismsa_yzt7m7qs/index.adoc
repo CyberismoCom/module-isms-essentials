@@ -7,4 +7,4 @@
 
 == Description
 
-The dashboard shows one progress tile for each area of work that has a step in the programme. Two or more groups can share an area. For example, the groups "assets", "risks", and "suppliers" of this module share the area "Assets and risks".
+The dashboard shows one progress tile for each area of work that has a step in the programme. Two or more groups can share an area. For example, the groups "assets" and "suppliers" of this module share the area "Assets".

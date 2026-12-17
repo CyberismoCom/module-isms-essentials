@@ -8,6 +8,12 @@ result(result).
 resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_homeDashboardView({{cardKey}}).
 
+% In a programme with area cards, the block "Owners and status" is on the home card, because the
+% Activities lists are hidden (ismsa/reports/homeOwnersAndStatus).
+
+resultField(result, "areaCards", "yes", "shortText") :-
+    ismsa_homeHasAreaCards({{cardKey}}).
+
 resultField(result, "notice", "yes", "shortText") :-
     ismsa_homeSetUpNotice({{cardKey}}).
 

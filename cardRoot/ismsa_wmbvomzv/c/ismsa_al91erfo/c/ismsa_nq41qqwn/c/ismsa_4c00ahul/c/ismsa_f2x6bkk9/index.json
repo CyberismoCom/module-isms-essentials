@@ -1,0 +1,18 @@
+{
+    "rank": "0|f",
+    "workflowState": "Approved",
+    "createdAt": "2026-12-17T14:44:25.409Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_lfrehnrd"
+        }
+    ],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "Test document N1: approved",
+    "templateCardKey": "ismsa_dqfyhzop",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/identifier": "ismsa_document_asset-management-process",
+    "lastUpdated": "2026-12-17T14:44:25.411Z"
+}

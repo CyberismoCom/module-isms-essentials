@@ -4,7 +4,8 @@ The assertion tests are in the folder `tests` of the module repository:
 
 * `tests/central-controls.lp`: the shared activities and their evidence.
 * `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
-* `tests/home-structure.lp`: the area pages, the moves, the Documents list, and what the tree hides and the counts include.
+* `tests/home-area-cards.lp`: the area cards at the top of a new programme, the hidden list "Activities" of each area, and the page "Assets and risks" of an older programme.
+* `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
 * `tests/home-attention.lp`: the block "Needs attention" of the dashboard.
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
@@ -33,6 +34,18 @@ The shell test `tests/module-documentation-links.sh` checks that the content of 
 
 ----
 tests/module-documentation-links.sh
+----
+
+The test `tests/area-cards-migration.py` copies the project to a temporary folder and runs the programs of the button "Add the area cards" on two test programmes: S5, with the area pages of a development version before 1.17.0, and L1, an older programme. Then it checks that nothing is left to move, that each activity is in the list of its area, and that the progress, the assessments, and "Needs attention" do not change. It takes a few minutes. It passes when it prints "PASS".
+
+----
+python3 tests/area-cards-migration.py
+----
+
+The test `tests/area-cards-reports.py` renders reports of the test programme N1, which has area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", and the activity of a document in the Documents list. It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
+
+----
+python3 tests/area-cards-reports.py
 ----
 
 == Test content

@@ -36,7 +36,7 @@ The buttons work in the app. An exported site or document does not show them.
 
 The dashboard shows the progress of each area of work and the next steps. The section "All steps" lists every step of the libraries that you added.
 
-. Open each activity in the Activities list, and create its planned evidence with the button in the activity. See xref:ismsa_9wa36kf7.adoc[Activities].
+. Open each area card, for example Shared work, and create the planned evidence of its activities with the buttons on the card. See xref:ismsa_9wa36kf7.adoc[Activities].
 . Fill in the Assets list and the Risks list, if you added the asset and risk management library. See xref:ismsa_2hdy0zgv.adoc[Assets] and xref:ismsa_tg81fgm1.adoc[Risks].
 . Record incidents and near misses in the Incidents list. See xref:ismsa_y602t038.adoc[Incidents and near misses].
 . Follow the open compliance requirements on the start page. See xref:ismsa_u79kcshn.adoc[Compliance requirements].

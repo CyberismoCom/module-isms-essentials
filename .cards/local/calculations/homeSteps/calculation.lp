@@ -243,8 +243,8 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 % Areas of work
 %
 % The dashboard shows one progress tile for each area of work that has a step in the home. The
-% areas follow the libraries, so that a typical home has at most six tiles, and each tile has
-% more than one control.
+% areas follow the libraries, so that a typical home has at most six tiles. Assets and Risks are
+% two areas (E20-D13), and the suppliers belong to Assets.
 %
 % ismsa_homeArea(Group, Area, Rank, Label)
 %
@@ -252,11 +252,11 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 ismsa_homeArea("central", "central", 1, "Shared work").
 ismsa_homeArea("start", "management", 2, "Management").
 ismsa_homeArea("improvement", "management", 2, "Management").
-ismsa_homeArea("assets", "assetsRisks", 3, "Assets and risks").
-ismsa_homeArea("risks", "assetsRisks", 3, "Assets and risks").
-ismsa_homeArea("suppliers", "assetsRisks", 3, "Assets and risks").
-ismsa_homeArea("operations", "operations", 4, "Operations").
-ismsa_homeArea("ai", "ai", 5, "AI").
+ismsa_homeArea("assets", "assets", 3, "Assets").
+ismsa_homeArea("suppliers", "assets", 3, "Assets").
+ismsa_homeArea("risks", "risks", 4, "Risks").
+ismsa_homeArea("operations", "operations", 5, "Operations").
+ismsa_homeArea("ai", "ai", 6, "AI").
 
 ismsa_homeAreaStep(Home, Area, Key) :-
     ismsa_homeStepControl(Home, Group, Ordinal, _),
@@ -298,28 +298,52 @@ ismsa_homeAreaControl(Home, Area, Control) :-
 %
 % Area pages
 %
-% Each area of work has a page (ismsa/cardTypes/areaPage) under the Activities list. The page
-% lists the activities of the area with their status (ismsa/reports/areaPage). A new home gets
-% the pages from its template. An older home gets them with the button of the dashboard
-% (ismsa/templates/homeAreaPages).
+% Each area of work has a page (ismsa/cardTypes/areaPage). The page lists the activities of the
+% area with their status (ismsa/reports/areaPage).
+%
+% In a new home (ismsa/templates/moduleHome2), the pages are the area cards at the top of the
+% programme (E20-D12). Each area card has a hidden list "Activities" that holds the activities of
+% the area, as the phases of secdeva do. An older home has no pages. A home of a development
+% version before 1.17.0 has the pages under the list "Activities", and the activities are under
+% the pages. Such a home has one page "Assets and risks" for the two areas Assets and Risks.
 %
 % ismsa_homeAreaPage(Area, Identifier): the identifier of the page of the area
 %
 
 ismsa_homeAreaPage("central", "ismsa_area_central").
 ismsa_homeAreaPage("management", "ismsa_area_management").
-ismsa_homeAreaPage("assetsRisks", "ismsa_area_assetsRisks").
+ismsa_homeAreaPage("assets", "ismsa_area_assets").
+ismsa_homeAreaPage("risks", "ismsa_area_risks").
+ismsa_homeAreaPage("assets", "ismsa_area_assetsRisks").
+ismsa_homeAreaPage("risks", "ismsa_area_assetsRisks").
 ismsa_homeAreaPage("operations", "ismsa_area_operations").
 ismsa_homeAreaPage("ai", "ismsa_area_ai").
 
 % ismsa_homeAreaPageCard(Home, Area, Card): the page of the area in the home. If a home has two
 % pages with the same identifier, the first card key is used.
+%
+% ismsa_homeHasAreaCards(Home): the home has area cards at the top of the programme. Then only
+% the area cards are pages. The pages of an older programme stay in its old list "Activities"
+% when the button of the dashboard adds the area cards, and that list is hidden under Shared
+% work.
 
-ismsa_homeAreaPageCandidate(Home, Area, Card) :-
+ismsa_homeAreaPageAny(Home, Area, Card) :-
     ismsa_homeAreaPage(Area, Identifier),
     base_projectCardType(Card, "ismsa/cardTypes/areaPage"),
     field(Card, "base/fieldTypes/identifier", Identifier),
     ismsa_closestHome(Card, Home).
+
+ismsa_homeHasAreaCards(Home) :-
+    ismsa_homeAreaPageAny(Home, _, Card),
+    parent(Card, Home).
+
+ismsa_homeAreaPageCandidate(Home, Area, Card) :-
+    ismsa_homeAreaPageAny(Home, Area, Card),
+    parent(Card, Home).
+
+ismsa_homeAreaPageCandidate(Home, Area, Card) :-
+    ismsa_homeAreaPageAny(Home, Area, Card),
+    not ismsa_homeHasAreaCards(Home).
 
 ismsa_homeAreaPageCard(Home, Area, Card) :-
     ismsa_homeAreaPageCandidate(Home, Area, _),
@@ -328,11 +352,55 @@ ismsa_homeAreaPageCard(Home, Area, Card) :-
 ismsa_homeHasAreaPages(Home) :-
     ismsa_homeAreaPageCard(Home, _, _).
 
-% ismsa_activityAreaPage(Home, Control, Page): the page Page of the area of the activity Control. In
-% a home with area pages, the activity belongs under this page (ismsa/calculations/homeStructure).
+% ismsa_areaActivityList(Page, List): the list "Activities" of an area card. The list of Shared
+% work has the identifier of the old list "Activities", because the buttons of the libraries
+% create the activities in it.
+
+ismsa_activityListIdentifier("ismsa_register_central-controls").
+ismsa_activityListIdentifier("ismsa_register_area-activities").
+
+ismsa_areaActivityList(Page, List) :-
+    base_projectCardType(Page, "ismsa/cardTypes/areaPage"),
+    parent(List, Page),
+    base_projectCardType(List, "ismsa/cardTypes/register"),
+    field(List, "base/fieldTypes/identifier", Identifier),
+    ismsa_activityListIdentifier(Identifier).
+
+% ismsa_activityAreaPage(Home, Control, Parent): the activity Control belongs under the card
+% Parent (ismsa/calculations/homeStructure). Parent is the list "Activities" of the area card, or
+% the page of the area in an older home.
+
+% ismsa_homeAreaList(Home, Area, List): the list "Activities" of the area card. While the button
+% of the dashboard adds the area cards to an older programme, Shared work has no list yet. Then
+% its list is the old list "Activities" of the home, which the button moves under Shared work
+% (ismsa_centralListToMove in ismsa/calculations/homeStructure).
+
+ismsa_homeAreaList(Home, Area, List) :-
+    ismsa_homeHasAreaCards(Home),
+    ismsa_homeAreaPageCard(Home, Area, Page),
+    ismsa_areaActivityList(Page, _),
+    List = #min { L : ismsa_areaActivityList(Page, L) }.
+
+ismsa_homeCentralList(Home, List) :-
+    field(List, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    base_projectCardType(List, "ismsa/cardTypes/register"),
+    ismsa_closestHome(List, Home).
+
+ismsa_homeAreaList(Home, "central", List) :-
+    ismsa_homeHasAreaCards(Home),
+    ismsa_homeAreaPageCard(Home, "central", Page),
+    not ismsa_areaActivityList(Page, _),
+    ismsa_homeCentralList(Home, _),
+    List = #min { L : ismsa_homeCentralList(Home, L) }.
+
+ismsa_activityAreaPage(Home, Control, List) :-
+    ismsa_homeStepControl(Home, Group, _, Control),
+    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeAreaList(Home, Area, List).
 
 ismsa_activityAreaPage(Home, Control, Page) :-
     ismsa_homeStepControl(Home, Group, _, Control),
+    not ismsa_homeHasAreaCards(Home),
     ismsa_homeArea(Group, Area, _, _),
     ismsa_homeAreaPageCard(Home, Area, Page).
 
@@ -347,47 +415,54 @@ ismsa_homeAreaTarget(Home, Area, Control) :-
     ismsa_homeAreaControl(Home, Area, Control),
     not ismsa_homeAreaPageCard(Home, Area, _).
 
-% ismsa_homeAreaPagesTarget(Home, Register): a home with activities and without area pages gets the
-% pages under its Activities list. The button of the dashboard then ranks them first, in the order
-% of the areas. ismsa_homeAreaPageIndex(Home, Card, N) gives the place N of each page, and
-% ismsa_homeAreaPageRank(Home, N, Card, After) ranks page N after page N - 1. The button runs one
-% program for each N, because the rank effects of one program read the ranks from before the
-% program.
+% ismsa_homeAreaCardsTarget(Home): a home with activities and without area cards: an older home,
+% or a home with the area pages of a development version before 1.17.0. The button of the
+% dashboard adds the area cards on the home card (ismsa/templates/homeAreaPages) and moves the cards
+% (ismsa/calculations/homeStructure). The rules of ismsa/calculations/homeRegisterOrder then
+% put the area cards first.
 
-ismsa_homeAreaPagesTarget(Home, Register) :-
+ismsa_homeAreaCardsTarget(Home) :-
     ismsa_newHome(Home),
     ismsa_homeStepControl(Home, _, _, _),
-    not ismsa_homeHasAreaPages(Home),
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
-    ismsa_closestHome(Register, Home).
-
-ismsa_homeAreaPageOrder(Home, Card, Rank) :-
-    ismsa_homeAreaPageCard(Home, Area, Card),
-    ismsa_homeArea(_, Area, Rank, _).
-
-ismsa_homeAreaPageIndex(Home, Card, N) :-
-    ismsa_homeAreaPageOrder(Home, Card, Rank),
-    N = #count { R : ismsa_homeAreaPageOrder(Home, _, R), R <= Rank }.
-
-ismsa_homeAreaPageRank(Home, N, Card, After) :-
-    ismsa_homeAreaPageIndex(Home, Card, N),
-    ismsa_homeAreaPageIndex(Home, After, N - 1).
+    ismsa_homeCentralList(Home, _),
+    not ismsa_homeHasAreaCards(Home).
 
 % The tree shows the progress of the area on its page, and hides the page of an area that has
 % no activities in the home, for example the AI area before the AI use basics library is added.
 
 field(Card, "progress", Value) :-
-    ismsa_homeAreaPageCard(Home, Area, Card),
-    ismsa_homeAreaProgress(Home, Area, _, _, Value).
+    ismsa_homeAreaPageCard(Home, _, Card),
+    Total = #count { K : ismsa_homeAreaPageCard(Home, A, Card), ismsa_homeAreaStep(Home, A, K) },
+    Total > 0,
+    Done = #count { K : ismsa_homeAreaPageCard(Home, A, Card), ismsa_homeAreaStepDone(Home, A, K) },
+    Value = 100 * Done / Total.
 
 % The rule reads only whether the area has a step, and not its progress. The progress depends on
 % the assessments, and these depend on rules that skip hidden cards. A rule for hiddenInTreeView
 % that reads the progress makes a cycle through hiddenInTreeView, and the calculation then takes
 % minutes in a large project.
 
-hiddenInTreeView(Card) :-
+ismsa_areaPageHasStep(Home, Card) :-
     ismsa_homeAreaPageCandidate(Home, Area, Card),
-    not ismsa_homeAreaStep(Home, Area, _).
+    ismsa_homeAreaStep(Home, Area, _).
+
+% An area card also holds documents and lists, and its Activities list can hold activities that are
+% in no step. Such a card stays visible, so that the tree does not hide its content. The rules read
+% only parent and the identifiers, so they make no cycle.
+
+ismsa_areaCardHasContent(Card) :-
+    ismsa_homeAreaPageCandidate(_, _, Card),
+    parent(Child, Card),
+    not ismsa_areaActivityList(Card, Child).
+
+ismsa_areaCardHasContent(Card) :-
+    ismsa_areaActivityList(Card, List),
+    parent(_, List).
+
+hiddenInTreeView(Card) :-
+    ismsa_homeAreaPageCandidate(Home, _, Card),
+    not ismsa_areaPageHasStep(Home, Card),
+    not ismsa_areaCardHasContent(Card).
 
 %
 % Requirement tiles

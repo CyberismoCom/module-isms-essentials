@@ -1,0 +1,20 @@
+{
+    "rank": "0|b",
+    "workflowState": "Passed",
+    "createdAt": "2026-12-17T14:44:21.304Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_lfrehnrd"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "Test review N1: passed",
+    "templateCardKey": "ismsa_8g2qk2hj",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/identifier": "ismsa_review_asset-register",
+    "lastUpdated": "2026-12-17T14:44:21.306Z",
+    "base/fieldTypes/lastReviewed": "2026-06-01",
+    "lastTransitioned": "2026-06-01T10:00:00.000Z"
+}

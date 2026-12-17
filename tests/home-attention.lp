@@ -33,7 +33,10 @@ ismsa_expectFailure(ismsa_cqt2nqt9, ismsa_m72tyk05, "Owner is a required field")
 % Activities that need attention: their assessment is "notOk"
 ismsa_expectAttention(ismsa_cqt2nqt9, ismsa_m72tyk05).
 ismsa_expectAttention(ismsa_l866q2o1, ismsa_u7wh9pho).
-ismsa_expectAttentionCount(2).
+% In N1 (tests/home-area-cards.lp), "Manage the assets of the organisation" has a failed review
+% that no later review replaces, so it is not OK.
+ismsa_expectAttention(ismsa_nq41qqwn, ismsa_lfrehnrd).
+ismsa_expectAttentionCount(3).
 
 % A due review: the activity "Assign the security roles" of S5 is needed, and its only review is
 % from 2020 with a review period of 365 days. The review is due on any date of a test run.

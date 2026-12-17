@@ -40,28 +40,64 @@ resultField(result, "areaPages", "yes", "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeHasAreaPages(Home).
 
-% A home without area pages gets a button that adds them under its Activities list
+% A home without area cards gets a button that adds them (ismsa_homeAreaCardsTarget in
+% ismsa/calculations/homeSteps). The text says whether the home has the area pages of an earlier
+% version.
 
 resultFields(result,
-    "addAreaPages", "yes", "shortText",
+    "addAreaCards", "yes", "shortText",
     "activities", Register, "shortText",
     "activitiesTitle", Title, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaPagesTarget(Home, Register),
+    ismsa_homeAreaCardsTarget(Home),
+    Register = #min { L : ismsa_homeCentralList(Home, L) },
     field(Register, "title", Title).
 
-% A home with area pages that still has activities or evidence in the old places gets a button
-% that moves them (ismsa/calculations/homeStructure)
+resultField(result, "oldAreaPages", "yes", "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaCardsTarget(Home),
+    ismsa_homeHasAreaPages(Home).
+
+% A home with area cards that still has activities, lists, or evidence in the old places gets a
+% button that moves them (ismsa/calculations/homeStructure)
+
+% The button also finishes the order of the cards at the top of the programme, for example when
+% the button "Add the area cards" stopped before its last program (ismsa/calculations/
+% homeRegisterOrder). resultFields takes at most three fields, so the count of the lists has a
+% rule of its own.
+
+ismsa_hdRankPending(Home) :- ismsa_hdHome(Home), ismsa_homeRegisterRank(Home, _, _).
+ismsa_hdRankPending(Home) :- ismsa_hdHome(Home), ismsa_homeRegisterRankFirst(Home, _).
+
+ismsa_hdMoveCounts(Activities, Lists, Evidence) :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaCards(Home),
+    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
+    Lists = #count { List : ismsa_listToMove(Home, List, _); List : ismsa_centralListToMove(Home, List, _) },
+    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
+    Activities + Lists + Evidence > 0.
+
+ismsa_hdMoveCounts(0, 0, 0) :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaCards(Home),
+    ismsa_hdRankPending(Home),
+    not ismsa_activityToMove(Home, _, _),
+    not ismsa_listToMove(Home, _, _),
+    not ismsa_centralListToMove(Home, _, _),
+    not ismsa_evidenceToMove(Home, _, _).
+
+resultField(result, "rankPending", "yes", "shortText") :-
+    ismsa_hdMoveCounts(_, _, _),
+    ismsa_hdRankPending(_).
 
 resultFields(result,
     "moveCards", "yes", "shortText",
     "activitiesToMove", Activities, "integer",
     "evidenceToMove", Evidence, "integer") :-
-    ismsa_hdHome(Home),
-    ismsa_homeHasAreaPages(Home),
-    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
-    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
-    Activities + Evidence > 0.
+    ismsa_hdMoveCounts(Activities, _, Evidence).
+
+resultField(result, "listsToMove", Lists, "integer") :-
+    ismsa_hdMoveCounts(_, Lists, _).
 
 % The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 

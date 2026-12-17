@@ -14,6 +14,15 @@ result(Card) :-
    {{#if onlyWithContent}}ismsa_dashboardHasContent(Card),{{/if}}
    #true.
 
+% In a programme with area cards, the area cards are rows too (E20-D12)
+
+result(Card) :-
+   parent(Card, {{cardKey}}),
+   field(Card, "cardType", "ismsa/cardTypes/areaPage"),
+   not hiddenInTreeView(Card),
+   {{#if onlyWithContent}}ismsa_dashboardHasContent(Card),{{/if}}
+   #true.
+
 orderBy("rank", "ASC").
 
 % A register that has nothing to count has no progress value. The report then shows
@@ -27,11 +36,13 @@ resultField(Card, "hasProgress", "yes", "shortText") :-
 % are the list itself and the cards under it. In a programme with area pages, the policies are
 % under their activities. The list "Documents" then includes the current documents
 % (ismsa_homeCurrentDocument in ismsa/calculations/homeStructure) and the cards under them
-% (ismsa_dashboardDocumentCard), and the list that holds them does not. So each card counts in
-% one list, and the failure counts of the lists add up to the failures of the programme.
+% (ismsa_dashboardDocumentCard), and the list that holds them does not. In a programme with area
+% cards, an area card is a row, and it counts the cards under it, also its lists. So each card
+% counts in one row, and the failure counts of the rows add up to the failures of the programme.
 
 ismsa_dashboardList(Register) :- field(Register, "cardType", "ismsa/cardTypes/register").
 ismsa_dashboardList(Register) :- field(Register, "cardType", "ismsa/cardTypes/riskRegister").
+ismsa_dashboardList(Register) :- field(Register, "cardType", "ismsa/cardTypes/areaPage").
 
 ismsa_dashboardDocumentCard(Document, Register) :-
     ismsa_homeDocumentList(Home, Register),
@@ -62,6 +73,7 @@ ismsa_dashboardHasContent(Register) :-
     ismsa_dashboardCard(Card, Register),
     not base_projectCardType(Card, "ismsa/cardTypes/register"),
     not base_projectCardType(Card, "ismsa/cardTypes/riskRegister"),
+    not base_projectCardType(Card, "ismsa/cardTypes/areaPage"),
     ismsa_countedCard(Card).
 
 field(Register, "ismsa/fieldTypes/failureCount", Count) :-

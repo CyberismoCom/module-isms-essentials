@@ -20,12 +20,14 @@
 % "ismsa_home"                        The home card. Use it for the registers of a library, for
 %                                     example the asset register and the risk register.
 % "ismsa_register_central-controls"   The control register. Use it for the internal
-%                                     controls of a library. All controls of the home are in this
-%                                     register.
+%                                     controls of a library. The button creates them in this
+%                                     register, and then moves each control of a step to the list
+%                                     of its area card.
 % "ismsa_register_processes"          The process register. Use it for the processes, policies,
 %                                     and plans of a library, for example the processes of the
-%                                     asset and risk management library. The buttons in the
-%                                     controls also create their planned evidence there.
+%                                     asset and risk management library. In a home without area
+%                                     cards, the buttons in the controls also create their
+%                                     planned evidence there.
 % "ismsa_register_incidents"          The incident register.
 % "ismsa_register_compliance"         The compliance register. Use it for a library of assessed
 %                                     compliance requirements, for example NIS2 or ISO/IEC 27001.

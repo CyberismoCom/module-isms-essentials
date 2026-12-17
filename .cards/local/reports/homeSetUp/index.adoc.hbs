@@ -35,12 +35,26 @@ The lists, activities, and records of the programme get this owner.
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     {{/quoted}}
   ]
 {{/action}}
@@ -105,12 +119,26 @@ The lists, activities, and records of the programme get this owner.{{/unless}}
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     {{/quoted}}
   ]
 {{/action}}

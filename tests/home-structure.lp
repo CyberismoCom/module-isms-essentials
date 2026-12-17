@@ -123,10 +123,11 @@ result(("FAIL fixture missing", Card)) :-
 
 % The list "Activities" counts its activities, which the tree hides, and shows their progress
 % (ismsa_internalControlInRegister in ismsa/calculations/centralControls). The list has the six
-% activities of the library and one activity that is in no step.
+% activities of the security response and compliance basics library, the three activities of the
+% asset and risk management library, and one activity that is in no step.
 result(("FAIL activities in the list", N)) :-
     N = #count { C : ismsa_internalControlInRegister(ismsa_9lqq86kd, C) },
-    N != 7.
+    N != 10.
 
 result(("FAIL no progress for the list Activities")) :-
     not field(ismsa_9lqq86kd, "progress", _).
@@ -225,20 +226,12 @@ result(("FAIL area target", H, A, C)) :-
     ismsa_expectAreaTarget(H, A, C),
     not ismsa_homeAreaTarget(H, A, C).
 
-result(("FAIL area pages target", ismsa_g04dsanv)) :-
-    not ismsa_homeAreaPagesTarget(ismsa_g04dsanv, ismsa_ijixh4rd).
+% The button of the dashboard adds the area cards to the programmes without them: the older
+% programme L1, and S5 with the area pages of a development version before 1.17.0 (ismsa_homeAreaCardsTarget).
 
-result(("FAIL area pages target in a programme with pages", ismsa_cqt2nqt9)) :-
-    ismsa_homeAreaPagesTarget(ismsa_cqt2nqt9, _).
-
-ismsa_expectPageRank(2, ismsa_ypd84zjk, ismsa_8l8xiam4).
-ismsa_expectPageRank(3, ismsa_wcpc9gb4, ismsa_ypd84zjk).
-ismsa_expectPageRank(4, ismsa_f2z31xqc, ismsa_wcpc9gb4).
-ismsa_expectPageRank(5, ismsa_otzz5cyy, ismsa_f2z31xqc).
-
-result(("FAIL page rank", N, C, A)) :-
-    ismsa_expectPageRank(N, C, A),
-    not ismsa_homeAreaPageRank(ismsa_cqt2nqt9, N, C, A).
+result(("FAIL no area cards target", Home)) :-
+    Home = (ismsa_g04dsanv; ismsa_cqt2nqt9),
+    not ismsa_homeAreaCardsTarget(Home).
 
 result(("FAIL no progress on the page", Page)) :-
     ismsa_expectVisiblePage(Page),
@@ -287,11 +280,12 @@ result(("FAIL evidence under an activity without area pages", Control, Evidence)
 
 
 % The tree hides the page of an area that has no step in the programme (ismsa/calculations/homeSteps).
-% The fixture has only the security response and compliance basics library, so the pages of
-% Assets and risks, Operations, and AI are hidden. The rule must not read the progress of the
-% area: that makes a cycle through hiddenInTreeView, and a large project then takes minutes to
-% calculate.
-ismsa_expectHiddenPage(ismsa_wcpc9gb4).
+% The fixture has the security response and compliance basics library and the asset and risk
+% management library, so the pages of Operations and AI are hidden. The page "Assets and risks"
+% of this older programme is the page of the two areas Assets and Risks, and it is visible. The
+% rule must not read the progress of the area: that makes a cycle through hiddenInTreeView, and
+% a large project then takes minutes to calculate.
+ismsa_expectVisiblePage(ismsa_wcpc9gb4).
 ismsa_expectHiddenPage(ismsa_f2z31xqc).
 ismsa_expectHiddenPage(ismsa_otzz5cyy).
 ismsa_expectVisiblePage(ismsa_8l8xiam4).

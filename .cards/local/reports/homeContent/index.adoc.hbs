@@ -33,6 +33,12 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
 {{/report}}
 ======
 
+{{#if this.areaCards}}
+{{#report}}
+  "name": "ismsa/reports/homeOwnersAndStatus"
+{{/report}}
+
+{{/if}}
 {{#report}}
   "name": "ismsa/reports/homeLibrarySection"{{#if this.notice}},
   "collapsed": true{{/if}}

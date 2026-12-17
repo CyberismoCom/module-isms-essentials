@@ -16,7 +16,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 
 | Asset and risk management
 | The Activities list, the start page, and the Documents list
-| Activities for asset management and risk management. The Assets list and the Risks list. The asset management process and the risk management process
+| Activities for asset management, supplier security, and risk management. The Assets list and the Risks list. The asset management process and the risk management process
 
 | Security operations basics
 | The Activities list
@@ -31,7 +31,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Activities for the AI policy, the AI tools in use, and AI literacy training. The AI tools list. The requirements of the EU AI Act as assessed compliance requirements
 |===
 
-A library brings its activities to the Activities list and its lists to the start page. You create the planned evidence of an activity, such as a process, with the button in the activity.
+A library brings its activities to the list "Activities" of Shared work, and its lists to the start page. Its button then moves each activity of a step to the hidden list of its area card, and the Assets list and the Risks list under the area cards Assets and Risks. You create the planned evidence of an activity, such as a process, with the button in the activity. The evidence goes under the area card of the activity, or to the list that it belongs to.
 
 Other modules can add libraries of their own.
 
@@ -83,6 +83,6 @@ A diagram at the top of the section shows each library as a box. The style of th
 
 == The order of the lists
 
-The buttons keep the lists of the programme in one order in the tree: Documents, Assets, Risks, Activities, Security targets, Security reviews, Tasks, Incidents, and Compliance requirements. A programme with fewer libraries has the same order without the missing lists.
+The buttons keep the cards at the top of the programme in one order in the tree: the area cards Shared work, Management, Assets, Risks, Operations, and AI, then Security targets, Security reviews, Tasks, Incidents, Compliance requirements, and Documents. The lists Assets and Risks are under their area cards, and the lists "Activities" are hidden. A programme with fewer libraries has the same order without the missing lists.
 
 A click ranks the lists that are not in their place. So a click also changes an order of these lists that you made by hand. The buttons do not move the other cards under the start page.

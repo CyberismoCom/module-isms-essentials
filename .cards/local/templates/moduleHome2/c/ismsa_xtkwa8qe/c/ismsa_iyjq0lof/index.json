@@ -3,7 +3,7 @@
     "cardType": "ismsa/cardTypes/register",
     "workflowState": "",
     "links": [],
-    "rank": "0|d",
+    "rank": "0|i",
     "lastUpdated": "2026-11-17T20:32:27.937Z",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/adoptionStep": "step1",

@@ -1,28 +1,31 @@
 %
-% Structure of a governance programme with area pages
+% Structure of a governance programme with area cards
 %
-% In a programme with area pages (ismsa_homeHasAreaPages in ismsa/calculations/homeSteps),
-% the cards follow the areas of work, as the cards of secdeva follow the phases:
+% In a programme with area cards (ismsa_homeHasAreaCards in ismsa/calculations/homeSteps), the
+% cards follow the areas of work, as the cards of secdeva follow the phases (E20-D12):
 %
-% - each activity of a step is under the page of its area
-% - the planned evidence of an activity is under the activity
-%   (ismsa_evidenceTarget in ismsa/calculations/centralControls)
-% - the list "Documents" shows the current documents of the whole programme, wherever they are
-% - the list "Security reviews" is not needed, because the reviews are under their activities.
+% - each activity of a step is in the list "Activities" of its area card
+% - the planned evidence of an activity is under its area card, or under the list that it belongs
+%   to (ismsa_evidenceTarget in ismsa/calculations/centralControls)
+% - the lists Assets and Risks are under their area cards
+% - the list "Documents" shows the current documents of the whole programme, wherever they are.
 %
-% The tree hides the activities on the area pages (ismsa/calculations/activityStatus), so it
-% hides their evidence too. An activity that is in no step, for example an activity of another
-% module, stays in the list "Activities", and its evidence goes under it.
+% The tree hides the lists "Activities" (ismsa/calculations/activityStatus). An activity that is
+% in no step, for example an activity of another module, stays in the list "Activities" of Shared
+% work, and the area card shows it.
 %
-% A programme that is older than the area pages keeps its structure until the button of the
-% dashboard adds the pages (ismsa/reports/homeDashboard). The button also moves the cards.
+% A programme of a development version before 1.17.0 has area pages under the list
+% "Activities", and the activities are under the pages. An older programme has neither. Both keep
+% their structure until the button of the dashboard adds the area cards
+% (ismsa/reports/homeDashboard). The button also moves the cards.
 %
 
 %
 % Cards to move
 %
-% ismsa_activityToMove(Home, Control, Page): the activity Control of a step is not under the page
-% Page of its area (ismsa_activityAreaPage in ismsa/calculations/homeSteps). The button of the
+% ismsa_activityToMove(Home, Control, Page): the activity Control of a step is not under Page, the
+% list "Activities" of its area card or the area page (ismsa_activityAreaPage in
+% ismsa/calculations/homeSteps). The button of the
 % dashboard, the button that finishes the set-up (ismsa/reports/homeSetUp), and the buttons of the
 % libraries (ismsa/reports/installLibraries) move it there. A library creates its activities in the
 % list "Activities", because one library can have activities of more than one area.
@@ -38,7 +41,10 @@ ismsa_activityToMove(Home, Control, Page) :-
 % moves (ismsa_centralEvidence). Other documents stay where they are. Earlier evidence, for
 % example an old review, moves too, so that all the records of an activity are under it.
 
-% The target is an activity only in a home with area pages (level 0 of ismsa_evidenceTarget).
+% The evidence moves only in a home with area cards or area pages (levels 0 and 1 of
+% ismsa_evidenceTarget). In a home with area cards, the target is the list that owns the
+% evidence or the area card of its activity. In a home with area pages, it is the activity.
+% Activity names the target in both cases.
 % Only reviews and controlled documents move. Other planned evidence, for example a list that
 % another module plans as evidence, stays where it is.
 
@@ -54,9 +60,38 @@ ismsa_evidenceToMove(Home, Evidence, Activity) :-
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
     ismsa_movableEvidence(Evidence),
     ismsa_closestHome(Evidence, Home),
-    ismsa_evidenceTarget(Control, EvidenceIdentifier, Activity),
-    base_projectCardType(Activity, "ismsa/cardTypes/internalControl"),
+    ismsa_evidenceTargetInStructure(Control, EvidenceIdentifier, Activity),
     not parent(Evidence, Activity).
+
+%
+% Lists under their area cards
+%
+% ismsa_listToMove(Home, List, Card): in a home with area cards, the lists "Assets" and "Risks"
+% belong under the area cards Assets and Risks (E20-D13). The button of a library creates them on
+% the home card, and the same button then moves them. The rules that order the cards of the home
+% leave these lists out (ismsa/calculations/homeRegisterOrder).
+%
+
+% ismsa_centralListToMove(Home, List, Card): the old list "Activities" of the home belongs under
+% the area card Shared work, when that card has no list of its own.
+
+ismsa_centralListToMove(Home, List, Card) :-
+    ismsa_newHome(Home),
+    ismsa_homeAreaList(Home, "central", List),
+    ismsa_homeAreaPageCard(Home, "central", Card),
+    not parent(List, Card).
+
+ismsa_listArea("ismsa_register_assets", "assets").
+ismsa_listArea("ismsa_register_risks", "risks").
+
+ismsa_listToMove(Home, List, Card) :-
+    ismsa_newHome(Home),
+    ismsa_homeHasAreaCards(Home),
+    ismsa_listArea(Identifier, Area),
+    field(List, "base/fieldTypes/identifier", Identifier),
+    ismsa_closestHome(List, Home),
+    ismsa_homeAreaPageCard(Home, Area, Card),
+    not parent(List, Card).
 
 %
 % The list "Documents"
@@ -94,9 +129,9 @@ field(Register, "base/fieldTypes/progress", 100 * Ok / Total) :-
 %
 % The list "Security reviews"
 %
-% New programmes do not have the list. In an older programme the button of the dashboard moves
-% the reviews to their activities. The tree then hides the list, when it holds only lists, for
-% example the empty lists of earlier years.
+% The information security management library adds the list. The tree hides it while it holds
+% only lists, for example while it is empty, or after the button of the dashboard has moved the
+% reviews to their area cards.
 %
 
 ismsa_homeSecurityReviewsInUse(Register) :-

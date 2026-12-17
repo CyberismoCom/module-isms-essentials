@@ -1,6 +1,10 @@
 {{#each results}}
 {{#if (eq ../register "centralControls")}}
-{{#if this.areaPages}}
+{{#if this.areaCards}}
+This list holds the activities of an area of the governance programme. The tree hides the list, and the area card above it shows the activities with their status. Each activity is done once for the scope of the programme, and the security projects in the scope rely on it.
+
+Each activity has planned evidence, which is under the area card, or under the list that it belongs to. The assessment of an activity is calculated from its evidence. When an activity does not apply to the organisation, mark it as not needed and give a justification.
+{{else if this.areaPages}}
 This list holds the activities of the governance programme. Each area of work has a page under this list, and the activities of an area are on its page. Each activity is done once for the scope of the programme, and the security projects in the scope rely on it.
 
 Each activity has planned evidence, which is under the activity. The assessment of an activity is calculated from its evidence. When an activity does not apply to the organisation, mark it as not needed and give a justification.
@@ -21,32 +25,13 @@ Add an activity of your own, if needed. Link its evidence to it with the link ty
   "buttonLabel": "Add an activity"
 {{/createCards}}
 {{#if this.home}}
-
-.Owners and status
-[%collapsible]
-======
-The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
+{{#unless this.areaCards}}
 
 {{#report}}
-  "name": "ismsa/reports/homeRegisters",
+  "name": "ismsa/reports/homeOwnersAndStatus",
   "cardKey": "{{this.home}}"
 {{/report}}
-
-This table shows the lists that have content. The Activities list has all activities of the programme with their assessments.
-
-{{#report}}
-  "name": "ismsa/reports/dashboard",
-  "cardKey": "{{this.home}}",
-  "onlyWithContent": true
-{{/report}}
-
-The open compliance requirements of the programme, with the reason:
-
-{{#report}}
-  "name": "ismsa/reports/openRequirements",
-  "cardKey": "{{this.home}}"
-{{/report}}
-======
+{{/unless}}
 {{/if}}
 {{/if}}
 {{#if (eq ../register "compliance")}}
@@ -107,7 +92,7 @@ If the organisation does not follow NIS2, mark the requirements as not needed wi
 {{/if}}
 {{#if (eq ../register "processes")}}
 {{#if this.documentList}}
-This list shows the current policies, processes, and plans of the governance programme, with their state. Each planned document is under its activity, on the page of its area. Create a planned document with the button of its activity. The document is then linked to its activity automatically.
+This list shows the current policies, processes, and plans of the governance programme, with their state. {{#if this.areaCards}}Each planned document is under the card of its area, or under the list that it belongs to.{{else}}Each planned document is under its activity, on the page of its area.{{/if}} Create a planned document with the button of its activity. The document is then linked to its activity automatically.
 
 {{#report}}
   "name": "ismsa/reports/homeDocuments"

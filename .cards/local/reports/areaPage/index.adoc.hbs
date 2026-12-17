@@ -30,7 +30,7 @@ This governance programme has no activities in this area yet. To add them, add a
 _The next step of the governance programme._
 
 {{/if}}
-{{this.stepText}}.
+{{#if this.stepText}}{{this.stepText}}.{{else}}{{{this.[base/fieldTypes/description]}}}{{/if}}
 
 {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
@@ -82,5 +82,16 @@ _The next step of the governance programme._
 * [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
 {{/each}}
 ====
+{{/if}}
+{{#if this.activityList}}
+
+Add an activity of your own to this area, if needed. Link its evidence to it with the link type "is evidenced by".
+
+{{#createCards}}
+  "template": "ismsa/templates/internalControl",
+  "buttonLabel": "Add an activity",
+  "cardKey": "{{this.activityList}}",
+  "variant": "outlined"
+{{/createCards}}
 {{/if}}
 {{/each}}

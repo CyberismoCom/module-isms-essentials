@@ -27,6 +27,32 @@ ismsa_apActivity(Card, Assessment, "active", Key) :-
     field(Card, "base/fieldTypes/assessment", Assessment),
     not ismsa_homeStepDone(Home, Group, Ordinal).
 
+% In a home with area cards, the Activities list of the card can also hold activities that are in
+% no step, for example an activity that a user added. The tree hides the list, so the card shows
+% them after the step activities (E20-D12).
+
+ismsa_apOwnActivity(Card) :-
+    ismsa_areaActivityList({{cardKey}}, List),
+    ancestor(Card, List),
+    ismsa_activity(Card),
+    ismsa_closestHome(Card, Home),
+    not ismsa_homeStepControl(Home, _, _, Card).
+
+ismsa_apActivity(Card, Assessment, "done", 9999) :-
+    ismsa_apOwnActivity(Card),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    ismsa_homeStepDoneValue(Assessment).
+ismsa_apActivity(Card, Assessment, "active", 9999) :-
+    ismsa_apOwnActivity(Card),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    not ismsa_homeStepDoneValue(Assessment).
+
+% The button "Add an activity" creates an activity in the Activities list of the card
+
+resultField(result, "activityList", List, "shortText") :-
+    List = #min { L : ismsa_areaActivityList({{cardKey}}, L) },
+    ismsa_areaActivityList({{cardKey}}, _).
+
 childResultCollection(result, "active").
 childResultCollection(result, "done").
 
@@ -52,7 +78,9 @@ resultField(Card, "nextStep", "true", "shortText") :-
     ismsa_homeNextStep(Home, 1, Group, Ordinal).
 
 order(2, "active", 1, "stepKey", "ASC").
+order(2, "active", 2, "title", "ASC").
 order(2, "done", 1, "stepKey", "ASC").
+order(2, "done", 2, "title", "ASC").
 
 % The counts for the summary widget, and the labels of the assessment values
 
@@ -72,7 +100,8 @@ resultFields(result,
     "noActivities", "true", "shortText",
     "home", Home, "shortText") :-
     ismsa_apArea(Home, _),
-    not ismsa_apStep(Home, _, _, _, _).
+    not ismsa_apStep(Home, _, _, _, _),
+    not ismsa_apOwnActivity(_).
 
 resultField(result, "homeTitle", Title, "shortText") :-
     ismsa_apArea(Home, _),

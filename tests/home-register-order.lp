@@ -403,9 +403,12 @@ result(("FAIL unexpected rank in the test home", Home, Identifier, AfterIdentifi
     ismsa_roCardRank(Home, Identifier, AfterIdentifier),
     not ismsa_roCardExpect(Home, Identifier, AfterIdentifier).
 
+% L1 is older than the area cards, so the check skips them.
+
 result(("FAIL register of the test home has no place", Home, Identifier)) :-
     ismsa_roCardExpect(Home, _, _),
     ismsa_homeRegisterOrder(Identifier, _),
+    not ismsa_homeAreaPage(_, Identifier),
     not ismsa_roCardPlaced(Home, Identifier).
 
 ismsa_roCardPlaced(Home, Identifier) :-
@@ -459,10 +462,20 @@ result(("FAIL card with a place is not directly under its home", Home, Card)) :-
 % in order.
 %
 
+% The deprecated template ismsa/templates/moduleHome keeps its old order. Its home has no
+% identifier, so the rules do not order its homes (ismsa_newHome in ismsa/calculations/homeControl).
+
+ismsa_roOldTemplateHome(Home) :-
+    card(Home),
+    not projectCard(Home),
+    field(Home, "cardType", "ismsa/cardTypes/moduleHome"),
+    not field(Home, "base/fieldTypes/identifier", "ismsa_home").
+
 ismsa_roTemplateCard(Card, Parent, N, Rank) :-
     card(Card),
     not projectCard(Card),
     parent(Card, Parent),
+    not ismsa_roOldTemplateHome(Parent),
     field(Card, "base/fieldTypes/identifier", Identifier),
     ismsa_homeRegisterOrder(Identifier, N),
     field(Card, "rank", Rank).
@@ -473,10 +486,16 @@ result(("FAIL registers of a template are not in the order to reach", Card1, Car
     N1 < N2,
     Rank1 >= Rank2.
 
-% The four core registers of the home template have a place
+% The area cards and the three core lists of the home template have a place. The list
+% "Activities" of Shared work is under its area card (E20-D12).
 
+ismsa_roCoreRegister("ismsa_area_central").
+ismsa_roCoreRegister("ismsa_area_management").
+ismsa_roCoreRegister("ismsa_area_assets").
+ismsa_roCoreRegister("ismsa_area_risks").
+ismsa_roCoreRegister("ismsa_area_operations").
+ismsa_roCoreRegister("ismsa_area_ai").
 ismsa_roCoreRegister("ismsa_register_processes").
-ismsa_roCoreRegister("ismsa_register_central-controls").
 ismsa_roCoreRegister("ismsa_register_incidents").
 ismsa_roCoreRegister("ismsa_register_compliance").
 
