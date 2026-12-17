@@ -1,0 +1,11 @@
+== Parameters
+
+* `ExtensibleCard`: the identifier of the extension point, or a card type
+* `ModuleDescription`: the name of the library, for example "the security operations basics library"
+* `Template`: the template of the part
+* `ButtonLabel`: the label of the button in a programme of the deprecated template
+* `ExampleIdentifier`: an identifier of a card in the template, to check whether the part is in the programme
+
+== Description
+
+The facts with the same module description form one library with one button on the start page. The page "Extension points" lists the extension points.

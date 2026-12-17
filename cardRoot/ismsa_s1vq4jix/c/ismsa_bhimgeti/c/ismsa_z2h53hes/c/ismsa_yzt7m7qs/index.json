@@ -1,0 +1,13 @@
+{
+    "rank": "0|yg",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:42:15.225Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_homeArea(Group, Area, Rank, Label)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:42:36.380Z",
+    "base/fieldTypes/category": "Governance programme start page",
+    "base/fieldTypes/briefDescription": "The dashboard area of a group of steps",
+    "lastTransitioned": "2026-12-09T15:42:36.380Z"
+}
