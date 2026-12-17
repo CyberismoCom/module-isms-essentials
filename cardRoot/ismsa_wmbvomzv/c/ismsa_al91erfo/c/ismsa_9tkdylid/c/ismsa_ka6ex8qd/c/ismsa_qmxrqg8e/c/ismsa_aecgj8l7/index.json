@@ -1,0 +1,16 @@
+{
+    "rank": "0|b",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-17T21:22:43.940Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Handle nonconformities and improvements",
+    "templateCardKey": "ismsa_pnoses0o",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "november",
+    "base/fieldTypes/identifier": "ismsa_control_handle-nonconformities-and-improvements",
+    "lastUpdated": "2026-12-17T21:22:44.152Z",
+    "lastTransitioned": "2026-12-17T21:22:44.152Z"
+}

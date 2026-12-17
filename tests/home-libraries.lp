@@ -141,8 +141,8 @@ ismsa_expectTarget("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-
 ismsa_expectTarget("ismsa_test_lib_home-7", "ismsa_control_manage-vulnerabilities-and-updates", "ismsa_document_vulnerability-and-update-management-process", "ismsa_register_processes").
 
 % ismsa_expectLibProgress(HomeId, RegisterId, Progress)
-% 16 controls: 2 OK and 1 not applicable
-ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_central-controls", 18).
+% 17 controls: 2 OK and 1 not applicable
+ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_central-controls", 17).
 % 13 NIS2 requirements: only Article 20(2) is OK. Article 21(2)(g) is open, because L1 does not
 % have the controls that were added on 2026-11-23.
 ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_nis2", 7).
@@ -172,13 +172,15 @@ ismsa_expectInstalled("ismsa_test_lib_home-4", "ismsa/templates/securityResponse
 % how many of them have been added. The section "Libraries" of the home card shows these.
 % The AI use basics library adds three parts (2026-11-25). Its register "AI tools" goes under
 % the supporting assets, so it is offered only in a home that has the asset register
-% (2026-12-06). L5, L6, and L10 have no asset register, so they have nine parts.
-ismsa_expectParts("ismsa_test_lib_home-1", 10, 7).
-ismsa_expectParts("ismsa_test_lib_home-4", 10, 6).
-ismsa_expectParts("ismsa_test_lib_home-5", 9, 2).
-ismsa_expectParts("ismsa_test_lib_home-6", 9, 0).
-ismsa_expectParts("ismsa_test_lib_home-8", 10, 5).
-ismsa_expectParts("ismsa_test_lib_home-10", 9, 2).
+% (2026-12-06). L5, L6, and L10 have no asset register, so they have ten parts. The activity for
+% the nonconformities and the improvements is a part of its own (E20-D20). L1 has it, as after a
+% click on the button of the library.
+ismsa_expectParts("ismsa_test_lib_home-1", 11, 8).
+ismsa_expectParts("ismsa_test_lib_home-4", 11, 6).
+ismsa_expectParts("ismsa_test_lib_home-5", 10, 2).
+ismsa_expectParts("ismsa_test_lib_home-6", 10, 0).
+ismsa_expectParts("ismsa_test_lib_home-8", 11, 5).
+ismsa_expectParts("ismsa_test_lib_home-10", 10, 2).
 
 % The library choice from the answers on the home card (ismsa/calculations/libraryChoice)
 %

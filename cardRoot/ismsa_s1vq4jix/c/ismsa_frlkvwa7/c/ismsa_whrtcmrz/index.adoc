@@ -12,7 +12,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 
 | Information security management basics
 | The Activities list and the start page
-| Activities for the scope and context, the information security policy, training and awareness, and the planning and review of the ISMS. The lists Security targets, Security reviews, and Tasks
+| Activities for the scope and context, the information security policy, training and awareness, the planning and review of the ISMS, and the nonconformities and improvements. The lists Security targets, Security reviews, Tasks, and Improvements. A new programme has the Improvements list already
 
 | Asset and risk management
 | The Activities list, the start page, and the Documents list

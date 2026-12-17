@@ -1,0 +1,12 @@
+{
+    "rank": "0|d",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:26:28.894Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Improvements of test home A",
+    "templateCardKey": "ismsa_m4sv1upt",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_register_improvements",
+    "lastUpdated": "2026-12-17T21:26:28.895Z"
+}

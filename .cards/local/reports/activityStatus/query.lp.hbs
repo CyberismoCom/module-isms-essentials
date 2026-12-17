@@ -95,7 +95,8 @@ order(2, "missing", 1, "title", "ASC").
 
 % A button for each piece of planned evidence. The page shows the buttons for missing
 % evidence first, and the buttons that replace existing evidence apart, so that the user
-% does not create a duplicate by mistake.
+% does not create a duplicate by mistake. A programme has one list of each kind (ismsa_listArea in
+% ismsa/calculations/homeStructure), so a list that exists has no button.
 
 childResultCollection({{cardKey}}, "create") :- ismsa_activity({{cardKey}}).
 childResultCollection({{cardKey}}, "replace") :- ismsa_activity({{cardKey}}).
@@ -105,7 +106,8 @@ ismsa_asCreateGroup(Identifier, "create") :-
     ismsa_activityMissingEvidence({{cardKey}}, Identifier, _).
 ismsa_asCreateGroup(Identifier, "replace") :-
     ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
-    not ismsa_activityMissingEvidence({{cardKey}}, Identifier, _).
+    not ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    not ismsa_listArea(Identifier, _).
 
 childResult({{cardKey}}, (Group, Identifier), Group) :-
     ismsa_asCreateGroup(Identifier, Group).

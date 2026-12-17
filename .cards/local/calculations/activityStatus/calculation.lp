@@ -84,6 +84,7 @@ ismsa_evidenceTemplate("ismsa_document_information-security-policy", "ismsa/temp
 ismsa_evidenceTemplate("ismsa_document_cryptography-rules", "ismsa/templates/cryptographyRules", "Create the cryptography rules").
 ismsa_evidenceTemplate("ismsa_document_training-and-awareness-plan", "ismsa/templates/trainingAndAwarenessPlan", "Create the training and awareness plan").
 ismsa_evidenceTemplate("ismsa_review_management-review", "ismsa/templates/managementReview", "Create a management review").
+ismsa_evidenceTemplate("ismsa_register_improvements", "ismsa/templates/improvementList", "Create the Improvements list").
 ismsa_evidenceTemplate("ismsa_review_human-resources-security", "ismsa/templates/humanResourcesSecurityReview", "Create a human resources security review").
 ismsa_evidenceTemplate("ismsa_review_security-metrics", "ismsa/templates/securityMetricsReport", "Create a security metrics report").
 ismsa_evidenceTemplate("ismsa_document_asset-management-process", "ismsa/templates/assetManagementProcess", "Create the asset management process").

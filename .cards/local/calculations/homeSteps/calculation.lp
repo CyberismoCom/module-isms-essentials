@@ -178,6 +178,7 @@ ismsa_homeStep("improvement", 1, "ismsa_control_training-and-awareness", "Create
 ismsa_homeStep("improvement", 2, "ismsa_control_human-resources-security", "Agree on security for joiners, role changes, and leavers, and check it").
 ismsa_homeStep("improvement", 3, "ismsa_control_measure-security-effectiveness", "Choose the security metrics, and measure them").
 ismsa_homeStep("improvement", 4, "ismsa_control_plan-and-review-isms", "Set the yearly targets, plan the annual wheel, and hold the management review").
+ismsa_homeStep("improvement", 5, "ismsa_control_handle-nonconformities-and-improvements", "Record the nonconformities and the improvement ideas, and correct the nonconformities").
 
 % ismsa_homeStepGroup(Group, Rank, Heading): the groups of the checklist, in order. The ranks
 % leave gaps of ten, so that another module can put a group between two groups of ismsa. Two

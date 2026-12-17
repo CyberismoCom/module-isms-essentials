@@ -69,7 +69,7 @@ ismsa_evidenceToMove(Home, Evidence, Activity) :-
 % ismsa_listToMove(Home, List, Card): in a home with area cards, each list belongs under the
 % area card that owns it (E20-D13, E20-D19): Security targets and Compliance requirements under
 % Foundation, Assets under Assets, Risks under Risks, Incidents under Operations, and Security
-% reviews under Evaluation and improvement. Tasks and Documents stay at the top, because they
+% reviews and Improvements under Evaluation and improvement (E20-D20). Tasks and Documents stay at the top, because they
 % cross the areas. The button of a library creates its lists on the home card, and the same
 % button then moves them. The rules that order the cards of the home
 % leave these lists out (ismsa/calculations/homeRegisterOrder).
@@ -90,6 +90,7 @@ ismsa_listArea("ismsa_register_assets", "assets").
 ismsa_listArea("ismsa_register_risks", "risks").
 ismsa_listArea("ismsa_register_incidents", "operations").
 ismsa_listArea("ismsa_register_security-reviews", "evaluation").
+ismsa_listArea("ismsa_register_improvements", "evaluation").
 
 ismsa_listToMove(Home, List, Card) :-
     ismsa_newHome(Home),

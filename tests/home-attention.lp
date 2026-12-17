@@ -13,7 +13,9 @@ ismsa_expectRiskCount(2).
 % home L6 is not counted: the tree hides the lists of L6 until its set-up is done, and the
 % counts leave out the cards that the tree hides (ismsa_countedCard), as the failure count does.
 ismsa_expectIncident(ismsa_cqt2nqt9, ismsa_sadxg2fg).
-ismsa_expectIncidentCount(1).
+% Test home I1 (tests/improvements.lp) has an open incident too.
+ismsa_expectIncident(ismsa_9tkdylid, ismsa_58k57ll6).
+ismsa_expectIncidentCount(2).
 
 % A risk that is closed, or that the tree hides, is not counted. Home L1 has a closed risk with
 % the level "moderate", and the test hides another one.
@@ -36,7 +38,10 @@ ismsa_expectAttention(ismsa_l866q2o1, ismsa_u7wh9pho).
 % In N1 (tests/home-area-cards.lp), "Manage the assets of the organisation" has a failed review
 % that no later review replaces, so it is not OK.
 ismsa_expectAttention(ismsa_nq41qqwn, ismsa_lfrehnrd).
-ismsa_expectAttentionCount(3).
+% In I1 (tests/improvements.lp), "Handle nonconformities and improvements" has a nonconformity
+% that is open after its due date.
+ismsa_expectAttention(ismsa_9tkdylid, ismsa_aecgj8l7).
+ismsa_expectAttentionCount(4).
 
 % A due review: the activity "Assign the security roles" of S5 is needed, and its only review is
 % from 2020 with a review period of 365 days. The review is due on any date of a test run.

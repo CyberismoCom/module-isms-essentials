@@ -1,0 +1,11 @@
+{
+    "rank": "0|d",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:22:32.471Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/areaPage",
+    "title": "Assets",
+    "templateCardKey": "ismsa_80lza4sd",
+    "base/fieldTypes/identifier": "ismsa_area_assets",
+    "lastUpdated": "2026-12-17T21:22:32.472Z"
+}

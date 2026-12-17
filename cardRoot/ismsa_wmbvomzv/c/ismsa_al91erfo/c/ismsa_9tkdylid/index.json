@@ -1,0 +1,13 @@
+{
+    "rank": "0|o",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:22:32.470Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "Test home I1: improvements",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-12-17T21:22:32.471Z"
+}

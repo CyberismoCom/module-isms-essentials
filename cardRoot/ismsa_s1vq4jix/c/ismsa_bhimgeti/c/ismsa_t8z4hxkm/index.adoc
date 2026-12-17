@@ -8,6 +8,7 @@ Other modules and the rules of this module find cards by the field "Identifier" 
 * `ismsa_register_area-activities`: the list "Activities" of the other area cards.
 * `ismsa_area_central`, `ismsa_area_management`, `ismsa_area_assets`, `ismsa_area_risks`, `ismsa_area_operations`, and `ismsa_area_ai`: the area cards.
 * `ismsa_register_incidents`: the Incidents list.
+* `ismsa_register_improvements`: the Improvements list, under the area card Evaluation and improvement.
 * `ismsa_register_compliance`: the Compliance requirements list.
 
 == The lists of the libraries

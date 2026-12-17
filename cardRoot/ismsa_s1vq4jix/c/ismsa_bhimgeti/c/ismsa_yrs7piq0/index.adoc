@@ -14,6 +14,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/home-register-order.lp`: the order of the lists of a programme.
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules.
 * `tests/ai-tools-register.lp`: the AI tools list.
+* `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements".
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
@@ -35,6 +36,8 @@ The shell test `tests/module-documentation-links.sh` checks that the content of 
 ----
 tests/module-documentation-links.sh
 ----
+
+The test `tests/improvements-reports.py` renders the reports of the Improvements list and the button "Record an improvement". It passes when it prints "PASS".
 
 The test `tests/area-cards-migration.py` copies the project to a temporary folder and runs the programs of the button "Add the area cards" on two test programmes: S5, with the area pages of a development version before 1.17.0, and L1, an older programme. Then it checks that nothing is left to move, that each activity is in the list of its area, and that the progress, the assessments, and "Needs attention" do not change. It takes a few minutes. It passes when it prints "PASS".
 

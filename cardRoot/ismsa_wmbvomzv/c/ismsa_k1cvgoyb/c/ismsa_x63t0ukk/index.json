@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:22:51.128Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Improvements list test: no overdue nonconformity",
+    "templateCardKey": "ismsa_m4sv1upt",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_register_improvements",
+    "lastUpdated": "2026-12-17T21:22:51.130Z"
+}

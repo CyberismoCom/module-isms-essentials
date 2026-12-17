@@ -1,0 +1,19 @@
+The Improvements list holds the nonconformities, the observations, and the improvement ideas of the programme. It is under the area card Evaluation and improvement, and it is the planned evidence of the activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2).
+
+== How the cards work together
+
+An improvement (`ismsa/cardTypes/improvement`) has a kind: a nonconformity, an observation, or an improvement idea. It also has a source: an internal audit, an external audit, an incident, a review, a test, or another source. Corrective actions are not a kind of their own. They are the steps of a nonconformity: the immediate correction, the root cause, the corrective action, and the effectiveness review. The card shows these steps when its kind is a nonconformity.
+
+The workflow of an improvement has the states Open, In progress, Effectiveness review, and Closed.
+
+The incidents, the recovery tests, the incident response exercises, the management reviews, and the security reviews have the button "Record an improvement". It creates an improvement in the Improvements list of the same programme, sets the source, and links the new card to the card with the button.
+
+== What the rules check
+
+* A nonconformity that is not closed after its due date fails a policy check.
+* "Close" is denied for a nonconformity without an effectiveness review.
+* The list is "Not OK" when it has a nonconformity that is open after its due date, "OK" when it has improvements and none is overdue, and "Open" when it is empty. The activity reads this assessment as it reads the assessment of a document.
+
+== What you see
+
+The Improvements list shows a table of its improvements. The due date of an overdue nonconformity is red.

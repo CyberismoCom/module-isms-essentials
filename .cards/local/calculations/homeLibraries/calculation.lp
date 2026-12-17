@@ -52,6 +52,19 @@ ismsa_installableExtension(
     "ismsa_register_security-targets"
 ).
 
+% The activity for the nonconformities and the improvements came in version 1.17.0 (E20-D20). It
+% is a part of its own, so that the button of the library adds it also to a programme that has the
+% earlier parts of the library. Its list "Improvements" is in the template of a new programme
+% (ismsa/templates/moduleHome2). In an older programme, the button of the activity creates the list.
+
+ismsa_installableExtension(
+    "ismsa_register_central-controls",
+    "the information security management basics library",
+    "ismsa/templates/improvementActivity",
+    "Add the activity for nonconformities and improvements",
+    "ismsa_control_handle-nonconformities-and-improvements"
+).
+
 ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the asset and risk management library",
@@ -134,8 +147,8 @@ ismsa_libraryCoverage("the security response and compliance basics library",
     "The duties for each product under the CRA, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.").
 
 ismsa_libraryCoverage("the information security management basics library",
-    "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, and a light management review.",
-    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, the corrective actions, and the full Annex A. Add the ISO/IEC 27001 library for these.").
+    "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, a light management review, and the nonconformities and improvements.",
+    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, and the full Annex A. Add the ISO/IEC 27001 library for these.").
 
 ismsa_libraryCoverage("the asset and risk management library",
     "The Assets and Risks lists, their processes, the yearly reviews of the lists, and the security of the suppliers.",
@@ -194,6 +207,7 @@ ismsa_libraryControl("ismsa_control_training-and-awareness", "Run security train
 ismsa_libraryControl("ismsa_control_plan-and-review-isms", "Plan and review the ISMS", "the information security management basics library").
 ismsa_libraryControl("ismsa_control_human-resources-security", "Manage human resources security", "the information security management basics library").
 ismsa_libraryControl("ismsa_control_measure-security-effectiveness", "Measure the effectiveness of security", "the information security management basics library").
+ismsa_libraryControl("ismsa_control_handle-nonconformities-and-improvements", "Handle nonconformities and improvements", "the information security management basics library").
 
 ismsa_libraryControl("ismsa_control_manage-assets", "Manage the assets of the organisation", "the asset and risk management library").
 ismsa_libraryControl("ismsa_control_manage-risks", "Manage information security risks", "the asset and risk management library").
@@ -233,6 +247,7 @@ ismsa_centralEvidence("ismsa_control_human-resources-security", "ismsa_review_hu
 ismsa_evidenceLocation("ismsa_review_human-resources-security", "ismsa_register_security-reviews").
 ismsa_centralEvidence("ismsa_control_measure-security-effectiveness", "ismsa_review_security-metrics", "Security metrics report").
 ismsa_evidenceLocation("ismsa_review_security-metrics", "ismsa_register_security-targets").
+ismsa_centralEvidence("ismsa_control_handle-nonconformities-and-improvements", "ismsa_register_improvements", "Improvements list").
 
 ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_document_asset-management-process", "Asset management process").
 ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_review_asset-register", "Review of the Assets list").
