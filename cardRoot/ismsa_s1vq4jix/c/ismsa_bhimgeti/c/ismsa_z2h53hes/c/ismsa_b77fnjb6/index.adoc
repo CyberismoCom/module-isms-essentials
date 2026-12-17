@@ -1,0 +1,10 @@
+== Parameters
+
+* `Group`: the name of the group in `ismsa_homeStepGroup`
+* `Ordinal`: the place of the step in its group, from 1 to 99
+* `ControlIdentifier`: the identifier of the activity that does the step
+* `StepText`: the text of the step
+
+== Description
+
+A programme shows only the steps whose activity is in the programme. So the steps of a library that is not added are left out. The step is done when its activity is OK or not needed. The section "All steps" and the next steps of the dashboard both use these facts.

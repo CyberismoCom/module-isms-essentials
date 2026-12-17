@@ -1,0 +1,13 @@
+{
+    "rank": "0|k",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:03:55.761Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_internalControlMissingEvidence(Control)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:33.490Z",
+    "base/fieldTypes/category": "Activities",
+    "base/fieldTypes/briefDescription": "Planned evidence of an activity is missing",
+    "lastTransitioned": "2026-12-07T22:08:33.490Z"
+}

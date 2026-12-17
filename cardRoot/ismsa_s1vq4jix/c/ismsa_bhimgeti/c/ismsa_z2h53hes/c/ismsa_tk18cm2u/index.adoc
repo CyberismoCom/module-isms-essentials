@@ -1,0 +1,8 @@
+== Parameters
+
+* `RequirementIdentifier`: the identifier of an assessed compliance requirement
+* `ControlIdentifier`: the identifier of the activity
+
+== Description
+
+When both cards are in the same governance programme, the activity is linked to the requirement automatically. While the activity is not in the programme, the requirement is not started.

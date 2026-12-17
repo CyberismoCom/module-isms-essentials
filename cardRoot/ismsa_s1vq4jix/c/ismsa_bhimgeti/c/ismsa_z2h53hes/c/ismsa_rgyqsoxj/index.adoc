@@ -1,0 +1,10 @@
+== Parameters
+
+* `Requirement`: the key of an assessed compliance requirement
+* `Identifier`: the identifier of the card that is planned to implement the requirement
+
+== Description
+
+The card with the identifier is planned to implement the requirement, but it is not where the requirement can use it. This module declares the fact for the controls of `ismsa_plannedImplementation`. Another module declares it for its own mappings. For example, secdeva declares it for a mapped security requirement that is not in the project. The module that declares the fact decides where the card must be.
+
+While a card is missing, the requirement is not "OK" and not "In progress". So a partial implementation is not assessed as complete. The explanation of the assessment names the missing card by the title of a template card with the same identifier. If no template card has the identifier, the explanation gives the identifier.

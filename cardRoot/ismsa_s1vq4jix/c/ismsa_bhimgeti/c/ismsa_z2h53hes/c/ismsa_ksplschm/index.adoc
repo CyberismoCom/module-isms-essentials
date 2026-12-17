@@ -1,0 +1,7 @@
+== Parameters
+
+* `Asset`: the key of an asset
+
+== Description
+
+The module does not define this predicate. Another module declares it for an asset that it checks with rules of its own. The required fields of the asset and the denial of "Activate" without an owner then do not apply.

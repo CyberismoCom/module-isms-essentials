@@ -1,0 +1,7 @@
+== Parameters
+
+* `ControlIdentifier`: the identifier of the activity
+
+== Description
+
+The transition "Create" of the activity also runs "Mark as needed". The activities of the libraries have this fact, because to add a library is the decision to do its activities.
