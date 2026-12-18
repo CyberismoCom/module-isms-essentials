@@ -121,7 +121,7 @@ result(("FAIL tasks of the incident without the owner of the incident", N)) :-
     N != 9.
 
 % Only a task without an owner gets one, and only under a record of a type in
-% ismsa_taskOwningRecordType/1.
+% ismsa_taskOwnerFromRecordType/1.
 
 result(("FAIL owner set on a task that has an owner", Task)) :-
     onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
@@ -134,4 +134,57 @@ result(("FAIL owner set on a task outside a record", Task)) :-
 ismsa_testTaskOfRecord(Task) :-
     ancestor(Task, Record),
     base_projectCardType(Record, CardType),
-    ismsa_taskOwningRecordType(CardType).
+    ismsa_taskOwnerFromRecordType(CardType).
+
+% The tasks get the owner only in a programme made from the template "Governance programme". "Test
+% incident O2: no task owners in an old home" (ismsa_nucu41r0) is in Test home L3, which is made
+% from the old template. The incident has the owner incident-o2@example.com, and its ten tasks have
+% no owner.
+
+result(("FAIL owner set on a task in an old home", Task)) :-
+    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
+    ancestor(Task, ismsa_nucu41r0).
+
+result(("FAIL fixture: incident O2 without its owner")) :-
+    not field(ismsa_nucu41r0, "base/fieldTypes/owner", "incident-o2@example.com").
+
+result(("FAIL fixture: incident O2 without its tasks")) :-
+    not 10 = #count { Task : ancestor(Task, ismsa_nucu41r0), base_projectCardType(Task, "base/cardTypes/task") }.
+
+% Planned evidence of a library (ismsa_libraryEvidence) is planned only in a programme that requires
+% the library. The test declares the asset management process as evidence of the asset and risk
+% management library. "Manage the assets of the organisation" plans it, and links it, in Test home
+% N1 (ismsa_lfrehnrd, the library is required). It does not plan it in Test home L1
+% (ismsa_u7wh9pho, "no" to the ISMS question and to the asset and risk question), where the
+% process ismsa_dcn4s9wz is in the programme, or in Test home S5 (ismsa_ww5w6msv, no answer).
+
+ismsa_libraryEvidence("ismsa_document_asset-management-process", "the asset and risk management library").
+
+result(("FAIL evidence of a required library not planned or not linked", ismsa_lfrehnrd)) :-
+    not ismsa_activityHasEvidence(ismsa_lfrehnrd, "ismsa_document_asset-management-process").
+
+ismsa_testNotRequired(ismsa_u7wh9pho).
+ismsa_testNotRequired(ismsa_ww5w6msv).
+
+result(("FAIL evidence planned in a programme that does not require its library", Control)) :-
+    ismsa_testNotRequired(Control),
+    ismsa_plannedEvidenceInHome(Control, "ismsa_document_asset-management-process", _).
+
+result(("FAIL evidence missing in a programme that does not require its library", Control)) :-
+    ismsa_testNotRequired(Control),
+    ismsa_activityMissingEvidence(Control, "ismsa_document_asset-management-process", _).
+
+result(("FAIL button for evidence in a programme that does not require its library", Control)) :-
+    ismsa_testNotRequired(Control),
+    ismsa_activityCreate(Control, "ismsa_document_asset-management-process", _, _, _).
+
+result(("FAIL evidence of a library linked in a programme that does not require it")) :-
+    link(ismsa_dcn4s9wz, ismsa_u7wh9pho, "ismsa/linkTypes/evidences").
+
+result(("FAIL fixture: the library is required", Control)) :-
+    ismsa_testNotRequired(Control),
+    ismsa_closestHome(Control, Home),
+    ismsa_libraryRequired(Home, "the asset and risk management library").
+
+result(("FAIL fixture: no answer in S5")) :-
+    ismsa_homeAnswer(ismsa_cqt2nqt9, _, _).

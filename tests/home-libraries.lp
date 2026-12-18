@@ -73,7 +73,9 @@ ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-assets", "
 ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notOk", "The activity has failed policy checks", 0).
 % The business context analysis in the process register is the evidence of the scope control
 ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_isms-scope-and-context", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 1).
-ismsa_expectLibControl("ismsa_test_lib_home-5", "ismsa_control_manage-risks", "notOk", "The activity has failed policy checks", 0).
+% Only the check of an empty list fails, and evidence is missing. So the activity has not started
+% (ismsa_emptyListCheck).
+ismsa_expectLibControl("ismsa_test_lib_home-5", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % The controls added on 2026-11-23 (E10-D12), without evidence
 ismsa_expectLibControl("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-practices", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
@@ -239,10 +241,10 @@ ismsa_expectNotComplete("ismsa_test_lib_home-7").
 
 result(("FAIL list of an activity not added by the button of its library", Home)) :-
     ismsa_testHome("ismsa_test_lib_home-7", Home),
-    not ismsa_libraryListToAdd(Home, "the information security management basics library", "ismsa/templates/improvementList", Home).
+    not ismsa_libraryListToAdd(Home, "the information security management basics library", "ismsa/templates/improvementList").
 
 result(("FAIL list added again", Home, Template)) :-
-    ismsa_libraryListToAdd(Home, _, Template, _),
+    ismsa_libraryListToAdd(Home, _, Template),
     ismsa_evidenceTemplate(Identifier, Template, _),
     ismsa_identifierInHome(Home, Identifier).
 
@@ -1060,7 +1062,7 @@ result(("FAIL library button adds a part", HomeId, Library, Template, Point)) :-
 result(("FAIL part in the button of another library", Home, Library, Template)) :-
     ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _),
     not ismsa_installableExtension(_, Library, Template, _, _),
-    not ismsa_libraryListToAdd(Home, Library, Template, _),
+    not ismsa_libraryListToAdd(Home, Library, Template),
     not ismsa_testIncludedPart(Library, Template).
 
 ismsa_testIncludedPart(Library, Template) :-

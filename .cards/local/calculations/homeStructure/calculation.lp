@@ -36,14 +36,15 @@ ismsa_activityToMove(Home, Activity, Parent) :-
     ismsa_activityParent(Home, Activity, Parent),
     not parent(Activity, Parent).
 
-% ismsa_movableEvidence(Evidence): only reviews and controlled documents move. Other planned
-% evidence, for example a list that another module plans as evidence, stays where it is.
+% ismsa_movableEvidence(Evidence): only reviews and documents (ismsa_assessedDocument in
+% ismsa/calculations/documentAssessment) move. Other planned evidence, for example a list that
+% another module plans as evidence, stays where it is.
 
 ismsa_movableEvidence(Evidence) :-
     base_projectCardType(Evidence, "base/cardTypes/review").
 
 ismsa_movableEvidence(Evidence) :-
-    base_projectCardType(Evidence, "base/cardTypes/controlledDocument").
+    ismsa_assessedDocument(Evidence).
 
 % ismsa_evidenceToMove(Home, Evidence, Target): the planned evidence Evidence is not under its
 % target. Only the evidence that the identifiers link to an activity moves (ismsa_centralEvidence).
@@ -121,7 +122,7 @@ ismsa_homeDocumentList(Home, Register) :-
 
 ismsa_homeCurrentDocument(Home, Document) :-
     ismsa_homeDocumentList(Home, _),
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     ismsa_closestHome(Document, Home),
     ismsa_countedCard(Document),
     not field(Document, "workflowState", "Archived").

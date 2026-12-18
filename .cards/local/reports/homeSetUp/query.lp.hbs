@@ -137,6 +137,35 @@ resultField(("missing", L), "rank", Rank, "integer") :-
     childResult(result, ("missing", L), "missingLibraries"),
     ismsa_hsRank(L, Rank).
 
+% The cards that the button adds to the chosen libraries that are not added in full, for example the
+% list Improvements. A part gives the top cards of its template.
+
+childResultCollection(result, "missingCards").
+
+childResult(result, ("missingCard", Title), "missingCards") :-
+    ismsa_hsHome(Home),
+    childResult(result, ("missing", L), "missingLibraries"),
+    ismsa_libraryButtonPartToAdd(Home, L, Template, _, _),
+    parent(TopCard, Template),
+    field(TopCard, "title", Title).
+
+resultField(("missingCard", Title), "title", Title, "shortText") :-
+    childResult(result, ("missingCard", Title), "missingCards").
+
+% The notice names up to five cards. With more, it gives their number.
+
+ismsa_hsMissingCardCount(N) :-
+    N = #count { Title : childResult(result, ("missingCard", Title), "missingCards") }.
+
+resultField(result, "fewMissingCards", "yes", "shortText") :-
+    ismsa_hsMissingCardCount(N),
+    N > 0,
+    N <= 5.
+
+resultField(result, "missingCardCount", N, "integer") :-
+    ismsa_hsMissingCardCount(N),
+    N > 5.
+
 ismsa_hsMissingCount(N) :-
     N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
 
@@ -231,3 +260,4 @@ order(2, "questions", 1, "rank", "ASC").
 order(2, "libraries", 1, "rank", "ASC").
 order(2, "missingLibraries", 1, "rank", "ASC").
 order(2, "blockedLibraries", 1, "rank", "ASC").
+order(2, "missingCards", 1, "title", "ASC").

@@ -4,7 +4,7 @@
   "createdAt": "2026-12-18T07:12:05.086Z",
   "links": [],
   "cardType": "base/cardTypes/predicate",
-  "title": "ismsa_taskOwningRecordType(CardType)",
+  "title": "ismsa_taskOwnerFromRecordType(CardType)",
   "templateCardKey": "base_weu9g7lz",
   "lastUpdated": "2026-12-18T07:12:05.088Z",
   "base/fieldTypes/category": "Cards",

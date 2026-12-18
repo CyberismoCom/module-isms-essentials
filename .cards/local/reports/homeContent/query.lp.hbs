@@ -25,3 +25,10 @@ resultField(result, "scopeDescription", "yes", "shortText") :-
 
 resultField(result, "owner", "yes", "shortText") :-
     field({{cardKey}}, "base/fieldTypes/owner", _).
+
+% The section "What this governance programme covers" does not ask to add the ISO/IEC 27001 library
+% when the programme has it. Another module gives the library (ismsa_frameworkLibrary/3).
+
+resultField(result, "iso27001Added", "yes", "shortText") :-
+    ismsa_frameworkLibrary("iso27001", Library, _),
+    ismsa_libraryAdded({{cardKey}}, Library).

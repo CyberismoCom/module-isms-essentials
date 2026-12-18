@@ -296,7 +296,7 @@ ismsa_libraryUndecided(Home, Library) :-
 %
 % A library is added when all its parts are in the home (see ismsa_libraryPart/4 in
 % ismsa/calculations/extensions), every list that its activities plan as evidence is in the home
-% (ismsa_libraryListToAdd/4), and every library that it includes is added
+% (ismsa_libraryListToAdd/3), and every library that it includes is added
 % (ismsa_libraryIncludes/2). It is partly added when the home has only some of this.
 %
 
@@ -305,7 +305,7 @@ ismsa_libraryInHome(Home, Library) :-
 
 ismsa_libraryAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
-    not ismsa_libraryListToAdd(Home, Library, _, _),
+    not ismsa_libraryListToAdd(Home, Library, _),
     ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _);
     ismsa_libraryAdded(Home, Included) : ismsa_libraryIncludes(Library, Included).
 

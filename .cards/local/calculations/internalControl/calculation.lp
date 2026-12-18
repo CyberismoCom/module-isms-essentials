@@ -40,10 +40,15 @@ ismsa_internalControlEvidenceFailure(Control) :-
 % activity needs attention also while its evidence is missing (E20-D30). So the area card, the
 % block "Needs attention", and the requirements give it the same state. The internal controls of
 % other modules keep the assessment "Not started" or "In progress" while evidence is missing.
+%
+% A check of an empty list (ismsa_emptyListCheck in ismsa/calculations/libraryControlChecks) is
+% not a failure of this kind. An empty list means that the work has not started, so a new
+% programme does not need attention only because its lists are empty.
 
 ismsa_activityOwnFailure(Control) :-
   ismsa_activity(Control),
-  base_policyCheckFailure(Control, _, _, _).
+  base_policyCheckFailure(Control, _, Title, _),
+  not ismsa_emptyListCheck(Title).
 
 % Open
 

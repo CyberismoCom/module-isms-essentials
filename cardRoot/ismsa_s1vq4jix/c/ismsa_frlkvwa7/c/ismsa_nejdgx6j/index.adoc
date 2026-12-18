@@ -36,7 +36,7 @@ A programme made before version 1.15.0 keeps the old titles of its lists, for ex
 
 A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
 
-The tasks of an incident, for example "Incident response", get the owner of the incident when they are created. Their owner is not calculated, so a later change to the owner of the incident does not change them.
+The tasks of an incident, for example "Incident response", get the owner of the incident once, when they are created. The owner of a task is not calculated, because the card type of the tasks comes from the base module, and it has no calculated owner. So a later change to the owner of the incident does not change the owners of its tasks, and the tasks of an incident that was created before version 1.17.0 keep an empty owner. Set these owners by hand.
 
 == Security projects
 
@@ -55,7 +55,7 @@ The programme of a project can also be in another workspace. Then the other work
 
 The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups in the order of the work. Each step names the area card of its activity, and ticks itself when its activity is OK or not needed.
 
-An activity is "Needs attention" when a policy check of the activity itself fails, also while its evidence is missing. For example, "Manage the assets of the organisation" needs attention while the Assets list has no assets. The area card, the block "Needs attention" of the dashboard, and the compliance requirements show the same state.
+An activity is "Needs attention" when a policy check of the activity itself fails, also while its evidence is missing. For example, "Manage information security risks" needs attention while a risk is not analysed. A check of an empty list, for example "No risks have been identified", is not counted in this way. An empty list means that the work has not started, so the activity stays "Not started" or "In progress" until its evidence is there. The area card, the block "Needs attention" of the dashboard, and the compliance requirements show the same state.
 
 == What you see
 

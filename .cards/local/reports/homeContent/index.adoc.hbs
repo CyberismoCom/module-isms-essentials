@@ -1,12 +1,5 @@
 {{#each results}}
 {{#if this.dashboard}}
-{{#if this.notice}}
-{{#report}}
-  "name": "ismsa/reports/homeSetUp",
-  "notice": true
-{{/report}}
-
-{{/if}}
 {{#if this.scopeDescription}}
 {{#field}}
   "field": "ismsa/fieldTypes/homeScopeDescription"
@@ -15,6 +8,13 @@
 {{/if}}
 {{#if this.owner}}
 The owner of this governance programme is {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}.
+
+{{/if}}
+{{#if this.notice}}
+{{#report}}
+  "name": "ismsa/reports/homeSetUp",
+  "notice": true
+{{/report}}
 
 {{/if}}
 {{#report}}
@@ -63,7 +63,7 @@ This governance programme is a starter kit. It sets up the security work that is
 
 | ISO/IEC 27001
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
-| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library{{#if this.iso27001Added}}, and this programme has it{{/if}}.
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
@@ -78,7 +78,9 @@ This governance programme is a starter kit. It sets up the security work that is
 
 *When you need more*
 
+{{#unless this.iso27001Added}}
 * To get certified to ISO/IEC 27001, add the ISO/IEC 27001 library.
+{{/unless}}
 * To develop products under the CRA, create security projects with the secure development module, and install the EU CRA module.
 * To meet the national law, read the law and the guidance of the authority. For example, in Finland, read the Cybersecurity Act (Kyberturvallisuuslaki) and the recommendations of Traficom.
 ======
@@ -115,7 +117,7 @@ This governance programme is a starter kit. It sets up the security work that is
 
 | ISO/IEC 27001
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
-| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library{{#if this.iso27001Added}}, and this programme has it{{/if}}.
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
@@ -130,7 +132,9 @@ This governance programme is a starter kit. It sets up the security work that is
 
 *When you need more*
 
+{{#unless this.iso27001Added}}
 * To get certified to ISO/IEC 27001, add the ISO/IEC 27001 library.
+{{/unless}}
 * To develop products under the CRA, create security projects with the secure development module, and install the EU CRA module.
 * To meet the national law, read the law and the guidance of the authority. For example, in Finland, read the Cybersecurity Act (Kyberturvallisuuslaki) and the recommendations of Traficom.
 ======

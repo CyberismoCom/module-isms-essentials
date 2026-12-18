@@ -2,7 +2,9 @@
 %
 % ismsa_assessedDocumentType(CardType): the cards of this type are documents, and the rules below
 % assess them. The Statement of Applicability has a card type of its own. It has an assessment, so
-% that it can be the planned evidence of an activity (E20-D30).
+% that it can be the planned evidence of an activity (E20-D30). The other rules of ismsa that read
+% documents use ismsa_assessedDocument too: the documents of the programme and their summary, the
+% evidence that moves, the archived records, and the conflicts of duties.
 
 ismsa_assessedDocumentType("base/cardTypes/controlledDocument").
 ismsa_assessedDocumentType("ismsa/cardTypes/statementOfApplicability").

@@ -22,6 +22,8 @@ import tempfile
 
 # (report, card, text that the output must contain, what the check means)
 CHECKS = [
+    ('homeContent', 'ismsa_tunfxhm0', 'Information security management basics. Missing: Improvements.',
+     'the notice of a partly added library in L7 names the list that the library misses'),
     ('homeDashboard', 'ismsa_nq41qqwn', '4 cards of evidence are not in their places yet',
      'the dashboard of N1 shows the notice of the button "Move the cards"'),
     ('homeDashboard', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',

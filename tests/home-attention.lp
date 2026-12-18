@@ -45,14 +45,35 @@ ismsa_expectAttention(ismsa_nq41qqwn, ismsa_lfrehnrd).
 ismsa_expectAttention(ismsa_9tkdylid, ismsa_aecgj8l7).
 
 % An activity whose own policy check fails needs attention, also while its evidence is missing
-% (E20-D30). In N1, "Manage information security risks" has no evidence, and its check "No risks
-% have been identified" fails. The other activities of this kind in the fixtures fail the checks
-% of their lists or "Owner is a required field".
-ismsa_expectAttention(ismsa_nq41qqwn, ismsa_8xhe1nv1).
-ismsa_expectAttentionCount(23).
+% (E20-D30). In L1, "Manage information security risks" (ismsa_t9byp5bg) misses evidence, and
+% its checks "Some risks have not been analysed" and "Some risks have no treatment plan" fail. The
+% other activities of this kind in the fixtures fail other checks of their lists or "Owner is a
+% required field".
+ismsa_expectAttention(ismsa_l866q2o1, ismsa_t9byp5bg).
+ismsa_expectAttentionCount(17).
 
-result(("FAIL own failure without its explanation", ismsa_8xhe1nv1)) :-
-    not field(ismsa_8xhe1nv1, "base/fieldTypes/assessmentExplanation", "The activity has failed policy checks").
+result(("FAIL own failure without its explanation", ismsa_t9byp5bg)) :-
+    not field(ismsa_t9byp5bg, "base/fieldTypes/assessmentExplanation", "The activity has failed policy checks").
+
+result(("FAIL fixture: activity L1 does not miss evidence", ismsa_t9byp5bg)) :-
+    not ismsa_activityMissingEvidence(ismsa_t9byp5bg, _, _).
+
+% A check of an empty list is not a failure of the activity itself (ismsa_emptyListCheck). In N1,
+% "Manage information security risks" (ismsa_8xhe1nv1) has no evidence, and its only failed check
+% is "No risks have been identified". So it is "Not started", and it does not need attention.
+
+result(("FAIL activity with only an empty list needs attention", ismsa_8xhe1nv1)) :-
+    ismsa_homeActivityAttention(_, ismsa_8xhe1nv1).
+
+result(("FAIL activity with only an empty list is not Not started", ismsa_8xhe1nv1)) :-
+    not field(ismsa_8xhe1nv1, "base/fieldTypes/assessment", "notStarted").
+
+result(("FAIL fixture: activity N1 does not fail the check of an empty list", ismsa_8xhe1nv1)) :-
+    not base_policyCheckFailure(ismsa_8xhe1nv1, _, "No risks have been identified", _).
+
+result(("FAIL fixture: activity N1 has another failed check", ismsa_8xhe1nv1, Title)) :-
+    base_policyCheckFailure(ismsa_8xhe1nv1, _, Title, _),
+    Title != "No risks have been identified".
 
 % Each activity of a programme with a failed check of its own needs attention, and has exactly one
 % assessment.

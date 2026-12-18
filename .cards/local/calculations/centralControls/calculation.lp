@@ -57,14 +57,35 @@ ismsa_centralEvidence(
     "Security role assignments"
 ).
 
+% ismsa_libraryEvidence(EvidenceIdentifier, Library): the evidence is planned only in a programme
+% that requires the library (ismsa_libraryRequired in ismsa/calculations/libraryChoice). Another
+% module adds the fact for evidence that only its library needs. For example, ismsb plans the
+% Statement of Applicability for "Manage information security risks" only in a programme that
+% aims for ISO/IEC 27001 certification. A programme that answers "no", or does not answer, does
+% not plan it.
+%
+% ismsa_plannedEvidence(Control, EvidenceIdentifier): the activity Control plans the evidence. An
+% activity outside a programme plans all its evidence. ismsa_plannedEvidenceInHome(Control,
+% EvidenceIdentifier, Home) is the same for an activity of a programme. All the rules of planned
+% evidence read these two predicates, so that they alone decide the plan.
+
+ismsa_plannedEvidence(Control, EvidenceIdentifier) :-
+    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
+    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    ismsa_libraryRequired(Home, Library) :
+        ismsa_libraryEvidence(EvidenceIdentifier, Library), ismsa_closestHome(Control, Home).
+
+ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
+    ismsa_plannedEvidence(Control, EvidenceIdentifier),
+    ismsa_closestHome(Control, Home).
+
 % The evidence and the control must be in the same ISMS home. A card that is not in a home
 % gets no evidence links from these rules.
 
 link(Evidence, Control, "ismsa/linkTypes/evidences") :-
-    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
-    ismsa_closestHome(Control, Home),
     ismsa_closestHome(Evidence, Home).
 
 % A central control misses evidence also when some, but not all, of its planned evidence is
@@ -74,9 +95,7 @@ link(Evidence, Control, "ismsa/linkTypes/evidences") :-
 % ismsa_internalControlCountedEvidence).
 
 ismsa_internalControlMissingEvidence(Control) :-
-    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    ismsa_plannedEvidence(Control, EvidenceIdentifier),
     ismsa_internalControlHasCountedEvidence(Control),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
         ismsa_internalControlCountedEvidence(Control, Evidence).
@@ -116,12 +135,6 @@ ismsa_internalControlMissingEvidence(Control) :-
 %
 
 ismsa_evidenceLocation("ismsa_review_regulation-changes", "ismsa_register_compliance").
-
-ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
-    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    ismsa_closestHome(Control, Home).
 
 % ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity): an activity that plans the
 % evidence, with the key of its step. An activity that is in no step gets a key after all steps.
@@ -236,20 +249,23 @@ fieldCalculated(Card, "base/fieldTypes/owner", Owner) :-
     calculatedField(CardType, "base/fieldTypes/owner"),
     overridableField(CardType, "base/fieldTypes/owner").
 
-% The tasks of a record are of the card type base/cardTypes/task, whose owner is not calculated.
-% So a task gets the owner of its record when it is created, and the user can change it (E20-D30).
-% ismsa_taskOwningRecordType(CardType): the tasks under a record of this card type get the owner of
-% the record, also the tasks under its tasks. Another module adds a fact for its own records, for
-% example ismsb for the audits.
+% The tasks of a record are of the card type base/cardTypes/task, whose owner is not calculated,
+% and Cyberismo does not calculate the owner of a task. So a task gets the owner of its record once,
+% when it is created, and the user can change it (E20-D30). A later change to the owner of the
+% record does not change the task.
+%
+% ismsa_taskOwnerFromRecordType(CardType): the tasks under a record of this card type get the owner
+% of the record, also the tasks under its tasks. Another module adds a fact for its own records,
+% for example ismsb for the audits.
 
-ismsa_taskOwningRecordType("ismsa/cardTypes/incident").
+ismsa_taskOwnerFromRecordType("ismsa/cardTypes/incident").
 
 onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", Owner) :-
     base_projectCardType(Task, "base/cardTypes/task"),
     not field(Task, "base/fieldTypes/owner", _),
     ancestor(Task, Record),
     base_projectCardType(Record, CardType),
-    ismsa_taskOwningRecordType(CardType),
+    ismsa_taskOwnerFromRecordType(CardType),
     ismsa_closestHome(Record, Home),
     ismsa_homeWithCentralControls(Home),
     field(Record, "base/fieldTypes/owner", Owner).
@@ -356,13 +372,13 @@ ismsa_roleTarget(Home, Card) :-
 % or approves their own document. The role assignments show these.
 
 ismsa_dutyConflict(Document, Person, "owns the document and also reviews it") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "base/fieldTypes/owner", Person),
     parent(Task, Document),
     base_projectCardType(Task, "base/cardTypes/reviewTask"),
     field(Task, "base/fieldTypes/owner", Person).
 
 ismsa_dutyConflict(Document, Person, "owns the document and also approves it") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "base/fieldTypes/owner", Person),
     field(Document, "base/fieldTypes/approver", Person).

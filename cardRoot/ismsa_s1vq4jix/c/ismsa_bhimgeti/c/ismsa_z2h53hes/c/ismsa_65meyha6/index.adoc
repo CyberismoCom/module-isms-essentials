@@ -1,0 +1,8 @@
+== Parameters
+
+* `EvidenceIdentifier`: the identifier of the planned evidence (`ismsa_centralEvidence`)
+* `ModuleDescription`: the key of the library, for example "the ISO/IEC 27001 library"
+
+== Description
+
+The activities plan the evidence only in a programme whose answers require the library. In a programme that answers "no" to the question of the library, or does not answer it, the activities do not plan the evidence, do not miss it, and get no evidence link to it. The ISMS pro module declares the fact for the Statement of Applicability, which "Manage information security risks" plans only for ISO/IEC 27001 certification.

@@ -54,7 +54,7 @@ ismsa_activityEarlierEvidence(Control, Evidence) :-
 %
 % ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) means that the
 % programme has no counted card for the planned evidence EvidenceIdentifier of Control
-% (ismsa_centralEvidence in ismsa/calculations/centralControls). Evidence that does not
+% (ismsa_plannedEvidenceInHome in ismsa/calculations/centralControls). Evidence that does not
 % count does not fill the plan.
 %
 
@@ -64,7 +64,7 @@ ismsa_activityHasEvidence(Control, EvidenceIdentifier) :-
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
 
 ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
-    ismsa_activity(Control),
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, _),
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, Title),
     not ismsa_activityHasEvidence(Control, EvidenceIdentifier).
@@ -114,11 +114,8 @@ ismsa_evidenceTemplate("ismsa_review_central-role-assignments", "ismsa/templates
 % from Template, under the card Target of the same programme.
 
 ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target) :-
-    ismsa_activity(Control),
-    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-    ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel),
-    ismsa_evidenceTarget(Control, EvidenceIdentifier, Target).
+    ismsa_evidenceTarget(Control, EvidenceIdentifier, Target),
+    ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel).
 
 %
 % The next action for evidence
@@ -246,7 +243,7 @@ ismsa_activityRecord(Evidence) :-
 ismsa_activityRecord(Evidence) :-
     ismsa_activity(Control),
     link(Evidence, Control, "ismsa/linkTypes/evidences"),
-    base_projectCardType(Evidence, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Evidence),
     field(Evidence, "workflowState", "Archived"),
     ismsa_closestHome(Control, Home),
     ismsa_closestHome(Evidence, Home).

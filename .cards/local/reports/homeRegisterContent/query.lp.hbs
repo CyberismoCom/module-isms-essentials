@@ -26,4 +26,4 @@ resultField(result, "areaPages", "yes", "shortText") :-
 resultField(result, "ownDocuments", "yes", "shortText") :-
     ismsa_homeDocumentList(_, {{cardKey}}),
     parent(Document, {{cardKey}}),
-    base_projectCardType(Document, "base/cardTypes/controlledDocument").
+    ismsa_assessedDocument(Document).
