@@ -113,7 +113,9 @@ result(("FAIL CRA guidance is on without eucra")) :-
 % responder@example.com, and it keeps it. "Test task O1: under a task with a stored owner"
 % (ismsa_o1nest01) is under "Incident response", and gets its owner. "Test task O3: a task that is
 % not under a record" (ismsa_o1free01) is in the Incidents list, whose owner is
-% home-l6@example.com, and gets no owner.
+% home-l6@example.com, and gets no owner. Test tasks O4, O5, and O6 (ismsa_o1free02, ismsa_o1free03,
+% and ismsa_o1free04) are a monthly, a quarterly, and an annual task in the same list, and get no
+% owner either.
 
 ismsa_expectTaskOwner(ismsa_h7hyd0kn, "responder@example.com").
 ismsa_expectTaskOwner(ismsa_o1nest01, "responder@example.com").
@@ -136,15 +138,18 @@ result(("FAIL tasks of incident O1 with the owner of the incident", N)) :-
     N = #count { Task : ismsa_expectTaskOwner(Task, "home-l6@example.com") },
     N != 9.
 
-result(("FAIL a task outside a record has an owner", Owner)) :-
-    field(ismsa_o1free01, "base/fieldTypes/owner", Owner).
+ismsa_testTaskOutsideRecord(ismsa_o1free01; ismsa_o1free02; ismsa_o1free03; ismsa_o1free04).
+
+result(("FAIL a task outside a record has an owner", Task, Owner)) :-
+    ismsa_testTaskOutsideRecord(Task),
+    field(Task, "base/fieldTypes/owner", Owner).
 
 result(("FAIL fixture: task O3 is not in a list with an owner")) :-
     not card(ismsa_o1free01);
     not 1 = #count { Owner : parent(ismsa_o1free01, List), field(List, "base/fieldTypes/owner", Owner) }.
 
 result(("FAIL fixture missing", Card)) :-
-    Card = (ismsa_h7hyd0kn; ismsa_o1nest01; ismsa_o1free01),
+    Card = (ismsa_h7hyd0kn; ismsa_o1nest01; ismsa_o1free01; ismsa_o1free02; ismsa_o1free03; ismsa_o1free04),
     not card(Card).
 
 % The tasks get an owner only in a programme made from the template "Governance programme". "Test
