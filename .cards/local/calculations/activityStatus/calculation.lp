@@ -97,8 +97,8 @@ ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
 % identifier, for example a Statement of Applicability (E20-D35), is not the evidence. While the
 % activity misses the evidence, the card shows a notification that tells how to set the identifier,
 % and the status block of the activity points to the card in place of the button, so that nobody
-% creates a second card (E20-D34). Other documents made from the same template, for example a
-% privacy notice, get the notification too, so it says that they need no identifier.
+% creates a second card (E20-D34). Other documents made from the same template get the
+% notification too, so it says that they need no identifier.
 %
 % ismsa_documentWithoutTemplateIdentifier(Document, Identifier): the document (ismsa_assessedDocument)
 % is made from a template card that has the identifier Identifier, but the document does not have
@@ -111,20 +111,22 @@ ismsa_documentWithoutTemplateIdentifier(Card, Identifier) :-
     not field(Card, "base/fieldTypes/identifier", Identifier),
     not field(Card, "workflowState", "Archived").
 
-% ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card): the activity misses the
-% planned evidence, and the document Card of the same programme is made from its template without
-% the identifier.
+% ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card): the activity is needed and
+% misses the planned evidence, and the document Card of the same programme is made from its template
+% without the identifier. The status block shows missing evidence only while the activity is
+% needed, so the notification does the same.
 
 ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card) :-
     ismsa_activityMissingEvidence(Control, EvidenceIdentifier, _),
+    field(Control, "workflowState", "Needed"),
     ismsa_closestHome(Control, Home),
     ismsa_documentWithoutTemplateIdentifier(Card, EvidenceIdentifier),
     ismsa_closestHome(Card, Home).
 
 notification(Card, "ISMS", "This card is not the evidence of its activity",
     @concatenate("This card is made from the template of the evidence of the activity \"", Title,
-        "\", but it has no identifier, so the activity does not count it. If this card is the evidence, edit it, show the field \"Identifier\", and set it to ",
-        EvidenceIdentifier, ". If it is another document, for example a privacy notice, it needs no identifier.")) :-
+        "\", but it has no identifier, so the activity does not count it. If this card is the evidence, click Show more, and set the field Identifier to ",
+        EvidenceIdentifier, ". If this card is another document made from the same template, it needs no identifier.")) :-
     ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card),
     field(Control, "title", Title).
 

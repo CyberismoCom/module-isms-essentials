@@ -4,4 +4,4 @@
 
 == Description
 
-A task under a record of this card type gets the owner of the record when the task is created. This also applies to the tasks under its tasks. The tasks are of the card type `base/cardTypes/task`, whose owner is not calculated, so the owner is set once. The user can change it. Only a task without an owner, in a programme made from the template "Governance programme", gets an owner. This module declares the fact for the incidents. The ISMS pro module declares it for the audits.
+A task under a record of this card type gets the owner of the record. A task under one of its tasks gets the owner of that task. The owner is calculated, and a stored owner wins, so the user can change it. Only the tasks in a programme made from the template "Governance programme" get an owner. This module declares the fact for the incidents. The ISMS pro module declares it for the audits.

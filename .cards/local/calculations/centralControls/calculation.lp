@@ -232,8 +232,8 @@ onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed") :-
 % In an ISMS home made from ismsa/templates/moduleHome2, a card whose owner is calculated and
 % overridable gets the owner of its parent card. So the owner of the home is the owner of the
 % registers, the controls, the evidence, and the records, until someone overrides it. All card
-% types of this module with an owner work like this (2026-11-24), except the home itself. The
-% owner of a role assignment is the person in the role, so it is not inherited. Such a home has a control register
+% types of this module with an owner work like this (2026-11-24), except the home itself. The tasks
+% of base work as described below. The owner of a role assignment is the person in the role, so it is not inherited. Such a home has a control register
 % with the identifier "ismsa_register_central-controls". The control register of the old home
 % template (ismsa/templates/moduleHome) has another identifier, so its cards do not change.
 %
@@ -248,30 +248,48 @@ fieldCalculated(Card, "base/fieldTypes/owner", Owner) :-
     parent(Card, Parent),
     field(Parent, "base/fieldTypes/owner", Owner),
     base_projectCardType(Card, CardType),
+    not ismsa_taskCardType(CardType),
     calculatedField(CardType, "base/fieldTypes/owner"),
     overridableField(CardType, "base/fieldTypes/owner").
 
-% The tasks of a record are of the card type base/cardTypes/task, whose owner is not calculated,
-% and Cyberismo does not calculate the owner of a task. So a task gets the owner of its record once,
-% when it is created, and the user can change it (E20-D30). A later change to the owner of the
-% record does not change the task. When base allows a calculated owner that the user can override
-% on base/cardTypes/task, a later version will calculate it (E20-D36).
+% The owner of the task types of base is calculated and overridable. Base does not calculate it. In
+% such a home, a task under a record gets the owner of its parent: the owner of the record, or of
+% the task that it is under. Other tasks get no owner from this module. A stored owner wins over the
+% calculated owner, so a user can change the owner of a task (E20-D38).
 %
-% ismsa_taskOwnerFromRecordType(CardType): the tasks under a record of this card type get the owner
-% of the record, also the tasks under its tasks. Another module adds a fact for its own records,
-% for example ismsb for the audits.
+% ismsa_taskOwnerRecordType(CardType): the tasks under a record of this card type get the owner of
+% the record. Another module adds a fact for its own records, for example ismsb for the audits.
+% ismsa_recordTask(Task): the task is under a record of such a card type, also under its tasks.
 
-ismsa_taskOwnerFromRecordType("ismsa/cardTypes/incident").
+ismsa_taskCardType("base/cardTypes/task").
+ismsa_taskCardType("base/cardTypes/monthlyTask").
+ismsa_taskCardType("base/cardTypes/quarterlyTask").
+ismsa_taskCardType("base/cardTypes/annualTask").
 
-onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", Owner) :-
-    base_projectCardType(Task, "base/cardTypes/task"),
-    not field(Task, "base/fieldTypes/owner", _),
-    ancestor(Task, Record),
-    base_projectCardType(Record, CardType),
-    ismsa_taskOwnerFromRecordType(CardType),
-    ismsa_closestHome(Record, Home),
+ismsa_taskOwnerRecordType("ismsa/cardTypes/incident").
+
+ismsa_recordTask(Task) :-
+    base_projectCardType(Task, TaskType),
+    ismsa_taskCardType(TaskType),
+    parent(Task, Record),
+    base_projectCardType(Record, RecordType),
+    ismsa_taskOwnerRecordType(RecordType).
+
+ismsa_recordTask(Task) :-
+    base_projectCardType(Task, TaskType),
+    ismsa_taskCardType(TaskType),
+    parent(Task, ParentTask),
+    ismsa_recordTask(ParentTask).
+
+fieldCalculated(Task, "base/fieldTypes/owner", Owner) :-
+    ismsa_recordTask(Task),
+    ismsa_closestHome(Task, Home),
     ismsa_homeWithCentralControls(Home),
-    field(Record, "base/fieldTypes/owner", Owner).
+    parent(Task, Parent),
+    field(Parent, "base/fieldTypes/owner", Owner),
+    base_projectCardType(Task, TaskType),
+    calculatedField(TaskType, "base/fieldTypes/owner"),
+    overridableField(TaskType, "base/fieldTypes/owner").
 
 %
 % Progress of a register of internal controls

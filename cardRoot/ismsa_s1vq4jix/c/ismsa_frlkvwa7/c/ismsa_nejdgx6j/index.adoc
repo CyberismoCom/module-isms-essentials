@@ -36,7 +36,7 @@ A programme made before version 1.15.0 keeps the old titles of its lists, for ex
 
 A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
 
-The tasks of an incident, for example "Incident response", get the owner of the incident once, when they are created. The owner of a task is not calculated, because the card type of the tasks comes from the base module, and it has no calculated owner. So a later change to the owner of the incident does not change the owners of its tasks, and the tasks of an incident that was created before version 1.17.0 keep an empty owner. Set these owners by hand. When the base module allows a calculated owner that the user can override on the card type of the tasks (`base/cardTypes/task`), a later version of this module will calculate the owner of the tasks (E20-D36).
+The owner of a task under an incident, for example "Incident response", is calculated. The task gets the owner of the incident, and a task under another task gets the owner of that task. So a change to the owner of the incident also changes the owners of its tasks. A task that has a stored owner keeps it, and you can set another owner on any task. Other tasks, for example the tasks in the list Tasks, get no owner from this module.
 
 == Security projects
 

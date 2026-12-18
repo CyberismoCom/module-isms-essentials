@@ -106,44 +106,55 @@ result(("FAIL owner", HomeId, ControlId)) :-
 result(("FAIL CRA guidance is on without eucra")) :-
     ismsa_craGuidance.
 
-% The tasks of a record get the owner of the record when they are created (E20-D30). "Test
-% incident O1: owners of the tasks" (ismsa_zh511g1v) is in the Incidents list of Test home L6,
-% whose owner is home-l6@example.com. Nine of its ten tasks have no owner, as before the creation
-% transition. Seven of them are under the task "Incident communication". The task "Incident
-% response" has the owner responder@example.com, and it keeps it.
+% The owner of a task under a record is calculated (E20-D38). "Test incident O1: owners of the
+% tasks" (ismsa_zh511g1v) is in the Incidents list of Test home L6, whose owner is
+% home-l6@example.com. Nine of its tasks have no stored owner, and get the owner of the incident.
+% Seven of them are under the task "Incident communication". The task "Incident response" has the stored owner
+% responder@example.com, and it keeps it. "Test task O1: under a task with a stored owner"
+% (ismsa_o1nest01) is under "Incident response", and gets its owner. "Test task O3: a task that is
+% not under a record" (ismsa_o1free01) is in the Incidents list, whose owner is
+% home-l6@example.com, and gets no owner.
 
-ismsa_testTaskOwner(Task) :-
-    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", "home-l6@example.com"),
-    ancestor(Task, ismsa_zh511g1v).
+ismsa_expectTaskOwner(ismsa_h7hyd0kn, "responder@example.com").
+ismsa_expectTaskOwner(ismsa_o1nest01, "responder@example.com").
 
-result(("FAIL tasks of the incident without the owner of the incident", N)) :-
-    N = #count { Task : ismsa_testTaskOwner(Task) },
+ismsa_expectTaskOwner(Task, "home-l6@example.com") :-
+    ancestor(Task, ismsa_zh511g1v),
+    base_projectCardType(Task, "base/cardTypes/task"),
+    Task != ismsa_h7hyd0kn,
+    Task != ismsa_o1nest01.
+
+result(("FAIL task owner", Task, Owner)) :-
+    ismsa_expectTaskOwner(Task, Owner),
+    not field(Task, "base/fieldTypes/owner", Owner).
+
+result(("FAIL task with more than one owner", Task)) :-
+    ismsa_expectTaskOwner(Task, _),
+    #count { Owner : field(Task, "base/fieldTypes/owner", Owner) } > 1.
+
+result(("FAIL tasks of incident O1 with the owner of the incident", N)) :-
+    N = #count { Task : ismsa_expectTaskOwner(Task, "home-l6@example.com") },
     N != 9.
 
-% Only a task without an owner gets one, and only under a record of a type in
-% ismsa_taskOwnerFromRecordType/1.
+result(("FAIL a task outside a record has an owner", Owner)) :-
+    field(ismsa_o1free01, "base/fieldTypes/owner", Owner).
 
-result(("FAIL owner set on a task that has an owner", Task)) :-
-    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
-    field(Task, "base/fieldTypes/owner", _).
+result(("FAIL fixture: task O3 is not in a list with an owner")) :-
+    not card(ismsa_o1free01);
+    not 1 = #count { Owner : parent(ismsa_o1free01, List), field(List, "base/fieldTypes/owner", Owner) }.
 
-result(("FAIL owner set on a task outside a record", Task)) :-
-    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
-    not ismsa_testTaskOfRecord(Task).
+result(("FAIL fixture missing", Card)) :-
+    Card = (ismsa_h7hyd0kn; ismsa_o1nest01; ismsa_o1free01),
+    not card(Card).
 
-ismsa_testTaskOfRecord(Task) :-
-    ancestor(Task, Record),
-    base_projectCardType(Record, CardType),
-    ismsa_taskOwnerFromRecordType(CardType).
-
-% The tasks get the owner only in a programme made from the template "Governance programme". "Test
+% The tasks get an owner only in a programme made from the template "Governance programme". "Test
 % incident O2: no task owners in an old home" (ismsa_nucu41r0) is in Test home L3, which is made
 % from the old template. The incident has the owner incident-o2@example.com, and its ten tasks have
 % no owner.
 
-result(("FAIL owner set on a task in an old home", Task)) :-
-    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
-    ancestor(Task, ismsa_nucu41r0).
+result(("FAIL owner of a task in an old home", Task)) :-
+    ancestor(Task, ismsa_nucu41r0),
+    field(Task, "base/fieldTypes/owner", _).
 
 result(("FAIL fixture: incident O2 without its owner")) :-
     not field(ismsa_nucu41r0, "base/fieldTypes/owner", "incident-o2@example.com").

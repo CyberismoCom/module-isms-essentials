@@ -2,7 +2,7 @@ The changes in each version, newest first.
 
 == 1.17.0
 
-This version needs base 1.15.0 or later.
+This version needs base 1.16.0 or later.
 
 The structure of the governance programme:
 
@@ -37,9 +37,9 @@ Improvements:
 
 Owners and documents:
 
-* A task of an incident gets the owner of the incident once, when the task is created, also a task under another task. The owner of a task is not calculated, because the base module does not calculate it. So a later change to the owner of the incident does not change the tasks, and the tasks of older incidents keep an empty owner. The user can change the owner. When the base module allows a calculated owner that the user can override on `base/cardTypes/task`, a later version of ismsa will calculate the owner of the tasks (E20-D36). Until then, the owner is set once, at creation. A module declares the records whose tasks get their owner with `ismsa_taskOwnerFromRecordType`.
+* The owner of a task under an incident is calculated. The task gets the owner of the incident, and a task under another task gets the owner of that task. This also applies to the tasks of incidents that were created before this version. A stored owner wins, so a task that has an owner keeps it, and the user can change the owner. Other tasks get no owner from this module. A module declares the records whose tasks get their owner with `ismsa_taskOwnerRecordType`. Base 1.16.0 makes the owner of a task calculated, and this is why this version needs it.
 * A Statement of Applicability has an assessment, in the same way as a controlled document. The rules of the documents, the evidence that moves, and the conflicts of duties include it. `ismsa_assessedDocumentType` names the card types that are assessed as documents.
-* The card type Statement of applicability has the field Identifier. The template "Statement of Applicability" sets it to `ismsa_document_statement-of-applicability`, so a module can plan the statement as the evidence of an activity. Other cards of the card type, for example a privacy notice, have no identifier and are not evidence. To make an existing statement the planned evidence, set its identifier. While the activity misses the statement, a document made from its template without the identifier shows a notification that tells how to set it, and the status block of the activity and the area card point to the document in place of the button (`ismsa_activityUnidentifiedEvidence`). The button is then in a collapsible block, for a document that is not the statement, for example a privacy notice.
+* The card type Statement of applicability has the field Identifier. The template "Statement of Applicability" sets it to `ismsa_document_statement-of-applicability`, so a module can plan the statement as the evidence of an activity. Other cards of the card type, for example a privacy notice, have no identifier and are not evidence. To make an existing statement the planned evidence, set its identifier. While the activity is needed and misses the statement, a document made from its template without the identifier shows a notification that tells how to set it, and the status block of the activity points to the document in place of the button (`ismsa_activityUnidentifiedEvidence`). The status block has the button in a collapsible block. The area card says that a card has no identifier, and has no button for the evidence.
 * A module plans evidence only in a programme that requires its library with `ismsa_libraryEvidence`. A programme that answers "no" to the question of the library, or does not answer it, does not plan the evidence.
 
 The questions of the programme:

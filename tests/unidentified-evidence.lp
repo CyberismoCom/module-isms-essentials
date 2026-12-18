@@ -1,4 +1,4 @@
-% Run with: cyberismo calc run tests/unidentified-evidence.lp
+% Run with: cyberismo calc run "$(tests/lib/with-report-queries.sh tests/unidentified-evidence.lp activityStatus:ismsa_8xhe1nv1 areaPage:ismsa_f2z31xqc)"
 % The test passes when "results" is empty and "error" is null. Each result is one failure.
 % The rules are in ismsa/calculations/activityStatus (E20-D34, N2). A document made from the template of
 % a piece of planned evidence without its identifier, for example a Statement of Applicability made
@@ -20,9 +20,27 @@
 %   without the identifier, in N1. The activity "Manage the assets of the organisation"
 %   (ismsa_lfrehnrd) of N1 has the process, so the card makes no notification.
 % - ismsa_tstwithid: made from the template of the asset management process, with the identifier.
+% - ismsa_tstnotneeded: made from the template of the continuity and recovery plan (ismsa_f3qdewam),
+%   without the identifier, under the activity ismsa_9q27jyvd. The activity misses the plan, but it is
+%   "Not needed", so the card makes no notification.
+% - ismsa_tstnoidops: made from the template of the incident management process (ismsa_8z53bfay),
+%   without the identifier, under the area card Operations (ismsa_f2z31xqc) of Test home S5. The
+%   activity "Notify about vulnerabilities and incidents" (ismsa_kw2h7vr9) misses only the process.
+%
+% The test also loads the queries of two reports (tests/lib/with-report-queries.sh): the status
+% block of the activity ismsa_8xhe1nv1 (activityStatus), and the area card Operations of S5
+% (areaPage). The button of the evidence must not be in the main group of buttons of the status
+% block, and the area card must have no button for it. "cyberismo report" renders the buttons as
+% empty lines, so the render tests do not see them.
 
 projectCard(ismsa_tstnoid; ismsa_tstnoidl1; ismsa_tstarchived; ismsa_tstnotemplate; ismsa_tstpage;
-    ismsa_tstnotmissing; ismsa_tstwithid).
+    ismsa_tstnotmissing; ismsa_tstwithid; ismsa_tstnotneeded; ismsa_tstnoidops).
+field(ismsa_tstnoidops, "cardType", "base/cardTypes/controlledDocument").
+field(ismsa_tstnoidops, "templateCardKey", ismsa_8z53bfay).
+parent(ismsa_tstnoidops, ismsa_f2z31xqc).
+field(ismsa_tstnotneeded, "cardType", "base/cardTypes/controlledDocument").
+field(ismsa_tstnotneeded, "templateCardKey", ismsa_f3qdewam).
+parent(ismsa_tstnotneeded, ismsa_9q27jyvd).
 field(ismsa_tstpage, "cardType", "base/cardTypes/page").
 field(ismsa_tstpage, "templateCardKey", ismsa_v89sat0n).
 parent(ismsa_tstpage, ismsa_ci61mi74).
@@ -67,6 +85,21 @@ result("FAIL the card of L1 is not found in L1") :-
     ismsa_tstIdentifier(Identifier),
     not ismsa_activityUnidentifiedEvidence(ismsa_t9byp5bg, Identifier, ismsa_tstnoidl1).
 
+result("FAIL fixture: the activity that is not needed does not miss the plan") :-
+    not ismsa_activityMissingEvidence(ismsa_9q27jyvd, "ismsa_document_continuity-and-recovery-plan", _).
+
+result("FAIL fixture: the activity ismsa_9q27jyvd is not in the state Not needed") :-
+    not field(ismsa_9q27jyvd, "workflowState", "Not needed").
+
+result("FAIL fixture: the card under the activity that is not needed is not without its identifier") :-
+    not ismsa_documentWithoutTemplateIdentifier(ismsa_tstnotneeded, "ismsa_document_continuity-and-recovery-plan").
+
+result("FAIL a card of an activity that is not needed is found") :-
+    ismsa_activityUnidentifiedEvidence(_, _, ismsa_tstnotneeded).
+
+result("FAIL a card of an activity that is not needed has the notification") :-
+    notification(ismsa_tstnotneeded, "ISMS", "This card is not the evidence of its activity", _).
+
 result("FAIL an archived card is found") :-
     ismsa_activityUnidentifiedEvidence(_, _, ismsa_tstarchived).
 
@@ -96,8 +129,57 @@ result(("FAIL a card of the project content has the notification", Card)) :-
     notification(Card, "ISMS", "This card is not the evidence of its activity", _),
     not ismsa_tstAdded(Card).
 
-ismsa_tstAdded(ismsa_tstnoid; ismsa_tstnoidl1).
+ismsa_tstAdded(ismsa_tstnoid; ismsa_tstnoidl1; ismsa_tstnoidops).
 
 result(("FAIL fixture missing", Card)) :-
-    Card = (ismsa_ci61mi74; ismsa_t9byp5bg; ismsa_8xhe1nv1),
+    Card = (ismsa_ci61mi74; ismsa_t9byp5bg; ismsa_8xhe1nv1; ismsa_9q27jyvd; ismsa_f2z31xqc; ismsa_kw2h7vr9),
     not base_projectCardType(Card, _).
+
+%
+% The buttons in the report queries
+%
+
+result("FAIL the report queries are not loaded: use the command on the first line") :-
+    not ismsa_testQuerySelectAll("activityStatus");
+    not ismsa_testQuerySelectAll("areaPage").
+
+% The status block of ismsa_8xhe1nv1 lists ismsa_tstnoid, and has the button of the process only in
+% the collapsible block "createAnyway".
+
+result("FAIL the status block does not list the card without the identifier") :-
+    ismsa_tstIdentifier(Identifier),
+    not ismsa_testQueryChildResult("activityStatus", ("missing", Identifier), ismsa_tstnoid, "unidentified").
+
+result("FAIL the status block has the button of the process in the main group") :-
+    ismsa_tstIdentifier(Identifier),
+    ismsa_testQueryChildResult("activityStatus", ismsa_8xhe1nv1, ("create", Identifier), "create").
+
+result("FAIL the status block has no button of the process in the collapsible block") :-
+    ismsa_tstIdentifier(Identifier),
+    not ismsa_testQueryChildResult("activityStatus", ismsa_8xhe1nv1, ("createAnyway", Identifier), "createAnyway").
+
+% The area card Operations of S5 says that ismsa_kw2h7vr9 has a card without the identifier, and
+% has no button for the process.
+
+ismsa_tstOpsIdentifier("ismsa_document_incident-management-process").
+
+result("FAIL fixture: the area card does not list the missing process") :-
+    ismsa_tstOpsIdentifier(Identifier),
+    not ismsa_testQueryChildResult("areaPage", ismsa_kw2h7vr9, ("missing", ismsa_kw2h7vr9, Identifier), "missing").
+
+result("FAIL fixture: the activity misses other evidence that has a button") :-
+    ismsa_tstOpsIdentifier(Identifier),
+    ismsa_activityMissingEvidence(ismsa_kw2h7vr9, Other, _),
+    ismsa_activityCreate(ismsa_kw2h7vr9, Other, _, _, _),
+    Other != Identifier.
+
+result("FAIL the area card does not say that a card has no identifier") :-
+    ismsa_tstOpsIdentifier(Identifier),
+    not ismsa_testQueryResultField("areaPage", ("missing", ismsa_kw2h7vr9, Identifier), "unidentified", "true", _).
+
+result("FAIL the area card has the template of the button of the process") :-
+    ismsa_tstOpsIdentifier(Identifier),
+    ismsa_testQueryResultFields("areaPage", ("missing", ismsa_kw2h7vr9, Identifier), "template", _, _, _, _, _, _, _, _).
+
+result("FAIL the area card can create evidence for the activity") :-
+    ismsa_testQueryResultField("areaPage", ismsa_kw2h7vr9, "canCreate", _, _).

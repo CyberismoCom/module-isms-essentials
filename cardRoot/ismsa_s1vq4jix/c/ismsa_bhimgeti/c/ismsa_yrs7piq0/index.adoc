@@ -2,7 +2,7 @@
 
 The assertion tests are in the folder `tests` of the module repository:
 
-* `tests/central-controls.lp`: the shared activities and their evidence, and the owner that the tasks of an incident get when they are created.
+* `tests/central-controls.lp`: the shared activities and their evidence, and the calculated owner of the tasks of an incident.
 * `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
 * `tests/home-area-cards.lp`: the area cards at the top of a new programme, the hidden list "Activities" of each area, and the page "Assets and risks" of an older programme.
 * `tests/area-cards-content.lp`: the content measures of the tiles Assets and Risks, the same value in the tree, and the place of a new role in a programme with area cards.
@@ -22,7 +22,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
-* `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, and the programme that it belongs to.
+* `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, the programme that it belongs to, and an activity that is not needed. It also loads the queries of the reports `activityStatus` and `areaPage`, and checks that they have no button for the evidence in the main group.
 * `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.
@@ -33,6 +33,8 @@ Go to the root of the repository and run a test, for example:
 cyberismo calc run tests/central-controls.lp
 cyberismo calc run -c exportedSite tests/export-counts.lp
 ----
+
+A test that checks the query of a report has another command on its first line, for example `tests/unidentified-evidence.lp`. The helper `tests/lib/with-report-queries.sh` adds the queries of the reports to the test, with the card key filled in.
 
 The tests pass when the "results" array is empty and "error" is null. Each result is one failed assertion.
 
