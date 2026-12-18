@@ -6,8 +6,8 @@
 %
 % - the text "Does not cover" of a library when the programme has the library of a framework
 %   (ismsa_homeLibraryNotCovered, E20 I5)
-% - the reason of a library that only an including library requires (ismsa_libraryNeededBy,
-%   E20 I6)
+% - the reasons of a library that is added only because other libraries include it
+%   (ismsa_libraryNeededBy, E20 I6)
 %
 % This file declares a library for ISO/IEC 27001 as ismsb does. It is a separate file, because the
 % library changes the library choice of the test homes of tests/home-libraries.lp. Test home L4
@@ -59,11 +59,26 @@ result("FAIL no text with the framework library") :-
 
 ismsa_lcExpectNeededBy(ismsa_chi8jp44, "the asset and risk management library", "AI use basics").
 
+% Two libraries that include the same library each give a reason. The test ISO library includes the
+% asset and risk management library, as the ISO/IEC 27001 library of ismsb does. The test home
+% ismsa_lcTwoIncluders answers "yes" to ISO/IEC 27001 and to the AI question only, so the asset
+% and risk management library is needed by both libraries.
+
+ismsa_libraryIncludes("the test ISO library", "the asset and risk management library").
+ismsa_homeAnswer(ismsa_lcTwoIncluders, "iso27001", "yes").
+ismsa_homeAnswer(ismsa_lcTwoIncluders, "aiUse", "yes").
+
+ismsa_lcExpectNeededBy(ismsa_lcTwoIncluders, "the asset and risk management library", "AI use basics").
+ismsa_lcExpectNeededBy(ismsa_lcTwoIncluders, "the asset and risk management library", "Test ISO library").
+
 result(("FAIL library has no reason needed by", Home, Library, Title)) :-
     ismsa_lcExpectNeededBy(Home, Library, Title),
     not ismsa_libraryNeededBy(Home, Library, Title).
 
+ismsa_lcNeededByHome(Home) :- ismsa_lcHome(Home).
+ismsa_lcNeededByHome(ismsa_lcTwoIncluders).
+
 result(("FAIL unexpected reason needed by", Home, Library, Title)) :-
-    ismsa_lcHome(Home),
+    ismsa_lcNeededByHome(Home),
     ismsa_libraryNeededBy(Home, Library, Title),
     not ismsa_lcExpectNeededBy(Home, Library, Title).

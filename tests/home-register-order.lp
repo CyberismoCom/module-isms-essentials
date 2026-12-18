@@ -33,7 +33,7 @@ ismsa_roPlace("I", 80). ismsa_roPlace("X", 85). ismsa_roPlace("Co", 90). ismsa_r
 % home card.
 %
 
-ismsa_homeOrderCard((Scenario, State), Register, Place, Position) :-
+ismsa_parentOrderCard((Scenario, State), Register, Place, Position) :-
     ismsa_roAt(Scenario, State, Position, Register),
     ismsa_roPlace(Register, Place).
 
@@ -242,20 +242,20 @@ ismsa_roExpect("reverse", 4, "Tg", "C").
 
 result(("FAIL register is not ranked", Scenario, State, Register, After)) :-
     ismsa_roExpect(Scenario, State, Register, After),
-    not ismsa_homeRegisterRank((Scenario, State), Register, After).
+    not ismsa_parentOrderRank((Scenario, State), Register, After).
 
 result(("FAIL unexpected rank", Scenario, State, Register, After)) :-
     ismsa_roAt(Scenario, State, _, Register),
-    ismsa_homeRegisterRank((Scenario, State), Register, After),
+    ismsa_parentOrderRank((Scenario, State), Register, After),
     not ismsa_roExpect(Scenario, State, Register, After).
 
 result(("FAIL register is not ranked first", Scenario, State, Register)) :-
     ismsa_roExpectFirst(Scenario, State, Register),
-    not ismsa_homeRegisterRankFirst((Scenario, State), Register).
+    not ismsa_parentOrderRankFirst((Scenario, State), Register).
 
 result(("FAIL unexpected rank to the first place", Scenario, State, Register)) :-
     ismsa_roAt(Scenario, State, _, Register),
-    ismsa_homeRegisterRankFirst((Scenario, State), Register),
+    ismsa_parentOrderRankFirst((Scenario, State), Register),
     not ismsa_roExpectFirst(Scenario, State, Register).
 
 % The last state of each scenario that ends is in the order to reach
@@ -277,100 +277,101 @@ result(("FAIL last state not found", Scenario, State)) :-
     not ismsa_roAt(Scenario, State, _, _).
 
 %
-% Rules that hold for every home: the states above, and the homes of the test content
+% Rules that hold for every parent (ismsa_parentOrderRank): the states above, and the home cards
+% and the area cards of the test content
 %
 
-ismsa_roHome(Home) :-
-    ismsa_homeOrderCard(Home, _, _, _).
+ismsa_roParent(Parent) :-
+    ismsa_parentOrderCard(Parent, _, _, _).
 
-% Two cards of the home are in the wrong order in the tree.
+% Two cards of the parent are in the wrong order in the tree.
 
-ismsa_roOutOfOrder(Home) :-
-    ismsa_homeOrderCard(Home, _, Key1, Position1),
-    ismsa_homeOrderCard(Home, _, Key2, Position2),
+ismsa_roOutOfOrder(Parent) :-
+    ismsa_parentOrderCard(Parent, _, Key1, Position1),
+    ismsa_parentOrderCard(Parent, _, Key2, Position2),
     Position1 < Position2,
     Key1 > Key2.
 
-% A program ranks a card of a home exactly when the home is not in the order to reach. So
-% each program puts at least one card in place, and a home in the order to reach does not
+% A program ranks a card of a parent exactly when the parent is not in the order to reach. So
+% each program puts at least one card in place, and a parent in the order to reach does not
 % change.
 
-result(("FAIL no rank in a home that is not in order", Home)) :-
-    ismsa_roOutOfOrder(Home),
-    not ismsa_homeRegisterRank(Home, _, _),
-    not ismsa_homeRegisterRankFirst(Home, _).
+result(("FAIL no rank in a parent that is not in order", Parent)) :-
+    ismsa_roOutOfOrder(Parent),
+    not ismsa_parentOrderRank(Parent, _, _),
+    not ismsa_parentOrderRankFirst(Parent, _).
 
-result(("FAIL rank in a home that is in order", Home, Card, After)) :-
-    ismsa_roHome(Home),
-    not ismsa_roOutOfOrder(Home),
-    ismsa_homeRegisterRank(Home, Card, After).
+result(("FAIL rank in a parent that is in order", Parent, Card, After)) :-
+    ismsa_roParent(Parent),
+    not ismsa_roOutOfOrder(Parent),
+    ismsa_parentOrderRank(Parent, Card, After).
 
-result(("FAIL rank to the first place in a home that is in order", Home, Card)) :-
-    ismsa_roHome(Home),
-    not ismsa_roOutOfOrder(Home),
-    ismsa_homeRegisterRankFirst(Home, Card).
+result(("FAIL rank to the first place in a parent that is in order", Parent, Card)) :-
+    ismsa_roParent(Parent),
+    not ismsa_roOutOfOrder(Parent),
+    ismsa_parentOrderRankFirst(Parent, Card).
 
 % The ranks of one program do not depend on each other: a card has one rank, a card has one
 % card ranked after it at most, and no card is ranked after a card that is moved.
 
-result(("FAIL rank after a card and rank to the first place of one card", Home, Card)) :-
-    ismsa_homeRegisterRank(Home, Card, _),
-    ismsa_homeRegisterRankFirst(Home, Card).
+result(("FAIL rank after a card and rank to the first place of one card", Parent, Card)) :-
+    ismsa_parentOrderRank(Parent, Card, _),
+    ismsa_parentOrderRankFirst(Parent, Card).
 
-result(("FAIL two cards ranked to the first place", Home)) :-
-    ismsa_homeRegisterRankFirst(Home, Card1),
-    ismsa_homeRegisterRankFirst(Home, Card2),
+result(("FAIL two cards ranked to the first place", Parent)) :-
+    ismsa_parentOrderRankFirst(Parent, Card1),
+    ismsa_parentOrderRankFirst(Parent, Card2),
     Card1 < Card2.
 
-result(("FAIL rank after a card that is moved to the first place", Home, Card, After)) :-
-    ismsa_homeRegisterRank(Home, Card, After),
-    ismsa_homeRegisterRankFirst(Home, After).
+result(("FAIL rank after a card that is moved to the first place", Parent, Card, After)) :-
+    ismsa_parentOrderRank(Parent, Card, After),
+    ismsa_parentOrderRankFirst(Parent, After).
 
 % Only the first card of the order is ranked first, and only when another card with a place is
 % before it in the tree.
 
-result(("FAIL card ranked to the first place is not the first card of the order", Home, Card)) :-
-    ismsa_homeRegisterRankFirst(Home, Card),
-    ismsa_homeOrderCard(Home, Card, Key, _),
-    ismsa_homeOrderCard(Home, _, KeyBefore, _),
+result(("FAIL card ranked to the first place is not the first card of the order", Parent, Card)) :-
+    ismsa_parentOrderRankFirst(Parent, Card),
+    ismsa_parentOrderCard(Parent, Card, Key, _),
+    ismsa_parentOrderCard(Parent, _, KeyBefore, _),
     KeyBefore < Key.
 
-result(("FAIL card ranked to the first place is already before the other cards", Home, Card)) :-
-    ismsa_homeRegisterRankFirst(Home, Card),
-    ismsa_homeOrderCard(Home, Card, _, Position),
-    Position = #min { P : ismsa_homeOrderCard(Home, _, _, P) }.
+result(("FAIL card ranked to the first place is already before the other cards", Parent, Card)) :-
+    ismsa_parentOrderRankFirst(Parent, Card),
+    ismsa_parentOrderCard(Parent, Card, _, Position),
+    Position = #min { P : ismsa_parentOrderCard(Parent, _, _, P) }.
 
-result(("FAIL two ranks of one card", Home, Card)) :-
-    ismsa_homeRegisterRank(Home, Card, After1),
-    ismsa_homeRegisterRank(Home, Card, After2),
+result(("FAIL two ranks of one card", Parent, Card)) :-
+    ismsa_parentOrderRank(Parent, Card, After1),
+    ismsa_parentOrderRank(Parent, Card, After2),
     After1 < After2.
 
-result(("FAIL two cards ranked after one card", Home, After)) :-
-    ismsa_homeRegisterRank(Home, Card1, After),
-    ismsa_homeRegisterRank(Home, Card2, After),
+result(("FAIL two cards ranked after one card", Parent, After)) :-
+    ismsa_parentOrderRank(Parent, Card1, After),
+    ismsa_parentOrderRank(Parent, Card2, After),
     Card1 < Card2.
 
-result(("FAIL rank after a card that is moved", Home, Card, After)) :-
-    ismsa_homeRegisterRank(Home, Card, After),
-    ismsa_homeRegisterRank(Home, After, _).
+result(("FAIL rank after a card that is moved", Parent, Card, After)) :-
+    ismsa_parentOrderRank(Parent, Card, After),
+    ismsa_parentOrderRank(Parent, After, _).
 
-result(("FAIL card ranked after itself", Home, Card)) :-
-    ismsa_homeRegisterRank(Home, Card, Card).
+result(("FAIL card ranked after itself", Parent, Card)) :-
+    ismsa_parentOrderRank(Parent, Card, Card).
 
 % The card that a rank moves is right after the other card in the order to reach.
 
-result(("FAIL rank after a card that is not the card before", Home, Card, After)) :-
-    ismsa_homeRegisterRank(Home, Card, After),
-    ismsa_homeOrderCard(Home, Card, Key, _),
-    ismsa_homeOrderCard(Home, After, KeyAfter, _),
-    ismsa_homeOrderCard(Home, _, KeyBetween, _),
+result(("FAIL rank after a card that is not the card before", Parent, Card, After)) :-
+    ismsa_parentOrderRank(Parent, Card, After),
+    ismsa_parentOrderCard(Parent, Card, Key, _),
+    ismsa_parentOrderCard(Parent, After, KeyAfter, _),
+    ismsa_parentOrderCard(Parent, _, KeyBetween, _),
     KeyAfter < KeyBetween,
     KeyBetween < Key.
 
-result(("FAIL rank after a card that is later in the order", Home, Card, After)) :-
-    ismsa_homeRegisterRank(Home, Card, After),
-    ismsa_homeOrderCard(Home, Card, Key, _),
-    ismsa_homeOrderCard(Home, After, KeyAfter, _),
+result(("FAIL rank after a card that is later in the order", Parent, Card, After)) :-
+    ismsa_parentOrderRank(Parent, Card, After),
+    ismsa_parentOrderCard(Parent, Card, Key, _),
+    ismsa_parentOrderCard(Parent, After, KeyAfter, _),
     KeyAfter >= Key.
 
 %
@@ -379,11 +380,13 @@ result(("FAIL rank after a card that is later in the order", Home, Card, After))
 
 % Home L1 of the library tests has all libraries, in the order of an earlier version of the
 % template: control register, process register, incident register, compliance register, asset
-% register, risk register, security targets, security reviews, tasks. The places of its
-% registers come from their identifiers and their ranks.
+% register, risk register, security targets, security reviews, tasks, and then Improvements. The
+% places of its registers come from their identifiers and their ranks. Improvements (65) comes
+% before Tasks (70), so the first program ranks Tasks after Improvements. Incidents waits for the
+% next program, because Tasks is moved.
 
 ismsa_roCardExpect(ismsa_g04dsanv, "ismsa_register_central-controls", "ismsa_register_risks").
-ismsa_roCardExpect(ismsa_g04dsanv, "ismsa_register_incidents", "ismsa_register_isms-tasks").
+ismsa_roCardExpect(ismsa_g04dsanv, "ismsa_register_isms-tasks", "ismsa_register_improvements").
 
 ismsa_roCardRank(Home, Identifier, AfterIdentifier) :-
     ismsa_homeRegisterRank(Home, Card, After),
@@ -416,7 +419,7 @@ result(("FAIL register of the test home has no place", Home, Identifier)) :-
     not ismsa_roCardPlaced(Home, Identifier).
 
 ismsa_roCardPlaced(Home, Identifier) :-
-    ismsa_homeOrderCard(Home, Card, _, _),
+    ismsa_parentOrderCard(Home, Card, _, _),
     field(Card, "base/fieldTypes/identifier", Identifier).
 
 % Two cards of one home with the same identifier. The scenarios above give the places as
@@ -458,12 +461,12 @@ ismsa_roOrderParent(Area) :-
     ismsa_homeAreaCard(Home, _, Area).
 
 result(("FAIL card with a place is not under a new home or its area card", Parent, Card)) :-
-    ismsa_homeOrderCard(Parent, Card, _, _),
+    ismsa_parentOrderCard(Parent, Card, _, _),
     projectCard(Card),
     not ismsa_roOrderParent(Parent).
 
 result(("FAIL card with a place is not directly under its parent", Parent, Card)) :-
-    ismsa_homeOrderCard(Parent, Card, _, _),
+    ismsa_parentOrderCard(Parent, Card, _, _),
     projectCard(Card),
     not parent(Card, Parent).
 
@@ -481,6 +484,9 @@ result(("FAIL card with a place is not directly under its parent", Parent, Card)
 %   comes first, so Security reviews goes after it.
 % - Risks (ismsa_roarr): Security targets, Compliance requirements, Activities. Activities is the
 %   first in the order, and it is moved, so it goes first.
+% - Operations (ismsa_roaro): Security targets, Activities. Security targets belongs under
+%   Foundation (ismsa_listArea), so the button moves it (ismsa_listToMove). The program must not
+%   also rank it, so it has no place under Operations, and nothing is ranked.
 % - A home with area pages (ismsa_roarhome2), without area cards at the top, has the same lists as
 %   Foundation under its area page ismsa_roarp. The lists of an area page keep their order.
 %
@@ -490,6 +496,7 @@ ismsa_homeHasTopAreaCards(ismsa_roarhome).
 ismsa_homeAreaCard(ismsa_roarhome, "foundation", ismsa_roarf).
 ismsa_homeAreaCard(ismsa_roarhome, "evaluation", ismsa_roare).
 ismsa_homeAreaCard(ismsa_roarhome, "risks", ismsa_roarr).
+ismsa_homeAreaCard(ismsa_roarhome, "operations", ismsa_roaro).
 
 ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf1, "ismsa_register_central-controls", "0|a").
 ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf2, "ismsa_register_compliance", "0|b").
@@ -499,6 +506,8 @@ ismsa_roAreaCardList(ismsa_roare, ismsa_roare2, "ismsa_register_area-activities"
 ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr1, "ismsa_register_security-targets", "0|a").
 ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr2, "ismsa_register_compliance", "0|b").
 ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr3, "ismsa_register_area-activities", "0|c").
+ismsa_roAreaCardList(ismsa_roaro, ismsa_roaro1, "ismsa_register_security-targets", "0|a").
+ismsa_roAreaCardList(ismsa_roaro, ismsa_roaro2, "ismsa_register_area-activities", "0|b").
 ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp1, "ismsa_register_central-controls", "0|a").
 ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp2, "ismsa_register_compliance", "0|b").
 ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp3, "ismsa_register_security-targets", "0|c").
@@ -507,6 +516,7 @@ ismsa_newHome(ismsa_roarhome2).
 ismsa_homeAreaCard(ismsa_roarhome2, "foundation", ismsa_roarp).
 
 parent(List, Area) :- ismsa_roAreaCardList(Area, List, _, _).
+ismsa_closestHome(ismsa_roaro1, ismsa_roarhome).
 field(List, "base/fieldTypes/identifier", Identifier) :- ismsa_roAreaCardList(_, List, Identifier, _).
 field(List, "rank", Rank) :- ismsa_roAreaCardList(_, List, _, Rank).
 
@@ -529,6 +539,14 @@ result(("FAIL list of an area card is not ranked first", Card)) :-
 result(("FAIL unexpected first rank of a list of an area card", Card)) :-
     ismsa_homeRegisterRankFirst(ismsa_roarhome, Card),
     not ismsa_roAreaExpectFirst(Card).
+
+result(("FAIL list to move has a place under an area card", Card)) :-
+    ismsa_parentOrderCard(ismsa_roaro, Card, _, _),
+    Card != ismsa_roaro2.
+
+result(("FAIL list to move is not found", Card)) :-
+    Card = ismsa_roaro1,
+    not ismsa_listToMove(ismsa_roarhome, Card, ismsa_roarf).
 
 result(("FAIL list of an area page is ranked", Card)) :-
     ismsa_homeRegisterRank(ismsa_roarhome2, Card, _).
@@ -613,7 +631,7 @@ ismsa_roTemplateRegister(Identifier) :-
 %
 
 ismsa_roDocuments(Home, Card, N, AreaCards) :-
-    ismsa_homeOrderCard(Home, Card, (N, Card), _),
+    ismsa_parentOrderCard(Home, Card, (N, Card), _),
     projectCard(Card),
     field(Card, "base/fieldTypes/identifier", "ismsa_register_processes"),
     AreaCards = #count { 1 : ismsa_homeHasTopAreaCards(Home) }.
@@ -628,8 +646,20 @@ result(("FAIL Documents is not first in a home without area cards", Home, N)) :-
 
 result(("FAIL Documents moved in a home without area cards", Home)) :-
     ismsa_roDocuments(Home, Card, _, 0),
-    not ismsa_homeOrderInPlace(Home, Card).
+    not ismsa_parentOrderInPlace(Home, Card).
 
 result(("FAIL test fixture: no home with Documents", AreaCards)) :-
     AreaCards = (0; 1),
     not ismsa_roDocuments(_, _, _, AreaCards).
+
+%
+% Every list with an area has a place
+%
+% A list that ismsa_listArea puts under an area card needs an ismsa_homeRegisterOrder fact.
+% Without it, the list keeps the place where the button moves it, so a new programme and a
+% programme that is moved to the area cards show it in different places.
+%
+
+result(("FAIL list with an area has no place", Identifier)) :-
+    ismsa_listArea(Identifier, _),
+    not ismsa_homeRegisterOrder(Identifier, _).

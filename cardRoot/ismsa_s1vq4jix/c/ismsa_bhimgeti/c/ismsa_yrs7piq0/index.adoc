@@ -16,7 +16,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
 * `tests/home-register-order.lp`: the order of the lists of a programme, and of the lists under each area card.
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules, and the question about ISO/IEC 27001.
-* `tests/library-coverage.lp`: the text "Does not cover" of a library when the programme has the library of a framework, and the reason "needed by" of a library that only an included library needs.
+* `tests/library-coverage.lp`: the text "Does not cover" of a library when the programme has the library of a framework, and the reasons "needed by" of a library that is added only because other libraries include it.
 * `tests/ai-tools-register.lp`: the AI tools list.
 * `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements". An empty list is not evidence of the activity.
 * `tests/internal-control.lp`: the assessment of activities.

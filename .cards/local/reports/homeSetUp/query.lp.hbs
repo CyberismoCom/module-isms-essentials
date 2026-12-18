@@ -110,12 +110,38 @@ resultField(("library", L), "title", Title, "shortText") :-
     ismsa_libraryRequired(Home, L),
     ismsa_libraryTitle(L, Title).
 
-% A library that only an including library requires names it (ismsa_libraryNeededBy in
-% ismsa/calculations/libraryChoice).
+% A library that is added only because other libraries include it names them
+% (ismsa_libraryNeededBy in ismsa/calculations/libraryChoice). The titles are a list, because one
+% key can have only one value of a field. The separator goes after a title: ", " in a list of three
+% or more, ", and " before the last title of such a list, and " and " between two titles.
 
-resultField(("library", L), "neededBy", Title, "shortText") :-
+childResult(("library", L), ("neededBy", L, Title), "neededBy") :-
     ismsa_hsHome(Home),
     ismsa_libraryNeededBy(Home, L, Title).
+
+resultField(("neededBy", L, Title), "title", Title, "shortText") :-
+    childResult(("library", L), ("neededBy", L, Title), "neededBy").
+
+ismsa_hsNeededByPlace(L, Title, Place, Count) :-
+    ismsa_hsHome(Home),
+    ismsa_libraryNeededBy(Home, L, Title),
+    Place = #count { T : ismsa_libraryNeededBy(Home, L, T), T <= Title },
+    Count = #count { T : ismsa_libraryNeededBy(Home, L, T) }.
+
+ismsa_hsSeparator(1, 2, " and ").
+
+ismsa_hsSeparator(Place, Count, ", and ") :-
+    ismsa_hsNeededByPlace(_, _, Place, Count),
+    Count > 2,
+    Place = Count - 1.
+
+ismsa_hsSeparator(Place, Count, ", ") :-
+    ismsa_hsNeededByPlace(_, _, Place, Count),
+    Place < Count - 1.
+
+resultField(("neededBy", L, Title), "separator", Separator, "shortText") :-
+    ismsa_hsNeededByPlace(L, Title, Place, Count),
+    ismsa_hsSeparator(Place, Count, Separator).
 
 % A library without a rank comes last, as in the order of the parts that the button creates.
 
@@ -268,3 +294,4 @@ order(2, "libraries", 1, "rank", "ASC").
 order(2, "missingLibraries", 1, "rank", "ASC").
 order(2, "blockedLibraries", 1, "rank", "ASC").
 order(2, "missingCards", 1, "title", "ASC").
+order(3, "neededBy", 1, "title", "ASC").

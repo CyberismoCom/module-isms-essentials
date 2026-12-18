@@ -137,11 +137,19 @@ result("FAIL empty list is missing evidence") :-
 result("FAIL empty list is earlier evidence") :-
     ismsa_activityEarlierEvidence(ismsa_xrig5uxw, ismsa_q5cd8im0).
 
-result("FAIL a list with an improvement without a kind is not empty") :-
-    not ismsa_emptyImprovementList(ismsa_tstblanklist).
+% The pending evidence of an activity is a list of its own programme. Other programmes of the test
+% content have the activity and no improvement with a kind, so without the home scope their
+% activities would show the empty list of L1 too.
 
-result("FAIL a list with recorded improvements is empty") :-
-    ismsa_emptyImprovementList(ismsa_anydtrd3).
+result(("FAIL empty list of another programme", Control)) :-
+    ismsa_activityPendingEvidence(Control, ismsa_q5cd8im0),
+    Control != ismsa_xrig5uxw.
+
+result("FAIL a list with an improvement without a kind has a record") :-
+    not ismsa_improvementListWithoutRecord(ismsa_tstblanklist).
+
+result("FAIL a list with recorded improvements is without a record") :-
+    ismsa_improvementListWithoutRecord(ismsa_anydtrd3).
 
 result("FAIL a list with recorded improvements is pending evidence") :-
     ismsa_activityPendingEvidence(_, ismsa_anydtrd3).

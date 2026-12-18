@@ -216,7 +216,7 @@ result(("FAIL unexpected list move", List, Card)) :-
 
 result(("FAIL list to move is ordered on the home card", List)) :-
     ismsa_acExpectListMove(List, _),
-    ismsa_homeOrderCard(ismsa_nq41qqwn, List, _, _).
+    ismsa_parentOrderCard(ismsa_nq41qqwn, List, _, _).
 
 % The evidence goes to the list that owns it, or to the area card of its activity (E20-D16)
 

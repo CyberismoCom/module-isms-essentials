@@ -47,13 +47,13 @@ ismsa_activityEvidence(Control, Evidence, "", "") :-
 
 % ismsa_activityPendingEvidence(Control, List): the programme has the planned Improvements list of
 % Control, but the list is not evidence yet, because it has no improvement with a kind
-% (ismsa_emptyImprovementList in ismsa/calculations/improvement). The status block shows the list
-% with its next action, and the activity offers no button for a second list.
+% (ismsa_improvementListWithoutRecord in ismsa/calculations/improvement). The status block shows
+% the list with its next action, and the activity offers no button for a second list.
 
 ismsa_activityPendingEvidence(Control, List) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(List, "base/fieldTypes/identifier", EvidenceIdentifier),
-    ismsa_emptyImprovementList(List),
+    ismsa_improvementListWithoutRecord(List),
     ismsa_closestHome(List, Home).
 
 ismsa_activityEvidence(Control, List, Assessment, Explanation) :-

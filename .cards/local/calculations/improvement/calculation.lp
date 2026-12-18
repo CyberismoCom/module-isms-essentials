@@ -34,12 +34,13 @@ ismsa_recordedImprovement(List, Card) :-
     ismsa_improvementListItem(List, Card),
     field(Card, "ismsa/fieldTypes/improvementKind", _).
 
-% ismsa_emptyImprovementList(List): the list has no improvement with a kind. Such a list is not
-% evidence of the activity yet (the link rule in ismsa/calculations/centralControls), so a new list
+% ismsa_improvementListWithoutRecord(List): the list has no recorded improvement, that is, no
+% improvement with a kind (ismsa_recordedImprovement). The list can be empty, or have only
+% improvements without a kind. Such a list is not evidence of the activity yet (the link rule in ismsa/calculations/centralControls), so a new list
 % leaves the activity as it is without the list. The status block of the activity shows the list
 % with its next action (ismsa_activityPendingEvidence in ismsa/calculations/activityStatus).
 
-ismsa_emptyImprovementList(List) :-
+ismsa_improvementListWithoutRecord(List) :-
     ismsa_improvementList(List),
     not ismsa_recordedImprovement(List, _).
 
@@ -96,7 +97,7 @@ ismsa_improvementListAssessment(List, "ok", "The list has improvements, and no n
     not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
 ismsa_improvementListAssessment(List, "open", "The list has no improvements with a kind yet") :-
-    ismsa_emptyImprovementList(List).
+    ismsa_improvementListWithoutRecord(List).
 
 field(List, "base/fieldTypes/assessment", Assessment) :-
     ismsa_improvementListAssessment(List, Assessment, _).

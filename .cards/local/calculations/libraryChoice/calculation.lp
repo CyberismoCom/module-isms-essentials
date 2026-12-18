@@ -113,26 +113,30 @@ ismsa_choiceLibrary("the AI use basics library", "AI use basics").
 %
 % What a "yes" adds
 %
-% ismsa_questionAdds(Question, Library, Reason): a "yes" to the question adds the library. The
-% reason completes the sentence "Needed because ..." on the home card.
+% ismsa_questionAddsDirectly(Question, Library, Reason): a "yes" to the question adds the library,
+% and not only through a library that includes it. The reason completes the sentence "Needed because ..." on the home card.
 %
 
-ismsa_questionAdds("centralWork", "the security response and compliance basics library",
+ismsa_questionAddsDirectly("centralWork", "the security response and compliance basics library",
         "you do the shared work in this programme").
-ismsa_questionAdds("fullIsms", "the information security management basics library",
+ismsa_questionAddsDirectly("fullIsms", "the information security management basics library",
         "you want an ISMS in this programme").
-ismsa_questionAdds("fullIsms", "the asset and risk management library",
+ismsa_questionAddsDirectly("fullIsms", "the asset and risk management library",
         "you want an ISMS in this programme").
-ismsa_questionAdds("assetRisks", "the asset and risk management library",
+ismsa_questionAddsDirectly("assetRisks", "the asset and risk management library",
         "you manage the risks of your assets in this programme").
-ismsa_questionAdds("ownServices", "the security operations basics library",
+ismsa_questionAddsDirectly("ownServices", "the security operations basics library",
         "you manage the security of your own IT or cloud services in this programme").
-ismsa_questionAdds("nis2", "the NIS2 basics library", "you follow NIS2").
-ismsa_questionAdds("aiUse", "the AI use basics library", "you use AI tools in your work").
+ismsa_questionAddsDirectly("nis2", "the NIS2 basics library", "you follow NIS2").
+ismsa_questionAddsDirectly("aiUse", "the AI use basics library", "you use AI tools in your work").
 
-% A question that adds a library also adds the libraries that it includes
+% ismsa_questionAdds(Question, Library, Reason): a "yes" to the question adds the library. A
+% question that adds a library also adds the libraries that it includes
 % (ismsa_libraryIncludes/2 in ismsa/calculations/extensions). So a "yes" to the AI question adds
 % the asset and risk management library.
+
+ismsa_questionAdds(Question, Library, Reason) :-
+    ismsa_questionAddsDirectly(Question, Library, Reason).
 
 ismsa_questionAdds(Question, Included, Reason) :-
     ismsa_questionAdds(Question, Library, Reason),
@@ -179,7 +183,7 @@ ismsa_libraryTitle(Library, Library) :-
     ismsa_libraryIncludes(_, Library),
     not ismsa_choiceLibrary(Library, _).
 
-ismsa_questionAdds(Framework, Library, Reason) :-
+ismsa_questionAddsDirectly(Framework, Library, Reason) :-
     ismsa_frameworkLibrary(Framework, Library, _),
     ismsa_frameworkApplies(Framework, Reason, _).
 
@@ -192,17 +196,24 @@ ismsa_libraryRequirement(Home, Library, Reason) :-
 ismsa_libraryRequired(Home, Library) :-
     ismsa_libraryRequirement(Home, Library, _).
 
-% ismsa_libraryNeededBy(Home, Library, Title): the programme requires the library only because a
-% required library with the title Title includes it (ismsa_libraryIncludes/2). Each "yes" that adds
-% the library also adds the including library. Step 5 of the guided set-up shows the reason, for
-% example "(needed by ISO/IEC 27001)", because the answer to the question of the library can be "no".
+% ismsa_libraryRequiredDirectly(Home, Library): a "yes" of the programme adds the library directly
+% (ismsa_questionAddsDirectly/3).
+
+ismsa_libraryRequiredDirectly(Home, Library) :-
+    ismsa_homeAnswer(Home, Question, "yes"),
+    ismsa_questionAddsDirectly(Question, Library, _).
+
+% ismsa_libraryNeededBy(Home, Library, Title): the programme requires the library only because
+% required libraries include it (ismsa_libraryIncludes/2). Title is the title of one including
+% library, and each including library gives one reason. Step 5 of the guided set-up shows the
+% reasons, for example "(needed by AI use basics and ISO/IEC 27001)", because the answer to the
+% question of the library can be "no".
 
 ismsa_libraryNeededBy(Home, Library, Title) :-
     ismsa_libraryRequired(Home, Including),
     ismsa_libraryIncludes(Including, Library),
-    ismsa_libraryTitle(Including, Title),
-    ismsa_questionAdds(Question, Including, _) :
-        ismsa_homeAnswer(Home, Question, "yes"), ismsa_questionAdds(Question, Library, _).
+    not ismsa_libraryRequiredDirectly(Home, Library),
+    ismsa_libraryTitle(Including, Title).
 
 %
 % Recommendations of the frameworks
