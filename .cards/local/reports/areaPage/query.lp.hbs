@@ -107,16 +107,17 @@ resultField(result, "homeTitle", Title, "shortText") :-
     ismsa_apArea(Home, _),
     field(Home, "title", Title).
 
-% What needs attention in an active activity: its own policy check failures, the evidence that is
+% What needs attention in an active activity: its own policy check failures, with a neutral chip for
+% the check of an empty list (ismsa_activityFailureAssessment), the evidence that is
 % not done (order 2), and the evidence that is done but fails policy checks (order 3), with the
 % number of its failed checks. The keys are tuples, so that they do not collide with the keys of the
 % activities or with each other.
 
 childResultCollection(Card, "items") :- ismsa_apActivity(Card, _, "active", _).
 
-ismsa_apItem(Card, ("own", Card, Title, Message), 1, Card, "notOk", Message) :-
+ismsa_apItem(Card, ("own", Card, Title, Message), 1, Card, Assessment, Message) :-
     ismsa_apActivity(Card, _, "active", _),
-    base_policyCheckFailure(Card, _, Title, Message).
+    ismsa_activityFailureAssessment(Card, Title, Message, Assessment).
 
 ismsa_apItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, Explanation) :-
     ismsa_apActivity(Card, _, "active", _),
@@ -175,15 +176,28 @@ resultField(("missing", Card, Identifier), "title", Title, "shortText") :-
     childResult(Card, ("missing", Card, Identifier), "missing"),
     ismsa_activityMissingEvidence(Card, Identifier, Title).
 
+% A card made from the template of the evidence without its identifier
+% (ismsa_activityUnidentifiedEvidence) replaces the button. The status block of the activity
+% lists the cards, and has the button in a collapsible block.
+
+ismsa_apUnidentified(Card, Identifier) :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    ismsa_activityUnidentifiedEvidence(Card, Identifier, _).
+
+resultField(("missing", Card, Identifier), "unidentified", "true", "shortText") :-
+    ismsa_apUnidentified(Card, Identifier).
+
 resultFields(("missing", Card, Identifier),
     "template", Template, "shortText",
     "buttonLabel", ButtonLabel, "shortText",
     "parent", Target, "shortText") :-
     childResult(Card, ("missing", Card, Identifier), "missing"),
+    not ismsa_apUnidentified(Card, Identifier),
     ismsa_activityCreate(Card, Identifier, Template, ButtonLabel, Target).
 
 order(3, "missing", 1, "title", "ASC").
 
 resultField(Card, "canCreate", "true", "shortText") :-
     childResult(Card, ("missing", Card, Identifier), "missing"),
+    not ismsa_apUnidentified(Card, Identifier),
     ismsa_activityCreate(Card, Identifier, _, _, _).

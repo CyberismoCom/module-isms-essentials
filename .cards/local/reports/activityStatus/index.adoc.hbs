@@ -12,7 +12,7 @@ When the organisation, its products, or the regulation change, check whether the
 
 {{/if}}
 {{#each this.ownFailures}}
-* [.badge.danger]*{{../notOkLabel}}* {{{this.message}}}
+* [.badge.{{this.tone}}]*{{this.label}}* {{{this.message}}}
 {{/each}}
 
 {{#if (eq this.workflowState "Open")}}
@@ -31,7 +31,14 @@ When the organisation, its products, or the regulation change, check whether the
 
 {{#if (eq this.workflowState "Needed")}}
 {{#each this.missing}}
+{{#if this.unidentified}}
+* [.badge.neutral]*Missing* {{{this.title}}}: each card below is made from its template, but it has no identifier. If one of them is the {{{this.title}}}, set its identifier as the notification of the card tells.
+{{#each this.unidentified}}
+** xref:{{this.key}}.adoc[{{{this.title}}}]
+{{/each}}
+{{else}}
 * [.badge.neutral]*Missing* {{{this.title}}}{{#if this.target}}: the button creates it in xref:{{this.target}}.adoc[{{{this.targetTitle}}}]{{/if}}
+{{/if}}
 {{/each}}
 
 {{#if this.create}}
@@ -47,6 +54,27 @@ When the organisation, its products, or the regulation change, check whether the
 
 {{/each}}
 --
+{{/if}}
+
+{{#if this.createAnyway}}
+.Create new evidence
+[%collapsible]
+=====
+Create a new card only when none of the cards above is the evidence, for example when they are privacy notices.
+
+[.actions]
+--
+{{#each this.createAnyway}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/each}}
+--
+=====
 {{/if}}
 
 {{#if this.replace}}

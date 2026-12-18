@@ -47,7 +47,11 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
 .What this governance programme covers
 [%collapsible]
 ======
+{{#if this.iso27001Added}}
+This governance programme sets up the security work that is done once for its scope. Its ISO/IEC 27001 library covers the clauses of ISO/IEC 27001 and the controls of Annex A. Certification also needs an audit by a certification body. The programme is not legal advice.
+{{else}}
 This governance programme is a starter kit. It sets up the security work that is done once for its scope, at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
+{{/if}}
 
 [cols="2,5,5"]
 |===
@@ -62,8 +66,13 @@ This governance programme is a starter kit. It sets up the security work that is
 | The duties for each product, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.
 
 | ISO/IEC 27001
+{{#if this.iso27001Added}}
+| The clauses 4 to 10 and the Annex A controls, with the ISO/IEC 27001 library of this programme: the Statement of Applicability, the internal audit, the full management review, and corrective actions
+| The certification audit by a certification body.
+{{else}}
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
-| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library{{#if this.iso27001Added}}, and this programme has it{{/if}}.
+| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+{{/if}}
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
@@ -101,7 +110,11 @@ A governance programme is the place for the security and compliance work of one 
 .What this governance programme covers
 [%collapsible]
 ======
+{{#if this.iso27001Added}}
+This governance programme sets up the security work that is done once for its scope. Its ISO/IEC 27001 library covers the clauses of ISO/IEC 27001 and the controls of Annex A. Certification also needs an audit by a certification body. The programme is not legal advice.
+{{else}}
 This governance programme is a starter kit. It sets up the security work that is done once for its scope, at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
+{{/if}}
 
 [cols="2,5,5"]
 |===
@@ -116,8 +129,13 @@ This governance programme is a starter kit. It sets up the security work that is
 | The duties for each product, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.
 
 | ISO/IEC 27001
+{{#if this.iso27001Added}}
+| The clauses 4 to 10 and the Annex A controls, with the ISO/IEC 27001 library of this programme: the Statement of Applicability, the internal audit, the full management review, and corrective actions
+| The certification audit by a certification body.
+{{else}}
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
-| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library{{#if this.iso27001Added}}, and this programme has it{{/if}}.
+| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+{{/if}}
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management

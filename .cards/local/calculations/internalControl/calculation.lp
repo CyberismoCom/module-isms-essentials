@@ -44,11 +44,25 @@ ismsa_internalControlEvidenceFailure(Control) :-
 % A check of an empty list (ismsa_emptyListCheck in ismsa/calculations/libraryControlChecks) is
 % not a failure of this kind. An empty list means that the work has not started, so a new
 % programme does not need attention only because its lists are empty.
+%
+% ismsa_activityFailureAssessment(Control, Title, Message, Assessment): the policy check of the
+% activity itself with the title Title and the message Message fails, and the status block and the
+% area card show it with the chip of Assessment. A check of an empty list has "notStarted", and
+% another check "notOk" (E20-D34). So the explanation of the activity has no red chip that the
+% assessment and the dashboard do not have.
+
+ismsa_activityFailureAssessment(Control, Title, Message, "notOk") :-
+  ismsa_activity(Control),
+  base_policyCheckFailure(Control, _, Title, Message),
+  not ismsa_emptyListCheck(Title).
+
+ismsa_activityFailureAssessment(Control, Title, Message, "notStarted") :-
+  ismsa_activity(Control),
+  base_policyCheckFailure(Control, _, Title, Message),
+  ismsa_emptyListCheck(Title).
 
 ismsa_activityOwnFailure(Control) :-
-  ismsa_activity(Control),
-  base_policyCheckFailure(Control, _, Title, _),
-  not ismsa_emptyListCheck(Title).
+  ismsa_activityFailureAssessment(Control, _, _, "notOk").
 
 % Open
 

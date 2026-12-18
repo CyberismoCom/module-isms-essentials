@@ -8,7 +8,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/area-cards-content.lp`: the content measures of the tiles Assets and Risks, the same value in the tree, and the place of a new role in a programme with area cards.
 * `tests/area-cards-conditions.lp`: conditions of the rules of the area cards that the test programmes do not reach. The test adds its own cards as facts.
 * `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
-* `tests/home-attention.lp`: the block "Needs attention" of the dashboard, and the activities whose own policy check fails.
+* `tests/home-attention.lp`: the block "Needs attention" of the dashboard, the activities whose own policy check fails, and the chip of each failed check of an activity.
 * `tests/empty-list-checks.lp`: a check of an empty list, such as an empty AI tools list, does not make an activity "Needs attention".
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
@@ -18,10 +18,11 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules, and the question about ISO/IEC 27001.
 * `tests/library-coverage.lp`: the text "Does not cover" of a library when the programme has the library of a framework, and the reasons "needed by" of a library that is added only because other libraries include it.
 * `tests/ai-tools-register.lp`: the AI tools list.
-* `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements". An empty list is not evidence of the activity.
+* `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements". An empty list, or a list with only improvements without a kind or with the default title, is not evidence of the activity.
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
+* `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, and the programme that it belongs to.
 * `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.
@@ -49,7 +50,7 @@ The test `tests/area-cards-migration.py` copies the project to a temporary folde
 python3 tests/area-cards-migration.py
 ----
 
-The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Assets and Risks, the summaries on the cards Assets and Risks, and that the card Documents has no buttons that create documents. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It checks that the card Documents of programme I1 says that a Statement of Applicability is still under it, the reason "needed by" in the last step of the guided set-up (programmes L10 and L11), and the text "Does not cover" of a programme without the ISO/IEC 27001 library (programme L1). It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
+The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Assets and Risks, the summaries on the cards Assets and Risks, and that the card Documents has no buttons that create documents. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It checks that the card Documents of programme I1 says that a Statement of Applicability is still under it, the reason "needed by" in the last step of the guided set-up (programmes L10 and L11), the text "Does not cover" and the coverage section of a programme without the ISO/IEC 27001 library (programme L1), and the chips of the failed checks in the status block of an activity and on the Risks card (programmes N1 and L1). It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
 
 ----
 python3 tests/area-cards-reports.py

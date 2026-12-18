@@ -46,7 +46,7 @@ ismsa_activityEvidence(Control, Evidence, "", "") :-
     not field(Evidence, "base/fieldTypes/assessment", _).
 
 % ismsa_activityPendingEvidence(Control, List): the programme has the planned Improvements list of
-% Control, but the list is not evidence yet, because it has no improvement with a kind
+% Control, but the list is not evidence yet, because it has no improvement with a kind and its own title
 % (ismsa_improvementListWithoutRecord in ismsa/calculations/improvement). The status block shows
 % the list with its next action, and the activity offers no button for a second list.
 
@@ -89,6 +89,44 @@ ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, Title),
     not ismsa_activityHasEvidence(Control, EvidenceIdentifier).
+
+%
+% Planned evidence without its identifier
+%
+% A document made from the template of a piece of planned evidence before the template had its
+% identifier, for example a Statement of Applicability (E20-D35), is not the evidence. While the
+% activity misses the evidence, the card shows a notification that tells how to set the identifier,
+% and the status block of the activity points to the card in place of the button, so that nobody
+% creates a second card (E20-D34). Other documents made from the same template, for example a
+% privacy notice, get the notification too, so it says that they need no identifier.
+%
+% ismsa_documentWithoutTemplateIdentifier(Document, Identifier): the document (ismsa_assessedDocument)
+% is made from a template card that has the identifier Identifier, but the document does not have
+% it. An archived document is left out. Reviews are left out, because a closed review is a record.
+
+ismsa_documentWithoutTemplateIdentifier(Card, Identifier) :-
+    ismsa_assessedDocument(Card),
+    field(Card, "templateCardKey", TemplateCard),
+    field(TemplateCard, "base/fieldTypes/identifier", Identifier),
+    not field(Card, "base/fieldTypes/identifier", Identifier),
+    not field(Card, "workflowState", "Archived").
+
+% ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card): the activity misses the
+% planned evidence, and the document Card of the same programme is made from its template without
+% the identifier.
+
+ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card) :-
+    ismsa_activityMissingEvidence(Control, EvidenceIdentifier, _),
+    ismsa_closestHome(Control, Home),
+    ismsa_documentWithoutTemplateIdentifier(Card, EvidenceIdentifier),
+    ismsa_closestHome(Card, Home).
+
+notification(Card, "ISMS", "This card is not the evidence of its activity",
+    @concatenate("This card is made from the template of the evidence of the activity \"", Title,
+        "\", but it has no identifier, so the activity does not count it. If this card is the evidence, edit it, show the field \"Identifier\", and set it to ",
+        EvidenceIdentifier, ". If it is another document, for example a privacy notice, it needs no identifier.")) :-
+    ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card),
+    field(Control, "title", Title).
 
 %
 % Templates for creating planned evidence

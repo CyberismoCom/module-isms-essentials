@@ -174,7 +174,7 @@ ismsa_libraryCoverage("the AI use basics library",
 % not ask to add a library that the programme already has.
 
 ismsa_libraryCoverageWithFramework("the information security management basics library", "iso27001",
-    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, and the full Annex A. The ISO/IEC 27001 library of this programme covers these.").
+    "The Statement of Applicability, the internal audit, the full management review, and the full Annex A of ISO/IEC 27001. The ISO/IEC 27001 library of this programme covers these. Certification also needs an audit by a certification body.").
 
 ismsa_libraryCoverageWithFramework("the asset and risk management library", "iso27001",
     "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). The ISO/IEC 27001 library of this programme covers these.").

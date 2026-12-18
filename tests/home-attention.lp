@@ -75,6 +75,23 @@ result(("FAIL fixture: activity N1 has another failed check", ismsa_8xhe1nv1, Ti
     base_policyCheckFailure(ismsa_8xhe1nv1, _, Title, _),
     Title != "No risks have been identified".
 
+% The status block and the area card show the check of an empty list with the chip "Not started",
+% and another check of the activity with the chip "Needs attention" (E20-D34, N4).
+
+result(("FAIL the check of an empty list has no chip Not started", ismsa_8xhe1nv1)) :-
+    not ismsa_activityFailureAssessment(ismsa_8xhe1nv1, "No risks have been identified", _, "notStarted").
+
+result(("FAIL the check of an empty list has the chip Needs attention", ismsa_8xhe1nv1)) :-
+    ismsa_activityFailureAssessment(ismsa_8xhe1nv1, _, _, "notOk").
+
+result(("FAIL another check has no chip Needs attention", ismsa_t9byp5bg)) :-
+    not ismsa_activityFailureAssessment(ismsa_t9byp5bg, "Some risks have not been analysed", _, "notOk").
+
+result(("FAIL a failed check of an activity has no chip, or more than one", C, Title)) :-
+    ismsa_activity(C),
+    base_policyCheckFailure(C, _, Title, Message),
+    #count { A : ismsa_activityFailureAssessment(C, Title, Message, A) } != 1.
+
 % Each activity of a programme with a failed check of its own needs attention, and has exactly one
 % assessment.
 result(("FAIL activity with a failed check of its own does not need attention", C)) :-

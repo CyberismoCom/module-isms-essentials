@@ -8,7 +8,8 @@
 % correction, the root cause, the corrective action, and the effectiveness review.
 %
 % The list is the planned evidence of the activity "Handle nonconformities and improvements"
-% (ismsa/calculations/homeLibraries), when it has at least one improvement with a kind. The list has
+% (ismsa/calculations/homeLibraries), when it has at least one improvement with a kind and its own
+% title (E20-D34). The list has
 % an assessment, so that the activity can read it as it reads the assessment of a document or a
 % review.
 %
@@ -26,17 +27,30 @@ ismsa_improvementListItem(List, Card) :-
     parent(Card, List),
     base_projectCardType(Card, "ismsa/cardTypes/improvement").
 
-% ismsa_recordedImprovement(List, Card): the improvement Card in the list List has a kind. Only
-% such an improvement counts in the assessment of the list, so that an empty improvement does not
-% make the activity OK.
+% ismsa_improvementDefaultTitle(Title): the title of a new improvement from the template
+% ismsa/templates/improvement.
+
+ismsa_improvementDefaultTitle("Untitled improvement").
+
+% ismsa_namedImprovement(Card): the improvement has a title other than the default title.
+
+ismsa_namedImprovement(Card) :-
+    base_projectCardType(Card, "ismsa/cardTypes/improvement"),
+    field(Card, "title", Title),
+    not ismsa_improvementDefaultTitle(Title).
+
+% ismsa_recordedImprovement(List, Card): the improvement Card in the list List has a kind and its
+% own title (E20-D34). Only such an improvement counts in the assessment of the list, so that an
+% empty improvement, or one that has only a kind, does not make the activity OK.
 
 ismsa_recordedImprovement(List, Card) :-
     ismsa_improvementListItem(List, Card),
-    field(Card, "ismsa/fieldTypes/improvementKind", _).
+    field(Card, "ismsa/fieldTypes/improvementKind", _),
+    ismsa_namedImprovement(Card).
 
 % ismsa_improvementListWithoutRecord(List): the list has no recorded improvement, that is, no
-% improvement with a kind (ismsa_recordedImprovement). The list can be empty, or have only
-% improvements without a kind. Such a list is not evidence of the activity yet (the link rule in ismsa/calculations/centralControls), so a new list
+% improvement with a kind and its own title (ismsa_recordedImprovement). The list can be empty, or
+% have only improvements without a kind or with the default title. Such a list is not evidence of the activity yet (the link rule in ismsa/calculations/centralControls), so a new list
 % leaves the activity as it is without the list. The status block of the activity shows the list
 % with its next action (ismsa_activityPendingEvidence in ismsa/calculations/activityStatus).
 
@@ -53,6 +67,13 @@ policyCheckFailure(
 ) :-
     base_projectCardType(Card, "ismsa/cardTypes/improvement"),
     not field(Card, "ismsa/fieldTypes/improvementKind", _).
+
+% An improvement with the default title does not count either. The notification tells why.
+
+notification(Card, "Improvement", "The improvement has no title",
+    "Give the improvement a title that tells what it is about. Until it has its own title, the improvement does not count in the list.") :-
+    base_projectCardType(Card, "ismsa/cardTypes/improvement"),
+    not ismsa_namedImprovement(Card).
 
 % ismsa_overdueNonconformity(Card): the nonconformity is not closed, and its due date has passed.
 
@@ -96,7 +117,7 @@ ismsa_improvementListAssessment(List, "ok", "The list has improvements, and no n
     ismsa_recordedImprovement(List, _),
     not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
-ismsa_improvementListAssessment(List, "open", "The list has no improvements with a kind yet") :-
+ismsa_improvementListAssessment(List, "open", "The list has no improvements with a kind and their own title yet") :-
     ismsa_improvementListWithoutRecord(List).
 
 field(List, "base/fieldTypes/assessment", Assessment) :-
@@ -107,7 +128,7 @@ field(List, "base/fieldTypes/assessmentExplanation", Explanation) :-
 
 % The status block of the activity tells what to do next (ismsa/calculations/activityStatus).
 
-ismsa_evidenceNextAction(List, "Record the nonconformities, the observations, and the improvement ideas in the list.") :-
+ismsa_evidenceNextAction(List, "Record the nonconformities, the observations, and the improvement ideas in the list. Give each one a kind and its own title.") :-
     ismsa_improvementListAssessment(List, "open", _).
 
 ismsa_evidenceNextAction(List, "Complete the actions of the nonconformities that are open after their due date.") :-

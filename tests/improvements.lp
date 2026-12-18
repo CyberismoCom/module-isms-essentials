@@ -215,3 +215,33 @@ result("FAIL an improvement without a kind has no policy check failure") :-
 result(("FAIL an improvement with a kind has the policy check failure of the kind", Card)) :-
     policyCheckFailure(Card, "Improvement", _, _, "ismsa/fieldTypes/improvementKind"),
     ismsa_expectFixture(Card).
+
+% An improvement counts only with a kind and its own title (E20-D34). ismsa_tstkindlist is a list
+% "Improvements" with one improvement that has a kind and the title of the template
+% (ismsa_tstkindonly), as after one click and one field. The list stays "open", and the improvement
+% shows the notification that tells why. The improvements of the fixtures have their own titles.
+
+projectCard(ismsa_tstkindlist; ismsa_tstkindonly).
+field(ismsa_tstkindlist, "cardType", "ismsa/cardTypes/register").
+field(ismsa_tstkindlist, "base/fieldTypes/identifier", "ismsa_register_improvements").
+field(ismsa_tstkindonly, "cardType", "ismsa/cardTypes/improvement").
+field(ismsa_tstkindonly, "title", "Untitled improvement").
+field(ismsa_tstkindonly, "ismsa/fieldTypes/improvementKind", "improvementIdea").
+parent(ismsa_tstkindonly, ismsa_tstkindlist).
+
+result("FAIL an improvement with the default title is recorded") :-
+    ismsa_recordedImprovement(ismsa_tstkindlist, ismsa_tstkindonly).
+
+result("FAIL an improvement with the default title makes the list OK") :-
+    not field(ismsa_tstkindlist, "base/fieldTypes/assessment", "open").
+
+result("FAIL an improvement with the default title has no notification") :-
+    not notification(ismsa_tstkindonly, "Improvement", "The improvement has no title", _).
+
+result(("FAIL an improvement with its own title has the notification of the title", Card)) :-
+    notification(Card, "Improvement", "The improvement has no title", _),
+    ismsa_expectFixture(Card).
+
+result(("FAIL an improvement with a kind and its own title is not recorded", Card)) :-
+    Card = (ismsa_yv0b2ykc; ismsa_dx06rqdb),
+    not ismsa_recordedImprovement(ismsa_anydtrd3, Card).

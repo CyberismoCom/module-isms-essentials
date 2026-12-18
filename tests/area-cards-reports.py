@@ -83,6 +83,19 @@ CHECKS = [
     # E20 I5: L1 (ismsa_g04dsanv) has no ISO/IEC 27001 library, so the coverage asks to add it
     ('homeLibraryCoverage', 'ismsa_g04dsanv', 'Add the ISO/IEC 27001 library for these',
      'the coverage asks to add the ISO/IEC 27001 library when the programme does not have it'),
+    # E20-D34 (N5): without the ISO/IEC 27001 library, the coverage keeps the text of a starter kit.
+    ('homeContent', 'ismsa_g04dsanv', 'It does not mean ready for certification',
+     'the coverage of L1 says that the programme is not ready for certification'),
+    ('homeContent', 'ismsa_g04dsanv', 'These are in the ISO/IEC 27001 library.',
+     'the coverage of L1 says that the ISO/IEC 27001 library has the work for certification'),
+    # E20-D34 (N4): the check of an empty list has the neutral chip "Not started" in the status block
+    # and on the area card, and another check of the activity has the red chip "Needs attention".
+    ('activityStatus', 'ismsa_8xhe1nv1', '* [.badge.neutral]*Not started* The Risks list of this governance programme has no risks.',
+     'the status block of the risk activity of N1 shows the check of the empty Risks list with a neutral chip'),
+    ('areaPage', 'ismsa_ci61mi74', '* [.badge.neutral]*Not started* The Risks list of this governance programme has no risks.',
+     'the Risks card of N1 shows the check of the empty Risks list with a neutral chip'),
+    ('activityStatus', 'ismsa_t9byp5bg', '* [.badge.danger]*Needs attention* Some risks in the Risks list are still open.',
+     'the status block of the risk activity of L1 shows a check that is not of an empty list with a red chip'),
 ]
 
 # (report, card, parameters, text that the output must contain, what the check means)
@@ -107,6 +120,9 @@ WITH_PARAMETERS = [
 
 # (report, card, parameters, text that the output must not contain, what the check means)
 ABSENT = [
+    # E20-D34 (N5): only a programme with the ISO/IEC 27001 library names the certification body.
+    ('homeContent', 'ismsa_g04dsanv', {}, 'certification body',
+     'the coverage of L1, without the ISO/IEC 27001 library, does not say that the library covers the clauses'),
     ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
      'the Documents card of a programme with area cards has no buttons that create documents'),
     ('homeSetUp', 'ismsa_b9ndxx9h', {}, '(needed by',

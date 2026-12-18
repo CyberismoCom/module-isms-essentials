@@ -81,8 +81,8 @@ ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
     ismsa_closestHome(Control, Home).
 
 % The evidence and the control must be in the same ISMS home. A card that is not in a home
-% gets no evidence links from these rules. An Improvements list without an improvement with a kind
-% is not evidence yet (ismsa_improvementListWithoutRecord in ismsa/calculations/improvement).
+% gets no evidence links from these rules. An Improvements list without an improvement with a kind and
+% its own title is not evidence yet (ismsa_improvementListWithoutRecord in ismsa/calculations/improvement).
 
 link(Evidence, Control, "ismsa/linkTypes/evidences") :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
@@ -254,7 +254,8 @@ fieldCalculated(Card, "base/fieldTypes/owner", Owner) :-
 % The tasks of a record are of the card type base/cardTypes/task, whose owner is not calculated,
 % and Cyberismo does not calculate the owner of a task. So a task gets the owner of its record once,
 % when it is created, and the user can change it (E20-D30). A later change to the owner of the
-% record does not change the task.
+% record does not change the task. When base allows a calculated owner that the user can override
+% on base/cardTypes/task, a later version will calculate it (E20-D36).
 %
 % ismsa_taskOwnerFromRecordType(CardType): the tasks under a record of this card type get the owner
 % of the record, also the tasks under its tasks. Another module adds a fact for its own records,

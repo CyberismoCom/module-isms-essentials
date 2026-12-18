@@ -52,7 +52,7 @@ _The next step of the governance programme._
 {{/if}}
 {{/each}}
 {{#each this.missing}}
-* [.badge.neutral]*Missing* {{{this.title}}}
+* [.badge.neutral]*Missing* {{{this.title}}}{{#if this.unidentified}}: a card that is made from its template has no identifier. The page of the activity tells what to do.{{/if}}
 {{/each}}
 
 {{#if this.canCreate}}
