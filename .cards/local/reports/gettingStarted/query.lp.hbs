@@ -81,6 +81,15 @@ resultField((Group, Ordinal), "status", Status, "shortText") :-
     field(Control, "base/fieldTypes/assessment", Assessment),
     ismsa_gsStatus(Assessment, Status).
 
+% The area of each step (E20-D31). The groups follow the order of the work, and a group can have
+% steps of more than one area, so each step names its area (ismsa_homeStepArea in
+% ismsa/calculations/homeSteps).
+
+resultField((Group, Ordinal), "area", Label, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_homeStepArea(Group, Ordinal, Area),
+    ismsa_area(Area, _, Label).
+
 resultField(result, "anyStep", "yes", "shortText") :-
     ismsa_gsShown(_, _, _).
 

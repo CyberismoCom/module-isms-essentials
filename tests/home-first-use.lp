@@ -22,10 +22,10 @@
 %
 % The other homes used here:
 %
-% - L1 has a title, a scope description, an owner, all answers, and all libraries of its time.
-%   It is set up.
+% - L1 has a title, a scope description, an owner, all answers, and all libraries, with the
+%   Improvements list. It is set up.
 % - L6 has a title and an owner, but no scope description, no answers, and no libraries.
-% - L7 has all libraries, but no scope description.
+% - L7 has all libraries of its time, but no scope description and no Improvements list.
 % - L8 answers "no" to NIS2 and the CRA, so no question has a recommended answer.
 % - L5 has a library, but no scope description, one open question, and two library parts that
 %   are not added.
@@ -422,8 +422,14 @@ ismsa_fuExpectAdd("L12", "ismsa/templates/aiToolRegister", "ismsa_register_suppo
 ismsa_fuHome("L11", ismsa_b9ndxx9h).
 ismsa_fuHome("L12", ismsa_j2whjt1j).
 
-% The homes with expectations get exactly the expected parts. The other homes get no parts: L1,
-% L7, and L8 have all their libraries, so a second click creates nothing, and L6 has no answers.
+% L7 has the activity "Handle nonconformities and improvements", but not the Improvements list
+% that the activity plans as evidence, as a programme that got the activity from the button of the
+% library in version 1.17.0 (E20-D30). The button creates the list on the home card.
+
+ismsa_fuExpectAdd("L7", "ismsa/templates/improvementList", "ismsa_home").
+
+% The homes with expectations get exactly the expected parts. The other homes get no parts: L1
+% and L8 have all their libraries, so a second click creates nothing, and L6 has no answers.
 
 ismsa_fuAdd(Id, Template, Point) :-
     ismsa_fuHome(Id, Home),

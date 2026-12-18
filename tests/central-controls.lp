@@ -105,3 +105,33 @@ result(("FAIL owner", HomeId, ControlId)) :-
 % No eucra templates are installed in this project, so the CRA guidance must be off.
 result(("FAIL CRA guidance is on without eucra")) :-
     ismsa_craGuidance.
+
+% The tasks of a record get the owner of the record when they are created (E20-D30). "Test
+% incident O1: owners of the tasks" (ismsa_zh511g1v) is in the Incidents list of Test home L6,
+% whose owner is home-l6@example.com. Nine of its ten tasks have no owner, as before the creation
+% transition. Seven of them are under the task "Incident communication". The task "Incident
+% response" has the owner responder@example.com, and it keeps it.
+
+ismsa_testTaskOwner(Task) :-
+    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", "home-l6@example.com"),
+    ancestor(Task, ismsa_zh511g1v).
+
+result(("FAIL tasks of the incident without the owner of the incident", N)) :-
+    N = #count { Task : ismsa_testTaskOwner(Task) },
+    N != 9.
+
+% Only a task without an owner gets one, and only under a record of a type in
+% ismsa_taskOwningRecordType/1.
+
+result(("FAIL owner set on a task that has an owner", Task)) :-
+    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
+    field(Task, "base/fieldTypes/owner", _).
+
+result(("FAIL owner set on a task outside a record", Task)) :-
+    onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", _),
+    not ismsa_testTaskOfRecord(Task).
+
+ismsa_testTaskOfRecord(Task) :-
+    ancestor(Task, Record),
+    base_projectCardType(Record, CardType),
+    ismsa_taskOwningRecordType(CardType).

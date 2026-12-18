@@ -55,7 +55,9 @@ ismsa_installableExtension(
 % The activity for the nonconformities and the improvements came in version 1.17.0 (E20-D20). It
 % is a part of its own, so that the button of the library adds it also to a programme that has the
 % earlier parts of the library. Its list "Improvements" is in the template of a new programme
-% (ismsa/templates/moduleHome2). In an older programme, the button of the activity creates the list.
+% (ismsa/templates/moduleHome2). The list is the planned evidence of the activity, so in an older
+% programme the button of the library creates it (ismsa_libraryListToAdd in
+% ismsa/calculations/extensions, E20-D30), and so does the button of the activity.
 
 ismsa_installableExtension(
     "ismsa_register_central-controls",

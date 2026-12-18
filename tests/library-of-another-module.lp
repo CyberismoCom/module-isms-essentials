@@ -106,6 +106,10 @@ ismsa_omExpect("L4", "blocked", "the test blocked library").
 ismsa_omExpect("L4", "other", "the test included library").
 ismsa_omExpect("L7", "blocked", "the test blocked library").
 ismsa_omExpect("L7", "other", "the test included library").
+% L7 has the activity "Handle nonconformities and improvements", but not its Improvements list, so
+% the set-up button also adds the list of the information security management basics library
+% (E20-D30).
+ismsa_omExpect("L7", "toAdd", "the information security management basics library").
 
 % L5 answers "yes" to the CRA question, and two of its other libraries are not added. The
 % set-up button adds these two, and it cannot add the blocked library. The label of the button

@@ -135,6 +135,24 @@ ismsa_libraryPartToAdd(Home, Library, Template, Target) :-
     ismsa_libraryPart(Home, Library, Template, Target),
     not ismsa_libraryPartInstalled(Home, Template).
 
+% ismsa_libraryListToAdd(Home, Library, Template, Target): an activity of the library is in the
+% home, and a list that the activity plans as evidence is not (E20-D30). A list is planned evidence
+% with an area (ismsa_listArea/2 in ismsa/calculations/homeStructure). The button of the library
+% creates the list on the home card, as the other lists of a library, and then moves it under its
+% area card. An example is the Improvements list in a programme that got the activity "Handle
+% nonconformities and improvements" from the button of the library.
+
+ismsa_libraryListToAdd(Home, Library, Template, Home) :-
+    ismsa_plannedEvidenceInHome(Activity, ListIdentifier, Home),
+    ismsa_listArea(ListIdentifier, _),
+    not ismsa_identifierInHome(Home, ListIdentifier),
+    field(Activity, "base/fieldTypes/identifier", ActivityIdentifier),
+    ismsa_libraryControl(ActivityIdentifier, _, Library),
+    ismsa_evidenceTemplate(ListIdentifier, Template, _).
+
+ismsa_libraryPartToAdd(Home, Library, Template, Target) :-
+    ismsa_libraryListToAdd(Home, Library, Template, Target).
+
 % ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order): a part that the button of
 % the library adds. It is a missing part of the library, or of a library that it includes
 % (ismsa_libraryIncludes/2). The parts under the same parent are created in the order of their

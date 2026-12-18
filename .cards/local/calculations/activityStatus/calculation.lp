@@ -141,11 +141,11 @@ ismsa_evidenceNextAction(Review, "Open the review and fix its policy check failu
     base_policyCheckFailure(Review, _, _, _).
 
 ismsa_evidenceNextAction(Document, "Write the document, and then approve it.") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowState", "Draft").
 
 ismsa_evidenceNextAction(Document, "Open the document and fix its policy check failures.") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowState", "Approved"),
     base_policyCheckFailure(Document, _, _, _).
 

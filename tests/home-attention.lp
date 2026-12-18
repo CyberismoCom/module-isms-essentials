@@ -43,7 +43,27 @@ ismsa_expectAttention(ismsa_nq41qqwn, ismsa_lfrehnrd).
 % In I1 (tests/improvements.lp), "Handle nonconformities and improvements" has a nonconformity
 % that is open after its due date.
 ismsa_expectAttention(ismsa_9tkdylid, ismsa_aecgj8l7).
-ismsa_expectAttentionCount(4).
+
+% An activity whose own policy check fails needs attention, also while its evidence is missing
+% (E20-D30). In N1, "Manage information security risks" has no evidence, and its check "No risks
+% have been identified" fails. The other activities of this kind in the fixtures fail the checks
+% of their lists or "Owner is a required field".
+ismsa_expectAttention(ismsa_nq41qqwn, ismsa_8xhe1nv1).
+ismsa_expectAttentionCount(23).
+
+result(("FAIL own failure without its explanation", ismsa_8xhe1nv1)) :-
+    not field(ismsa_8xhe1nv1, "base/fieldTypes/assessmentExplanation", "The activity has failed policy checks").
+
+% Each activity of a programme with a failed check of its own needs attention, and has exactly one
+% assessment.
+result(("FAIL activity with a failed check of its own does not need attention", C)) :-
+    ismsa_activityOwnFailure(C),
+    field(C, "workflowState", "Needed"),
+    not ismsa_internalControlAssessment(C, "notOk", _).
+
+result(("FAIL activity with more than one assessment", C)) :-
+    ismsa_activityOwnFailure(C),
+    #count { A : ismsa_internalControlAssessment(C, A, _) } > 1.
 
 % A due review: the activity "Assign the security roles" of S5 is needed, and its only review is
 % from 2020 with a review period of 365 days. The review is due on any date of a test run.

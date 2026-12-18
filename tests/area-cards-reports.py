@@ -67,6 +67,28 @@ CHECKS = [
      'the empty Documents card says where the documents are'),
     ('homeDocuments', 'ismsa_wx1u7gyh', '<<ismsa_m72tyk05>>, <<ismsa_kw2h7vr9>>',
      'a document of two activities shows both activities, for example the training and awareness plan'),
+    # E20-D31: each step of "All steps" names the area card of its activity. Home L7 (ismsa_tunfxhm0)
+    # has all libraries. The training is in the group "Plan continuous improvement", but in the
+    # area Foundation.
+    ('gettingStarted', 'ismsa_tunfxhm0', '[Run security training and awareness] (not started, area Foundation)',
+     'a step names its area, also when the area is not the area of most steps of its group'),
+    ('gettingStarted', 'ismsa_tunfxhm0', '[Handle nonconformities and improvements] (not started, area Evaluation and improvement)',
+     'a step names its area'),
+]
+
+# (report, card, parameters, text that the output must contain, what the check means)
+WITH_PARAMETERS = [
+    # E20-D30 (M1): L7 has the activity "Handle nonconformities and improvements", but not the
+    # Improvements list. The notice names the library that is partly added.
+    ('homeSetUp', 'ismsa_tunfxhm0', {'notice': True},
+     'does not have all the content of this library that you chose: Information security management basics',
+     'the notice names a library that is partly added'),
+    # L5 (ismsa_qu1v00mj) has an open question and two libraries that are not added in full. The
+    # notice shows both, so that the open question does not hide the libraries.
+    ('homeSetUp', 'ismsa_qu1v00mj', {'notice': True}, '*Answers:*',
+     'the notice shows the open question'),
+    ('homeSetUp', 'ismsa_qu1v00mj', {'notice': True}, 'these libraries that you chose: Asset and risk management, NIS2 basics',
+     'the notice shows the libraries also while a question is open'),
 ]
 
 # (report, card, parameters, text that the output must not contain, what the check means)
@@ -108,6 +130,12 @@ def main():
                 reported.add(key)
                 failures.append(f'{report} on {card}: the output has an error')
             if text not in cache[key]:
+                failures.append(f'{report} on {card}: {meaning} ("{text}" not found)')
+        for report, card, parameters, text, meaning in WITH_PARAMETERS:
+            out = render(report, card, folder, parameters)
+            if 'rror' in out:
+                failures.append(f'{report} on {card}: the output has an error')
+            if text not in out:
                 failures.append(f'{report} on {card}: {meaning} ("{text}" not found)')
         for report, card, parameters, text, meaning in ABSENT:
             out = render(report, card, folder, parameters)

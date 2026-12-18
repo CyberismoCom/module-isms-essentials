@@ -128,3 +128,11 @@ policyCheckFailure(ReviewTask, "Document control", "Reviewer cannot be the same 
     field(Document, "base/fieldTypes/approver", DocumentApprover),
     field(ReviewTask, "base/fieldTypes/owner", Reviewer),
     DocumentApprover = Reviewer.
+% A Statement of Applicability has the identifier of planned evidence, so that a module can plan it
+% as the evidence of an activity with ismsa_centralEvidence. The ISMS pro module plans it for
+% "Manage information security risks" (E20-D30). The card type has no identifier field, so each
+% statement gets the same identifier. An archived statement does not count as evidence, because its
+% assessment is "notApplicable" (ismsa/calculations/documentAssessment).
+
+field(Document, "base/fieldTypes/identifier", "ismsa_document_statement-of-applicability") :-
+    base_projectCardType(Document, "ismsa/cardTypes/statementOfApplicability").

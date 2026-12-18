@@ -21,12 +21,21 @@ The dashboard:
 * The tile Assets shows the share of the assets in use that are evaluated: classified, with an owner, and with no failed policy checks. The tile Risks shows the share of the open risks that are analysed and have a treatment plan, with no failed policy checks. When open risks are over the acceptable level, the tile Risks is red and shows their number. The cards Assets and Risks show a summary of their content. Another module can give a content measure to another area with `ismsa_measuredArea`.
 * The block "Needs attention" lists the activities that need attention, the open incidents, the risks over the acceptable level, the failed policy checks, and the reviews that are due.
 * "Owners and status" is on the start page, with a row for each area card.
+* An activity whose own policy check fails is "Needs attention", also while its evidence is missing (`ismsa_activityOwnFailure`). Before, such an activity was "Not started" or "In progress", while the area card, the block "Needs attention", and the requirements showed it in different ways. For example, "Manage information security risks" needs attention while the Risks list has no risks. The activities of other modules, outside a governance programme, do not change.
+* Each step of the section "All steps" names the area card of its activity. The groups of steps stay in the order of the work.
 
 Improvements:
 
 * The new list Improvements holds the nonconformities, the observations, and the improvement ideas of the programme. The card type Improvement (`ismsa/cardTypes/improvement`) has a kind, a source, a due date, and the four steps of a nonconformity.
 * The new activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2) is in the information security management basics library. It has the list as its evidence, and it fails when a nonconformity is open past its due date. Only an improvement with a kind counts. An improvement without a kind fails a policy check.
 * The incidents, the tests, and the reviews have the button "Record an improvement". The card lists the improvements that were recorded from it. A review that was created before this version does not have the button.
+* A library is added only when the lists that its activities plan as evidence are in the programme. A list is planned evidence with an `ismsa_listArea` fact. The button of the library creates a missing list on the start page and moves it under its area card (`ismsa_libraryListToAdd`). For example, the Improvements list of the activity "Handle nonconformities and improvements".
+* The notice of the open set-up steps shows the libraries that are not added in full also while a question is open.
+
+Owners and documents:
+
+* A task of an incident gets the owner of the incident when the task is created, also a task under another task. The user can change it. A module declares the records whose tasks get their owner with `ismsa_taskOwningRecordType`.
+* A Statement of Applicability has an assessment, in the same way as a controlled document, and the identifier `ismsa_document_statement-of-applicability`. So a module can plan it as the evidence of an activity. `ismsa_assessedDocumentType` names the card types that are assessed as documents.
 
 The questions of the programme:
 
@@ -41,6 +50,8 @@ Migration:
 * The template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`, earlier "ISO27001 controls") has clean titles. Existing lists keep their titles.
 * `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_homeStepGroupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_homeStepGroupArea` with one of the five areas. A group without it has no tile and no area card.
 * In a programme without area cards, Documents stays the first list. The library buttons do not move it.
+* A programme that got the activity "Handle nonconformities and improvements" from the button of a library, without the list Improvements, shows a notice that the information security management basics library is partly added. The button of the notice creates the list under Evaluation and improvement.
+* Activities with a failed policy check of their own change to "Needs attention". The counts of the tiles and the block "Needs attention" can change.
 
 == 1.16.0
 

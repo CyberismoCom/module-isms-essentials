@@ -12,7 +12,9 @@
 % the counts.
 
 % ismsa_homeActivityAttention(Home, Control): the activity Control needs attention. Its
-% assessment is "notOk", and its assessment explanation says why.
+% assessment is "notOk", and its assessment explanation says why. An activity whose own policy
+% check fails is "notOk" also while its evidence is missing (ismsa_activityOwnFailure in
+% ismsa/calculations/internalControl, E20-D30).
 
 ismsa_homeActivityAttention(Home, Control) :-
     ismsa_newHome(Home),

@@ -24,6 +24,8 @@ The tree shows the current documents and the active work, and hides the closed r
 
 A programme of version 1.16.0 or older has no area cards. Its activities are in the list "Activities". A programme made with a development version before 1.17.0 can also have an area page for each area under that list. In both, the dashboard has the button "Add the area cards". It adds the area cards to the top of the programme, and moves the old list "Activities" under Foundation, where the tree hides it. It moves each activity of a step to the list of its area, each list under its area card, and the planned evidence to its area card or list. Then it orders the cards of the programme. Other documents stay where they are. An activity in no step, for example one that you added, stays in the list of Foundation. The old area pages stay, empty, in the old list. The tree hides them, and no report or count includes them, so you can leave them there or remove them. The progress, the assessments, and the block "Needs attention" do not change. In a programme without area pages or cards, the button in an activity creates the evidence in the list that owns its topic, by default the Documents list.
 
+The activity "Handle nonconformities and improvements" came in version 1.17.0. In a programme of an earlier version, the button of the information security management basics library adds it. The programme then has the activity, but not its list Improvements, so the dashboard shows a notice that the library is partly added. The button of the notice creates the list under Evaluation and improvement.
+
 The content of the start page is the report `ismsa/reports/homeContent`. So a new version of the module also changes the programmes that already exist. The lists and the NIS2 requirements work in the same way, with the reports `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. The only text that you write in a list is where the supplier agreements are kept, in the Suppliers list. The documents, reviews, review tasks, and role assignments are ordinary cards, because you write into them.
 
 The scope of the programme is in the title and in the field "Scope description" (`ismsa/fieldTypes/homeScopeDescription`). The field is not shown in the card metadata. The start page shows it, and you edit it there.
@@ -33,6 +35,8 @@ A programme made before version 1.15.0 keeps the old titles of its lists, for ex
 == Owners
 
 A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
+
+The tasks of an incident, for example "Incident response", get the owner of the incident when they are created. Their owner is not calculated, so a later change to the owner of the incident does not change them.
 
 == Security projects
 
@@ -49,7 +53,9 @@ The programme of a project can also be in another workspace. Then the other work
 
 "Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and all questions in the section "Libraries" are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".
 
-The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups. Each step ticks itself when its activity is OK or not needed.
+The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups in the order of the work. Each step names the area card of its activity, and ticks itself when its activity is OK or not needed.
+
+An activity is "Needs attention" when a policy check of the activity itself fails, also while its evidence is missing. For example, "Manage the assets of the organisation" needs attention while the Assets list has no assets. The area card, the block "Needs attention" of the dashboard, and the compliance requirements show the same state.
 
 == What you see
 

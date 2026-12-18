@@ -236,6 +236,24 @@ fieldCalculated(Card, "base/fieldTypes/owner", Owner) :-
     calculatedField(CardType, "base/fieldTypes/owner"),
     overridableField(CardType, "base/fieldTypes/owner").
 
+% The tasks of a record are of the card type base/cardTypes/task, whose owner is not calculated.
+% So a task gets the owner of its record when it is created, and the user can change it (E20-D30).
+% ismsa_taskOwningRecordType(CardType): the tasks under a record of this card type get the owner of
+% the record, also the tasks under its tasks. Another module adds a fact for its own records, for
+% example ismsb for the audits.
+
+ismsa_taskOwningRecordType("ismsa/cardTypes/incident").
+
+onTransitionSetField(Task, "Create", Task, "base/fieldTypes/owner", Owner) :-
+    base_projectCardType(Task, "base/cardTypes/task"),
+    not field(Task, "base/fieldTypes/owner", _),
+    ancestor(Task, Record),
+    base_projectCardType(Record, CardType),
+    ismsa_taskOwningRecordType(CardType),
+    ismsa_closestHome(Record, Home),
+    ismsa_homeWithCentralControls(Home),
+    field(Record, "base/fieldTypes/owner", Owner).
+
 %
 % Progress of a register of internal controls
 %

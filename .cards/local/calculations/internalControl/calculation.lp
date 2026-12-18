@@ -35,6 +35,16 @@ ismsa_internalControlEvidenceFailure(Control) :-
   ismsa_internalControlCountedEvidence(Control, Evidence),
   base_policyCheckFailure(Evidence, _, _, _).
 
+% ismsa_activityOwnFailure(Control): a policy check of the activity itself fails, and the activity
+% is in a governance programme (ismsa_activity in ismsa/calculations/activityStatus). Such an
+% activity needs attention also while its evidence is missing (E20-D30). So the area card, the
+% block "Needs attention", and the requirements give it the same state. The internal controls of
+% other modules keep the assessment "Not started" or "In progress" while evidence is missing.
+
+ismsa_activityOwnFailure(Control) :-
+  ismsa_activity(Control),
+  base_policyCheckFailure(Control, _, _, _).
+
 % Open
 
 ismsa_internalControlAssessment(Control, "open", "It is not decided yet whether the activity is needed") :-
@@ -52,7 +62,8 @@ ismsa_internalControlAssessment(Control, "notApplicable", "The activity has been
 ismsa_internalControlAssessment(Control, "notStarted", "The activity is needed, but no evidence has been linked yet") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "Needed"),
-  not link(_, Control, "ismsa/linkTypes/evidences").
+  not link(_, Control, "ismsa/linkTypes/evidences"),
+  not ismsa_activityOwnFailure(Control).
 
 % Not started, because evidence has been linked, but none of it applies. For example,
 % the only linked document has been archived. The control is assessed as if it had no
@@ -62,7 +73,8 @@ ismsa_internalControlAssessment(Control, "notStarted", "The activity is needed, 
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "Needed"),
   link(_, Control, "ismsa/linkTypes/evidences"),
-  not ismsa_internalControlHasCountedEvidence(Control).
+  not ismsa_internalControlHasCountedEvidence(Control),
+  not ismsa_activityOwnFailure(Control).
 
 % In progress, because some, but not all, of the planned evidence has been linked. Other
 % calculations declare this case with ismsa_internalControlMissingEvidence, for example
@@ -72,15 +84,22 @@ ismsa_internalControlAssessment(Control, "inProgress", "The activity is needed, 
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "Needed"),
   ismsa_internalControlHasCountedEvidence(Control),
-  ismsa_internalControlMissingEvidence(Control).
+  ismsa_internalControlMissingEvidence(Control),
+  not ismsa_activityOwnFailure(Control).
 
-% Not OK because the internal control itself has failed policy checks
+% Not OK because the internal control itself has failed policy checks. In a governance programme,
+% this is so also while evidence is missing.
 
 ismsa_internalControlAssessment(Control, "notOk", "The activity has failed policy checks") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "Needed"),
   base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control).
+
+ismsa_internalControlAssessment(Control, "notOk", "The activity has failed policy checks") :-
+  field(Control, "workflowState", "Needed"),
+  ismsa_activityOwnFailure(Control),
+  ismsa_internalControlMissingEvidence(Control).
 
 ismsa_internalControlEvidenceNotOk(Control) :-
   ismsa_internalControlCountedEvidence(Control, Evidence),
