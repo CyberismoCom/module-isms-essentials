@@ -39,9 +39,10 @@ These facts give more information about a library:
 * `ismsa_libraryRank`: the order of the libraries on the start page.
 * `ismsa_libraryIncludes`: the library needs the content of another library.
 * `ismsa_libraryCoverage`: what the library covers, and what it does not cover.
+* `ismsa_libraryCoverageWithFramework`: what the library does not cover, when the programme has the library of a framework. For example, ismsa gives texts for "iso27001" that do not ask to add the ISO/IEC 27001 library.
 * `ismsa_libraryForNewHomes`: the library is offered only in programmes made from the template "Governance programme".
 * `ismsa_frameworkLibrary`: the library is the library of a framework (the CRA, NIS2, or ISO/IEC 27001), and the framework question adds it. The question about ISO/IEC 27001 shows only when a module declares a library for it.
-* `ismsa_homeRegisterOrder`: the place of a list of the library among the lists of the programme.
+* `ismsa_homeRegisterOrder`: the place of a list of the library among the lists of the programme, and among the lists of its area card.
 * `ismsa_listArea`: the area card that a list of the library goes under, for example `ismsa_listArea("ismsa_register_incidents", "operations")`. The button creates the list under the start page and then moves it.
 
 The deprecated template (`ismsa/templates/moduleHome`) uses the identifiers `ismsa_register_incidents`, `ismsa_register_compliance`, and `ismsa_register_processes` too. So a library for these lists is offered in the old programmes as well, unless it has an `ismsa_libraryForNewHomes` fact. The first parameter of `ismsa_installableExtension` can also be a card type in place of an identifier. Both templates use the same card types, so such a library is offered in the programmes of both templates. Use a card type only if the library also fits the deprecated template.

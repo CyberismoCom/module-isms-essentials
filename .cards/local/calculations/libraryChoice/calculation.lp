@@ -192,6 +192,18 @@ ismsa_libraryRequirement(Home, Library, Reason) :-
 ismsa_libraryRequired(Home, Library) :-
     ismsa_libraryRequirement(Home, Library, _).
 
+% ismsa_libraryNeededBy(Home, Library, Title): the programme requires the library only because a
+% required library with the title Title includes it (ismsa_libraryIncludes/2). Each "yes" that adds
+% the library also adds the including library. Step 5 of the guided set-up shows the reason, for
+% example "(needed by ISO/IEC 27001)", because the answer to the question of the library can be "no".
+
+ismsa_libraryNeededBy(Home, Library, Title) :-
+    ismsa_libraryRequired(Home, Including),
+    ismsa_libraryIncludes(Including, Library),
+    ismsa_libraryTitle(Including, Title),
+    ismsa_questionAdds(Question, Including, _) :
+        ismsa_homeAnswer(Home, Question, "yes"), ismsa_questionAdds(Question, Library, _).
+
 %
 % Recommendations of the frameworks
 %

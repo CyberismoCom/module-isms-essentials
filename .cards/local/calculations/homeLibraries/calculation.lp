@@ -168,6 +168,38 @@ ismsa_libraryCoverage("the AI use basics library",
     "The safe use of AI tools: the AI policy, the AI tools list with the assessment of each tool, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the Assets list, so the library comes with asset and risk management.",
     "AI in the products of the organisation, and the obligations of the providers of AI systems. Do them in the security projects. The AI management system of ISO/IEC 42001 is not covered.").
 
+% ismsa_libraryCoverageWithFramework(Library, Framework, NotCovered): the text "Does not cover" of the
+% library in a programme that has the library of the framework (ismsa_frameworkLibrary/3 in
+% ismsa/calculations/libraryChoice). ismsb gives the library for "iso27001". So the home card does
+% not ask to add a library that the programme already has.
+
+ismsa_libraryCoverageWithFramework("the information security management basics library", "iso27001",
+    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, and the full Annex A. The ISO/IEC 27001 library of this programme covers these.").
+
+ismsa_libraryCoverageWithFramework("the asset and risk management library", "iso27001",
+    "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). The ISO/IEC 27001 library of this programme covers these.").
+
+ismsa_libraryCoverageWithFramework("the security operations basics library", "iso27001",
+    "The full technical controls of ISO/IEC 27001 Annex A. The ISO/IEC 27001 library of this programme covers these.").
+
+% ismsa_homeFrameworkAdded(Home, Framework): the programme has the library of the framework.
+
+ismsa_homeFrameworkAdded(Home, Framework) :-
+    ismsa_frameworkLibrary(Framework, Library, _),
+    ismsa_libraryAdded(Home, Library).
+
+% ismsa_homeLibraryNotCovered(Home, Library, NotCovered): the text "Does not cover" of the library
+% in the programme (ismsa/reports/homeLibraryCoverage).
+
+ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
+    ismsa_libraryCoverageWithFramework(Library, Framework, NotCovered),
+    ismsa_homeFrameworkAdded(Home, Framework).
+
+ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    ismsa_libraryCoverage(Library, _, NotCovered),
+    not ismsa_libraryCoverageWithFramework(Library, Framework, _) : ismsa_homeFrameworkAdded(Home, Framework).
+
 % The compliance register of the old home template has the same identifier as in the new home.
 % A library that needs the controls of the new home is offered only in a home that has the
 % control register of the new home ("ismsa_register_central-controls"), so that the old homes

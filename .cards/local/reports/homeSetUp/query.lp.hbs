@@ -110,6 +110,13 @@ resultField(("library", L), "title", Title, "shortText") :-
     ismsa_libraryRequired(Home, L),
     ismsa_libraryTitle(L, Title).
 
+% A library that only an including library requires names it (ismsa_libraryNeededBy in
+% ismsa/calculations/libraryChoice).
+
+resultField(("library", L), "neededBy", Title, "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_libraryNeededBy(Home, L, Title).
+
 % A library without a rank comes last, as in the order of the parts that the button creates.
 
 ismsa_hsRank(L, Rank) :-

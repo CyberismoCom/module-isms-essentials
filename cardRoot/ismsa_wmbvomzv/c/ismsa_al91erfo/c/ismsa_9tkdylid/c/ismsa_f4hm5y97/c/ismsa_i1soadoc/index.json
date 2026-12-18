@@ -1,0 +1,13 @@
+{
+    "rank": "0|a",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-18T12:00:00.000Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/statementOfApplicability",
+    "title": "Test SoA I1: a statement under Documents",
+    "templateCardKey": "ismsa_cy3sijpy",
+    "base/fieldTypes/identifier": "ismsa_document_statement-of-applicability",
+    "lastUpdated": "2026-12-18T12:00:00.000Z",
+    "ismsa/fieldTypes/soaScopeStatement": "Test scope",
+    "ismsa/fieldTypes/soaVersion": 1
+}

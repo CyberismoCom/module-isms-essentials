@@ -8,8 +8,9 @@
 % correction, the root cause, the corrective action, and the effectiveness review.
 %
 % The list is the planned evidence of the activity "Handle nonconformities and improvements"
-% (ismsa/calculations/homeLibraries). The list has an assessment, so that the activity can read
-% it as it reads the assessment of a document or a review.
+% (ismsa/calculations/homeLibraries), when it has at least one improvement with a kind. The list has
+% an assessment, so that the activity can read it as it reads the assessment of a document or a
+% review.
 %
 
 % ismsa_improvementList(List): the card is a list "Improvements".
@@ -32,6 +33,15 @@ ismsa_improvementListItem(List, Card) :-
 ismsa_recordedImprovement(List, Card) :-
     ismsa_improvementListItem(List, Card),
     field(Card, "ismsa/fieldTypes/improvementKind", _).
+
+% ismsa_emptyImprovementList(List): the list has no improvement with a kind. Such a list is not
+% evidence of the activity yet (the link rule in ismsa/calculations/centralControls), so a new list
+% leaves the activity as it is without the list. The status block of the activity shows the list
+% with its next action (ismsa_activityPendingEvidence in ismsa/calculations/activityStatus).
+
+ismsa_emptyImprovementList(List) :-
+    ismsa_improvementList(List),
+    not ismsa_recordedImprovement(List, _).
 
 policyCheckFailure(
     Card,
@@ -86,8 +96,7 @@ ismsa_improvementListAssessment(List, "ok", "The list has improvements, and no n
     not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
 ismsa_improvementListAssessment(List, "open", "The list has no improvements with a kind yet") :-
-    ismsa_improvementList(List),
-    not ismsa_recordedImprovement(List, _).
+    ismsa_emptyImprovementList(List).
 
 field(List, "base/fieldTypes/assessment", Assessment) :-
     ismsa_improvementListAssessment(List, Assessment, _).

@@ -14,10 +14,11 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
 * `tests/home-libraries.lp`: the libraries of the governance programme.
 * `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
-* `tests/home-register-order.lp`: the order of the lists of a programme.
+* `tests/home-register-order.lp`: the order of the lists of a programme, and of the lists under each area card.
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules, and the question about ISO/IEC 27001.
+* `tests/library-coverage.lp`: the text "Does not cover" of a library when the programme has the library of a framework, and the reason "needed by" of a library that only an included library needs.
 * `tests/ai-tools-register.lp`: the AI tools list.
-* `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements".
+* `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements". An empty list is not evidence of the activity.
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
@@ -48,7 +49,7 @@ The test `tests/area-cards-migration.py` copies the project to a temporary folde
 python3 tests/area-cards-migration.py
 ----
 
-The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Assets and Risks, the summaries on the cards Assets and Risks, and that the card Documents has no buttons that create documents. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
+The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Assets and Risks, the summaries on the cards Assets and Risks, and that the card Documents has no buttons that create documents. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It checks that the card Documents of programme I1 says that a Statement of Applicability is still under it, the reason "needed by" in the last step of the guided set-up (programmes L10 and L11), and the text "Does not cover" of a programme without the ISO/IEC 27001 library (programme L1). It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
 
 ----
 python3 tests/area-cards-reports.py

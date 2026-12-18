@@ -39,17 +39,37 @@ ismsa_homeRegisterOrder("ismsa_register_isms-tasks", 70).
 ismsa_homeRegisterOrder("ismsa_register_incidents", 80).
 ismsa_homeRegisterOrder("ismsa_register_compliance", 90).
 
+% Under an area card, the list "Activities" comes first. The list "Activities" of Foundation has the
+% identifier of the old list "Activities" (40), which comes before the other lists of Foundation.
+
+ismsa_homeRegisterOrder("ismsa_register_area-activities", 1).
+
 %
-% ismsa_homeOrderCard(Home, Card, Key, Position): a card of the home that has a place.
-% Key is its place in the order to reach, and Position is its place in the tree now. Both are
-% different for every card of a home, and both are compared with "<". The card key breaks a
-% tie, for example when two cards have the same identifier.
+% ismsa_homeOrderCard(Parent, Card, Key, Position): a card under Parent that has a place. Parent is
+% the home card, or an area card of a home with area cards. Key is its place in the order to
+% reach, and Position is its place in the tree now. Both are different for every card under the
+% parent, and both are compared with "<". The card key breaks a tie, for example when two cards
+% have the same identifier. The rules below order the cards of each parent apart.
 %
 
 ismsa_homeOrderCard(Home, Card, (N, Card), (Rank, Card)) :-
     ismsa_newHome(Home),
     parent(Card, Home),
     not ismsa_listToMove(Home, Card, _),
+    field(Card, "base/fieldTypes/identifier", Identifier),
+    ismsa_homeRegisterPlace(Home, Identifier, _),
+    N = #min { M : ismsa_homeRegisterPlace(Home, Identifier, M) },
+    field(Card, "rank", Rank).
+
+% The lists under an area card have the same places as on the home card. A button moves a list to
+% its area card after the lists that are there (ismsa_listToMove in ismsa/calculations/homeStructure),
+% so the later programs of the button rank it (E20 I7). So the lists of an area have the same order
+% in a new programme and in a programme that is moved to the area cards.
+
+ismsa_homeOrderCard(Area, Card, (N, Card), (Rank, Card)) :-
+    ismsa_homeHasTopAreaCards(Home),
+    ismsa_homeAreaCard(Home, _, Area),
+    parent(Card, Area),
     field(Card, "base/fieldTypes/identifier", Identifier),
     ismsa_homeRegisterPlace(Home, Identifier, _),
     N = #min { M : ismsa_homeRegisterPlace(Home, Identifier, M) },
@@ -157,3 +177,13 @@ ismsa_homeRegisterRank(Home, Card, After) :-
 ismsa_homeRegisterRankFirst(Home, Card) :-
     ismsa_homeOrderFirst(Home, Card),
     not ismsa_homeOrderInPlace(Home, Card).
+
+% The buttons of the home card also rank the lists under its area cards.
+
+ismsa_homeRegisterRank(Home, Card, After) :-
+    ismsa_homeAreaCard(Home, _, Area),
+    ismsa_homeRegisterRank(Area, Card, After).
+
+ismsa_homeRegisterRankFirst(Home, Card) :-
+    ismsa_homeAreaCard(Home, _, Area),
+    ismsa_homeRegisterRankFirst(Area, Card).

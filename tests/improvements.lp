@@ -115,10 +115,43 @@ result(("FAIL activity assessment", Assessment)) :-
     field(ismsa_aecgj8l7, "base/fieldTypes/assessment", Assessment),
     Assessment != "notOk".
 
+% An Improvements list without an improvement with a kind is not evidence yet (E20 I3). Test home
+% L1 (ismsa_g04dsanv) has an empty list (ismsa_q5cd8im0), and its activity (ismsa_xrig5uxw) has no
+% other evidence. The activity is "Not started", as without the list. The status block shows the
+% list with its next action, and the list is not missing, so the activity offers no button for a
+% second list.
+
+result("FAIL an empty list is evidence of the activity") :-
+    link(ismsa_q5cd8im0, ismsa_xrig5uxw, "ismsa/linkTypes/evidences").
+
+result(("FAIL activity with an empty list", Assessment)) :-
+    field(ismsa_xrig5uxw, "base/fieldTypes/assessment", Assessment),
+    Assessment != "notStarted".
+
+result("FAIL status block does not show the empty list") :-
+    not ismsa_activityEvidence(ismsa_xrig5uxw, ismsa_q5cd8im0, "open", _).
+
+result("FAIL empty list is missing evidence") :-
+    ismsa_activityMissingEvidence(ismsa_xrig5uxw, "ismsa_register_improvements", _).
+
+result("FAIL empty list is earlier evidence") :-
+    ismsa_activityEarlierEvidence(ismsa_xrig5uxw, ismsa_q5cd8im0).
+
+result("FAIL a list with an improvement without a kind is not empty") :-
+    not ismsa_emptyImprovementList(ismsa_tstblanklist).
+
+result("FAIL a list with recorded improvements is empty") :-
+    ismsa_emptyImprovementList(ismsa_anydtrd3).
+
+result("FAIL a list with recorded improvements is pending evidence") :-
+    ismsa_activityPendingEvidence(_, ismsa_anydtrd3).
+
 % A check that reads "not" holds when its fixture is missing. These fixtures must exist.
 
 ismsa_expectFixture(Card) :- ismsa_expectNotOverdue(Card).
 ismsa_expectFixture(ismsa_9tkdylid).
+ismsa_expectFixture(ismsa_q5cd8im0).
+ismsa_expectFixture(ismsa_xrig5uxw).
 
 result(("FAIL fixture missing", Card)) :-
     ismsa_expectFixture(Card),

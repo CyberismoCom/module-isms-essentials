@@ -5,8 +5,8 @@ Run from the project root:
 
     python3 tests/area-cards-reports.py
 
-The test renders reports of test homes N1 (ismsa_nq41qqwn) and C1
-(ismsa_yt892ym6) with the cyberismo command-line tool, and checks that the
+The test renders reports of test homes N1 (ismsa_nq41qqwn), C1
+(ismsa_yt892ym6), I1 (ismsa_9tkdylid), and others with the cyberismo command-line tool, and checks that the
 output has the expected text. The .lp tests check the calculations, but they cannot see what a
 report renders. The test does not change the project.
 
@@ -76,6 +76,13 @@ CHECKS = [
      'a step names its area, also when the area is not the area of most steps of its group'),
     ('gettingStarted', 'ismsa_tunfxhm0', '[Handle nonconformities and improvements] (not started, area Evaluation and improvement)',
      'a step names its area'),
+    # E20 I6: L10 (ismsa_85xta2fg) answers "yes" only to the AI question. Step 5 says why it adds
+    # the asset and risk management library.
+    ('homeSetUp', 'ismsa_85xta2fg', 'Asset and risk management (needed by AI use basics), AI use basics',
+     'step 5 names the library that needs an included library'),
+    # E20 I5: L1 (ismsa_g04dsanv) has no ISO/IEC 27001 library, so the coverage asks to add it
+    ('homeLibraryCoverage', 'ismsa_g04dsanv', 'Add the ISO/IEC 27001 library for these',
+     'the coverage asks to add the ISO/IEC 27001 library when the programme does not have it'),
 ]
 
 # (report, card, parameters, text that the output must contain, what the check means)
@@ -91,12 +98,21 @@ WITH_PARAMETERS = [
      'the notice shows the open question'),
     ('homeSetUp', 'ismsa_qu1v00mj', {'notice': True}, 'these libraries that you chose: Asset and risk management, NIS2 basics',
      'the notice shows the libraries also while a question is open'),
+    # The list Documents of I1 (ismsa_f4hm5y97) has only a Statement of Applicability under it
+    # (ismsa_i1soadoc). The statement is a document of the programme (ismsa_assessedDocument).
+    ('homeRegisterContent', 'ismsa_f4hm5y97', {'register': 'processes'},
+     'Some documents are still under this card',
+     'the Documents card says that a Statement of Applicability is still under it'),
 ]
 
 # (report, card, parameters, text that the output must not contain, what the check means)
 ABSENT = [
     ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
      'the Documents card of a programme with area cards has no buttons that create documents'),
+    ('homeSetUp', 'ismsa_b9ndxx9h', {}, '(needed by',
+     'step 5 of L11 gives no reason, because L11 answers "yes" to the question about the asset risks'),
+    ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Some documents are still under this card',
+     'the Documents card without documents under it does not say that documents are under it'),
     ('installLibraries', 'ismsa_nq41qqwn', {}, 'area cards Assets and Risks',
      'the lists of the information security management library go to Foundation and to Evaluation and improvement, so the text does not name Assets and Risks'),
 ]

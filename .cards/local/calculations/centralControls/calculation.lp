@@ -81,12 +81,14 @@ ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
     ismsa_closestHome(Control, Home).
 
 % The evidence and the control must be in the same ISMS home. A card that is not in a home
-% gets no evidence links from these rules.
+% gets no evidence links from these rules. An Improvements list without an improvement with a kind
+% is not evidence yet (ismsa_emptyImprovementList in ismsa/calculations/improvement).
 
 link(Evidence, Control, "ismsa/linkTypes/evidences") :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
-    ismsa_closestHome(Evidence, Home).
+    ismsa_closestHome(Evidence, Home),
+    not ismsa_emptyImprovementList(Evidence).
 
 % A central control misses evidence also when some, but not all, of its planned evidence is
 % counted. The assessment is then "In progress". The rule in ismsa/calculations/internalControl

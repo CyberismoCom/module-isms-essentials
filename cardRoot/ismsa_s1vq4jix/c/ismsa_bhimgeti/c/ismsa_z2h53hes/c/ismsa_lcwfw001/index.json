@@ -1,0 +1,13 @@
+{
+    "rank": "0|zl",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-18T12:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_libraryCoverageWithFramework(ModuleDescription, Framework, NotCovered)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-18T12:00:00.000Z",
+    "base/fieldTypes/category": "Governance programme libraries",
+    "base/fieldTypes/briefDescription": "What a library does not cover, when the programme has the library of a framework",
+    "lastTransitioned": "2026-12-18T12:00:00.000Z"
+}

@@ -403,12 +403,16 @@ result(("FAIL unexpected rank in the test home", Home, Identifier, AfterIdentifi
     ismsa_roCardRank(Home, Identifier, AfterIdentifier),
     not ismsa_roCardExpect(Home, Identifier, AfterIdentifier).
 
-% L1 is older than the area cards, so the check skips them.
+% L1 is older than the area cards, so the check skips them, and the list "Activities" of an area
+% card.
+
+ismsa_roUnderAreaCards("ismsa_register_area-activities").
 
 result(("FAIL register of the test home has no place", Home, Identifier)) :-
     ismsa_roCardExpect(Home, _, _),
     ismsa_homeRegisterOrder(Identifier, _),
     not ismsa_areaCardIdentifier(Identifier, _),
+    not ismsa_roUnderAreaCards(Identifier),
     not ismsa_roCardPlaced(Home, Identifier).
 
 ismsa_roCardPlaced(Home, Identifier) :-
@@ -442,17 +446,95 @@ result(("FAIL second card of an identifier is not ranked after the first", Card,
 result("FAIL second card of an identifier has no rank") :-
     not ismsa_homeRegisterRank(ismsa_rotwinhome, ismsa_rotwinb, ismsa_rotwina).
 
-% Only the cards directly under the home card of a new home have a place
+% Only the cards directly under the home card of a new home, or directly under an area card of a
+% new home with area cards, have a place
 
-result(("FAIL card with a place is not under a new home", Home, Card)) :-
-    ismsa_homeOrderCard(Home, Card, _, _),
-    projectCard(Card),
-    not ismsa_newHome(Home).
+ismsa_roOrderParent(Home) :-
+    ismsa_newHome(Home).
 
-result(("FAIL card with a place is not directly under its home", Home, Card)) :-
-    ismsa_homeOrderCard(Home, Card, _, _),
+ismsa_roOrderParent(Area) :-
+    ismsa_newHome(Home),
+    ismsa_homeHasTopAreaCards(Home),
+    ismsa_homeAreaCard(Home, _, Area).
+
+result(("FAIL card with a place is not under a new home or its area card", Parent, Card)) :-
+    ismsa_homeOrderCard(Parent, Card, _, _),
     projectCard(Card),
-    not parent(Card, Home).
+    not ismsa_roOrderParent(Parent).
+
+result(("FAIL card with a place is not directly under its parent", Parent, Card)) :-
+    ismsa_homeOrderCard(Parent, Card, _, _),
+    projectCard(Card),
+    not parent(Card, Parent).
+
+%
+% The lists under the area cards (E20 I7)
+%
+% A button moves a list to its area card after the lists that are there. The buttons of the home
+% card then rank the lists of each area card in the same order as on the home card. The facts below
+% describe a home with area cards, as the cards of a project do.
+%
+% - Foundation (ismsa_roarf): Activities, Compliance requirements, Security targets. Security
+%   targets came last with the move. The longest row that ends last is Activities, Security
+%   targets, so Compliance requirements goes after Security targets.
+% - Evaluation and improvement (ismsa_roare): Security reviews, Activities. The list "Activities"
+%   comes first, so Security reviews goes after it.
+% - Risks (ismsa_roarr): Security targets, Compliance requirements, Activities. Activities is the
+%   first in the order, and it is moved, so it goes first.
+% - A home with area pages (ismsa_roarhome2), without area cards at the top, has the same lists as
+%   Foundation under its area page ismsa_roarp. The lists of an area page keep their order.
+%
+
+ismsa_newHome(ismsa_roarhome).
+ismsa_homeHasTopAreaCards(ismsa_roarhome).
+ismsa_homeAreaCard(ismsa_roarhome, "foundation", ismsa_roarf).
+ismsa_homeAreaCard(ismsa_roarhome, "evaluation", ismsa_roare).
+ismsa_homeAreaCard(ismsa_roarhome, "risks", ismsa_roarr).
+
+ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf1, "ismsa_register_central-controls", "0|a").
+ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf2, "ismsa_register_compliance", "0|b").
+ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf3, "ismsa_register_security-targets", "0|c").
+ismsa_roAreaCardList(ismsa_roare, ismsa_roare1, "ismsa_register_security-reviews", "0|a").
+ismsa_roAreaCardList(ismsa_roare, ismsa_roare2, "ismsa_register_area-activities", "0|b").
+ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr1, "ismsa_register_security-targets", "0|a").
+ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr2, "ismsa_register_compliance", "0|b").
+ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr3, "ismsa_register_area-activities", "0|c").
+ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp1, "ismsa_register_central-controls", "0|a").
+ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp2, "ismsa_register_compliance", "0|b").
+ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp3, "ismsa_register_security-targets", "0|c").
+
+ismsa_newHome(ismsa_roarhome2).
+ismsa_homeAreaCard(ismsa_roarhome2, "foundation", ismsa_roarp).
+
+parent(List, Area) :- ismsa_roAreaCardList(Area, List, _, _).
+field(List, "base/fieldTypes/identifier", Identifier) :- ismsa_roAreaCardList(_, List, Identifier, _).
+field(List, "rank", Rank) :- ismsa_roAreaCardList(_, List, _, Rank).
+
+ismsa_roAreaExpect(ismsa_roarf2, ismsa_roarf3).
+ismsa_roAreaExpect(ismsa_roare1, ismsa_roare2).
+ismsa_roAreaExpectFirst(ismsa_roarr3).
+
+result(("FAIL list of an area card is not ranked", Card, After)) :-
+    ismsa_roAreaExpect(Card, After),
+    not ismsa_homeRegisterRank(ismsa_roarhome, Card, After).
+
+result(("FAIL unexpected rank of a list of an area card", Card, After)) :-
+    ismsa_homeRegisterRank(ismsa_roarhome, Card, After),
+    not ismsa_roAreaExpect(Card, After).
+
+result(("FAIL list of an area card is not ranked first", Card)) :-
+    ismsa_roAreaExpectFirst(Card),
+    not ismsa_homeRegisterRankFirst(ismsa_roarhome, Card).
+
+result(("FAIL unexpected first rank of a list of an area card", Card)) :-
+    ismsa_homeRegisterRankFirst(ismsa_roarhome, Card),
+    not ismsa_roAreaExpectFirst(Card).
+
+result(("FAIL list of an area page is ranked", Card)) :-
+    ismsa_homeRegisterRank(ismsa_roarhome2, Card, _).
+
+result(("FAIL list of an area page is ranked first", Card)) :-
+    ismsa_homeRegisterRankFirst(ismsa_roarhome2, Card).
 
 %
 % The templates

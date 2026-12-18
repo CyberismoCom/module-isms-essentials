@@ -8,6 +8,7 @@ The structure of the governance programme:
 
 * The programme has five area cards at the top, in the order of the work of ISO/IEC 27001: Foundation, Assets, Risks, Operations, and Evaluation and improvement. Each area card has a hidden list "Activities" with the activities of its area. A step can belong to another area than its group (`ismsa_homeStepAreaOverride`).
 * Each list is under the area card that owns it. Security targets and Compliance requirements are under Foundation, Assets under Assets, Risks under Risks, Incidents under Operations, and Security reviews and Improvements under Evaluation and improvement. Tasks and Documents stay at the top, because they cross the areas. A module puts its own list under an area card with `ismsa_listArea`.
+* The buttons order the lists under each area card with the facts `ismsa_homeRegisterOrder`, after they move the lists there. The list "Activities" comes first. So a new programme and a programme that is moved to the area cards have the same order.
 * An area card shows the status of the activities of its area: its steps, and the activities that are in no step. It has the button "Add an activity", and buttons that create a document of the area.
 * An activity page starts with a status block. The block shows the assessment, the failed checks, each piece of evidence with the next action, and the missing planned evidence with a button that creates it.
 * The planned evidence of an activity goes under the area card of the activity, or to the list that owns the evidence. `ismsa_evidenceTemplate` gives the template and the button of each piece of planned evidence.
@@ -27,11 +28,12 @@ The dashboard:
 Improvements:
 
 * The new list Improvements holds the nonconformities, the observations, and the improvement ideas of the programme. The card type Improvement (`ismsa/cardTypes/improvement`) has a kind, a source, a due date, and the four steps of a nonconformity.
-* The new activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2) is in the information security management basics library. It has the list as its evidence, and it fails when a nonconformity is open past its due date. Only an improvement with a kind counts. An improvement without a kind fails a policy check.
+* The new activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2) is in the information security management basics library. It has the list as its evidence, and it fails when a nonconformity is open past its due date. Only an improvement with a kind counts. An improvement without a kind fails a policy check. The list is evidence only when it has an improvement with a kind, so an empty list leaves the activity "Not started". The status block of the activity shows the list with its next step.
 * The incidents, the tests, and the reviews have the button "Record an improvement". The card lists the improvements that were recorded from it. A review that was created before this version does not have the button.
 * A library is added only when the lists that its activities plan as evidence are in the programme. A list is planned evidence with an `ismsa_listArea` fact. The button of the library creates a missing list on the start page and moves it under its area card (`ismsa_libraryListToAdd`). For example, the Improvements list of the activity "Handle nonconformities and improvements".
 * The notice of the open set-up steps shows the libraries that are not added in full also while a question is open. It names the missing cards, for example "Missing: Improvements", or gives their number when there are more than five. The scope description and the owner of the programme come before the notice.
-* The section "What this governance programme covers" does not ask you to add the ISO/IEC 27001 library when the programme has it.
+* The section "What this governance programme covers" does not ask you to add the ISO/IEC 27001 library when the programme has it. The table "What each library covers" then says that the ISO/IEC 27001 library of the programme covers the rest (`ismsa_libraryCoverageWithFramework`).
+* The last step of the guided set-up gives the reason of a library that only an included library needs, for example "Security response and compliance basics (needed by ISO/IEC 27001)".
 
 Owners and documents:
 
@@ -55,6 +57,8 @@ Migration:
 * In a programme without area cards, Documents stays the first list. The library buttons do not move it.
 * A programme that got the activity "Handle nonconformities and improvements" from the button of a library, without the list Improvements, shows a notice that the information security management basics library is partly added. The button of the notice creates the list under Evaluation and improvement.
 * Activities with a failed policy check of their own change to "Needs attention". The counts of the tiles and the block "Needs attention" can change.
+* The next click of a library button or of "Move the cards" can change the order of the lists under an area card, for example Security targets before Compliance requirements under Foundation.
+* An activity "Handle nonconformities and improvements" with an empty Improvements list changes from "In progress" to "Not started".
 
 == 1.16.0
 

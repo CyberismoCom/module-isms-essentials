@@ -21,7 +21,8 @@ ismsa_activity(Control) :-
 % ismsa_activityEvidence(Control, Evidence, Assessment, Explanation): Evidence counts for
 % Control (ismsa_internalControlCountedEvidence in ismsa/calculations/internalControl), and
 % has the assessment Assessment with the explanation Explanation. Assessment and
-% Explanation are "" when the evidence has none.
+% Explanation are "" when the evidence has none. An Improvements list that is not evidence yet is
+% shown too (ismsa_activityPendingEvidence below).
 %
 % ismsa_activityEarlierEvidence(Control, Evidence): Evidence is linked to Control, but it
 % does not count, for example a superseded review or an archived document.
@@ -44,6 +45,22 @@ ismsa_activityEvidence(Control, Evidence, "", "") :-
     ismsa_internalControlCountedEvidence(Control, Evidence),
     not field(Evidence, "base/fieldTypes/assessment", _).
 
+% ismsa_activityPendingEvidence(Control, List): the programme has the planned Improvements list of
+% Control, but the list is not evidence yet, because it has no improvement with a kind
+% (ismsa_emptyImprovementList in ismsa/calculations/improvement). The status block shows the list
+% with its next action, and the activity offers no button for a second list.
+
+ismsa_activityPendingEvidence(Control, List) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    field(List, "base/fieldTypes/identifier", EvidenceIdentifier),
+    ismsa_emptyImprovementList(List),
+    ismsa_closestHome(List, Home).
+
+ismsa_activityEvidence(Control, List, Assessment, Explanation) :-
+    ismsa_activityPendingEvidence(Control, List),
+    field(List, "base/fieldTypes/assessment", Assessment),
+    field(List, "base/fieldTypes/assessmentExplanation", Explanation).
+
 ismsa_activityEarlierEvidence(Control, Evidence) :-
     ismsa_activity(Control),
     link(Evidence, Control, "ismsa/linkTypes/evidences"),
@@ -55,13 +72,17 @@ ismsa_activityEarlierEvidence(Control, Evidence) :-
 % ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) means that the
 % programme has no counted card for the planned evidence EvidenceIdentifier of Control
 % (ismsa_plannedEvidenceInHome in ismsa/calculations/centralControls). Evidence that does not
-% count does not fill the plan.
+% count does not fill the plan. An Improvements list that is not evidence yet is not missing.
 %
 
 ismsa_activityHasEvidence(Control, EvidenceIdentifier) :-
     ismsa_activity(Control),
     ismsa_internalControlCountedEvidence(Control, Evidence),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
+
+ismsa_activityHasEvidence(Control, EvidenceIdentifier) :-
+    ismsa_activityPendingEvidence(Control, List),
+    field(List, "base/fieldTypes/identifier", EvidenceIdentifier).
 
 ismsa_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, _),
