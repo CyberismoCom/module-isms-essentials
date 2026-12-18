@@ -9,6 +9,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/area-cards-conditions.lp`: conditions of the rules of the area cards that the test programmes do not reach. The test adds its own cards as facts.
 * `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
 * `tests/home-attention.lp`: the block "Needs attention" of the dashboard, and the activities whose own policy check fails.
+* `tests/empty-list-checks.lp`: a check of an empty list, such as an empty AI tools list, does not make an activity "Needs attention".
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
 * `tests/home-libraries.lp`: the libraries of the governance programme.
