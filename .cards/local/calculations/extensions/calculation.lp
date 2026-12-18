@@ -20,12 +20,14 @@
 % "ismsa_home"                        The home card. Use it for the registers of a library, for
 %                                     example the asset register and the risk register.
 % "ismsa_register_central-controls"   The control register. Use it for the internal
-%                                     controls of a library. All controls of the home are in this
-%                                     register.
+%                                     controls of a library. The button creates them in this
+%                                     register, and then moves each control of a step to the list
+%                                     of its area card.
 % "ismsa_register_processes"          The process register. Use it for the processes, policies,
 %                                     and plans of a library, for example the processes of the
-%                                     asset and risk management library. The buttons in the
-%                                     controls also create their planned evidence there.
+%                                     asset and risk management library. In a home without area
+%                                     cards, the buttons in the controls also create their
+%                                     planned evidence there.
 % "ismsa_register_incidents"          The incident register.
 % "ismsa_register_compliance"         The compliance register. Use it for a library of assessed
 %                                     compliance requirements, for example NIS2 or ISO/IEC 27001.
@@ -132,6 +134,24 @@ ismsa_libraryPartInstalled(Home, Template) :-
 ismsa_libraryPartToAdd(Home, Library, Template, Target) :-
     ismsa_libraryPart(Home, Library, Template, Target),
     not ismsa_libraryPartInstalled(Home, Template).
+
+% ismsa_libraryListToAdd(Home, Library, Template): an activity of the library is in the
+% home, and a list that the activity plans as evidence is not (E20-D30). A list is planned evidence
+% with an area (ismsa_listArea/2 in ismsa/calculations/homeStructure). The button of the library
+% creates the list on the home card, as the other lists of a library, and then moves it under its
+% area card. An example is the Improvements list in a programme that got the activity "Handle
+% nonconformities and improvements" from the button of the library.
+
+ismsa_libraryListToAdd(Home, Library, Template) :-
+    ismsa_plannedEvidenceInHome(Activity, ListIdentifier, Home),
+    ismsa_listArea(ListIdentifier, _),
+    not ismsa_identifierInHome(Home, ListIdentifier),
+    field(Activity, "base/fieldTypes/identifier", ActivityIdentifier),
+    ismsa_libraryControl(ActivityIdentifier, _, Library),
+    ismsa_evidenceTemplate(ListIdentifier, Template, _).
+
+ismsa_libraryPartToAdd(Home, Library, Template, Home) :-
+    ismsa_libraryListToAdd(Home, Library, Template).
 
 % ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order): a part that the button of
 % the library adds. It is a missing part of the library, or of a library that it includes

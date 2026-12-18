@@ -8,6 +8,12 @@ result(result).
 resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_homeDashboardView({{cardKey}}).
 
+% In a programme with area cards, the block "Owners and status" is on the home card, because the
+% Activities lists are hidden (ismsa/reports/homeOwnersAndStatus).
+
+resultField(result, "areaCards", "yes", "shortText") :-
+    ismsa_homeHasTopAreaCards({{cardKey}}).
+
 resultField(result, "notice", "yes", "shortText") :-
     ismsa_homeSetUpNotice({{cardKey}}).
 
@@ -19,3 +25,10 @@ resultField(result, "scopeDescription", "yes", "shortText") :-
 
 resultField(result, "owner", "yes", "shortText") :-
     field({{cardKey}}, "base/fieldTypes/owner", _).
+
+% The section "What this governance programme covers" does not ask to add the ISO/IEC 27001 library
+% when the programme has it. Another module gives the library (ismsa_frameworkLibrary/3, and
+% ismsa_homeFrameworkAdded/2 in ismsa/calculations/homeLibraries).
+
+resultField(result, "iso27001Added", "yes", "shortText") :-
+    ismsa_homeFrameworkAdded({{cardKey}}, "iso27001").

@@ -6,4 +6,4 @@
 
 == Description
 
-The section "Libraries" of the start page shows these texts, so that the user knows the limits of the programme before choosing.
+The section "Libraries" of the start page shows these texts, so that the user knows the limits of the programme before choosing. When the programme has the library of a framework, `ismsa_libraryCoverageWithFramework` can give another text for `NotCovered`.

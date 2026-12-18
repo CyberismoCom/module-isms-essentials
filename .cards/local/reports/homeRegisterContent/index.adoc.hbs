@@ -1,6 +1,10 @@
 {{#each results}}
 {{#if (eq ../register "centralControls")}}
-{{#if this.areaPages}}
+{{#if this.areaCards}}
+This list holds the activities of an area of the governance programme. The tree hides the list, and the area card above it shows the activities with their status. Each activity is done once for the scope of the programme, and the security projects in the scope rely on it.
+
+Each activity has planned evidence, which is under the area card, or under the list that it belongs to. The assessment of an activity is calculated from its evidence. When an activity does not apply to the organisation, mark it as not needed and give a justification.
+{{else if this.areaPages}}
 This list holds the activities of the governance programme. Each area of work has a page under this list, and the activities of an area are on its page. Each activity is done once for the scope of the programme, and the security projects in the scope rely on it.
 
 Each activity has planned evidence, which is under the activity. The assessment of an activity is calculated from its evidence. When an activity does not apply to the organisation, mark it as not needed and give a justification.
@@ -21,32 +25,13 @@ Add an activity of your own, if needed. Link its evidence to it with the link ty
   "buttonLabel": "Add an activity"
 {{/createCards}}
 {{#if this.home}}
-
-.Owners and status
-[%collapsible]
-======
-The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
+{{#unless this.areaCards}}
 
 {{#report}}
-  "name": "ismsa/reports/homeRegisters",
+  "name": "ismsa/reports/homeOwnersAndStatus",
   "cardKey": "{{this.home}}"
 {{/report}}
-
-This table shows the lists that have content. The Activities list has all activities of the programme with their assessments.
-
-{{#report}}
-  "name": "ismsa/reports/dashboard",
-  "cardKey": "{{this.home}}",
-  "onlyWithContent": true
-{{/report}}
-
-The open compliance requirements of the programme, with the reason:
-
-{{#report}}
-  "name": "ismsa/reports/openRequirements",
-  "cardKey": "{{this.home}}"
-{{/report}}
-======
+{{/unless}}
 {{/if}}
 {{/if}}
 {{#if (eq ../register "compliance")}}
@@ -85,6 +70,22 @@ Record a security event that is not an incident as a near miss.
   "buttonLabel": "Add new near miss"
 {{/createCards}}
 {{/if}}
+{{#if (eq ../register "improvements")}}
+This list holds the nonconformities, the observations, and the improvement ideas of the organisation. They come from audits, incidents, reviews, tests, and other sources. The activity "Handle nonconformities and improvements" describes how they are handled.
+
+A nonconformity has four steps: the immediate correction, the root cause, the corrective action, and the effectiveness review. Set a due date for each nonconformity. A nonconformity that is open after its due date fails a policy check.
+
+The incidents, the tests, the reviews, and the audits have a button that records an improvement here.
+
+{{#createCards}}
+  "template": "ismsa/templates/improvement",
+  "buttonLabel": "Add an improvement"
+{{/createCards}}
+
+{{#report}}
+  "name": "ismsa/reports/improvements"
+{{/report}}
+{{/if}}
 {{#if (eq ../register "aiActRequirements")}}
 This list holds the obligations of the EU AI Act (Regulation (EU) 2024/1689) for an organisation that uses AI systems in its work: AI literacy (Article 4), the prohibited practices (Article 5), the transparency obligations (Article 50), and the obligations of deployers of high-risk AI systems (Article 26). These obligations apply to every organisation that uses AI, also without an ISMS or NIS2.
 
@@ -107,11 +108,22 @@ If the organisation does not follow NIS2, mark the requirements as not needed wi
 {{/if}}
 {{#if (eq ../register "processes")}}
 {{#if this.documentList}}
+{{#if this.areaCards}}
+This card shows the current policies, processes, and plans of the governance programme, with their state. The documents are not under this card. Each document is under the card of its area, or under the list that it belongs to.
+
+Create a planned document with the button of its activity on the card of its area. The document is then linked to its activity automatically. To write another document, open the card of the area of its topic, and use the buttons at the end of the card.
+{{#if this.ownDocuments}}
+
+Some documents are still under this card, from an earlier version of the governance programme. They stay here until you move them to the card of their area.
+{{/if}}
+{{else}}
 This list shows the current policies, processes, and plans of the governance programme, with their state. Each planned document is under its activity, on the page of its area. Create a planned document with the button of its activity. The document is then linked to its activity automatically.
+{{/if}}
 
 {{#report}}
   "name": "ismsa/reports/homeDocuments"
 {{/report}}
+{{#unless this.areaCards}}
 
 Add other documents here, as needed:
 
@@ -124,6 +136,8 @@ Add other documents here, as needed:
   "template": "base/templates/controlledDocument",
   "buttonLabel": "Create another controlled document"
 {{/createCards}}
+
+{{/unless}}
 {{else}}
 This list holds the documented processes of the governance programme, and the policies and plans that go with them. The libraries add them here, for example the incident management process, the coordinated vulnerability disclosure policy, the asset management process, and the risk management process.
 

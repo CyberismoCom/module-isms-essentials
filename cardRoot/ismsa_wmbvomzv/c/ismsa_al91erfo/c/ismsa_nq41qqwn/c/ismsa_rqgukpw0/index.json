@@ -1,0 +1,14 @@
+{
+    "rank": "0|h",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T14:34:14.546Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Incidents",
+    "templateCardKey": "ismsa_7zlniw76",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/progress": "incident-progress",
+    "base/fieldTypes/identifier": "ismsa_register_incidents",
+    "lastUpdated": "2026-12-17T14:34:14.548Z"
+}

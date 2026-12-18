@@ -2,20 +2,29 @@ A governance programme is the place for the security and compliance work of one 
 
 == How the cards work together
 
-The template "Governance programme" (`ismsa/templates/moduleHome2`) makes the start page of the programme and four lists:
+The template "Governance programme" (`ismsa/templates/moduleHome2`) makes the start page of the programme, five area cards, and the card Documents:
 
-* Documents, which lists the current processes, policies, and plans of the programme.
-* Activities, with a page for each area of work and the activities on these pages.
-* Incidents, for the incidents and near misses.
-* Compliance requirements.
+* The area cards Foundation, Assets, Risks, Operations, and Evaluation and improvement. Each area card has a hidden list "Activities" with the activities of the area.
+* Compliance requirements, under Foundation.
+* Incidents, for the incidents and near misses, under Operations.
+* Improvements, for the nonconformities, the observations, and the improvement ideas, under Evaluation and improvement.
+* Documents, a summary of the current processes, policies, and plans of all areas. It has no children.
 
 The core of the programme has no activities. The libraries add the activities, the other lists, and the processes. See xref:ismsa_whrtcmrz.adoc[Libraries of the governance programme].
 
-The cards follow the areas of work, as in the secure development module. Each activity is under the page of its area in the Activities list, and its planned evidence is under the activity. The tree hides the activities and their evidence, so the area page is the way in. The other lists hold the register items, for example the assets, the risks, and the incidents. The Documents list shows the current documents of the whole programme, wherever they are. It has the same identifier as in the deprecated template (`ismsa_register_processes`).
+The cards follow the areas of work, as the phases of the secure development module do. The areas follow the order of the work in ISO/IEC 27001: Foundation (the context, the leadership, and the support of clauses 4, 5, 6.2, and 7), Assets, Risks, Operations (clause 8), and Evaluation and improvement (clauses 9 and 10). An area card shows the status of the activities of its area, and has buttons to add an activity of your own and to write a document of the area. The cards Assets and Risks also show a summary of the assets and of the risks: how many are done, the risks over the acceptable level, and what needs work. Its children are the documents, the reviews, and the lists of the area. Each list is under the area card that owns it: Security targets and Compliance requirements under Foundation, Assets under Assets, Risks under Risks, Incidents under Operations, and Security reviews and Improvements under Evaluation and improvement. The tree shows the list Security reviews when it has its first review. The suppliers and the AI tools belong to Assets. The tree hides the lists "Activities", so the area card is the way in to the activities. The list Tasks and the card Documents stay at the top of the programme, because they cross the areas. Documents shows the current documents of the whole programme, wherever they are, with the area card that each document is under. It has the same identifier as in the deprecated template (`ismsa_register_processes`).
 
-A library creates its activities in the Activities list, because one library can have activities of more than one area. Its button then moves each activity to the page of its area. A programme that is older than the area pages keeps its structure. Its dashboard has a button that adds the area pages and moves the activities and their planned evidence to them. The rules are in `ismsa/calculations/homeStructure`.
+A library creates its activities in the list "Activities" of Foundation, and its lists on the start page, because one library can have content for more than one area. Its button then moves each activity of a step to the list of its area, and each list under its area card. The rules are in `ismsa/calculations/homeStructure`.
 
-Each activity has planned evidence. The button in the activity creates the evidence under the activity. Evidence of two activities, for example the coordinated vulnerability disclosure policy, goes under the activity of the first step. In a programme without area pages, the button creates the evidence in the list that owns its topic, by default the Documents list. The evidence is linked to its activity by identifier, only inside the same programme.
+Each activity has planned evidence. The button in the activity creates the evidence under the area card of the activity. Evidence that belongs to a list, for example the review of the Assets list, goes to that list. Evidence of two activities, for example the coordinated vulnerability disclosure policy, belongs to the activity of the first step. The evidence is linked to its activity by identifier, only inside the same programme. Write a document that is not planned evidence, for example a policy for a need of your own, under the area card of its topic, with the buttons at the end of the area card. The card Documents has no buttons and no children in a new programme. In a programme of an earlier version, the documents under Documents stay there until you move them, and Documents still lists them.
+
+The tree shows the current documents and the active work, and hides the closed records: the reviews that passed, the reviews that a later review replaces, and the archived documents. A closed record with work under it, for example a task for a finding, stays visible. The area card and the activity page list all the evidence. The counts and the progress include the hidden cards. An area card with no activities in a step is hidden, unless it holds other cards.
+
+== Programmes of earlier versions
+
+A programme of version 1.16.0 or older has no area cards. Its activities are in the list "Activities". A programme made with a development version before 1.17.0 can also have an area page for each area under that list. In both, the dashboard has the button "Add the area cards". It adds the area cards to the top of the programme, and moves the old list "Activities" under Foundation, where the tree hides it. It moves each activity of a step to the list of its area, each list under its area card, and the planned evidence to its area card or list. Then it orders the cards of the programme. Other documents stay where they are. An activity in no step, for example one that you added, stays in the list of Foundation. The old area pages stay, empty, in the old list. The tree hides them, and no report or count includes them, so you can leave them there or remove them. The progress, the assessments, and the block "Needs attention" do not change. In a programme without area pages or cards, the button in an activity creates the evidence in the list that owns its topic, by default the Documents list.
+
+The activity "Handle nonconformities and improvements" came in version 1.17.0. In a programme of an earlier version, the button of the information security management basics library adds it. The programme then has the activity, but not its list Improvements, so the dashboard shows a notice that the library is partly added. The button of the notice creates the list under Evaluation and improvement.
 
 The content of the start page is the report `ismsa/reports/homeContent`. So a new version of the module also changes the programmes that already exist. The lists and the NIS2 requirements work in the same way, with the reports `ismsa/reports/homeRegisterContent`, `ismsa/reports/assetAndRiskRegisterContent`, and `ismsa/reports/nis2RequirementContent`. The only text that you write in a list is where the supplier agreements are kept, in the Suppliers list. The documents, reviews, review tasks, and role assignments are ordinary cards, because you write into them.
 
@@ -26,6 +35,8 @@ A programme made before version 1.15.0 keeps the old titles of its lists, for ex
 == Owners
 
 A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
+
+The owner of a task under an incident, for example "Incident response", is calculated. The task gets the owner of the incident, and a task under another task gets the owner of that task. So a change to the owner of the incident also changes the owners of its tasks. A task that has a stored owner keeps it, and you can set another owner on any task. Other tasks, for example the tasks in the list Tasks, get no owner from this module.
 
 == Security projects
 
@@ -40,13 +51,15 @@ The programme of a project can also be in another workspace. Then the other work
 
 == What the rules check
 
-"Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and the seven questions are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".
+"Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and all questions in the section "Libraries" are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".
 
-The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups. Each step ticks itself when its activity is OK or not needed.
+The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups in the order of the work. Each step names the area card of its activity, and ticks itself when its activity is OK or not needed.
+
+An activity is "Needs attention" when a policy check of the activity itself fails, also while its evidence is missing. For example, "Manage information security risks" needs attention while a risk is not analysed. A check of an empty list, for example "No risks have been identified", is not counted in this way. An empty list means that the work has not started, so the activity stays "Not started" or "In progress" until its evidence is there. The area card, the block "Needs attention" of the dashboard, and the compliance requirements show the same state. The status block of the activity and the area card show the check of an empty list with the chip "Not started", and the other failed checks of the activity with the chip "Needs attention".
 
 == What you see
 
-While the programme is not set up and has no library, the start page shows the guided set-up, and the tree shows only the start page. After that, the start page shows a dashboard. The dashboard has progress tiles for each area of work (shared work, management, assets and risks, operations, and AI) and for the NIS2 requirements. It also shows the next steps.
+While the programme is not set up and has no library, the start page shows the guided set-up, and the tree shows only the start page. After that, the start page shows a dashboard. The dashboard has a progress tile for each area of work (Foundation, Assets, Risks, Operations, and Evaluation and improvement) and for the NIS2 requirements. The tiles of Foundation, Operations, and Evaluation and improvement show the share of the activities that are OK or not needed. The tile Assets shows the share of the assets in use that are evaluated: they are classified, they have an owner, and they pass their policy checks. The tile Risks shows the share of the open risks that are analysed and have a treatment plan, and that pass their policy checks. When open risks are over the acceptable level, the tile Risks is red and shows their number. A click on a tile opens the area card. The tree shows the progress of the activities on each area card. The dashboard also shows the next steps.
 
 A programme with the dashboard does not go back to the set-up view. When a new answer chooses a library, the start page shows a notice with a button that adds what is missing.
 

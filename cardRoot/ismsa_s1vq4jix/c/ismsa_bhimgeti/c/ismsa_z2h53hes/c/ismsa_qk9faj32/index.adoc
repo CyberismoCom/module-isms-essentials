@@ -1,9 +1,9 @@
 == Parameters
 
-* `Framework`: "cra" or "nis2"
+* `Framework`: "cra", "nis2", or "iso27001"
 * `ModuleDescription`: the name of the library in its `ismsa_installableExtension` facts
 * `Title`: the name of the library on the start page
 
 == Description
 
-A "yes" to the framework question adds the library. The module also declares `ismsa_libraryRank` and `ismsa_libraryCoverage` for it. For example: `ismsa_frameworkLibrary("cra", "the CRA programme library", "CRA programme").`
+A "yes" to the framework question adds the library. The start page asks the question about ISO/IEC 27001 only when a module declares a library for "iso27001", for example the ISMS pro module. The module also declares `ismsa_libraryRank` and `ismsa_libraryCoverage` for it. For example: `ismsa_frameworkLibrary("cra", "the CRA programme library", "CRA programme").`

@@ -1,0 +1,1 @@
+A Statement of Applicability with the identifier of the planned evidence, directly under the list "Documents" of a programme with area cards, as in an earlier version of the programme. The list "Documents" says that some documents are still under it (`ownDocuments` of the report `ismsa/reports/homeRegisterContent`). The test `tests/area-cards-reports.py` checks it.

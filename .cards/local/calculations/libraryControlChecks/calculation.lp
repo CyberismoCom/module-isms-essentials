@@ -13,6 +13,15 @@
 % at the cards of the same ISMS home.
 %
 
+% ismsa_emptyListCheck(Title): the check with this title fails because a list has no cards. While
+% its evidence is missing, an activity with only such a failure is "Not started" or "In
+% progress", and not "Needs attention" (ismsa_activityOwnFailure in
+% ismsa/calculations/internalControl).
+
+ismsa_emptyListCheck("No assets have been identified").
+ismsa_emptyListCheck("No risks have been identified").
+ismsa_emptyListCheck("No AI tools have been recorded").
+
 ismsa_checkedLibraryControl(Control, Identifier, Home) :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     field(Control, "workflowState", "Needed"),

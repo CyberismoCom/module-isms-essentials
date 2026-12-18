@@ -57,15 +57,38 @@ ismsa_centralEvidence(
     "Security role assignments"
 ).
 
-% The evidence and the control must be in the same ISMS home. A card that is not in a home
-% gets no evidence links from these rules.
+% ismsa_libraryEvidence(EvidenceIdentifier, Library): the evidence is planned only in a programme
+% that requires the library (ismsa_libraryRequired in ismsa/calculations/libraryChoice). Another
+% module adds the fact for evidence that only its library needs. For example, ismsb plans the
+% Statement of Applicability for "Manage information security risks" only in a programme that
+% aims for ISO/IEC 27001 certification. A programme that answers "no", or does not answer, does
+% not plan it.
+%
+% ismsa_plannedEvidence(Control, EvidenceIdentifier): the activity Control plans the evidence. An
+% activity outside a programme plans all its evidence. ismsa_plannedEvidenceInHome(Control,
+% EvidenceIdentifier, Home) is the same for an activity of a programme. All the rules of planned
+% evidence read these two predicates, so that they alone decide the plan.
 
-link(Evidence, Control, "ismsa/linkTypes/evidences") :-
+ismsa_plannedEvidence(Control, EvidenceIdentifier) :-
     ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    ismsa_libraryRequired(Home, Library) :
+        ismsa_libraryEvidence(EvidenceIdentifier, Library), ismsa_closestHome(Control, Home).
+
+ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
+    ismsa_plannedEvidence(Control, EvidenceIdentifier),
+    ismsa_closestHome(Control, Home).
+
+% The evidence and the control must be in the same ISMS home. A card that is not in a home
+% gets no evidence links from these rules. An Improvements list without an improvement with a kind and
+% its own title is not evidence yet (ismsa_improvementListWithoutRecord in ismsa/calculations/improvement).
+
+link(Evidence, Control, "ismsa/linkTypes/evidences") :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
-    ismsa_closestHome(Control, Home),
-    ismsa_closestHome(Evidence, Home).
+    ismsa_closestHome(Evidence, Home),
+    not ismsa_improvementListWithoutRecord(Evidence).
 
 % A central control misses evidence also when some, but not all, of its planned evidence is
 % counted. The assessment is then "In progress". The rule in ismsa/calculations/internalControl
@@ -74,9 +97,7 @@ link(Evidence, Control, "ismsa/linkTypes/evidences") :-
 % ismsa_internalControlCountedEvidence).
 
 ismsa_internalControlMissingEvidence(Control) :-
-    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+    ismsa_plannedEvidence(Control, EvidenceIdentifier),
     ismsa_internalControlHasCountedEvidence(Control),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
         ismsa_internalControlCountedEvidence(Control, Evidence).
@@ -84,7 +105,7 @@ ismsa_internalControlMissingEvidence(Control) :-
 %
 % Where planned evidence is created
 %
-% In a home with area pages (ismsa_homeHasAreaPages in ismsa/calculations/homeSteps), planned
+% In a home with area pages (ismsa_homeHasAreaCards in ismsa/calculations/homeSteps), planned
 % evidence is created under its activity, as in secdeva
 % (ismsa/calculations/homeStructure). Evidence of two activities, for example the coordinated
 % vulnerability disclosure policy, goes under the activity of the first step. An activity that
@@ -101,54 +122,74 @@ ismsa_internalControlMissingEvidence(Control) :-
 % buttons of ismsa/reports/createEvidence and ismsa/reports/activityStatus create the evidence
 % of the control:
 %
-% 0. in a home with area pages, the activity that owns the evidence
-% 1. the register that owns the evidence, in the same home as the control, if the evidence has
+% 0. in a home with area cards (ismsa_homeHasTopAreaCards), the list that owns the evidence, if the
+%    evidence has an ismsa_evidenceLocation fact and the home has that list (E20-D16). The list
+%    "Security reviews" is left out: a new home does not use it.
+% 1. in a home with area cards, the area card of the first activity that plans the evidence
+%    (E20-D12, ismsa_activityAreaCard in ismsa/calculations/homeSteps). In a home with area pages
+%    under the list "Activities", that activity.
+% 2. the register that owns the evidence, in the same home as the control, if the evidence has
 %    an ismsa_evidenceLocation fact
-% 2. otherwise, or if the home does not have that register, the process register of the home
-% 3. if the home does not have that register either (for example an old home), the home card
+% 3. otherwise, or if the home does not have that register, the process register of the home
+% 4. if the home does not have that register either (for example an old home), the home card
 %
 % A control that is not in a home has no target, and the report shows no button.
 %
 
 ismsa_evidenceLocation("ismsa_review_regulation-changes", "ismsa_register_compliance").
 
-ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
-    ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
-    field(Control, "base/fieldTypes/identifier", ControlIdentifier),
-    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    ismsa_closestHome(Control, Home).
-
 % ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity): an activity that plans the
 % evidence, with the key of its step. An activity that is in no step gets a key after all steps.
 
 ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity) :-
     ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
-    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasAreaCards(Home),
     ismsa_homeStepControl(_, Group, Ordinal, Activity),
     ismsa_homeStepKey(Group, Ordinal, Key).
 
 ismsa_evidenceActivity(Home, EvidenceIdentifier, 100000, Activity) :-
     ismsa_plannedEvidenceInHome(Activity, EvidenceIdentifier, Home),
-    ismsa_homeHasAreaPages(Home),
+    ismsa_homeHasAreaCards(Home),
     not ismsa_homeStepControl(_, _, _, Activity).
 
-ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Activity) :-
-    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+% ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity): the activity of the first step
+% that plans the evidence (level 1 of ismsa_evidenceTarget).
+
+ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity) :-
     ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity),
     Key = #min { K : ismsa_evidenceActivity(Home, EvidenceIdentifier, K, _) }.
 
-ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Register) :-
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    ismsa_homeHasTopAreaCards(Home),
+    ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier),
+    RegisterIdentifier != "ismsa_register_security-reviews",
+    field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
+    ismsa_closestHome(Register, Home).
+
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Card) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    ismsa_homeHasTopAreaCards(Home),
+    ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity),
+    ismsa_activityAreaCard(Activity, Card).
+
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Activity) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    not ismsa_homeHasTopAreaCards(Home),
+    ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity).
+
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 2, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier),
     field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
     ismsa_closestHome(Register, Home).
 
-ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 2, Register) :-
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 3, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Register, "base/fieldTypes/identifier", "ismsa_register_processes"),
     ismsa_closestHome(Register, Home).
 
-ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 3, Home) :-
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 4, Home) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home).
 
 ismsa_evidenceTargetLevel(Control, EvidenceIdentifier, Level) :-
@@ -160,6 +201,15 @@ ismsa_evidenceTargetLevel(Control, EvidenceIdentifier, Level) :-
 ismsa_evidenceTarget(Control, EvidenceIdentifier, Card) :-
     ismsa_evidenceTargetLevel(Control, EvidenceIdentifier, Level),
     Card = #min { C : ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, Level, C) }.
+
+% ismsa_evidenceTargetInStructure(Control, EvidenceIdentifier, Card): the target follows the
+% structure of a home with area cards or area pages (levels 0 and 1). The buttons of the
+% dashboard move the evidence there (ismsa/calculations/homeStructure).
+
+ismsa_evidenceTargetInStructure(Control, EvidenceIdentifier, Card) :-
+    ismsa_evidenceTargetLevel(Control, EvidenceIdentifier, Level),
+    Level <= 1,
+    ismsa_evidenceTarget(Control, EvidenceIdentifier, Card).
 
 %
 % Scoping
@@ -182,8 +232,8 @@ onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed") :-
 % In an ISMS home made from ismsa/templates/moduleHome2, a card whose owner is calculated and
 % overridable gets the owner of its parent card. So the owner of the home is the owner of the
 % registers, the controls, the evidence, and the records, until someone overrides it. All card
-% types of this module with an owner work like this (2026-11-24), except the home itself. The
-% owner of a role assignment is the person in the role, so it is not inherited. Such a home has a control register
+% types of this module with an owner work like this (2026-11-24), except the home itself. The tasks
+% of base work as described below. The owner of a role assignment is the person in the role, so it is not inherited. Such a home has a control register
 % with the identifier "ismsa_register_central-controls". The control register of the old home
 % template (ismsa/templates/moduleHome) has another identifier, so its cards do not change.
 %
@@ -198,8 +248,48 @@ fieldCalculated(Card, "base/fieldTypes/owner", Owner) :-
     parent(Card, Parent),
     field(Parent, "base/fieldTypes/owner", Owner),
     base_projectCardType(Card, CardType),
+    not ismsa_taskCardType(CardType),
     calculatedField(CardType, "base/fieldTypes/owner"),
     overridableField(CardType, "base/fieldTypes/owner").
+
+% The owner of the task types of base is calculated and overridable. Base does not calculate it. In
+% such a home, a task under a record gets the owner of its parent: the owner of the record, or of
+% the task that it is under. Other tasks get no owner from this module. A stored owner wins over the
+% calculated owner, so a user can change the owner of a task (E20-D38).
+%
+% ismsa_taskOwnerRecordType(CardType): the tasks under a record of this card type get the owner of
+% the record. Another module adds a fact for its own records, for example ismsb for the audits.
+% ismsa_recordTask(Task): the task is under a record of such a card type, also under its tasks.
+
+ismsa_taskCardType("base/cardTypes/task").
+ismsa_taskCardType("base/cardTypes/monthlyTask").
+ismsa_taskCardType("base/cardTypes/quarterlyTask").
+ismsa_taskCardType("base/cardTypes/annualTask").
+
+ismsa_taskOwnerRecordType("ismsa/cardTypes/incident").
+
+ismsa_recordTask(Task) :-
+    base_projectCardType(Task, TaskType),
+    ismsa_taskCardType(TaskType),
+    parent(Task, Record),
+    base_projectCardType(Record, RecordType),
+    ismsa_taskOwnerRecordType(RecordType).
+
+ismsa_recordTask(Task) :-
+    base_projectCardType(Task, TaskType),
+    ismsa_taskCardType(TaskType),
+    parent(Task, ParentTask),
+    ismsa_recordTask(ParentTask).
+
+fieldCalculated(Task, "base/fieldTypes/owner", Owner) :-
+    ismsa_recordTask(Task),
+    ismsa_closestHome(Task, Home),
+    ismsa_homeWithCentralControls(Home),
+    parent(Task, Parent),
+    field(Parent, "base/fieldTypes/owner", Owner),
+    base_projectCardType(Task, TaskType),
+    calculatedField(TaskType, "base/fieldTypes/owner"),
+    overridableField(TaskType, "base/fieldTypes/owner").
 
 %
 % Progress of a register of internal controls
@@ -271,11 +361,19 @@ ismsa_roleNeeded(Home, RoleIdentifier) :-
 
 % ismsa_roleTarget(Home, Card): where a control creates a role that the home needs, when the home
 % has no central security role assignments, for example a home with only the AI use basics
-% library. The role goes to the process register, or to the home card if there is none. With
-% the role assignments, the button is in the role assignments (ismsa/reports/securityRoles).
+% library. The role goes to the area card Foundation, to the process register, or to the home card
+% if there is neither. With the role assignments, the button is in the role assignments
+% (ismsa/reports/securityRoles).
 
 ismsa_homeHasRoleAssignments(Home) :-
     ismsa_identifierInHome(Home, "ismsa_review_central-role-assignments").
+
+% In a programme with area cards, the role goes under the area card Foundation, because the card
+% Documents has no children (E20-D16 (2)).
+
+ismsa_roleTargetCandidate(Home, 0, Card) :-
+    ismsa_homeHasTopAreaCards(Home),
+    ismsa_homeAreaCard(Home, "foundation", Card).
 
 ismsa_roleTargetCandidate(Home, 1, Register) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
@@ -295,13 +393,13 @@ ismsa_roleTarget(Home, Card) :-
 % or approves their own document. The role assignments show these.
 
 ismsa_dutyConflict(Document, Person, "owns the document and also reviews it") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "base/fieldTypes/owner", Person),
     parent(Task, Document),
     base_projectCardType(Task, "base/cardTypes/reviewTask"),
     field(Task, "base/fieldTypes/owner", Person).
 
 ismsa_dutyConflict(Document, Person, "owns the document and also approves it") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "base/fieldTypes/owner", Person),
     field(Document, "base/fieldTypes/approver", Person).

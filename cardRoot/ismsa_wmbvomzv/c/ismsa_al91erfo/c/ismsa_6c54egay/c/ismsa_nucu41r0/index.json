@@ -1,0 +1,11 @@
+{
+    "rank": "0|c",
+    "workflowState": "Open",
+    "createdAt": "2026-12-18T07:49:02.532Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/incident",
+    "title": "Test incident O2: no task owners in an old home",
+    "templateCardKey": "ismsa_zlfe4rp7",
+    "lastUpdated": "2026-12-18T07:49:02.540Z",
+    "base/fieldTypes/owner": "incident-o2@example.com"
+}

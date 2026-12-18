@@ -354,7 +354,7 @@ The planned development efforts related to #add scope# are:
 
 NIST SP800-82 based possible damage scenarios
 
-* Impact on national security — resist an act of terrorism
+* Impact on national security: resist an act of terrorism
 * Injury or death of employees or persons in the community
 * Release, diversion, or theft of hazardous materials
 * Environmental damage, Product contamination

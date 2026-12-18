@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-17T21:50:33.450Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Manage information security risks",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-17T21:50:33.452Z",
+    "base/fieldTypes/identifier": "ismsa_control_manage-risks"
+}

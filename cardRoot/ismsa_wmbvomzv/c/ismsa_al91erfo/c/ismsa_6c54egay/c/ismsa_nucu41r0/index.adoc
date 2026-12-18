@@ -1,0 +1,24 @@
+== Description
+
+#TODO: Add description#
+
+== Incident severity justification
+
+#TODO: Add justification#
+
+== Related content
+
+#TODO: Add links to related reports and other content#
+
+== Improvements
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "incident"
+{{/report}}
+
+== Tasks
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}

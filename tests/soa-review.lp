@@ -95,4 +95,51 @@ ismsa_test_failure(Id, @concatenate("not set on transition: ", Field)) :-
     ismsa_test_soaFixture(Id, Card),
     not onTransitionSetField(Card, Transition, Card, Field, _).
 
+% Assessment (E20-D30): a statement is assessed as a document, so that it can be planned evidence.
+ismsa_test_expectAssessment("SoA draft without review tasks", "open").
+ismsa_test_expectAssessment("SoA approved with a current review", "ok").
+ismsa_test_expectAssessment("SoA approved without review tasks", "notOk").
+
+ismsa_test_failure(Id, @concatenate("assessment is not ", Assessment)) :-
+    ismsa_test_expectAssessment(Id, Assessment),
+    ismsa_test_soaFixture(Id, Card),
+    not field(Card, "base/fieldTypes/assessment", Assessment).
+
+% Identifier (E20-D30): only the template gives a statement the identifier of the planned
+% evidence. The card type is also used for other documents, for example a privacy notice, which
+% are not evidence. "Privacy notice for customers" is a card of the type without the identifier,
+% as a card made from the template before version 1.17.0.
+ismsa_test_expectIdentifier("SoA made from the template", "yes").
+ismsa_test_expectIdentifier("Privacy notice for customers", "no").
+
+ismsa_test_expected(Id) :- ismsa_test_expectIdentifier(Id, _).
+
+ismsa_test_failure(Id, "no identifier of the planned evidence") :-
+    ismsa_test_expectIdentifier(Id, "yes"),
+    ismsa_test_soaFixture(Id, Card),
+    not field(Card, "base/fieldTypes/identifier", "ismsa_document_statement-of-applicability").
+
+ismsa_test_failure(Id, "has an identifier") :-
+    ismsa_test_expectIdentifier(Id, "no"),
+    ismsa_test_soaFixture(Id, Card),
+    field(Card, "base/fieldTypes/identifier", _).
+
+% The rules of ismsa that read documents include the statement (ismsa_assessedDocument): it is
+% evidence that moves, and an owner who also approves it is a conflict of duties. The test gives
+% "SoA made from the template" the same owner and approver.
+
+field(Card, "base/fieldTypes/owner", "soa-owner@example.com") :-
+    ismsa_test_soaFixture("SoA made from the template", Card).
+field(Card, "base/fieldTypes/approver", "soa-owner@example.com") :-
+    ismsa_test_soaFixture("SoA made from the template", Card).
+
+ismsa_test_failure("SoA made from the template", "not evidence that moves") :-
+    ismsa_test_soaFixture("SoA made from the template", Card),
+    not ismsa_movableEvidence(Card).
+
+ismsa_test_failure("SoA made from the template", "no conflict of duties") :-
+    ismsa_test_soaFixture("SoA made from the template", Card),
+    not ismsa_dutyConflict(Card, "soa-owner@example.com", _).
+
 result((Subject, Reason)) :- ismsa_test_failure(Subject, Reason).
+

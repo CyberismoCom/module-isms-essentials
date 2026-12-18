@@ -1,0 +1,13 @@
+{
+    "rank": "0|d",
+    "workflowState": "Active",
+    "createdAt": "2026-12-17T21:50:38.934Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/asset",
+    "title": "Test asset C1: owner and criticality, failed check",
+    "templateCardKey": "ismsa_eezz5laa",
+    "lastUpdated": "2026-12-17T21:50:38.935Z",
+    "base/fieldTypes/owner": "a@example.com",
+    "ismsa/fieldTypes/assetCriticalityForOperations": "medium",
+    "base/fieldTypes/informationClassification": "internal"
+}

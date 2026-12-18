@@ -1,0 +1,10 @@
+{
+  "rank": "0|zz",
+  "workflowState": "Open",
+  "createdAt": "2026-12-18T16:00:00.000Z",
+  "links": [],
+  "cardType": "base/cardTypes/task",
+  "title": "Test task O3: a task that is not under a record",
+  "lastUpdated": "2026-12-18T16:00:00.000Z",
+  "base/fieldTypes/owner": null
+}

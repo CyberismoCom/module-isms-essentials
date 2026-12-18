@@ -19,6 +19,11 @@ This review covers the AI tools in the AI tools list of the governance programme
 
 #TODO: Record the findings, and create a task for each action.#
 
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
 {{#createCards}}
   "template": "base/templates/oneTimeTask",
   "buttonLabel": "Add a new task"

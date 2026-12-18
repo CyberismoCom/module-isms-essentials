@@ -57,6 +57,9 @@
 %
 
 % ismsa_expectLibControl(HomeId, ControlId, Assessment, Explanation, EvidenceLinks)
+% An activity whose own policy check fails needs attention, also without evidence (E20-D30). The
+% checks of the lists fail for "Manage information security risks" in L4 and L5, and for "Manage
+% the AI tools in use" in L8.
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
@@ -67,9 +70,11 @@ ismsa_expectLibControl("ismsa_test_lib_home-2", "ismsa_control_notify-about-vuln
 % All planned evidence is linked, but a check of the register fails
 ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-assets", "notOk", "The activity has failed policy checks", 2).
 % Missing evidence comes before the checks
-ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notOk", "The activity has failed policy checks", 0).
 % The business context analysis in the process register is the evidence of the scope control
 ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_isms-scope-and-context", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 1).
+% Only the check of an empty list fails, and evidence is missing. So the activity has not started
+% (ismsa_emptyListCheck).
 ismsa_expectLibControl("ismsa_test_lib_home-5", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % The controls added on 2026-11-23 (E10-D12), without evidence
@@ -141,8 +146,8 @@ ismsa_expectTarget("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-
 ismsa_expectTarget("ismsa_test_lib_home-7", "ismsa_control_manage-vulnerabilities-and-updates", "ismsa_document_vulnerability-and-update-management-process", "ismsa_register_processes").
 
 % ismsa_expectLibProgress(HomeId, RegisterId, Progress)
-% 16 controls: 2 OK and 1 not applicable
-ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_central-controls", 18).
+% 17 controls: 2 OK and 1 not applicable
+ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_central-controls", 17).
 % 13 NIS2 requirements: only Article 20(2) is OK. Article 21(2)(g) is open, because L1 does not
 % have the controls that were added on 2026-11-23.
 ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_nis2", 7).
@@ -172,13 +177,15 @@ ismsa_expectInstalled("ismsa_test_lib_home-4", "ismsa/templates/securityResponse
 % how many of them have been added. The section "Libraries" of the home card shows these.
 % The AI use basics library adds three parts (2026-11-25). Its register "AI tools" goes under
 % the supporting assets, so it is offered only in a home that has the asset register
-% (2026-12-06). L5, L6, and L10 have no asset register, so they have nine parts.
-ismsa_expectParts("ismsa_test_lib_home-1", 10, 7).
-ismsa_expectParts("ismsa_test_lib_home-4", 10, 6).
-ismsa_expectParts("ismsa_test_lib_home-5", 9, 2).
-ismsa_expectParts("ismsa_test_lib_home-6", 9, 0).
-ismsa_expectParts("ismsa_test_lib_home-8", 10, 5).
-ismsa_expectParts("ismsa_test_lib_home-10", 9, 2).
+% (2026-12-06). L5, L6, and L10 have no asset register, so they have ten parts. The activity for
+% the nonconformities and the improvements is a part of its own (E20-D20). L1 has it, as after a
+% click on the button of the library.
+ismsa_expectParts("ismsa_test_lib_home-1", 11, 8).
+ismsa_expectParts("ismsa_test_lib_home-4", 11, 6).
+ismsa_expectParts("ismsa_test_lib_home-5", 10, 2).
+ismsa_expectParts("ismsa_test_lib_home-6", 10, 0).
+ismsa_expectParts("ismsa_test_lib_home-8", 11, 5).
+ismsa_expectParts("ismsa_test_lib_home-10", 10, 2).
 
 % The library choice from the answers on the home card (ismsa/calculations/libraryChoice)
 %
@@ -223,7 +230,23 @@ ismsa_expectNotComplete("ismsa_test_lib_home-6").
 
 ismsa_expectLibrary("ismsa_test_lib_home-7", "Security operations basics", "required").
 ismsa_expectLibrary("ismsa_test_lib_home-7", "NIS2 basics", "required").
-ismsa_expectComplete("ismsa_test_lib_home-7").
+ismsa_expectAdded("ismsa_test_lib_home-7", "NIS2 basics", "added").
+
+% L7 has the activity "Handle nonconformities and improvements", but not the Improvements list
+% that it plans as evidence. The library is partly added, and the choice is not complete, so the
+% dashboard shows the notice with the button that creates the list (E20-D30). L1 has the list.
+ismsa_expectAdded("ismsa_test_lib_home-7", "Information security management basics", "partly").
+ismsa_expectAdded("ismsa_test_lib_home-1", "Information security management basics", "added").
+ismsa_expectNotComplete("ismsa_test_lib_home-7").
+
+result(("FAIL list of an activity not added by the button of its library", Home)) :-
+    ismsa_testHome("ismsa_test_lib_home-7", Home),
+    not ismsa_libraryListToAdd(Home, "the information security management basics library", "ismsa/templates/improvementList").
+
+result(("FAIL list added again", Home, Template)) :-
+    ismsa_libraryListToAdd(Home, _, Template),
+    ismsa_evidenceTemplate(Identifier, Template, _),
+    ismsa_identifierInHome(Home, Identifier).
 
 % ismsa_expectReason(HomeId, LibraryTitle, Reason): a reason why the library is required or
 % not needed
@@ -894,7 +917,7 @@ ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "Som
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "A prohibited use of AI is active").
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-assets", "Some AI assets have not been assessed").
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-risks", "No risks have been identified").
-ismsa_expectLibControl("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "notOk", "The activity has failed policy checks", 0).
 
 % The evidence of the AI controls, and where it is created. The training and awareness plan is
 % the evidence of the AI literacy control too.
@@ -1039,6 +1062,7 @@ result(("FAIL library button adds a part", HomeId, Library, Template, Point)) :-
 result(("FAIL part in the button of another library", Home, Library, Template)) :-
     ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _),
     not ismsa_installableExtension(_, Library, Template, _, _),
+    not ismsa_libraryListToAdd(Home, Library, Template),
     not ismsa_testIncludedPart(Library, Template).
 
 ismsa_testIncludedPart(Library, Template) :-

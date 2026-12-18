@@ -1,0 +1,22 @@
+{
+    "rank": "0|p",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:50:12.531Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "Test home C1: content measures of Assets and Risks",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-12-17T21:50:12.533Z",
+    "base/fieldTypes/owner": "home-c1@example.com",
+    "ismsa/fieldTypes/homeScopeDescription": "All products and services of the test organisation.",
+    "ismsa/fieldTypes/homeCra": "no",
+    "ismsa/fieldTypes/homeAssetRisks": "yes",
+    "ismsa/fieldTypes/homeOwnServices": "yes",
+    "ismsa/fieldTypes/homeFullIsms": "yes",
+    "ismsa/fieldTypes/homeNis2": "no",
+    "ismsa/fieldTypes/homeCentralWork": "yes",
+    "ismsa/fieldTypes/homeAiUse": "no"
+}

@@ -52,6 +52,21 @@ ismsa_installableExtension(
     "ismsa_register_security-targets"
 ).
 
+% The activity for the nonconformities and the improvements came in version 1.17.0 (E20-D20). It
+% is a part of its own, so that the button of the library adds it also to a programme that has the
+% earlier parts of the library. Its list "Improvements" is in the template of a new programme
+% (ismsa/templates/moduleHome2). The list is the planned evidence of the activity, so in an older
+% programme the button of the library creates it (ismsa_libraryListToAdd in
+% ismsa/calculations/extensions, E20-D30), and so does the button of the activity.
+
+ismsa_installableExtension(
+    "ismsa_register_central-controls",
+    "the information security management basics library",
+    "ismsa/templates/improvementActivity",
+    "Add the activity for nonconformities and improvements",
+    "ismsa_control_handle-nonconformities-and-improvements"
+).
+
 ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the asset and risk management library",
@@ -134,8 +149,8 @@ ismsa_libraryCoverage("the security response and compliance basics library",
     "The duties for each product under the CRA, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.").
 
 ismsa_libraryCoverage("the information security management basics library",
-    "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, and a light management review.",
-    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, the corrective actions, and the full Annex A. Add the ISO/IEC 27001 library for these.").
+    "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, a light management review, and the nonconformities and improvements.",
+    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, and the full Annex A. Add the ISO/IEC 27001 library for these.").
 
 ismsa_libraryCoverage("the asset and risk management library",
     "The Assets and Risks lists, their processes, the yearly reviews of the lists, and the security of the suppliers.",
@@ -152,6 +167,38 @@ ismsa_libraryCoverage("the NIS2 basics library",
 ismsa_libraryCoverage("the AI use basics library",
     "The safe use of AI tools: the AI policy, the AI tools list with the assessment of each tool, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the Assets list, so the library comes with asset and risk management.",
     "AI in the products of the organisation, and the obligations of the providers of AI systems. Do them in the security projects. The AI management system of ISO/IEC 42001 is not covered.").
+
+% ismsa_libraryCoverageWithFramework(Library, Framework, NotCovered): the text "Does not cover" of the
+% library in a programme that has the library of the framework (ismsa_frameworkLibrary/3 in
+% ismsa/calculations/libraryChoice). ismsb gives the library for "iso27001". So the home card does
+% not ask to add a library that the programme already has.
+
+ismsa_libraryCoverageWithFramework("the information security management basics library", "iso27001",
+    "The Statement of Applicability, the internal audit, the full management review, and the full Annex A of ISO/IEC 27001. The ISO/IEC 27001 library of this programme covers these. Certification also needs an audit by a certification body.").
+
+ismsa_libraryCoverageWithFramework("the asset and risk management library", "iso27001",
+    "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). The ISO/IEC 27001 library of this programme covers these.").
+
+ismsa_libraryCoverageWithFramework("the security operations basics library", "iso27001",
+    "The full technical controls of ISO/IEC 27001 Annex A. The ISO/IEC 27001 library of this programme covers these.").
+
+% ismsa_homeFrameworkAdded(Home, Framework): the programme has the library of the framework.
+
+ismsa_homeFrameworkAdded(Home, Framework) :-
+    ismsa_frameworkLibrary(Framework, Library, _),
+    ismsa_libraryAdded(Home, Library).
+
+% ismsa_homeLibraryNotCovered(Home, Library, NotCovered): the text "Does not cover" of the library
+% in the programme (ismsa/reports/homeLibraryCoverage).
+
+ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
+    ismsa_libraryCoverageWithFramework(Library, Framework, NotCovered),
+    ismsa_homeFrameworkAdded(Home, Framework).
+
+ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    ismsa_libraryCoverage(Library, _, NotCovered),
+    not ismsa_libraryCoverageWithFramework(Library, Framework, _) : ismsa_homeFrameworkAdded(Home, Framework).
 
 % The compliance register of the old home template has the same identifier as in the new home.
 % A library that needs the controls of the new home is offered only in a home that has the
@@ -194,6 +241,7 @@ ismsa_libraryControl("ismsa_control_training-and-awareness", "Run security train
 ismsa_libraryControl("ismsa_control_plan-and-review-isms", "Plan and review the ISMS", "the information security management basics library").
 ismsa_libraryControl("ismsa_control_human-resources-security", "Manage human resources security", "the information security management basics library").
 ismsa_libraryControl("ismsa_control_measure-security-effectiveness", "Measure the effectiveness of security", "the information security management basics library").
+ismsa_libraryControl("ismsa_control_handle-nonconformities-and-improvements", "Handle nonconformities and improvements", "the information security management basics library").
 
 ismsa_libraryControl("ismsa_control_manage-assets", "Manage the assets of the organisation", "the asset and risk management library").
 ismsa_libraryControl("ismsa_control_manage-risks", "Manage information security risks", "the asset and risk management library").
@@ -233,6 +281,7 @@ ismsa_centralEvidence("ismsa_control_human-resources-security", "ismsa_review_hu
 ismsa_evidenceLocation("ismsa_review_human-resources-security", "ismsa_register_security-reviews").
 ismsa_centralEvidence("ismsa_control_measure-security-effectiveness", "ismsa_review_security-metrics", "Security metrics report").
 ismsa_evidenceLocation("ismsa_review_security-metrics", "ismsa_register_security-targets").
+ismsa_centralEvidence("ismsa_control_handle-nonconformities-and-improvements", "ismsa_register_improvements", "Improvements list").
 
 ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_document_asset-management-process", "Asset management process").
 ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_review_asset-register", "Review of the Assets list").

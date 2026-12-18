@@ -5,4 +5,4 @@
 
 == Description
 
-The buttons of the start page rank the lists in this order. A card under the start page without a fact is not moved. For example: `ismsa_homeRegisterOrder("mymodule_register_audits", 85).`
+The buttons of the start page rank the lists in this order. In a programme with area cards, they also rank the lists under each area card in this order, after the buttons move the lists there. So a new programme and a programme that is moved to the area cards have the same order. The list "Activities" of an area card comes first. A card without a fact is not moved. So a list with an `ismsa_listArea` fact needs this fact too, or it can have another place in a new programme than in a moved programme. For example: `ismsa_homeRegisterOrder("mymodule_register_audits", 85).`

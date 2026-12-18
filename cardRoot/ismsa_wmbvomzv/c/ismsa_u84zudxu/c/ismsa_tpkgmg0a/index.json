@@ -1,0 +1,12 @@
+{
+    "rank": "0|g",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-18T07:50:42.173Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/statementOfApplicability",
+    "title": "Privacy notice for customers",
+    "templateCardKey": "ismsa_cy3sijpy",
+    "lastUpdated": "2026-12-18T07:50:42.174Z",
+    "ismsa/fieldTypes/soaScopeStatement": "Test scope",
+    "ismsa/fieldTypes/soaVersion": 1
+}

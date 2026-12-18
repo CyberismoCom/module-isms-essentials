@@ -1,0 +1,13 @@
+{
+  "rank": "0|zj",
+  "workflowState": "Ready",
+  "createdAt": "2026-12-18T07:12:05.086Z",
+  "links": [],
+  "cardType": "base/cardTypes/predicate",
+  "title": "ismsa_taskOwnerRecordType(CardType)",
+  "templateCardKey": "base_weu9g7lz",
+  "lastUpdated": "2026-12-18T07:12:05.088Z",
+  "base/fieldTypes/category": "Cards",
+  "base/fieldTypes/briefDescription": "The tasks of a record get the owner of the record",
+  "lastTransitioned": "2026-12-18T07:12:05.088Z"
+}

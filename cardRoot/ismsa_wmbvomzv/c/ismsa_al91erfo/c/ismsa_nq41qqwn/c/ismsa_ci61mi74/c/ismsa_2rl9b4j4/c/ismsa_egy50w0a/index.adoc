@@ -1,0 +1,13 @@
+#TODO: add an introduction to this activity#
+
+== How to decide if this activity is needed
+
+#TODO: describe applicability criteria#
+
+== How to implement this activity
+
+#TODO: add instructions#
+
+== How to review this activity
+
+#TODO: add instructions#

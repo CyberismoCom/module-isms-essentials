@@ -1,0 +1,14 @@
+{
+    "rank": "0|c",
+    "workflowState": "Open",
+    "createdAt": "2026-12-17T21:22:56.688Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/improvement",
+    "title": "Improvement test: observation | after its due date",
+    "templateCardKey": "ismsa_f2ne0a16",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-17T21:22:56.690Z",
+    "ismsa/fieldTypes/improvementKind": "observation",
+    "ismsa/fieldTypes/improvementSource": "test",
+    "base/fieldTypes/dueDate": "2020-01-31"
+}

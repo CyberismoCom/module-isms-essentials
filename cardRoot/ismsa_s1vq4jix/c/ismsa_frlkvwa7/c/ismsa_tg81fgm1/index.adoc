@@ -32,3 +32,5 @@ The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment 
 == What you see
 
 The Risks list shows the risk overview (`ismsa/reports/riskOverview`). The reports `ismsa/reports/risksByOwner` and `ismsa/reports/risksByAssetType` group the risks.
+
+The area card Risks and the tile Risks of the dashboard show the share of the open risks that have a treatment plan. A risk has a treatment plan when it is analysed, its treatment is planned or later, and it passes its policy checks. When open risks are over the acceptable level, the tile is red and shows their number, and the area card lists them. The area card also lists the risks that need work.

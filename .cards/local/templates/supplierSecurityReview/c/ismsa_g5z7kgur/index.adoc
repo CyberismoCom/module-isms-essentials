@@ -27,6 +27,11 @@ For each critical supplier, check that:
 
 #TODO: Record the findings. Create a task for each change.#
 
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
 {{#createCards}}
   "template": "base/templates/oneTimeTask",
   "buttonLabel": "Add a new task"

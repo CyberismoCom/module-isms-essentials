@@ -1,0 +1,1 @@
+A task under "Incident response", whose stored owner is responder@example.com. It gets the owner of its parent task, not the owner of the incident.

@@ -1,5 +1,65 @@
 The changes in each version, newest first.
 
+== 1.17.0
+
+This version needs base 1.16.0 or later.
+
+The structure of the governance programme:
+
+* The programme has five area cards at the top, in the order of the work of ISO/IEC 27001: Foundation, Assets, Risks, Operations, and Evaluation and improvement. Each area card has a hidden list "Activities" with the activities of its area. A step can belong to another area than its group (`ismsa_homeStepAreaOverride`).
+* Each list is under the area card that owns it. Security targets and Compliance requirements are under Foundation, Assets under Assets, Risks under Risks, Incidents under Operations, and Security reviews and Improvements under Evaluation and improvement. Tasks and Documents stay at the top, because they cross the areas. A module puts its own list under an area card with `ismsa_listArea`.
+* The buttons order the lists under each area card with the facts `ismsa_homeRegisterOrder`, after they move the lists there. The list "Activities" comes first. So a new programme and a programme that is moved to the area cards have the same order.
+* An area card shows the status of the activities of its area: its steps, and the activities that are in no step. It has the button "Add an activity", and buttons that create a document of the area.
+* An activity page starts with a status block. The block shows the assessment, the failed checks, each piece of evidence with the next action, and the missing planned evidence with a button that creates it.
+* The planned evidence of an activity goes under the area card of the activity, or to the list that owns the evidence. `ismsa_evidenceTemplate` gives the template and the button of each piece of planned evidence.
+* The tree shows the current documents, the lists, and the active work. It hides the lists "Activities" and the closed records: the reviews that passed, the reviews that a later review replaces, and the archived documents. The counts and the progress include the hidden cards (`ismsa_countedCard`).
+* Documents is a summary of the current documents of the whole programme, with the area card of each document. In a new programme it has no children and no buttons.
+
+The dashboard:
+
+* A tile for each area opens its area card. The tiles of Foundation, Operations, and Evaluation and improvement show the share of the activities that are OK or not needed.
+* The tree and the table "Owners and status" show the value of the tile on each area card. When the tile of Assets or Risks shows "No assets" or "No risks", the tree shows no value.
+* The tile Assets shows the share of the assets in use that are evaluated: classified, with an owner, and with no failed policy checks. The tile Risks shows the share of the open risks that are analysed and have a treatment plan, with no failed policy checks. When open risks are over the acceptable level, the tile Risks is red and shows their number. The cards Assets and Risks show a summary of their content. Another module can give a content measure to another area with `ismsa_measuredArea`.
+* The block "Needs attention" lists the activities that need attention, the open incidents, the risks over the acceptable level, the failed policy checks, and the reviews that are due.
+* "Owners and status" is on the start page, with a row for each area card.
+* An activity whose own policy check fails is "Needs attention", also while its evidence is missing (`ismsa_activityOwnFailure`). Before, such an activity was "Not started" or "In progress", while the area card, the block "Needs attention", and the requirements showed it in different ways. For example, "Manage information security risks" needs attention while a risk is not analysed. A check of an empty list, for example "No risks have been identified", is not counted in this way (`ismsa_emptyListCheck`), so a new programme does not need attention only because its lists are empty. The status block of the activity and the area card show such a check with the neutral chip "Not started", and the other checks of the activity with the red chip "Needs attention" (`ismsa_activityFailureAssessment`). The activities of other modules, outside a governance programme, do not change.
+* Each step of the section "All steps" names the area card of its activity. The groups of steps stay in the order of the work.
+
+Improvements:
+
+* The new list Improvements holds the nonconformities, the observations, and the improvement ideas of the programme. The card type Improvement (`ismsa/cardTypes/improvement`) has a kind, a source, a due date, and the four steps of a nonconformity.
+* The new activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2) is in the information security management basics library. It has the list as its evidence, and it fails when a nonconformity is open past its due date. Only an improvement with a kind and its own title counts. An improvement without a kind fails a policy check, and an improvement with the title "Untitled improvement" of the template shows a notification. The list is evidence only when it has an improvement with a kind and its own title, so an empty list, or a list with only a new improvement, leaves the activity "Not started". The status block of the activity shows the list with its next step.
+* The incidents, the tests, and the reviews have the button "Record an improvement". The card lists the improvements that were recorded from it. A review that was created before this version does not have the button.
+* A library is added only when the lists that its activities plan as evidence are in the programme. A list is planned evidence with an `ismsa_listArea` fact. The button of the library creates a missing list on the start page and moves it under its area card (`ismsa_libraryListToAdd`). For example, the Improvements list of the activity "Handle nonconformities and improvements".
+* The notice of the open set-up steps shows the libraries that are not added in full also while a question is open. It names the missing cards, for example "Missing: Improvements", or gives their number when there are more than five. The scope description and the owner of the programme come before the notice.
+* The section "What this governance programme covers" does not ask you to add the ISO/IEC 27001 library when the programme has it. The table "What each library covers" then says that the ISO/IEC 27001 library of the programme covers the rest (`ismsa_libraryCoverageWithFramework`). With the library, the section says that the library covers the clauses and Annex A, and that certification also needs an audit by a certification body.
+* The last step of the guided set-up names the libraries that include a library, when the library is added only because other libraries include it, for example "Security response and compliance basics (needed by ISO/IEC 27001)".
+
+Owners and documents:
+
+* The owner of a task under an incident is calculated. The task gets the owner of the incident, and a task under another task gets the owner of that task. This also applies to the tasks of incidents that were created before this version. A stored owner wins, so a task that has an owner keeps it, and the user can change the owner. Other tasks get no owner from this module. A module declares the records whose tasks get their owner with `ismsa_taskOwnerRecordType`. Base 1.16.0 makes the owner of a task calculated, and this is why this version needs it.
+* A Statement of Applicability has an assessment, in the same way as a controlled document. The rules of the documents, the evidence that moves, and the conflicts of duties include it. `ismsa_assessedDocumentType` names the card types that are assessed as documents.
+* The card type Statement of applicability has the field Identifier. The template "Statement of Applicability" sets it to `ismsa_document_statement-of-applicability`, so a module can plan the statement as the evidence of an activity. Other cards of the card type, for example a privacy notice, have no identifier and are not evidence. To make an existing statement the planned evidence, set its identifier. While the activity is needed and misses the statement, a document made from its template without the identifier shows a notification that tells how to set it, and the status block of the activity points to the document in place of the button (`ismsa_activityUnidentifiedEvidence`). The status block has the button in a collapsible block. The area card says that a card has no identifier, and has no button for the evidence.
+* A module plans evidence only in a programme that requires its library with `ismsa_libraryEvidence`. A programme that answers "no" to the question of the library, or does not answer it, does not plan the evidence.
+
+The questions of the programme:
+
+* A new question asks whether you aim for ISO/IEC 27001 certification (`ismsa/fieldTypes/homeIso27001`). The start page asks it only when a module declares a library for it with `ismsa_frameworkLibrary("iso27001", ...)`, for example the ISMS pro module. A "yes" adds that library. Without such a module, the programme has seven questions, as before.
+
+Migration:
+
+* A programme of version 1.16.0 or older keeps its structure until you click the dashboard button "Add the area cards". The button adds the area cards, and moves the activities, the lists, and the planned evidence to their area cards. When cards are still in the old places, the dashboard shows the button "Move the cards", which finishes the moves and the order. The progress, the assessments, and "Needs attention" do not change. Other documents stay where they are.
+* The area pages of a development version before 1.17.0 map to the nearest area until you click "Add the area cards". The empty area pages stay in the hidden old list. You can remove them.
+* A programme of the deprecated template "ISMS home (deprecated)" does not change.
+* A module that adds a list to the programme declares `ismsa_listArea`, so that the buttons move its list under its area card. Without the fact, the list stays on the start page. The module also gives the list a place with `ismsa_homeRegisterOrder`, so that the list has the same place in a new programme and in a moved programme.
+* The template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`, earlier "ISO27001 controls") has clean titles. Existing lists keep their titles.
+* `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_homeStepGroupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_homeStepGroupArea` with one of the five areas. A group without it has no tile and no area card.
+* In a programme without area cards, Documents stays the first list. The library buttons do not move it.
+* A programme that got the activity "Handle nonconformities and improvements" from the button of a library, without the list Improvements, shows a notice that the information security management basics library is partly added. The button of the notice creates the list under Evaluation and improvement.
+* Activities with a failed policy check of their own change to "Needs attention". The counts of the tiles and the block "Needs attention" can change.
+* The next click of a library button or of "Move the cards" can change the order of the lists under an area card, for example Security targets before Compliance requirements under Foundation. In a programme without area cards, Improvements moves before Tasks.
+* An activity "Handle nonconformities and improvements" with an empty Improvements list changes from "In progress" to "Not started".
+
 == 1.16.0
 
 Documentation:
