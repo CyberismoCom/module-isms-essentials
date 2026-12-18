@@ -125,8 +125,8 @@ ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card) :-
 
 notification(Card, "ISMS", "This card is not the evidence of its activity",
     @concatenate("This card is made from the template of the evidence of the activity \"", Title,
-        "\", but it has no identifier, so the activity does not count it. If this card is the evidence, click Show more, and set the field Identifier to ",
-        EvidenceIdentifier, ". If this card is another document made from the same template, it needs no identifier.")) :-
+        "\", but it has no identifier, so the activity does not count it. If this card is the evidence, click Show more, and set the field Identifier to \"",
+        EvidenceIdentifier, "\". If this card is another document made from the same template, it needs no identifier.")) :-
     ismsa_activityUnidentifiedEvidence(Control, EvidenceIdentifier, Card),
     field(Control, "title", Title).
 

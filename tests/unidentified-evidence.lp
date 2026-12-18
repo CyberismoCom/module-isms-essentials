@@ -78,6 +78,16 @@ result("FAIL a card from the template without the identifier is not found") :-
 result("FAIL a card from the template without the identifier has no notification") :-
     not notification(ismsa_tstnoid, "ISMS", "This card is not the evidence of its activity", _).
 
+% The notification gives the identifier in quotes, so that the reader sees where it ends.
+
+result("FAIL the notification does not give the identifier in quotes") :-
+    ismsa_tstIdentifier(Identifier),
+    field(ismsa_8xhe1nv1, "title", Title),
+    not notification(ismsa_tstnoid, "ISMS", "This card is not the evidence of its activity",
+        @concatenate("This card is made from the template of the evidence of the activity \"", Title,
+            "\", but it has no identifier, so the activity does not count it. If this card is the evidence, click Show more, and set the field Identifier to \"",
+            Identifier, "\". If this card is another document made from the same template, it needs no identifier.")).
+
 result("FAIL the card of another programme is found") :-
     ismsa_activityUnidentifiedEvidence(ismsa_8xhe1nv1, _, ismsa_tstnoidl1).
 
