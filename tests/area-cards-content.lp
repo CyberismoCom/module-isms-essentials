@@ -101,11 +101,25 @@ result(("FAIL role has no place")) :-
 %
 
 result(("FAIL tree and tile differ", Card, Progress, Value)) :-
-    ismsa_homeHasAreaCards(Home),
+    ismsa_homeHasTopAreaCards(Home),
     ismsa_homeAreaCard(Home, Area, Card),
     ismsa_homeAreaProgress(Home, Area, Value),
     field(Card, "progress", Progress),
     Progress != Value.
+
+% When the tile shows the text of an area with nothing to measure ("No assets"), the tree shows no
+% percentage. The areas Assets and Risks of N1 have nothing to measure. An area page shows the
+% progress of its activities, and not a content measure.
+
+result(("FAIL tree shows a percentage for an area with nothing to measure", Card)) :-
+    ismsa_homeHasTopAreaCards(Home),
+    ismsa_homeAreaEmpty(Home, Area),
+    ismsa_homeAreaCard(Home, Area, Card),
+    field(Card, "progress", _).
+
+result(("FAIL test fixture: the area has something to measure", Area)) :-
+    Area = ("assets"; "risks"),
+    not ismsa_homeAreaEmpty(ismsa_nq41qqwn, Area).
 
 result(("FAIL area card does not show the content measure", Card)) :-
     Card = (ismsa_lqjfube6; ismsa_6omm3oo3),

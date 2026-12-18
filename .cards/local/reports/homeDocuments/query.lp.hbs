@@ -26,7 +26,7 @@ resultFields(("document", Document),
 
 % The activity of the document: the activity that it is evidence of, or the activity that it is
 % under. In a programme with area cards, a planned document is under its area card, and the link
-% gives its activity. A document of two activities shows the first one. A document that is not
+% gives its activity. A document of two activities shows both. A document that is not
 % evidence of an activity, for example a document of the list itself, has no activity.
 
 ismsa_hdocActivity(Document, Activity) :-
@@ -42,9 +42,14 @@ ismsa_hdocActivity(Document, Activity) :-
     parent(Document, Activity),
     base_projectCardType(Activity, "ismsa/cardTypes/internalControl").
 
-resultField(("document", Document), "activity", Activity, "shortText") :-
-    ismsa_hdocActivity(Document, _),
-    Activity = #min { A : ismsa_hdocActivity(Document, A) }.
+childResultCollection(("document", Document), "activities") :-
+    ismsa_hdocActivity(Document, _).
+
+childResult(("document", Document), ("activity", Document, Activity), "activities") :-
+    ismsa_hdocActivity(Document, Activity).
+
+resultField(("activity", Document, Activity), "card", Activity, "shortText") :-
+    ismsa_hdocActivity(Document, Activity).
 
 % The area card that the document is under. A document that is still under the list "Documents"
 % of an older programme has no area.
@@ -57,7 +62,7 @@ resultField(("document", Document), "area", Page, "shortText") :-
 
 resultField(result, "areaCards", "yes", "shortText") :-
     ismsa_hdocHome(Home),
-    ismsa_homeHasAreaCards(Home).
+    ismsa_homeHasTopAreaCards(Home).
 
 resultField(result, "documentCount", N, "integer") :-
     ismsa_hdocHome(Home),

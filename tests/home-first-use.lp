@@ -298,7 +298,7 @@ result(("FAIL step group without a rank", Group)) :-
 
 result(("FAIL step group without an area", Group)) :-
     ismsa_homeStepGroup(Group, _, _),
-    not ismsa_groupArea(Group, _).
+    not ismsa_homeStepGroupArea(Group, _).
 
 result(("FAIL two steps have the same key", K)) :-
     ismsa_homeStepKey(G1, O1, K),

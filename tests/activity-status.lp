@@ -123,14 +123,14 @@ result(("FAIL visible", H, Id)) :-
 result(("FAIL visible activity", H, C)) :-
     ismsa_tasControl(H, C, Control),
     ismsa_closestHome(Control, Home),
-    not ismsa_homeHasAreaCardsOrPages(Home),
+    not ismsa_homeHasAreaCards(Home),
     hiddenInTreeView(Control).
 
 % In a home with area pages (Test home S5, see tests/home-structure.lp), the tree hides each
 % activity of a step, also before the button moves it to its area page.
 result(("FAIL hidden activity", Control)) :-
     ismsa_homeStepControl(Home, _, _, Control),
-    ismsa_homeHasAreaCardsOrPages(Home),
+    ismsa_homeHasAreaCards(Home),
     not hiddenInTreeView(Control).
 
 % Evidence without an assessment explanation, and evidence without an assessment, get an empty

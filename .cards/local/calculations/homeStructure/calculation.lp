@@ -1,7 +1,7 @@
 %
 % Structure of a governance programme with area cards
 %
-% In a programme with area cards (ismsa_homeHasAreaCards in ismsa/calculations/homeSteps), the
+% In a programme with area cards (ismsa_homeHasTopAreaCards in ismsa/calculations/homeSteps), the
 % cards follow the areas of work, as the cards of secdeva follow the phases (E20-D12):
 %
 % - each activity of a step is in the list "Activities" of its area card
@@ -87,7 +87,7 @@ ismsa_listArea("ismsa_register_improvements", "evaluation").
 
 ismsa_listToMove(Home, List, Card) :-
     ismsa_newHome(Home),
-    ismsa_homeHasAreaCards(Home),
+    ismsa_homeHasTopAreaCards(Home),
     ismsa_listArea(Identifier, Area),
     field(List, "base/fieldTypes/identifier", Identifier),
     ismsa_closestHome(List, Home),
@@ -117,7 +117,7 @@ ismsa_homeDocumentList(Home, Register) :-
     field(Register, "base/fieldTypes/identifier", "ismsa_register_processes"),
     ismsa_closestHome(Register, Home),
     ismsa_newHome(Home),
-    ismsa_homeHasAreaCardsOrPages(Home).
+    ismsa_homeHasAreaCards(Home).
 
 ismsa_homeCurrentDocument(Home, Document) :-
     ismsa_homeDocumentList(Home, _),
@@ -153,5 +153,5 @@ hiddenInTreeView(Register) :-
     field(Register, "base/fieldTypes/identifier", "ismsa_register_security-reviews"),
     ismsa_closestHome(Register, Home),
     ismsa_newHome(Home),
-    ismsa_homeHasAreaCardsOrPages(Home),
+    ismsa_homeHasAreaCards(Home),
     not ismsa_homeSecurityReviewsInUse(Register).

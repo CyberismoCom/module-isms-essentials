@@ -7,7 +7,7 @@
 |{{#xref}}"cardKey": "{{this.card}}"{{/xref}}
 |{{this.state}}
 |{{#if this.area}}{{#xref}}"cardKey": "{{this.area}}"{{/xref}}{{/if}}
-|{{#if this.activity}}{{#xref}}"cardKey": "{{this.activity}}"{{/xref}}{{/if}}
+|{{#each this.activities}}{{#xref}}"cardKey": "{{this.card}}"{{/xref}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}
 |===
 {{else}}

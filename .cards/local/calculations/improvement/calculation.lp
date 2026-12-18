@@ -25,6 +25,24 @@ ismsa_improvementListItem(List, Card) :-
     parent(Card, List),
     base_projectCardType(Card, "ismsa/cardTypes/improvement").
 
+% ismsa_recordedImprovement(List, Card): the improvement Card in the list List has a kind. Only
+% such an improvement counts in the assessment of the list, so that an empty improvement does not
+% make the activity OK.
+
+ismsa_recordedImprovement(List, Card) :-
+    ismsa_improvementListItem(List, Card),
+    field(Card, "ismsa/fieldTypes/improvementKind", _).
+
+policyCheckFailure(
+    Card,
+    "Improvement",
+    "'Kind' is a required field",
+    "Select the kind of the improvement. Until it has a kind, the improvement does not count in the list.",
+    "ismsa/fieldTypes/improvementKind"
+) :-
+    base_projectCardType(Card, "ismsa/cardTypes/improvement"),
+    not field(Card, "ismsa/fieldTypes/improvementKind", _).
+
 % ismsa_overdueNonconformity(Card): the nonconformity is not closed, and its due date has passed.
 
 ismsa_overdueNonconformity(Card) :-
@@ -55,8 +73,8 @@ transitionDenied(Card, "Close", "To close a nonconformity, record the effectiven
 % The assessment of the list
 %
 % ismsa_improvementListAssessment(List, Assessment, Explanation): the list is "notOk" when a
-% nonconformity in it is open after its due date, "ok" when it has improvements and none of
-% them is overdue, and "open" when it has no improvements yet.
+% nonconformity in it is open after its due date, "ok" when it has recorded improvements and none
+% of them is overdue, and "open" when it has no recorded improvements yet.
 %
 
 ismsa_improvementListAssessment(List, "notOk", "A nonconformity in the list is open after its due date") :-
@@ -64,12 +82,12 @@ ismsa_improvementListAssessment(List, "notOk", "A nonconformity in the list is o
     ismsa_overdueNonconformity(Card).
 
 ismsa_improvementListAssessment(List, "ok", "The list has improvements, and no nonconformity is open after its due date") :-
-    ismsa_improvementListItem(List, _),
+    ismsa_recordedImprovement(List, _),
     not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
-ismsa_improvementListAssessment(List, "open", "The list has no improvements yet") :-
+ismsa_improvementListAssessment(List, "open", "The list has no improvements with a kind yet") :-
     ismsa_improvementList(List),
-    not ismsa_improvementListItem(List, _).
+    not ismsa_recordedImprovement(List, _).
 
 field(List, "base/fieldTypes/assessment", Assessment) :-
     ismsa_improvementListAssessment(List, Assessment, _).

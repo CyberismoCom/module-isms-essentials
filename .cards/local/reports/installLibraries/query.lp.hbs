@@ -126,7 +126,7 @@ ismsa_ilKind(Template, 1, "The activities go to") :-
     ismsa_ilMissingPart(_, Template, Target),
     field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
     ismsa_ilHome(Home),
-    not ismsa_homeHasAreaCardsOrPages(Home).
+    not ismsa_homeHasAreaCards(Home).
 
 % In a home with area pages, the button creates the activities in the list and then moves each
 % activity to the page of its area (ismsa/calculations/homeStructure).
@@ -135,8 +135,8 @@ ismsa_ilKind(Template, 1, "The activities go to the pages of their areas in") :-
     ismsa_ilMissingPart(_, Template, Target),
     field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
     ismsa_ilHome(Home),
-    ismsa_homeHasAreaCardsOrPages(Home),
-    not ismsa_homeHasAreaCards(Home).
+    ismsa_homeHasAreaCards(Home),
+    not ismsa_homeHasTopAreaCards(Home).
 
 % In a home with area cards, the button creates the activities in the list of Foundation, and
 % then moves each activity to the list "Activities" of its area card.
@@ -145,7 +145,7 @@ ismsa_ilKind(Template, 1, "The activities go to their area cards. The button cre
     ismsa_ilMissingPart(_, Template, Target),
     field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
     ismsa_ilHome(Home),
-    ismsa_homeHasAreaCards(Home).
+    ismsa_homeHasTopAreaCards(Home).
 
 % In a home with area cards, each list goes under its area card
 % (ismsa_listToMove in ismsa/calculations/homeStructure).
@@ -154,7 +154,7 @@ ismsa_ilAreaCardLists(Template) :-
     ismsa_installableExtension(_, _, Template, _, Identifier),
     ismsa_listArea(Identifier, _),
     ismsa_ilHome(Home),
-    ismsa_homeHasAreaCards(Home).
+    ismsa_homeHasTopAreaCards(Home).
 
 ismsa_ilKind(Template, 2, "The lists go to") :-
     ismsa_ilMissingPart(_, Template, {{cardKey}}),

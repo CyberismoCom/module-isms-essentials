@@ -31,13 +31,13 @@ result(("FAIL fixture missing", Card)) :-
 %
 
 result(("FAIL no area cards", ismsa_nq41qqwn)) :-
-    not ismsa_homeHasAreaCards(ismsa_nq41qqwn).
+    not ismsa_homeHasTopAreaCards(ismsa_nq41qqwn).
 
 result(("FAIL area cards in an older programme", ismsa_cqt2nqt9)) :-
-    ismsa_homeHasAreaCards(ismsa_cqt2nqt9).
+    ismsa_homeHasTopAreaCards(ismsa_cqt2nqt9).
 
 result(("FAIL area cards target in a programme with area cards", ismsa_nq41qqwn)) :-
-    ismsa_homeNeedsAreaCards(ismsa_nq41qqwn).
+    ismsa_homeNeedsTopAreaCards(ismsa_nq41qqwn).
 
 % Each of the five areas has its card in N1 (E20-D18)
 
@@ -51,12 +51,12 @@ result(("FAIL more than five areas", Area)) :-
 % another module that names an area that does not exist gets no tile and no area card.
 
 result(("FAIL group of an area that does not exist", Group, Area)) :-
-    ismsa_groupArea(Group, Area),
+    ismsa_homeStepGroupArea(Group, Area),
     not ismsa_area(Area, _, _).
 
 result(("FAIL group has more than one area", Group)) :-
-    ismsa_groupArea(Group, _),
-    #count { A : ismsa_groupArea(Group, A) } > 1.
+    ismsa_homeStepGroupArea(Group, _),
+    #count { A : ismsa_homeStepGroupArea(Group, A) } > 1.
 
 result(("FAIL area has more than one rank or label", Area)) :-
     ismsa_area(Area, _, _),
@@ -117,8 +117,9 @@ result(("FAIL activity not counted", Control)) :-
     ismsa_acExpectPlace(Control, _),
     not ismsa_countedCard(Control).
 
-% The area cards with activities are shown with the progress of their area. The cards of the
-% areas without activities are hidden.
+% The area cards with activities are shown. The cards of the areas without activities are hidden.
+% N1 has no assets and no risks, so its cards Assets and Risks show no progress
+% (tests/area-cards-content.lp).
 
 result(("FAIL area card hidden", Card)) :-
     Card = (ismsa_4c00ahul; ismsa_ci61mi74),
@@ -128,9 +129,9 @@ result(("FAIL area card without activities not hidden", Card)) :-
     Card = (ismsa_k9mijr9j; ismsa_jjkvc6qu),
     not hiddenInTreeView(Card).
 
-result(("FAIL no progress on the area card", Card)) :-
+result(("FAIL progress on an area card with nothing to measure", Card)) :-
     Card = (ismsa_4c00ahul; ismsa_ci61mi74),
-    not field(Card, "progress", _).
+    field(Card, "progress", _).
 
 % Assets and Risks are two areas with their own tiles, and each tile opens its own card
 
@@ -141,7 +142,7 @@ result(("FAIL tile does not open the area card", Area, Card)) :-
 % The suppliers belong to Assets (E20-D13)
 
 result(("FAIL suppliers not in Assets")) :-
-    not ismsa_groupArea("suppliers", "assets").
+    not ismsa_homeStepGroupArea("suppliers", "assets").
 
 %
 % The page "Assets and risks" of an older programme
@@ -377,7 +378,7 @@ result(("FAIL step area", Identifier, Area)) :-
 % activities of steps and an old list "Activities".
 
 result(("FAIL deprecated home needs the area cards", Home)) :-
-    ismsa_homeNeedsAreaCards(Home),
+    ismsa_homeNeedsTopAreaCards(Home),
     not ismsa_newHome(Home).
 
 result(("FAIL test fixture: deprecated home without activities or list", Home)) :-

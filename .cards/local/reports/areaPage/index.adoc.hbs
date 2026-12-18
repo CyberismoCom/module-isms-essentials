@@ -24,7 +24,7 @@ This governance programme has no activities in this area yet. To add them, add a
 [.{{this.tone}}]
 ====
 [discrete#activity_{{this.key}}]
-=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} - [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
 
 {{#if this.nextStep}}
 _The next step of the governance programme._
@@ -32,7 +32,7 @@ _The next step of the governance programme._
 {{/if}}
 {{#if this.stepText}}{{this.stepText}}.{{else}}{{{this.[base/fieldTypes/description]}}}{{/if}}
 
-{{{this.[base/fieldTypes/assessmentExplanation]}}}
+{{#if this.[base/fieldTypes/assessmentExplanation]}}{{{this.[base/fieldTypes/assessmentExplanation]}}}.{{/if}}
 
 {{#if (eq this.workflowState "Open")}}
 {{#report}}

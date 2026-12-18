@@ -12,7 +12,7 @@ resultField(result, "dashboard", "yes", "shortText") :-
 % Activities lists are hidden (ismsa/reports/homeOwnersAndStatus).
 
 resultField(result, "areaCards", "yes", "shortText") :-
-    ismsa_homeHasAreaCards({{cardKey}}).
+    ismsa_homeHasTopAreaCards({{cardKey}}).
 
 resultField(result, "notice", "yes", "shortText") :-
     ismsa_homeSetUpNotice({{cardKey}}).

@@ -102,11 +102,11 @@ ismsa_evidenceTemplate("ismsa_review_basic-security-practices", "ismsa/templates
 ismsa_evidenceTemplate("ismsa_document_vulnerability-and-update-management-process", "ismsa/templates/vulnerabilityAndUpdateManagementProcess", "Create the process for managing vulnerabilities and updates").
 ismsa_evidenceTemplate("ismsa_document_ai-policy", "ismsa/templates/aiPolicy", "Create the AI policy").
 ismsa_evidenceTemplate("ismsa_review_ai-tools", "ismsa/templates/aiToolReview", "Create a review of the AI tools").
-ismsa_evidenceTemplate("ismsa_document_cvd-policy", "ismsa/templates/coordinatedVulnerabilityDisclosurePolicy", "Create a coordinated vulnerability disclosure policy").
+ismsa_evidenceTemplate("ismsa_document_cvd-policy", "ismsa/templates/coordinatedVulnerabilityDisclosurePolicy", "Create the coordinated vulnerability disclosure policy").
 ismsa_evidenceTemplate("ismsa_document_incident-management-process", "ismsa/templates/incidentManagementProcess", "Create the incident management process").
 ismsa_evidenceTemplate("ismsa_document_authority-contacts", "ismsa/templates/authorityContacts", "Create the authority contacts").
 ismsa_evidenceTemplate("ismsa_review_regulation-changes", "ismsa/templates/regulationReview", "Create a review of changes in regulation").
-ismsa_evidenceTemplate("ismsa_document_records-retention-plan", "ismsa/templates/recordsRetentionPlan", "Create a records retention plan").
+ismsa_evidenceTemplate("ismsa_document_records-retention-plan", "ismsa/templates/recordsRetentionPlan", "Create the records retention plan").
 ismsa_evidenceTemplate("ismsa_review_central-role-assignments", "ismsa/templates/centralRoleAssignments", "Create the security role assignments").
 
 % ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target) means that

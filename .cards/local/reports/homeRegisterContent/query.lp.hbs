@@ -14,11 +14,11 @@ resultField(result, "documentList", "yes", "shortText") :-
 
 resultField(result, "areaCards", "yes", "shortText") :-
     ismsa_closestHome({{cardKey}}, Home),
-    ismsa_homeHasAreaCards(Home).
+    ismsa_homeHasTopAreaCards(Home).
 
 resultField(result, "areaPages", "yes", "shortText") :-
     ismsa_closestHome({{cardKey}}, Home),
-    ismsa_homeHasAreaCardsOrPages(Home).
+    ismsa_homeHasAreaCards(Home).
 
 % In a programme with area cards, the documents are under the cards of their areas. Documents of
 % an older programme stay under the list "Documents" until the user moves them.

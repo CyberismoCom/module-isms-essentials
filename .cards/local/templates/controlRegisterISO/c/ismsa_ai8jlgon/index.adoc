@@ -1,6 +1,6 @@
-## ISO27001 controls
+## ISO/IEC 27001 Annex A controls
 
-The information security controls from Annex A of ISO27001:2022 are divided into four categories:
+The information security controls from Annex A of ISO/IEC 27001:2022 are divided into four categories:
 
 * Organizational controls
 

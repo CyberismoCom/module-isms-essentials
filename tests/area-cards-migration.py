@@ -50,9 +50,9 @@ result(("due", R)) :- ismsa_homeReviewDue(HOME, R, _, _, _).
 
 # Facts that show a fault after the click
 INVARIANTS = '''
-result(("no area cards")) :- not ismsa_homeHasAreaCards(HOME).
+result(("no area cards")) :- not ismsa_homeHasTopAreaCards(HOME).
 result(("area cards", N)) :- N = #count { P : ismsa_homeAreaCard(HOME, _, P) }, N != 5.
-result(("still a target")) :- ismsa_homeNeedsAreaCards(HOME).
+result(("still a target")) :- ismsa_homeNeedsTopAreaCards(HOME).
 result(("activity to move", C, T)) :- ismsa_activityToMove(HOME, C, T).
 result(("list to move", C, T)) :- ismsa_listToMove(HOME, C, T).
 result(("central list to move", C, T)) :- ismsa_centralListToMove(HOME, C, T).

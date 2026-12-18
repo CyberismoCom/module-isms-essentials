@@ -6,7 +6,7 @@ An improvement (`ismsa/cardTypes/improvement`) has a kind: a nonconformity, an o
 
 The workflow of an improvement has the states Open, In progress, Effectiveness review, and Closed.
 
-The incidents, the recovery tests, the incident response exercises, the management reviews, and the security reviews have the button "Record an improvement". It creates an improvement in the Improvements list of the same programme, sets the source, and links the new card to the card with the button.
+The incidents, the recovery tests, the incident response exercises, and the reviews have the button "Record an improvement". It creates an improvement in the Improvements list of the same programme, sets the source, and links the new card to the card with the button. Under the button, the card lists the improvements that were recorded from it. An improvement counts in the list only when its kind is set. An improvement without a kind fails a policy check.
 
 == What the rules check
 

@@ -37,21 +37,11 @@ resultField(("tile", Area), "cardKey", Card, "shortText") :-
 % tile of Risks also counts the open risks over the acceptable level
 % (ismsa/calculations/homeAttention).
 
-resultField(result, "measures", "yes", "shortText") :-
-    ismsa_hdHome(Home),
-    ismsa_homeAreaProgress(Home, Area, _),
-    ismsa_measuredArea(Area, _).
-
-resultField(result, "activityTiles", "yes", "shortText") :-
-    ismsa_hdHome(Home),
-    ismsa_homeAreaProgress(Home, Area, _),
-    not ismsa_measuredArea(Area, _).
-
 resultField(("tile", Area), "text", Text, "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeAreaProgress(Home, Area, _),
-    ismsa_measuredArea(Area, Text),
-    not ismsa_homeAreaMeasuredCard(Home, Area, _).
+    ismsa_homeAreaEmpty(Home, Area),
+    ismsa_measuredArea(Area, Text).
 
 resultField(("tile", "risks"), "overAcceptable", N, "integer") :-
     ismsa_hdHome(Home),
@@ -61,9 +51,9 @@ resultField(("tile", "risks"), "overAcceptable", N, "integer") :-
 
 resultField(result, "areaPages", "yes", "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeHasAreaCardsOrPages(Home).
+    ismsa_homeHasAreaCards(Home).
 
-% A home without area cards gets a button that adds them (ismsa_homeNeedsAreaCards in
+% A home without area cards gets a button that adds them (ismsa_homeNeedsTopAreaCards in
 % ismsa/calculations/homeSteps). The text says whether the home has the area pages of an earlier
 % version.
 
@@ -72,14 +62,14 @@ resultFields(result,
     "activities", Register, "shortText",
     "activitiesTitle", Title, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeNeedsAreaCards(Home),
+    ismsa_homeNeedsTopAreaCards(Home),
     Register = #min { L : ismsa_homeCentralList(Home, L) },
     field(Register, "title", Title).
 
 resultField(result, "oldAreaPages", "yes", "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeNeedsAreaCards(Home),
-    ismsa_homeHasAreaCardsOrPages(Home).
+    ismsa_homeNeedsTopAreaCards(Home),
+    ismsa_homeHasAreaCards(Home).
 
 % A home with area cards that still has activities, lists, or evidence in the old places gets a
 % button that moves them (ismsa/calculations/homeStructure)
@@ -94,7 +84,7 @@ ismsa_hdRankPending(Home) :- ismsa_hdHome(Home), ismsa_homeRegisterRankFirst(Hom
 
 ismsa_hdMoveCounts(Activities, Lists, Evidence) :-
     ismsa_hdHome(Home),
-    ismsa_homeHasAreaCards(Home),
+    ismsa_homeHasTopAreaCards(Home),
     Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
     Lists = #count { List : ismsa_listToMove(Home, List, _); List : ismsa_centralListToMove(Home, List, _) },
     Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },

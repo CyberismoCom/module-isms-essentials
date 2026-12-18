@@ -17,7 +17,7 @@ The structure of the governance programme:
 The dashboard:
 
 * A tile for each area opens its area card. The tiles of Foundation, Operations, and Evaluation and improvement show the share of the activities that are OK or not needed.
-* The tree and the table "Owners and status" show the value of the tile on each area card.
+* The tree and the table "Owners and status" show the value of the tile on each area card. When the tile of Assets or Risks shows "No assets" or "No risks", the tree shows no value.
 * The tile Assets shows the share of the assets in use that are evaluated: classified, with an owner, and with no failed policy checks. The tile Risks shows the share of the open risks that are analysed and have a treatment plan, with no failed policy checks. When open risks are over the acceptable level, the tile Risks is red and shows their number. The cards Assets and Risks show a summary of their content. Another module can give a content measure to another area with `ismsa_measuredArea`.
 * The block "Needs attention" lists the activities that need attention, the open incidents, the risks over the acceptable level, the failed policy checks, and the reviews that are due.
 * "Owners and status" is on the start page, with a row for each area card.
@@ -25,8 +25,8 @@ The dashboard:
 Improvements:
 
 * The new list Improvements holds the nonconformities, the observations, and the improvement ideas of the programme. The card type Improvement (`ismsa/cardTypes/improvement`) has a kind, a source, a due date, and the four steps of a nonconformity.
-* The new activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2) is in the information security management basics library. It has the list as its evidence, and it fails when a nonconformity is open past its due date.
-* The incidents, the tests, and the reviews have the button "Record an improvement".
+* The new activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2) is in the information security management basics library. It has the list as its evidence, and it fails when a nonconformity is open past its due date. Only an improvement with a kind counts. An improvement without a kind fails a policy check.
+* The incidents, the tests, and the reviews have the button "Record an improvement". The card lists the improvements that were recorded from it. A review that was created before this version does not have the button.
 
 The questions of the programme:
 
@@ -38,7 +38,8 @@ Migration:
 * The area pages of a development version before 1.17.0 map to the nearest area until you click "Add the area cards". The empty area pages stay in the hidden old list. You can remove them.
 * A programme of the deprecated template "ISMS home (deprecated)" does not change.
 * A module that adds a list to the programme declares `ismsa_listArea`, so that the buttons move its list under its area card. Without the fact, the list stays on the start page.
-* `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_groupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_groupArea` with one of the five areas. A group without it has no tile and no area card.
+* The template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`, earlier "ISO27001 controls") has clean titles. Existing lists keep their titles.
+* `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_homeStepGroupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_homeStepGroupArea` with one of the five areas. A group without it has no tile and no area card.
 * In a programme without area cards, Documents stays the first list. The library buttons do not move it.
 
 == 1.16.0

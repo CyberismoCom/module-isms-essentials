@@ -1,7 +1,7 @@
 {{#each results}}
 [.{{this.tone}}]
 ====
-[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#if this.[base/fieldTypes/assessmentExplanation]}}{{{this.[base/fieldTypes/assessmentExplanation]}}}.{{/if}}
 
 {{#if this.notDone}}
 The activity is done when it has all its planned evidence, all the evidence that counts is OK, and neither the activity nor that evidence fails a policy check.

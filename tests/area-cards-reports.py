@@ -61,10 +61,12 @@ CHECKS = [
      'an area card has the buttons that create documents (E20-D16 (2)); the command line leaves out the buttons'),
     ('installLibraries', 'ismsa_nq41qqwn', 'The lists go to their area cards',
      'the library button says where its lists go'),
-    ('homeDashboard', 'ismsa_9tkdylid', 'Activities that are OK or not needed',
-     'I1 has the tile Evaluation and improvement, which shows the progress of its activities, so the legend names them'),
+    ('homeDashboard', 'ismsa_9tkdylid', 'Work done in each area. Click a tile to open the area.',
+     'the legend is short, so that the tiles do not cut it off'),
     ('homeDocuments', 'ismsa_6zjh4vyd', 'has no current documents yet',
      'the empty Documents card says where the documents are'),
+    ('homeDocuments', 'ismsa_wx1u7gyh', '<<ismsa_m72tyk05>>, <<ismsa_kw2h7vr9>>',
+     'a document of two activities shows both activities, for example the training and awareness plan'),
 ]
 
 # (report, card, parameters, text that the output must not contain, what the check means)
@@ -73,8 +75,6 @@ ABSENT = [
      'the Documents card of a programme with area cards has no buttons that create documents'),
     ('installLibraries', 'ismsa_nq41qqwn', {}, 'area cards Assets and Risks',
      'the lists of the information security management library go to Foundation and to Evaluation and improvement, so the text does not name Assets and Risks'),
-    ('homeDashboard', 'ismsa_yt892ym6', {}, 'Activities that are OK or not needed',
-     'C1 has only the tiles Assets and Risks, which measure content, so the legend does not name activities'),
 ]
 
 

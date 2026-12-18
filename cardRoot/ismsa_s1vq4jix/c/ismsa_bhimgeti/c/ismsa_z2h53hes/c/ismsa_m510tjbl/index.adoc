@@ -11,5 +11,6 @@ The tile of the area shows the share of the content of the area that is done, an
 * `ismsa_homeAreaMeasuredCard(Home, Area, Card)`: the measure counts the card. For Assets, these are the assets that are not inactive. For Risks, these are the open risks (`ismsa_homeOpenRisk`).
 * `ismsa_homeAreaMeasuredCardDone(Home, Area, Card)`: the measured card is done. An asset is done when it is classified, it has an owner, and it passes its policy checks (`ismsa_assetEvaluated`). A risk is done when it is analysed, it has a treatment plan, and it passes its policy checks (`ismsa_riskTreatmentPlanned`).
 * `ismsa_homeAreaMeasure(Home, Area, Value)`: the share of the measured cards that are done, in per cent. It is 0 when the programme has no cards to measure.
+* `ismsa_homeAreaEmpty(Home, Area)`: the programme has no cards to measure. The tile then shows `EmptyText`, and the area card in the tree shows no value.
 
 A module that declares a measure for another of the five areas also gives the rules of `ismsa_homeAreaContent`, `ismsa_homeAreaMeasuredCard`, and `ismsa_homeAreaMeasuredCardDone` for that area. The tile of the area and its area card in the tree then show the measure. The report `ismsa/reports/areaContentSummary` shows a summary only for Assets and Risks.

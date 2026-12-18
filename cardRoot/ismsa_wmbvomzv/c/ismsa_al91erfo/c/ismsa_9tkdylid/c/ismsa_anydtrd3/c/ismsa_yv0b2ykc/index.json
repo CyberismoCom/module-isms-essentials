@@ -2,7 +2,12 @@
     "rank": "0|b",
     "workflowState": "Open",
     "createdAt": "2026-12-17T21:22:45.164Z",
-    "links": [],
+    "links": [
+        {
+            "linkType": "base/linkTypes/relatesTo",
+            "cardKey": "ismsa_58k57ll6"
+        }
+    ],
     "cardType": "ismsa/cardTypes/improvement",
     "title": "Improvement I1-A: nonconformity open after its due date",
     "templateCardKey": "ismsa_f2ne0a16",

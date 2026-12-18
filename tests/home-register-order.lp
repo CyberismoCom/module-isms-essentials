@@ -534,7 +534,7 @@ ismsa_roDocuments(Home, Card, N, AreaCards) :-
     ismsa_homeOrderCard(Home, Card, (N, Card), _),
     projectCard(Card),
     field(Card, "base/fieldTypes/identifier", "ismsa_register_processes"),
-    AreaCards = #count { 1 : ismsa_homeHasAreaCards(Home) }.
+    AreaCards = #count { 1 : ismsa_homeHasTopAreaCards(Home) }.
 
 result(("FAIL Documents is not last in a home with area cards", Home, N)) :-
     ismsa_roDocuments(Home, _, N, 1),

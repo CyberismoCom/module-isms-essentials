@@ -14,5 +14,13 @@ Record each nonconformity, observation, and improvement idea that comes from her
     {{/quoted}}
   ]
 {{/action}}
+{{#if this.improvements}}
+
+Recorded from here:
+
+{{#each this.improvements}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}} ({{this.state}})
+{{/each}}
+{{/if}}
 {{/if}}
 {{/each}}

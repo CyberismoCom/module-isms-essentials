@@ -4,22 +4,23 @@
 {{#report}}
   "name": "base/reports/progressTilesWidget",
   "title": "Progress",
-  "legend": "{{#if this.anyStep}}{{#if this.activityTiles}}Activities that are OK or not needed, in each area. {{/if}}{{#if this.measures}}Assets shows the assets that are evaluated. Risks shows the open risks that have a treatment plan, and the number of risks over the acceptable level. {{/if}}{{#if this.areaPages}}Click a tile to open its area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
+  "legend": "{{#if this.anyStep}}Work done in each area. {{#if this.areaPages}}Click a tile to open the area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
   "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", {{#if this.text}}"text": "{{{jsonEscape this.text}}}", {{/if}}{{#if this.overAcceptable}}"text": "{{this.value}}%, {{this.overAcceptable}} too high", "colour": "red", {{/if}}"cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 
 {{/if}}
 {{#if this.addAreaCards}}
+.New structure: area cards
 [.neutral]
 ====
-{{#if this.oldAreaPages}}The button adds area cards at the top of the programme in place of the area pages. {{else}}Each area of work gets its own card at the top of the programme. {{/if}}Each area card shows the status of the activities of the area, and holds its documents and lists. A click on a tile then opens the card of the area. The button adds the area cards, and moves xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}] under Foundation. It moves each activity of a step to the list of its area, each list under its area card, and the planned evidence of each activity to its area card or to the list that it belongs to. Other documents stay where they are.
+{{#if this.oldAreaPages}}The area cards replace the area pages of this programme. {{else}}Each area of work gets its own card at the top of the programme. {{/if}}An area card shows the status of the activities of its area, and holds its documents and lists. A click on a tile then opens the area card. The button adds the area cards. It moves xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}] under Foundation, each activity of a step to the list of its area, each list under its area card, and the planned evidence of each activity to its area card or to its list. Other documents stay where they are.
 
 {{#action}}
   "buttonLabel": "Add the area cards",
   "variant": "outlined",
   "actions": [
     {{#quoted}}
-    create({{{cardKey}}}, "ismsa/templates/homeAreaPages") :- ismsa_homeNeedsAreaCards({{{cardKey}}}).
+    create({{{cardKey}}}, "ismsa/templates/homeAreaPages") :- ismsa_homeNeedsTopAreaCards({{{cardKey}}}).
     {{/quoted}},
     {{#quoted}}
     move(Card, Target) :- ismsa_centralListToMove({{{cardKey}}}, Card, Target).

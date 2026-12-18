@@ -80,6 +80,11 @@ The checklist follows the basic hygiene practices that Traficom recommends for N
 
 #TODO: Record the gaps. Create a task for each gap that was not fixed during the review.#
 
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
 {{#createCards}}
   "template": "base/templates/oneTimeTask",
   "buttonLabel": "Add a new task"

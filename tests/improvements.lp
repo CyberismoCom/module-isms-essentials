@@ -135,9 +135,11 @@ result(("FAIL fixture missing", Card)) :-
 %   list stays "open".
 % - ismsa_tstnotimprovement has the fields of a nonconformity after its due date, without an
 %   effectiveness review, but it is not an improvement.
+% - ismsa_tstblanklist is a list "Improvements" with one improvement without a kind
+%   (ismsa_tstblank), as after one click on "Record an improvement". The list stays "open".
 %
 
-projectCard(ismsa_tstnotlist; ismsa_tsttask; ismsa_tstnotimprovement).
+projectCard(ismsa_tstnotlist; ismsa_tsttask; ismsa_tstnotimprovement; ismsa_tstblanklist; ismsa_tstblank).
 field(ismsa_tstnotlist, "cardType", "base/cardTypes/page").
 field(ismsa_tstnotlist, "base/fieldTypes/identifier", "ismsa_register_improvements").
 field(ismsa_tsttask, "cardType", "base/cardTypes/task").
@@ -157,3 +159,18 @@ result("FAIL a card that is not an improvement is an overdue nonconformity") :-
 
 result("FAIL a card that is not an improvement cannot close") :-
     transitionDenied(ismsa_tstnotimprovement, "Close", _).
+
+field(ismsa_tstblanklist, "cardType", "ismsa/cardTypes/register").
+field(ismsa_tstblanklist, "base/fieldTypes/identifier", "ismsa_register_improvements").
+field(ismsa_tstblank, "cardType", "ismsa/cardTypes/improvement").
+parent(ismsa_tstblank, ismsa_tstblanklist).
+
+result("FAIL an improvement without a kind makes the list OK") :-
+    not field(ismsa_tstblanklist, "base/fieldTypes/assessment", "open").
+
+result("FAIL an improvement without a kind has no policy check failure") :-
+    not policyCheckFailure(ismsa_tstblank, "Improvement", _, _, "ismsa/fieldTypes/improvementKind").
+
+result(("FAIL an improvement with a kind has the policy check failure of the kind", Card)) :-
+    policyCheckFailure(Card, "Improvement", _, _, "ismsa/fieldTypes/improvementKind"),
+    ismsa_expectFixture(Card).
