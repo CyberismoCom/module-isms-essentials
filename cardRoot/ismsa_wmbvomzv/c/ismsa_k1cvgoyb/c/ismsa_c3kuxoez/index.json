@@ -1,0 +1,12 @@
+{
+    "rank": "0|e",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-21T19:37:46.665Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Improvements with a titled improvement without a kind",
+    "templateCardKey": "ismsa_m4sv1upt",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_register_improvements",
+    "lastUpdated": "2026-12-21T19:37:46.667Z"
+}

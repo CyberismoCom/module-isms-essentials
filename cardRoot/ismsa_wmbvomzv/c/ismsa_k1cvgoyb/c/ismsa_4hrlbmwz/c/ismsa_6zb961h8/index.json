@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-21T19:32:56.332Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/improvement",
+    "title": "Untitled improvement",
+    "templateCardKey": "ismsa_f2ne0a16",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-21T19:32:56.334Z",
+    "ismsa/fieldTypes/improvementKind": "nonconformity",
+    "base/fieldTypes/dueDate": "2020-01-31"
+}

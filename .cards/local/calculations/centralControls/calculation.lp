@@ -214,6 +214,15 @@ ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 2, Register) :-
     field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
     ismsa_closestHome(Register, Home).
 
+% A list that belongs under an area card (ismsa_listArea/2 in ismsa/calculations/homeStructure)
+% goes on the programme card in a programme without area cards, as the button of its library
+% puts it. It does not go into the list Documents.
+
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 2, Home) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    ismsa_listArea(EvidenceIdentifier, _),
+    not ismsa_evidenceLocation(EvidenceIdentifier, _).
+
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 3, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     field(Register, "base/fieldTypes/identifier", "ismsa_register_processes"),
@@ -439,4 +448,5 @@ ismsa_dutyConflict(Document, Person, "owns the document and also approves it") :
 % approved keeps its state, and the role assignments still show the conflict.
 
 transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field") :-
-    ismsa_dutyConflict(Document, _, "owns the document and also approves it").
+    ismsa_dutyConflict(Document, _, "owns the document and also approves it"),
+    ismsa_inNewHome(Document).

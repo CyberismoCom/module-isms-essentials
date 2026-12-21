@@ -21,3 +21,12 @@ result(("FAIL Start date and time is still required", Card)) :-
 
 result(("FAIL incident T1 has a failure", Title)) :-
     base_policyCheckFailure(ismsa_g2wg4xwu, _, Title, _).
+
+% A closed incident does not need Detected at, because it cannot be edited without "Reopen".
+% The closed incident ismsa_nxldwnsz has no Detected at.
+
+result(("FAIL a closed incident fails Detected at", ismsa_nxldwnsz)) :-
+    ismsa_testDetectedCheck(ismsa_nxldwnsz).
+
+result("FAIL the closed incident fixture is not closed") :-
+    not field(ismsa_nxldwnsz, "workflowStateCategory", "closed").

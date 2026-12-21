@@ -244,6 +244,22 @@ result(("FAIL list of an activity not added by the button of its library", Home)
     ismsa_testHome("ismsa_test_lib_home-7", Home),
     not ismsa_libraryListToAdd(Home, "the information security management basics library", "ismsa/templates/improvementList").
 
+% An activity that is not needed does not need its list. Test home L12 has the activity "Handle
+% nonconformities and improvements" (ismsa_6qa8z9jh) as not needed, and no Improvements list.
+
+result("FAIL fixture: the activity of L12 is not marked as not needed") :-
+    not field(ismsa_6qa8z9jh, "workflowState", "Not needed").
+
+result(("FAIL list of an activity that is not needed is added", Template)) :-
+    ismsa_libraryListToAdd(ismsa_j2whjt1j, _, Template).
+
+% A "yes" to the ISMS question includes the question of the security response and compliance
+% basics library, because the ISMS library includes that library. Test home L13
+% (ismsa_1ku9a2jb) answers "yes" to the ISMS.
+
+result("FAIL the ISMS does not include the question of the security response library") :-
+    not ismsa_questionIncluded(ismsa_1ku9a2jb, "centralWork", "the ISMS").
+
 result(("FAIL list added again", Home, Template)) :-
     ismsa_libraryListToAdd(Home, _, Template),
     ismsa_evidenceTemplate(Identifier, Template, _),
@@ -734,6 +750,14 @@ result(("FAIL the owner can approve their own document", Title)) :-
     field(Document, "title", Title),
     not transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
 
+% The rule applies only in a governance programme. "Doc 4" (ismsa_wpqg631h) is in no programme,
+% and its owner is also its approver.
+result("FAIL the owner approval of a document outside a programme is denied") :-
+    transitionDenied(ismsa_wpqg631h, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
+
+result("FAIL Doc 4 no longer has the same owner and approver") :-
+    not ismsa_dutyConflict(ismsa_wpqg631h, _, "owns the document and also approves it").
+
 ismsa_expectInheritedOwner("Test incident L6: the owner comes from the home", "home-l6@example.com").
 
 result(("FAIL question not included", HomeId, Question)) :-
@@ -1088,3 +1112,11 @@ result(("FAIL included library is not required", Home, Library, Included)) :-
     ismsa_libraryRequired(Home, Library),
     ismsa_libraryIncludes(Library, Included),
     not ismsa_libraryRequired(Home, Included).
+
+
+% In a programme without area cards, a list of an area is planned on the programme card, and not
+% in the list Documents. Test homes L7 (ismsa_tunfxhm0) and ismsa_g04dsanv plan the Improvements list.
+
+result(("FAIL the Improvements list is not planned on the programme card", Control, Home)) :-
+    (Control, Home) = ((ismsa_vuwnwbwn, ismsa_tunfxhm0); (ismsa_xrig5uxw, ismsa_g04dsanv)),
+    not ismsa_evidenceTarget(Control, "ismsa_register_improvements", Home).

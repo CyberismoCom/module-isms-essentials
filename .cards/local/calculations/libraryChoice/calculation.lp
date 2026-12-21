@@ -79,11 +79,17 @@ ismsa_homeAnswer(Home, "iso27001", Answer) :-
 % A question is included in another question when a "yes" to the other question already adds
 % its libraries. The home card shows "Yes, included in ..." in place of the answer, and the
 % question needs no answer. A "yes" to the ISMS question or to the AI question adds the asset
-% and risk management library. A question has one text, and the ISMS comes first.
+% and risk management library. A "yes" to the ISMS question also adds the security response and
+% compliance basics library, because the information security management basics library
+% includes it (ismsa/calculations/homeLibraries). A question has one text, and the ISMS comes
+% first.
 %
 % ismsa_questionIncluded(Home, Question, In): In completes the sentence "Yes, included in ...".
 
 ismsa_questionIncluded(Home, "assetRisks", "the ISMS") :-
+    ismsa_homeAnswer(Home, "fullIsms", "yes").
+
+ismsa_questionIncluded(Home, "centralWork", "the ISMS") :-
     ismsa_homeAnswer(Home, "fullIsms", "yes").
 
 ismsa_questionIncluded(Home, "assetRisks", "AI use basics") :-

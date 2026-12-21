@@ -106,7 +106,8 @@ transitionDenied(Card, "Close", "To close a nonconformity, record the effectiven
 %
 % ismsa_improvementListAssessment(List, Assessment, Explanation): the list is "notOk" when a
 % nonconformity in it is open after its due date, "ok" when it has recorded improvements and none
-% of them is overdue, and "open" when it has no recorded improvements yet.
+% of them is overdue, and "open" when it has no recorded improvements yet. An overdue
+% nonconformity wins: a list has only one assessment.
 %
 
 ismsa_improvementListAssessment(List, "notOk", "A nonconformity in the list is open after its due date") :-
@@ -118,7 +119,8 @@ ismsa_improvementListAssessment(List, "ok", "The list has improvements, and no n
     not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
 ismsa_improvementListAssessment(List, "open", "The list has no improvements with a kind and their own title yet") :-
-    ismsa_improvementListWithoutRecord(List).
+    ismsa_improvementListWithoutRecord(List),
+    not ismsa_overdueNonconformity(Card) : ismsa_improvementListItem(List, Card).
 
 field(List, "base/fieldTypes/assessment", Assessment) :-
     ismsa_improvementListAssessment(List, Assessment, _).

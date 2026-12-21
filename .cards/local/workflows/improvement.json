@@ -41,6 +41,13 @@
             "toState": "Effectiveness review"
         },
         {
+            "name": "Return to actions",
+            "fromState": [
+                "Effectiveness review"
+            ],
+            "toState": "In progress"
+        },
+        {
             "name": "Close",
             "fromState": [
                 "Open",

@@ -227,6 +227,13 @@ ismsa_acExpectTarget(ismsa_6wl0uf6b, "ismsa_review_supplier-security", ismsa_lgm
 ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_document_risk-management-process", ismsa_z2b44k4i).
 ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_review_risk-register", ismsa_bvx7rhub).
 
+% Two more homes check the area card of the activity (level 1) and the list that owns the
+% evidence (level 0): the Improvements list of Test home I1 goes to Evaluation and improvement,
+% and the review of the risk register in another home goes to its Risks list.
+
+ismsa_acExpectTarget(ismsa_aecgj8l7, "ismsa_register_improvements", ismsa_cy7zzbjt).
+ismsa_acExpectTarget(ismsa_sifyy7jb, "ismsa_review_risk-register", ismsa_t82na2u9).
+
 result(("FAIL evidence target", Control, Evidence, Card)) :-
     ismsa_acExpectTarget(Control, Evidence, Card),
     not ismsa_evidenceTarget(Control, Evidence, Card).
@@ -242,6 +249,15 @@ result(("FAIL unexpected evidence target", Control, Evidence, Card)) :-
 
 field(ismsa_rqgukpw0, "base/fieldTypes/identifier", "ismsa_register_security-reviews").
 ismsa_evidenceLocation("ismsa_document_asset-management-process", "ismsa_register_security-reviews").
+
+% Evidence that is not a document and belongs to "Security reviews" does not go to that list in
+% a new home. It goes to the area card of its activity. The test makes "Manage the assets" of N1
+% (ismsa_lfrehnrd) plan the annual security review, which belongs to "Security reviews".
+
+ismsa_centralEvidence(Identifier, "ismsa_review_management-review", "Annual security review") :-
+    field(ismsa_lfrehnrd, "base/fieldTypes/identifier", Identifier).
+
+ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_review_management-review", ismsa_4c00ahul).
 
 % An activity that is in no step belongs to the area card whose list holds it
 

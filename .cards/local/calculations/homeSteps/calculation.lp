@@ -340,9 +340,10 @@ ismsa_homeAreaProgress(Home, Area, Value) :-
 % ismsa_homeAreaMeasuredCardDone(Home, Area, Card): the measured card is done: the asset is
 % evaluated, or the risk has a treatment plan.
 % ismsa_homeAreaMeasure(Home, Area, Value): the share of the measured cards that are done, in per
-% cent. It is 0 when the home has no cards to measure.
-% ismsa_homeAreaEmpty(Home, Area): the home has no cards to measure in the area. The tile then
-% shows EmptyText, and the tree shows no percentage on the area card.
+% cent. It is 0 when the home has no content in the area. It is 100 when the home has content but
+% no cards to measure, for example when all risks are closed or all assets are inactive.
+% ismsa_homeAreaEmpty(Home, Area): the home has no content in the area. The tile then shows
+% EmptyText, and the tree shows no percentage on the area card.
 %
 
 ismsa_measuredArea("assets", "No assets").
@@ -380,13 +381,19 @@ ismsa_homeAreaMeasure(Home, Area, 100 * Done / Total) :-
     Total > 0,
     Done = #count { Card : ismsa_homeAreaMeasuredCardDone(Home, Area, Card) }.
 
+ismsa_homeAreaMeasure(Home, Area, 100) :-
+    ismsa_newHome(Home),
+    ismsa_measuredArea(Area, _),
+    ismsa_homeAreaContent(Home, Area, _),
+    not ismsa_homeAreaMeasuredCard(Home, Area, _).
+
 ismsa_homeAreaMeasure(Home, Area, 0) :-
     ismsa_homeAreaEmpty(Home, Area).
 
 ismsa_homeAreaEmpty(Home, Area) :-
     ismsa_newHome(Home),
     ismsa_measuredArea(Area, _),
-    not ismsa_homeAreaMeasuredCard(Home, Area, _).
+    not ismsa_homeAreaContent(Home, Area, _).
 
 % ismsa_assetEvaluated(Asset): the asset is classified, it has an owner, and it passes its policy
 % checks. The policy checks require the overall criticality and the other fields of its kind

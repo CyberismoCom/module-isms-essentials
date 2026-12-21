@@ -310,9 +310,9 @@ result(("FAIL two steps have the same key", K)) :-
 %
 
 % L9 answers "yes" to NIS2. NIS2 recommends the four questions about the work. The ISMS includes
-% the asset risks, so that question has no default and shows "Yes, included in the ISMS".
+% the asset risks and the shared work, so these questions have no default and show "Yes, included
+% in the ISMS".
 
-ismsa_fuExpectDefault("L9", "centralWork").
 ismsa_fuExpectDefault("L9", "fullIsms").
 ismsa_fuExpectDefault("L9", "ownServices").
 
@@ -334,6 +334,10 @@ result(("FAIL unexpected default", Id, Question)) :-
 result(("FAIL asset risks should be included", "L9")) :-
     ismsa_fuHome("L9", Home),
     not ismsa_questionIncluded(Home, "assetRisks", _).
+
+result(("FAIL shared work should be included", "L9")) :-
+    ismsa_fuHome("L9", Home),
+    not ismsa_questionIncluded(Home, "centralWork", "the ISMS").
 
 result(("FAIL included question has an answer", "L9")) :-
     ismsa_fuHome("L9", Home),
