@@ -246,7 +246,7 @@ Severe
 
 :cellbgcolor!:
 
-The risk acceptance criteria: a risk is acceptable if its level is #TODO: for example, Low or Very Low#. The top management sets the criteria and approves them with this process. A risk above the criteria can be accepted only in exceptional cases, with a recorded decision of the management.
+The risk acceptance criteria: a risk is acceptable if its level is #TODO: for example, Low or Very Low. Set the same level in the field Acceptable risk level of the Risks list.# The top management sets the criteria and approves them with this process. A risk above the criteria can be accepted only in exceptional cases, with a recorded decision of the management.
 
 
 === Step 3: Plan the risk treatment

@@ -41,7 +41,7 @@ This document lists the authorities that the organisation must or can contact, w
 
 == Registrations
 
-Some regulations require that the organisation registers with an authority before anything happens. For example, an entity under NIS2 gives its information to the competent authority (NIS2 Directive, Article 3(4)). The national law sets the authority and the deadline, for example section 41 of the Cybersecurity Act in Finland.
+Some regulations require that the organisation registers with an authority before anything happens. For example, an entity under NIS2 gives its information to the competent authority (NIS2 Directive, Article 3(4)). The national law sets the authority and the deadline, for example the Cybersecurity Act (124/2025) in Finland. Traficom keeps the list of the entities under the Finnish act.
 
 [width="100%",cols="25%,25%,25%,25%",options="header"]
 |===

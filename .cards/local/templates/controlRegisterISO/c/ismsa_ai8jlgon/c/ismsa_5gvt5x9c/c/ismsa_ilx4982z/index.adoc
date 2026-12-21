@@ -6,7 +6,7 @@
 
 === Responsible(s) 
 
-#TODO#: Add implementation responsible(s)
+#TODO#: Name the roles that implement the control. Use roles, not the names of people.
 
 === Target date 
 

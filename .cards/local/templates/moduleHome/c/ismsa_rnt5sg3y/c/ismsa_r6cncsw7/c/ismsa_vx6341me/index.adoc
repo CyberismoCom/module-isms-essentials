@@ -6,7 +6,7 @@ Risk management is the core of an information security management system.
 Its purpose is to prevent or minimise the effect of incidents on operations,
 business continuity, recipients of services, and other services.
 It supports business continuity by identifying the key risks and prioritising
-the mitigation efforts by starting with the controls the matter the most.
+the mitigation efforts by starting with the controls that matter the most.
 
 == Roles and responsibilities
 
