@@ -10,6 +10,8 @@ A card or an external item is linked to the requirement with one of these link t
 
 The parts do not have to cover the requirement in full. So the requirement is OK only when a verification is linked to the requirement itself. Where the parts cover the requirement in full, link a verification that says so, for example a review.
 
+A requirement must not be a part of itself, directly or through other requirements. Each requirement of such a cycle fails the policy check "Requirement is a part of itself", which names its part in the cycle. Remove one of the links to fix it.
+
 A connector can also make these links, for example when a test has the card key of the requirement.
 
 A requirement can also mitigate a risk, with the link type "mitigates" (`ismsa/linkTypes/mitigates`). The diagrams of the risk and of its assets then show the requirement.

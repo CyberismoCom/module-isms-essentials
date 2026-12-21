@@ -81,6 +81,13 @@ Policies, processes, and checks:
 * The training and awareness plan has a section "Competence" for the competence of the roles. The asset management, incident management, risk management, and vulnerability and update management processes have a section "Process criteria".
 * The changes to the content of templates apply to new documents. Existing documents do not change, except the texts that come from reports: the EU AI Act requirements and the activity pages.
 
+Security requirements:
+
+* The link type "refines" (`ismsa/linkTypes/refines`) is now "is part of requirement" (`ismsa/linkTypes/partOfRequirement`). The other direction reads "includes requirement". Existing links move to the new name when you update the module.
+* A part does not verify the more general requirement. A part that is open or that fails still holds the requirement back, and a part that is not needed is still ignored. A part that is OK no longer makes the requirement OK: the requirement needs a verification of its own, for example a review that says that the parts cover it in full.
+* The stage "To be verified" has a new case, with the explanation "The parts of the requirement are done, but nothing verifies the requirement itself yet".
+* A requirement that is a part of itself, directly or through other requirements, fails the new policy check "Requirement is a part of itself".
+
 The questions of the programme:
 
 * A new question asks whether you aim for ISO/IEC 27001 certification (`ismsa/fieldTypes/homeIso27001`). The start page asks it only when a module declares a library for it with `ismsa_frameworkLibrary("iso27001", ...)`, for example the ISMS pro module. A "yes" adds that library. Without such a module, the programme has seven questions, as before.
@@ -91,6 +98,7 @@ Migration:
 * In a programme made with a development version before 1.17.0, the planned documents under the area cards move to Documents with the button "Move the cards". Other documents stay where they are, and Documents still lists them. The area cards keep their titles, for example "Assets", until you rename them.
 * The area pages of a development version before 1.17.0 map to the nearest area until you click "Add the area cards". The empty area pages stay in the hidden old list. You can remove them.
 * A programme of the deprecated template "ISMS home (deprecated)" does not change.
+* A security requirement that was "OK" only because a requirement linked to it with "refines" was OK changes to "To be verified", and its assessment changes to "In progress". To make it OK again, link a verification to the requirement itself.
 * A module that adds a list to the programme declares `ismsa_listArea`, so that the buttons move its list under its area card. Without the fact, the list stays on the start page. The module also gives the list a place with `ismsa_homeRegisterOrder`, so that the list has the same place in a new programme and in a moved programme.
 * The template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`, earlier "ISO27001 controls") has clean titles. Existing lists keep their titles.
 * `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_homeStepGroupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_homeStepGroupArea` with one of the five areas. A group without it has no tile and no area card.

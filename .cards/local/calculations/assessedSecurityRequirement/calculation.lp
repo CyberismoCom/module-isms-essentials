@@ -245,6 +245,30 @@ ismsa_securityRequirementPart(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
   link(Item, Requirement, "ismsa/linkTypes/partOfRequirement").
 
+% A requirement must not be a part of itself, directly or through other
+% requirements. In such a cycle the stage of each requirement would depend on
+% itself. ismsa_securityRequirementPartBelow(Requirement, Item) holds when Item
+% is a part of Requirement at any depth. Each requirement of a cycle fails a
+% policy check that names its part in the cycle, so each of them is not OK
+% until a person removes one of the links.
+
+ismsa_securityRequirementPartBelow(Requirement, Item) :-
+  ismsa_securityRequirementPart(Requirement, Item).
+
+ismsa_securityRequirementPartBelow(Requirement, Item) :-
+  ismsa_securityRequirementPartBelow(Requirement, Between),
+  ismsa_securityRequirementPart(Between, Item).
+
+policyCheckFailure(
+  Requirement,
+  "Security requirement",
+  "Requirement is a part of itself",
+  @concatenate("The requirement is a part of itself through its part \"", Title, "\". Remove one of the links \"is part of requirement\" between these requirements.")
+) :-
+  ismsa_securityRequirementPart(Requirement, Item),
+  ismsa_securityRequirementPartBelow(Item, Requirement),
+  field(Item, "title", Title).
+
 %
 % Conditions: the verifications and the parts. The requirement is not OK while
 % a condition is open or fails.

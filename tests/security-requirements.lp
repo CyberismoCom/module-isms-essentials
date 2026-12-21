@@ -135,6 +135,14 @@ ismsa_test_expectSr("ismsa_test_sr_part-done-part-failing", "notOk", "The requir
 ismsa_test_expectSr("ismsa_test_sr_part-done-part-open", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_part-done-work-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 
+% A requirement must not be a part of itself. The three fixtures "part-cycle"
+% are parts of each other in a cycle: A is a part of B, B of C, and C of A.
+% Each of them fails the policy check. No other fixture has the check, because
+% the check "unexpected policy check" below covers every fixture with parts.
+ismsa_test_expectSr("ismsa_test_sr_part-cycle-a", "notOk", "The requirement has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_part-cycle-b", "notOk", "The requirement has failed policy checks").
+ismsa_test_expectSr("ismsa_test_sr_part-cycle-c", "notOk", "The requirement has failed policy checks").
+
 % The requirement review is optional. The fixtures above have the field
 % "Requirement review" overridden with "Four roles". The fixtures below cover
 % the field: no value, the override "Not in use", a value from the card above,
@@ -187,6 +195,30 @@ ismsa_test_expectSrPolicy("ismsa_test_sr_override-without-explanation", "Stage e
 ismsa_test_expectSrPolicy("ismsa_test_sr_review-record-missing", "Reviewer missing").
 ismsa_test_expectSrPolicy("ismsa_test_sr_review-record-missing", "Review date missing").
 ismsa_test_expectSrPolicy("ismsa_test_sr_review-comment-missing", "Review comment missing").
+ismsa_test_expectSrPolicy("ismsa_test_sr_part-cycle-a", "Requirement is a part of itself").
+ismsa_test_expectSrPolicy("ismsa_test_sr_part-cycle-b", "Requirement is a part of itself").
+ismsa_test_expectSrPolicy("ismsa_test_sr_part-cycle-c", "Requirement is a part of itself").
+
+% The policy check of a cycle names the part of the requirement that is in the
+% cycle, and no other requirement.
+% ismsa_test_expectSrCyclePart(Identifier, Identifier of the named part)
+ismsa_test_expectSrCyclePart("ismsa_test_sr_part-cycle-a", "ismsa_test_sr_part-cycle-c").
+ismsa_test_expectSrCyclePart("ismsa_test_sr_part-cycle-b", "ismsa_test_sr_part-cycle-a").
+ismsa_test_expectSrCyclePart("ismsa_test_sr_part-cycle-c", "ismsa_test_sr_part-cycle-b").
+
+ismsa_test_srCycleMessage(Id, Message) :-
+    ismsa_test_srFixture(Id, Card),
+    base_policyCheckFailure(Card, _, "Requirement is a part of itself", Message).
+
+ismsa_test_failure(Id, @concatenate("the cycle check does not name the part ", PartId)) :-
+    ismsa_test_expectSrCyclePart(Id, PartId),
+    ismsa_test_srFixture(PartId, Part),
+    field(Part, "title", Title),
+    not ismsa_test_srCycleMessage(Id, @concatenate("The requirement is a part of itself through its part \"", Title, "\". Remove one of the links \"is part of requirement\" between these requirements.")).
+
+ismsa_test_failure(Id, "the cycle check names more than one part") :-
+    ismsa_test_expectSrCyclePart(Id, _),
+    #count { Message : ismsa_test_srCycleMessage(Id, Message) } != 1.
 
 % ismsa_test_expectSrNotification(Identifier, Title): the fixture has this
 % notification. A fixture that is not listed here has none.
