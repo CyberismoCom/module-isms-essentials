@@ -9,7 +9,9 @@ resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_homeDashboardView({{cardKey}}).
 
 % In a programme with area cards, the block "Owners and status" is on the home card, because the
-% Activities lists are hidden (ismsa/reports/homeOwnersAndStatus).
+% Activities lists are hidden. The template has the block itself, so the page needs one solve less
+% than with the report ismsa/reports/homeOwnersAndStatus, which the list "Activities" of other
+% programmes uses. Change the texts of the block in both places.
 
 resultField(result, "areaCards", "yes", "shortText") :-
     ismsa_homeHasTopAreaCards({{cardKey}}).

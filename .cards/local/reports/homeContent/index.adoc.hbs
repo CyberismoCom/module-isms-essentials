@@ -34,9 +34,28 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
 ======
 
 {{#if this.areaCards}}
+.Owners and status
+[%collapsible]
+======
+The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
+
 {{#report}}
-  "name": "ismsa/reports/homeOwnersAndStatus"
+  "name": "ismsa/reports/homeRegisters"
 {{/report}}
+
+This table shows the area cards and the lists at the top of the programme. The row of an area card counts the activities, the documents, and the lists of the area.
+
+{{#report}}
+  "name": "ismsa/reports/dashboard",
+  "onlyWithContent": true
+{{/report}}
+
+The open compliance requirements of the programme, with the reason:
+
+{{#report}}
+  "name": "ismsa/reports/openRequirements"
+{{/report}}
+======
 
 {{/if}}
 {{#report}}
