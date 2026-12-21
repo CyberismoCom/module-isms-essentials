@@ -29,6 +29,29 @@ This plan defines the security training and the awareness activities of the year
 |#TODO#
 |===
 
+== Competence
+
+The roles of the ISMS need competence: education, training, or experience. List the competence that each role needs, and how the person in the role shows it.
+
+[width="100%",cols="25%,40%,35%",options="header"]
+|===
+|Role |Competence that the role needs |Evidence
+
+|Person in charge of information security
+|#TODO: For example, knowledge of ISO/IEC 27001 and of risk management#
+|#TODO: For example, a certificate, a course, or experience in a similar role#
+
+|Internal auditor
+|#TODO: For example, auditing skills and knowledge of the standard. The auditor does not audit their own work#
+|#TODO#
+
+|#TODO: Other roles, for example the administrators of the critical systems#
+|#TODO#
+|#TODO#
+|===
+
+When the competence of a person is not enough, plan the training in the table "Target groups and training", and record it.
+
 == Records
 
 #TODO: Describe where the participation records are kept.#

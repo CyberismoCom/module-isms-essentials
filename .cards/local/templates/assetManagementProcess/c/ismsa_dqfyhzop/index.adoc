@@ -84,6 +84,14 @@ The risks of the most important assets are managed in the risk management proces
 
 When an asset is no longer needed, it is disposed of in a secure way. #TODO: Name the document that gives the rules for the disposal of devices, for example the IT instructions.#
 
+== Process criteria
+
+The process is followed when:
+
+* #TODO: Name the criteria that show that the process works, for example the deadlines of the steps, the approvals, and the records that each step leaves.#
+
+The owner of the process checks the criteria at least once a year, and in the quarterly security review when something has changed.
+
 == Maintenance
 
 The asset owners review the Assets list at least once a year, in the review of the Assets list.

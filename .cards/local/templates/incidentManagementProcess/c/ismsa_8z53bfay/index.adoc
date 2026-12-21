@@ -182,6 +182,14 @@ After high-severity and medium-severity incidents, the incident response lead or
 
 Record the completed steps in the task "Post-incident actions" of the incident.
 
+== Process criteria
+
+The process is followed when:
+
+* #TODO: Name the criteria that show that the process works, for example the deadlines of the steps, the approvals, and the records that each step leaves.#
+
+The owner of the process checks the criteria at least once a year, and in the quarterly security review when something has changed.
+
 == Maintenance
 
 The organisation exercises the incident response at least once a year, and reviews this process in the exercise.

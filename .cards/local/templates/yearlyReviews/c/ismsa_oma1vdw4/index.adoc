@@ -1,12 +1,10 @@
-## Subregister for quarterly security reviews in #<add year>#
+This list holds the security reviews of one year: the quarterly security reviews, and the annual security review with the top management.
 
 {{#createCards}}
-  "template": "ismsa/templates/securityReview",
-  "buttonLabel": "Create new security review"
+  "template": "ismsa/templates/quarterlySecurityReview",
+  "buttonLabel": "Add a quarterly security review"
 {{/createCards}}
 
-== Yearly reviews
-
 {{#report}}
-  "name": "base/reports/childrenList"
+  "name": "base/reports/childrenTable"
 {{/report}}

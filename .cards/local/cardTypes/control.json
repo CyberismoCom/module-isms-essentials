@@ -35,6 +35,10 @@
         {
             "name": "base/fieldTypes/identifier",
             "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/auditFrequency",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -47,7 +51,8 @@
     "optionallyVisibleFields": [
         "ismsa/fieldTypes/controlOrigin",
         "ismsa/fieldTypes/controlSoaScope",
-        "base/fieldTypes/identifier"
+        "base/fieldTypes/identifier",
+        "ismsa/fieldTypes/auditFrequency"
     ],
     "displayName": "Control",
     "description": "A cybersecurity control or mitigation measure"
