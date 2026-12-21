@@ -1,4 +1,4 @@
-This area checks whether the security work reaches its targets, and improves it: the security metrics, the yearly targets and the annual wheel, the management review, and the nonconformities and improvements.
+This area checks whether the security work reaches its targets, and improves it: the security metrics, the yearly targets and the annual wheel, the annual security review, and the nonconformities and improvements.
 
 {{#report}}
   "name": "ismsa/reports/areaPage"

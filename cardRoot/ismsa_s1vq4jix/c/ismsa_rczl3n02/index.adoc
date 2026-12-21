@@ -33,6 +33,7 @@ Improvements:
 * A library is added only when the lists that its activities plan as evidence are in the programme. A list is planned evidence with an `ismsa_listArea` fact. The button of the library creates a missing list on the start page and moves it under its area card (`ismsa_libraryListToAdd`). For example, the Improvements list of the activity "Handle nonconformities and improvements".
 * The notice of the open set-up steps shows the libraries that are not added in full also while a question is open. It names the missing cards, for example "Missing: Improvements", or gives their number when there are more than five. The scope description and the owner of the programme come before the notice.
 * The section "What this governance programme covers" does not ask you to add the ISO/IEC 27001 library when the programme has it. The table "What each library covers" then says that the ISO/IEC 27001 library of the programme covers the rest (`ismsa_libraryCoverageWithFramework`). With the library, the section says that the library covers the clauses and Annex A, and that certification also needs an audit by a certification body.
+* The information security management basics library includes the security response and compliance basics library. An ISMS needs its security roles (ISO/IEC 27001 clause 5.3), its incident management process, and its protection of records (clause 7.5), and the information security policy and the risk management process refer to them. A programme that answers "yes" to the ISMS question now also requires that library.
 * The last step of the guided set-up names the libraries that include a library, when the library is added only because other libraries include it, for example "Security response and compliance basics (needed by ISO/IEC 27001)".
 
 Owners and documents:
@@ -41,6 +42,13 @@ Owners and documents:
 * A Statement of Applicability has an assessment, in the same way as a controlled document. The rules of the documents, the evidence that moves, and the conflicts of duties include it. `ismsa_assessedDocumentType` names the card types that are assessed as documents.
 * The card type Statement of applicability has the field Identifier. The template "Statement of Applicability" sets it to `ismsa_document_statement-of-applicability`, so a module can plan the statement as the evidence of an activity. Other cards of the card type, for example a privacy notice, have no identifier and are not evidence. To make an existing statement the planned evidence, set its identifier. While the activity is needed and misses the statement, a document made from its template without the identifier shows a notification that tells how to set it, and the status block of the activity points to the document in place of the button (`ismsa_activityUnidentifiedEvidence`). The status block has the button in a collapsible block. The area card says that a card has no identifier, and has no button for the evidence.
 * A module plans evidence only in a programme that requires its library with `ismsa_libraryEvidence`. A programme that answers "no" to the question of the library, or does not answer it, does not plan the evidence.
+
+The documents of the information security management basics library:
+
+* The yearly review of the activity "Plan and review the ISMS" is now the "Annual security review". The term "management review" is left to the full management review of ISO/IEC 27001 clause 9.3 in the ISMS pro module. The identifier `ismsa_review_management-review` does not change, so existing reviews still count. They keep their title. Its inputs also list the security metrics report and the nonconformities.
+* A library can replace planned evidence of ismsa with `ismsa_evidenceReplacedBy`. The ISMS pro module plans its management review in place of the annual security review in a programme with the ISO/IEC 27001 library.
+* Step 1 of the risk management process also identifies opportunities, and records them in the Opportunities list of the ISMS pro module, or as improvement ideas.
+* The business context analysis marks the sections for products and OT systems as optional for an ISMS. "Target of evaluation" is now "Scope", and the damage scenarios of OT systems (NIST SP 800-82) are separate from the general ones.
 
 The questions of the programme:
 
@@ -57,6 +65,7 @@ Migration:
 * In a programme without area cards, Documents stays the first list. The library buttons do not move it.
 * A programme that got the activity "Handle nonconformities and improvements" from the button of a library, without the list Improvements, shows a notice that the information security management basics library is partly added. The button of the notice creates the list under Evaluation and improvement.
 * Activities with a failed policy check of their own change to "Needs attention". The counts of the tiles and the block "Needs attention" can change.
+* A programme that has the information security management basics library without the security response and compliance basics library shows a notice that the library is partly added. Its button adds the security response and compliance controls.
 * The next click of a library button or of "Move the cards" can change the order of the lists under an area card, for example Security targets before Compliance requirements under Foundation. In a programme without area cards, Improvements moves before Tasks.
 * An activity "Handle nonconformities and improvements" with an empty Improvements list changes from "In progress" to "Not started".
 

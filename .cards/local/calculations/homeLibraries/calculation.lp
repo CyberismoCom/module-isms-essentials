@@ -106,6 +106,16 @@ ismsa_installableExtension(
 
 ismsa_libraryIncludes("the AI use basics library", "the asset and risk management library").
 
+% The information security management basics library includes the security response and compliance
+% basics library (2026-12-21, review of Suvi). An ISMS needs the security roles (ISO/IEC 27001
+% clause 5.3), the incident management process, and the protection of records (clause 7.5). The
+% information security policy and the risk management process refer to the role assignments and
+% to the incident management process. In an older programme without the included library, the
+% notice of the guided set-up names the missing activities, and the library button adds them.
+
+ismsa_libraryIncludes("the information security management basics library",
+    "the security response and compliance basics library").
+
 ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the AI use basics library",
@@ -149,7 +159,7 @@ ismsa_libraryCoverage("the security response and compliance basics library",
     "The duties for each product under the CRA, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.").
 
 ismsa_libraryCoverage("the information security management basics library",
-    "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, a light management review, and the nonconformities and improvements.",
+    "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, an annual security review with the top management, and the nonconformities and improvements. The library includes the security response and compliance basics library, with the security roles, the incident management process, and the protection of records.",
     "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, and the full Annex A. Add the ISO/IEC 27001 library for these.").
 
 ismsa_libraryCoverage("the asset and risk management library",
@@ -275,7 +285,7 @@ ismsa_centralEvidence("ismsa_control_isms-scope-and-context", "ismsa_document_bu
 ismsa_centralEvidence("ismsa_control_information-security-policy", "ismsa_document_information-security-policy", "Information security policy").
 ismsa_centralEvidence("ismsa_control_information-security-policy", "ismsa_document_cryptography-rules", "Cryptography rules").
 ismsa_centralEvidence("ismsa_control_training-and-awareness", "ismsa_document_training-and-awareness-plan", "Training and awareness plan").
-ismsa_centralEvidence("ismsa_control_plan-and-review-isms", "ismsa_review_management-review", "Management review").
+ismsa_centralEvidence("ismsa_control_plan-and-review-isms", "ismsa_review_management-review", "Annual security review").
 ismsa_evidenceLocation("ismsa_review_management-review", "ismsa_register_security-reviews").
 ismsa_centralEvidence("ismsa_control_human-resources-security", "ismsa_review_human-resources-security", "Human resources security review").
 ismsa_evidenceLocation("ismsa_review_human-resources-security", "ismsa_register_security-reviews").

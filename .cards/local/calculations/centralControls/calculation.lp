@@ -64,6 +64,11 @@ ismsa_centralEvidence(
 % aims for ISO/IEC 27001 certification. A programme that answers "no", or does not answer, does
 % not plan it.
 %
+% ismsa_evidenceReplacedBy(EvidenceIdentifier, Library): the evidence is not planned in a programme
+% that requires the library, because the library plans other evidence in its place. For example,
+% ismsb plans its management review for "Plan and review the ISMS" in a programme that aims for
+% ISO/IEC 27001 certification, and the annual security review of ismsa is then not planned.
+%
 % ismsa_plannedEvidence(Control, EvidenceIdentifier): the activity Control plans the evidence. An
 % activity outside a programme plans all its evidence. ismsa_plannedEvidenceInHome(Control,
 % EvidenceIdentifier, Home) is the same for an activity of a programme. All the rules of planned
@@ -74,7 +79,13 @@ ismsa_plannedEvidence(Control, EvidenceIdentifier) :-
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     ismsa_libraryRequired(Home, Library) :
-        ismsa_libraryEvidence(EvidenceIdentifier, Library), ismsa_closestHome(Control, Home).
+        ismsa_libraryEvidence(EvidenceIdentifier, Library), ismsa_closestHome(Control, Home);
+    not ismsa_evidenceReplaced(Control, EvidenceIdentifier).
+
+ismsa_evidenceReplaced(Control, EvidenceIdentifier) :-
+    ismsa_evidenceReplacedBy(EvidenceIdentifier, Library),
+    ismsa_closestHome(Control, Home),
+    ismsa_libraryRequired(Home, Library).
 
 ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home) :-
     ismsa_plannedEvidence(Control, EvidenceIdentifier),

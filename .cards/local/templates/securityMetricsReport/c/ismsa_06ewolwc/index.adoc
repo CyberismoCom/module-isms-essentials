@@ -44,4 +44,4 @@ Measure three to five metrics that show whether the most important security meas
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Take the results to the management review. Mark the report as *Passed* when the metrics are measured and the results are in the management review. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.
+Take the results to the annual security review, or to the management review in a programme with the ISO/IEC 27001 library. Mark the report as *Passed* when the metrics are measured and the results are in the review. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

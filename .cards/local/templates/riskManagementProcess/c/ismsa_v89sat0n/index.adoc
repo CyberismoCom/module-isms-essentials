@@ -28,7 +28,7 @@ a|
 
 |Business Process Owner  |The owner of each business process in the primary assets of the Assets list
 a|
-* Ensures risks and opportunities related to their processes are identified and recorded in the Risks list
+* Ensures that the risks and opportunities of their processes are identified, and that the risks are recorded in the Risks list
 * Ensures that the risks of their processes are discussed in the security reviews
 
 |Asset Owner  |Defined per asset in the Assets list
@@ -68,6 +68,8 @@ A basic risk identification method is to organise a workshop or a series of work
 Usage of existing threat taxonomies, checklists and/or formal threat modelling can support risk identification, if needed.
 
 Each risk has a designated risk owner.
+
+The same workshops also identify opportunities: changes that can improve information security or the ISMS, for example a new tool, a simpler process, or a customer requirement that can become a strength. Record each opportunity in the Opportunities list, if the programme has one (it comes with the ISO/IEC 27001 library). Otherwise, record it as an improvement idea in the Improvements list. The annual security review, or the management review, decides which opportunities to pursue.
 
 === STEP 2: Assess risks
 

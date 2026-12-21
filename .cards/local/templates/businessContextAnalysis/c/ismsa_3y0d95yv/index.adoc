@@ -1,6 +1,8 @@
 
 This document describes the business context for #add scope#.
 
+The template serves both an information security management system (ISMS) and a product or an OT system. For an ISMS, the sections marked "optional for an ISMS" are optional. They are written for a product or an OT system, for example for IEC 62443 or the EU Cyber Resilience Act.
+
 == Introduction
 :icons: font
 
@@ -15,15 +17,15 @@ It is useful to analyse and document the business context for the following aspe
 * Damage scenarios and optionally, an analysis of threat agents
 * Conclusions about the choice of cybersecurity work and recommended next steps
 
-== Target of evaluation
+== Scope
 
 .Review instructions
 [%collapsible]
 ====
-Target of evaluation(ToE) is the company, system or product subject to the business context analysis. Definition of the ToE should cover at least the following:
+The scope is the company, the part of the company, the system, or the product that the business context analysis covers. For an ISMS, it is the organisation or the part of it that the ISMS covers. For a product, it is the target of evaluation (ToE). Definition of the scope should cover at least the following:
 
 * the purpose of the company, system or product
-* high level system architecture
+* high level system architecture (for a system or a product), or the main locations and functions (for an organisation)
 * users, stake holders and collaborators
 * main use cases
 ====
@@ -180,7 +182,7 @@ The most important suppliers for #add scope# are
 
 * #TODO#
 
-=== Delivery chain and lifecycle (for products and services)
+=== Delivery chain and lifecycle (optional for an ISMS)
 
 .Review instructions
 [%collapsible]
@@ -205,12 +207,12 @@ This section should also describe the lifecycle phases of this product or soluti
 
 
 
-=== Security context
+=== Security context (optional for an ISMS)
 
 .Review instructions
 [%collapsible]
 ====
-Security context defines the security provided by the environment, where the target of evaluation is intended to be used.
+Security context defines the security provided by the environment, where the product or the system is intended to be used.
 
 Check that the assumptions about the product security context have been documented.
 
@@ -352,19 +354,23 @@ The planned development efforts related to #add scope# are:
 [%collapsible]
 ====
 
-NIST SP800-82 based possible damage scenarios
+Possible damage scenarios for any organisation:
+
+* Own or customer’s monetary loss
+* Loss of own or customer brand image
+* Loss of confidence of customers or customer’s customers
+* Violation of regulatory requirements, legal issues
+* Interruption of services or operations
+* Loss of proprietary or confidential information, or of personal data
+
+Additional damage scenarios for an OT system, based on NIST SP 800-82 (optional for an ISMS):
 
 * Impact on national security: resist an act of terrorism
 * Injury or death of employees or persons in the community
 * Release, diversion, or theft of hazardous materials
 * Environmental damage, Product contamination
-* Own or customer’s monetary loss
-* Loss of own or customer brand image
-* Loss of confidence of customers or customer’s customers
-* Violation of regulatory requirements, legal issues
 * Reduction or loss of production
 * Damage to equipment
-* Loss of proprietary or confidential information
 ====
 
 The most important damage scenarios for the #add scope# are:
