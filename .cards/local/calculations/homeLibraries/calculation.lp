@@ -167,7 +167,7 @@ ismsa_libraryCoverage("the asset and risk management library",
     "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). These are in the ISO/IEC 27001 library.").
 
 ismsa_libraryCoverage("the security operations basics library",
-    "Basic security practices, vulnerabilities and updates, security monitoring, incident response exercises, business continuity and recovery, and access rights reviews.",
+    "Basic security practices, vulnerabilities and updates, security monitoring, incident response exercises, business continuity and recovery, and access control with the access rights reviews.",
     "The full technical controls of ISO/IEC 27001 Annex A. These are in the ISO/IEC 27001 library.").
 
 ismsa_libraryCoverage("the NIS2 basics library",
@@ -309,6 +309,7 @@ ismsa_centralEvidence("ismsa_control_exercise-incident-response", "ismsa_review_
 ismsa_evidenceLocation("ismsa_review_incident-response-exercise", "ismsa_register_incidents").
 ismsa_centralEvidence("ismsa_control_continuity-and-recovery", "ismsa_document_continuity-and-recovery-plan", "Business continuity and recovery plan").
 ismsa_centralEvidence("ismsa_control_continuity-and-recovery", "ismsa_review_recovery-test", "Recovery test").
+ismsa_centralEvidence("ismsa_control_review-access-rights", "ismsa_document_access-control-policy", "Access control and acceptable use policy").
 ismsa_centralEvidence("ismsa_control_review-access-rights", "ismsa_review_access-rights", "Access rights review").
 ismsa_centralEvidence("ismsa_control_apply-basic-security-practices", "ismsa_review_basic-security-practices", "Basic security practices review").
 ismsa_centralEvidence("ismsa_control_manage-vulnerabilities-and-updates", "ismsa_document_vulnerability-and-update-management-process", "Process for managing vulnerabilities and updates").

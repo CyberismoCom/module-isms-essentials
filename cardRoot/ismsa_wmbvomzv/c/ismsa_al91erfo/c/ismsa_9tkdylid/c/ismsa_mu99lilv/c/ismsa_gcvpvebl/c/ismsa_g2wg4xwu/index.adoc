@@ -1,0 +1,1 @@
+Test content: an incident with the times Detected at and Reportable at, and without Start date and time. It has no failure for the times.

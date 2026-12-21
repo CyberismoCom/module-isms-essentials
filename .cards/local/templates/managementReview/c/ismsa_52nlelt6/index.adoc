@@ -14,6 +14,10 @@ Review these inputs:
 * the security targets of the year, and how well they were met
 * the results of the security metrics report of the year
 * the nonconformities and their corrective actions (see the Improvements list)
+* the results of the audits of the year, internal and external
+* the feedback from the interested parties, for example customers, authorities, and suppliers
+* the results of the recovery test and of the incident response exercise of the year
+* the results of the review of the AI tools, if the organisation uses the AI use basics library
 * the opportunities for improvement
 * if NIS2 applies: the status of the cybersecurity risk-management measures of NIS2 Article 21 (see the NIS2 requirements in the Compliance requirements list)
 

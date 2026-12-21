@@ -414,3 +414,10 @@ ismsa_dutyConflict(Document, Person, "owns the document and also approves it") :
     ismsa_assessedDocument(Document),
     field(Document, "base/fieldTypes/owner", Person),
     field(Document, "base/fieldTypes/approver", Person).
+
+% The owner of a document of the governance programme cannot approve it (2026-12-21, review of
+% Suvi). The notice of the conflict alone did not stop the approval. A document that is already
+% approved keeps its state, and the role assignments still show the conflict.
+
+transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field") :-
+    ismsa_dutyConflict(Document, _, "owns the document and also approves it").

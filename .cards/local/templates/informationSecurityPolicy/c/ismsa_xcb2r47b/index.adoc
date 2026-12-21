@@ -33,14 +33,17 @@ Topic-specific policies give the direction for specific topics. The management a
 |Policy
 |Topic
 
+|Access control and acceptable use policy
+|Who gets access to the information and the systems, how access is approved, changed, and removed, and how the IT of the organisation is used. Delete this row if the organisation does not use the security operations basics library
+
 |#TODO#
-|#For example, access control, acceptable use, supplier security, and backup#
+|#Other topics, for example supplier security and backup#
 
 |AI policy
 |The safe use of AI tools: the approved tools, the information allowed in each tool, training data, human checks of AI results, AI agents, and AI literacy. AI in the products is in the secure development process
 |===
 
-Rules and procedures give the practical details, for example the cryptography rules. The owner of each document approves it and keeps it up to date.
+Rules and procedures give the practical details, for example the cryptography rules. The owner of each document keeps it up to date. Another person, named in the field *Approver*, approves it.
 
 == Responsibilities
 

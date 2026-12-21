@@ -1,0 +1,48 @@
+== Purpose
+
+This policy says who gets access to the information and the systems of the organisation, and how the people use them (ISO/IEC 27001 A 5.10, 5.15, 5.16, 5.17, 5.18, and 8.5, NIS2 Article 21(2)(i) and (j)). It supports the information security policy.
+
+== Access control
+
+* Access is given on the basis of need. Each person gets only the access that their work needs, and no more (least privilege).
+* Each person has their own user account. Shared accounts are not used, except for service accounts that have an owner.
+* #TODO: Name the role that approves access to each critical system, for example the owner of the system in the Assets list.# The approver records each access request and its approval.
+* Access is changed when a person changes roles, and removed on the last day of work. #TODO: Name who removes the access, for example the IT responsible on a notice from the human resources.#
+* Administrator and other privileged rights are given only to the people who need them, with separate accounts where the system allows it.
+* Multi-factor authentication is on for remote access, for privileged accounts, and for the cloud services that hold confidential information.
+* Passwords are long and unique, and they are kept in the approved password manager #TODO: name#. Passwords and keys are never shared by email or chat.
+* Service accounts, API keys, AI agents, and integrations, for example MCP servers, each have an owner and only the access that their task needs.
+* The access rights of the critical systems are reviewed at least once a year in the access rights review, and the privileged rights more often.
+
+== Acceptable use
+
+* The IT of the organisation is used for work. #TODO: State whether limited personal use is allowed.#
+* Only approved software and cloud services are used for work. AI tools follow the AI policy.
+* Confidential information is handled according to its classification, and it is stored only in the approved services.
+* Devices are locked when they are left unattended, and their screens are protected in public places.
+* Lost or stolen devices, suspicious messages, and other security events are reported at once to #TODO: the incident reporting channel#.
+* Security controls, for example the antivirus, the updates, and the disk encryption, are not turned off.
+* At the end of the work, the person returns the devices and the information of the organisation.
+
+== Responsibilities
+
+The management approves this policy. #TODO: Name the role that owns this policy.# Each employee and contractor reads this policy and confirms it when they start, and again after each significant change. #TODO: State where the confirmations are recorded.#
+
+== Compliance and exceptions
+
+The access rights review and the basic security practices review check once a year that this policy is followed.
+
+#TODO: Name the role that approves exceptions.# The approver records each exception with its reason, risk, and end date.
+
+== Review
+
+The owner reviews this policy at least once a year, and when the organisation, its systems, or the requirements change.
+
+{{#createCards}}
+    "template": "base/templates/reviewTask",
+    "buttonLabel": "Add a new review task"
+{{/createCards}}
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}

@@ -61,6 +61,14 @@ ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
     field(Register, "ismsa/fieldTypes/acceptableRiskLevel", Acceptable),
     ismsa_riskLessThan(Acceptable, Level).
 
+% ismsa_homeRiskUnassessed(Home, Risk): the risk is open, and it has neither an initial nor a
+% residual risk level. Without this, a programme whose risks are all unassessed would show that no
+% risks are over the acceptable level (2026-12-21, review of Suvi).
+
+ismsa_homeRiskUnassessed(Home, Risk) :-
+    ismsa_homeOpenRisk(Home, Risk),
+    not ismsa_riskCurrentLevel(Risk, _).
+
 % ismsa_homePolicyFailure(Home, Card, Category, Title, Message): a policy check of the card
 % fails. A card can have several failures with the same title and other messages. The cards that
 % the tree hides for the area cards and area pages are counted (ismsa_countedCard in

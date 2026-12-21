@@ -2,81 +2,76 @@ This document describes how the organisation manages the risks and opportunities
 
 == Introduction
 
-Risk management is the core of an information security management system.
-Its purpose is to prevent or minimise the effect of incidents on operations,
-business continuity, recipients of services, and other services.
-It supports business continuity by identifying the key risks and prioritising
-the mitigation efforts by starting with the controls the matter the most.
+Risk management is the core of an information security management system. Its purpose is to prevent incidents, or to reduce their effect on the operations, the business continuity, the recipients of the services, and other services. It supports business continuity: it identifies the key risks, and it puts the controls that matter the most first.
 
 == Roles and responsibilities
 
 [width="100%",cols="5,7,15",options="header"]
-|=========================================================
-|Role |Person(s) |Responsibilities
+|===
+|Role |Person |Responsibilities
 
 |Top management
-| Board of directors + CEO
+|#TODO: For example, the board of directors and the CEO#
 a|
-* Approves risk management approach and risk management measures
+* Approves the risk management approach and the risk management measures.
+* Oversees the implementation of the approach and the measures.
 
-* Oversees implementation of risk management approach and risk management measures
-
-|Security lead  |Defined in the security role assignments
+|Security lead
+|Named in the security role assignments
 a|
-* Participates to security reviews
-* Creates a summary of the risk status for the top management
+* Takes part in the security reviews.
+* Writes a summary of the risk status for the top management.
 
-|Business Process Owner  |The owner of each business process in the primary assets of the Assets list
+|Business process owner
+|The owner of each business process in the primary assets of the Assets list
 a|
-* Ensures that the risks and opportunities of their processes are identified, and that the risks are recorded in the Risks list
-* Ensures that the risks of their processes are discussed in the security reviews
+* Makes sure that the risks and the opportunities of their processes are identified, and that the risks are recorded in the Risks list.
+* Makes sure that the risks of their processes are discussed in the security reviews.
 
-|Asset Owner  |Defined per asset in the Assets list
+|Asset owner
+|The owner of each asset in the Assets list
 a|
-* Ensures risks related their assets are identified
+* Makes sure that the risks of their assets are identified.
 
-|Risk Owner  |Documented per risk in the Risks list
+|Risk owner
+|The owner of each risk in the Risks list
 a|
-* Approves risk treatment plans and accepts the residual risks
+* Approves the risk treatment plans, and accepts the residual risks.
 
-|Control Owner |The owner of each control in a risk treatment plan
+|Control owner
+|The owner of each control in a risk treatment plan
 a|
-* Ensures controls are implemented according to treatment plan
-
-* Monitors relevant controls to ensure they function as expected
-
-|=========================================================
+* Makes sure that the controls are implemented according to the treatment plan.
+* Monitors the controls, to make sure that they work as expected.
+|===
 
 == Definitions
 
-* An **asset** in anything that has value to the organisation and therefore requires protection. It can be data, process, technology, facility, competence, supplier etc. 
-
-* A **threat** is anything that has the potential to exploit a weakness and cause harm to your assets. It can be intentional or unintentional, internal or external, natural or industrial etc.
-
-* A **vulnerability** is a weakness or flaw in your system/process design, implementation, or operation that could be used by a threat actor to gain unauthorized access or disrupt functionality.
-
-* **Risk** is the likelihood that threat will exploit a vulnerability to cause harm to an assets. It is expressed as a combination of the impact of such loss or disruption and the probability of occurrence of the incident.
+* An *asset* is anything that has value to the organisation and that needs protection. It can be data, a process, technology, a facility, competence, or a supplier, for example.
+* A *threat* is anything that can exploit a weakness and harm the assets. It can be intentional or unintentional, internal or external, or natural or industrial, for example.
+* A *vulnerability* is a weakness or a flaw in the design, the implementation, or the operation of a system or a process. A threat actor can use it to get unauthorised access or to disrupt the functions.
+* A *risk* is the possibility that a threat exploits a vulnerability and harms an asset. It is the combination of the impact of the harm and the likelihood that the harm occurs.
 
 == Process description
 
-Risks and treatment plans are recorded in the Risks list in accordance with the following steps.
+The risks and the treatment plans are recorded in the Risks list with these steps.
 
-=== STEP 1: Identify risks
+=== Step 1: Identify the risks
 
-A basic risk identification method is to organise a workshop or a series of workshops, where asset owners (together with security specialists) consider risks related to their assets. These workshops shall be based on an all-hazards approach that aims to protect assets, networks, information systems and their physical environment from the loss of confidentiality, authenticity, integrity, and availability.
+A basic method to identify risks is a workshop, or a series of workshops, where the asset owners and security specialists consider the risks of their assets. The workshops use an all-hazards approach, which protects the assets, the networks, the information systems, and their physical environment from the loss of confidentiality, authenticity, integrity, and availability.
 
-Usage of existing threat taxonomies, checklists and/or formal threat modelling can support risk identification, if needed.
+Threat taxonomies, checklists, and threat modelling can support the identification of risks, when they are needed.
 
-Each risk has a designated risk owner.
+Each risk has a risk owner.
 
 The same workshops also identify opportunities: changes that can improve information security or the ISMS, for example a new tool, a simpler process, or a customer requirement that can become a strength. Record each opportunity in the Opportunities list, if the programme has one (it comes with the ISO/IEC 27001 library). Otherwise, record it as an improvement idea in the Improvements list. The annual security review, or the management review, decides which opportunities to pursue.
 
-=== STEP 2: Assess risks
+=== Step 2: Assess the risks
 
-Risks are analysed using the following scales adopted from Interoperable EU Risk Management Toolbox:
+The risks are analysed with these scales, which are adopted from the Interoperable EU Risk Management Toolbox of ENISA:
 
 [width="100%",cols="5,20",options="header"]
-|=========================================================
+|===
 |Impact level |Description
 
 
@@ -169,10 +164,10 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 
 - A threat event leads to financial loss that is less than or equal to 0.01% of the organisation's annual turnover/budget.
 
-|=========================================================
+|===
 
 [width="100%",cols="5,20",options="header"]
-|=========================================================
+|===
 |Likelihood |Description
 
 |Very High |
@@ -190,15 +185,15 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 |Very Low |
 - A threat event is highly unlikely to be materialised and associated with vulnerabilities because there are effective security measures to defend them.
 
-|=========================================================
+|===
 
 
-where likelihood represent the assessment of the likelihood that a particular threat may exploit a specific vulnerability (or collection of vulnerabilites) to cause harm to an asset.
+where the likelihood represents the assessment of the likelihood that a particular threat may exploit a specific vulnerability (or a collection of vulnerabilities) to cause harm to an asset.
 
 *Risk* =  *Impact* x *Likelihood*
 
 [cols="3,21,3,3,3,3,5"]
-|=========================================================
+|===
 2.2+| {set:cellbgcolor:white}
 5+^| Impact {set:cellbgcolor:lightblue}
 | Very Low:
@@ -247,58 +242,45 @@ Severe
 | Low {set:cellbgcolor:orange}
 | Low {set:cellbgcolor:orange}
 | Moderate {set:cellbgcolor:yellow}
-|=========================================================
+|===
 
 :cellbgcolor!:
 
 The risk acceptance criteria: a risk is acceptable if its level is #TODO: for example, Low or Very Low#. The top management sets the criteria and approves them with this process. A risk above the criteria can be accepted only in exceptional cases, with a recorded decision of the management.
 
 
-=== STEP 3: Plan risk treatment
+=== Step 3: Plan the risk treatment
 
-Risk owner ensures a treatment plan is created and includes at minimum the following:
+The risk owner makes sure that each risk has a treatment plan. The plan has at least:
 
-* Mitigation strategy: mitigate, transfer/share, avoid or accept
+* the treatment option: mitigate, transfer or share, avoid, or accept
+* the actions: the controls, mapped to the risk management measures of NIS2 or to the reference controls of ISO/IEC 27001, when they apply
+* the control owners
+* the due date.
 
-* Needed actions (controls, can be mapped to risk management measures presented in NIS2 or ISO27001 reference controls, if applicable)
+More detailed plans can be made when they are needed.
 
-* Responsible person(s) (control owner(s))
+The risk owner approves the treatment plan and the residual risk.
 
-* Due date
-
-More detailed plans can be created as needed.
-
-Risk owner approves treatment plans and residual risks.
-
-=== STEP 4: Monitor risks and controls
+=== Step 4: Monitor the risks and the controls
 
 The risk owners review the Risks list and the treatment plans at least once a year, in the review of the Risks list. The top management takes part in the review, or gets a summary of it. The review also evaluates the effectiveness of the controls that treat the risks. Arrange an extra review after a significant incident, or after another significant change that can affect information security.
 
-The effectiveness of controls to mitigate risks should also be evaluated independently as part of internal and external audits. Additional security testing can be arranged as needed and when applicable.
+The internal and the external audits also evaluate the effectiveness of the controls independently. More security testing can be arranged when it is needed.
 
-== Process Maintenance
+== Maintenance
 
-The risk management process is reviewed at least yearly and updated as needed by the document owner. If there are major changes, the document owner communicates them to the affected parties.
+The document owner reviews this process at least once a year and updates it when needed. The document owner tells the affected people about major changes.
 
-== Related documents/processes
+== Related documents
 
 * Asset management process
-
 * Incident management process
 
 == Relevant requirements
 
-DIRECTIVE (EU) 2022/2555 on measures for a high common level of cybersecurity across
-the Union (NIS 2 Directive) – Article 21: Cybersecurity risk-management measures and related
-local transposition laws in #TODO: Add locations#
-
-The most relevant references in ISO/IEC 27001:2022 are:
-
-* ISO/IEC 27001:2022 clause 6.1
-
-* ISO/IEC 27001:2022 clause 8.2
-
-* ISO/IEC 27001:2022 clause 8.3
+* NIS2 (Directive (EU) 2022/2555) Article 21, cybersecurity risk-management measures, and the national laws that transpose it: #TODO: Name the countries.#
+* ISO/IEC 27001:2022 clauses 6.1, 8.2, and 8.3
 
 == References
 
@@ -315,7 +297,7 @@ The most relevant references in ISO/IEC 27001:2022 are:
 
 {{#createCards}}
     "template": "base/templates/reviewTask",
-    "buttonLabel": "Add new review task"
+    "buttonLabel": "Add a new review task"
 {{/createCards}}
 
 {{#report}}

@@ -10,6 +10,11 @@ ismsa_expectRisk(ismsa_l866q2o1, ismsa_w7znzrm5, "moderate", "low").
 ismsa_expectRisk(ismsa_g04dsanv, ismsa_jse9dl12, "moderate", "low").
 ismsa_expectRisk(ismsa_yt892ym6, ismsa_9cox1qby, "high", "low").
 ismsa_expectRiskCount(3).
+% An open risk without a risk level is not over the acceptable level, but it is counted as not
+% assessed (2026-12-21). "L4 risk, open" has no initial and no residual risk. A risk with a level
+% is not counted.
+ismsa_expectUnassessedRisk(ismsa_l866q2o1, ismsa_1ddaiuov).
+ismsa_expectUnassessedRiskCount(1).
 
 % Open incidents: Test home S5 has one incident in the state Open. The open incident of Test
 % home L6 is not counted: the tree hides the lists of L6 until its set-up is done, and the
@@ -17,7 +22,9 @@ ismsa_expectRiskCount(3).
 ismsa_expectIncident(ismsa_cqt2nqt9, ismsa_sadxg2fg).
 % Test home I1 (tests/improvements.lp) has an open incident too.
 ismsa_expectIncident(ismsa_9tkdylid, ismsa_58k57ll6).
-ismsa_expectIncidentCount(2).
+% Incident T1 of tests/incident-times.lp is open in the same home.
+ismsa_expectIncident(ismsa_9tkdylid, ismsa_g2wg4xwu).
+ismsa_expectIncidentCount(3).
 
 % A risk that is closed, or that the tree hides, is not counted. Home L1 has a closed risk with
 % the level "moderate", and the test hides another one.
@@ -115,6 +122,17 @@ result(("FAIL riskCount", N)) :-
     ismsa_expectRiskCount(E),
     N = #count { H, R : ismsa_homeRiskOverAcceptable(H, R, _, _) },
     N != E.
+
+result(("FAIL unassessed risk", H, R)) :-
+    ismsa_expectUnassessedRisk(H, R),
+    not ismsa_homeRiskUnassessed(H, R).
+result(("FAIL unassessedRiskCount", N)) :-
+    ismsa_expectUnassessedRiskCount(E),
+    N = #count { H, R : ismsa_homeRiskUnassessed(H, R) },
+    N != E.
+result(("FAIL an unassessed risk is over the acceptable level", R)) :-
+    ismsa_homeRiskUnassessed(_, R),
+    ismsa_homeRiskOverAcceptable(_, R, _, _).
 
 result(("FAIL incident", H, I)) :-
     ismsa_expectIncident(H, I),

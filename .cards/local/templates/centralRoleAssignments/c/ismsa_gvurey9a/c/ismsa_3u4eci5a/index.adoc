@@ -1,4 +1,4 @@
-Owns the coordinated vulnerability disclosure policy and the reporting channels. Makes sure that each report gets to the right team, and prepares the notifications about vulnerabilities.
+Owns the coordinated vulnerability disclosure policy and the reporting channels. Makes sure that each report gets to the right team, Gives the incident response lead the facts about a reportable vulnerability, and prepares the notifications to the users and to the maintainers of third-party components. The external communications responsible sends the notifications to authorities.
 
 *Authority:* Can decide the severity of a vulnerability report and the time of its disclosure, within the coordinated vulnerability disclosure policy.
 

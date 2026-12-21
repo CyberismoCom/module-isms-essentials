@@ -87,6 +87,27 @@ resultField(result, "riskCount", N, "integer") :-
     ismsa_haHome(Home),
     N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) }.
 
+% Open risks without a risk level
+
+childResultCollection(result, "unassessedRisks").
+
+childResult(result, ("unassessedRisk", Risk), "unassessedRisks") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskUnassessed(Home, Risk).
+
+resultField(("unassessedRisk", Risk), "card", Risk, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskUnassessed(Home, Risk).
+
+resultField(("unassessedRisk", Risk), "order", Title, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskUnassessed(Home, Risk),
+    field(Risk, "title", Title).
+
+resultField(result, "unassessedRiskCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count { Risk : ismsa_homeRiskUnassessed(Home, Risk) }.
+
 % Failed policy checks
 
 childResultCollection(result, "failures").

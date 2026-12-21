@@ -8,11 +8,11 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/area-cards-content.lp`: the content measures of the tiles Assets and Risks, the same value in the tree, and the place of a new role in a programme with area cards.
 * `tests/area-cards-conditions.lp`: conditions of the rules of the area cards that the test programmes do not reach. The test adds its own cards as facts.
 * `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
-* `tests/home-attention.lp`: the block "Needs attention" of the dashboard, the activities whose own policy check fails, and the chip of each failed check of an activity.
+* `tests/home-attention.lp`: the block "Needs attention" of the dashboard, the activities whose own policy check fails, the chip of each failed check of an activity, and the open risks without a risk level.
 * `tests/empty-list-checks.lp`: a check of an empty list, such as an empty AI tools list, does not make an activity "Needs attention".
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
-* `tests/home-libraries.lp`: the libraries of the governance programme.
+* `tests/home-libraries.lp`: the libraries of the governance programme, and the denied approval of a document by its owner.
 * `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
 * `tests/home-register-order.lp`: the order of the lists of a programme, and of the lists under each area card.
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules, and the question about ISO/IEC 27001.
@@ -23,6 +23,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
+* `tests/incident-times.lp`: the time fields of an incident. "Detected at" is required, and "Start date and time" is not.
 * `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, the programme that it belongs to, and an activity that is not needed. It also loads the queries of the reports `activityStatus` and `areaPage`, and checks that they have no button for the evidence in the main group.
 * `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.

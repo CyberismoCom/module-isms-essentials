@@ -1,0 +1,14 @@
+{
+    "rank": "0|c",
+    "workflowState": "Open",
+    "createdAt": "2026-12-21T17:00:00.000Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/incident",
+    "title": "Incident T1: detected and reportable times",
+    "templateCardKey": "ismsa_zlfe4rp7",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/incidentDetectedDateTime": "2026-12-20T08:00:00.000Z",
+    "ismsa/fieldTypes/incidentReportableDateTime": "2026-12-20T10:00:00.000Z",
+    "ismsa/fieldTypes/incidentSeverity": "high",
+    "lastUpdated": "2026-12-21T17:00:00.000Z"
+}
