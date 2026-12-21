@@ -5,4 +5,8 @@
 
 == Description
 
-The total score exists only when no counted requirement has an external part (`ismsa_scoreExternalPartCount` is 0). It is then the same number as `ismsa_scoreProjectWork`. When another workspace assesses a part of the work, this workspace cannot calculate the total score.
+The share of the counted requirements whose assessment is OK. The total includes the work of the project and of its governance programme.
+
+The total score exists only when no counted requirement has an external part (`ismsa_scoreExternalPartCount` is 0). When another workspace assesses a part of the work, this workspace cannot calculate the total score. When no requirement has a programme part (`ismsa_scoreProgrammePartCount` is 0), the total is the same number as `ismsa_scoreProjectWork`.
+
+The progress of a card with the progress label "compliance-score" is this score when it exists.

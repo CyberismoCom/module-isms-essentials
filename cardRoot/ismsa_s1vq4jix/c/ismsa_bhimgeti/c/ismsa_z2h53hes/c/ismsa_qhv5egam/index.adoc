@@ -1,0 +1,8 @@
+== Parameters
+
+* `Requirement`: the key of a requirement with `ismsa_requirementProject`
+* `Card`: the key of a card that implements or evidences the requirement
+
+== Description
+
+The card is in the governance programme of the requirement (`ismsa_programmeOf`), and not inside its project. For example a planned activity or a shared activity. A card of the project is project work, also when its identifier is a programme implementation.

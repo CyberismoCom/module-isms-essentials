@@ -1,0 +1,8 @@
+== Parameters
+
+* `Card`: the key of a card with `ismsa_scoredCard`
+* `Count`: the number of counted requirements with `ismsa_assessedRequirementProgrammePart`
+
+== Description
+
+When the count is more than 0, the total score and the score of the project work can differ. Use it to show both scores.

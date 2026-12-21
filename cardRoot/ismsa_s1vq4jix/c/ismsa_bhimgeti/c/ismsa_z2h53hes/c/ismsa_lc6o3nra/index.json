@@ -1,0 +1,13 @@
+{
+    "rank": "0|ox",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-21T20:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_assessedRequirementProgrammePart(Requirement)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-21T20:00:00.000Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "The governance programme has a part of the requirement",
+    "lastTransitioned": "2026-12-21T20:00:00.000Z"
+}

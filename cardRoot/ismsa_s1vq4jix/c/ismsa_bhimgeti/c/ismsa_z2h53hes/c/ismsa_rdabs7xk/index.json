@@ -1,0 +1,13 @@
+{
+    "rank": "0|ou",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-21T20:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_requirementProject(Requirement, Project)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-21T20:00:00.000Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "The project of a requirement",
+    "lastTransitioned": "2026-12-21T20:00:00.000Z"
+}
