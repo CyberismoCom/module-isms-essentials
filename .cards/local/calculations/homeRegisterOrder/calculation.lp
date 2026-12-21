@@ -3,7 +3,7 @@
 %
 % A button of a library creates its registers after the cards that the home already has. So
 % the order in the tree would follow the order of the clicks. The buttons of the home card
-% (the action macros in ismsa/reports/homeSetUp and ismsa/reports/installLibraries) also rank
+% (the action macros in ismsa/reports/homeContent) also rank
 % the registers, so that every home has the same order, whatever the libraries and the order
 % of the clicks.
 %
@@ -167,7 +167,7 @@ ismsa_parentOrderInPlace(Parent, Card) :-
 % after the compliance register, and "Documents" moves after them. A home with another order can
 % need more programs. Then the click moves the registers
 % nearer to the order, and the next click continues. The button that adds the area cards
-% (ismsa/reports/homeDashboard) runs the program eight times, because the area cards and
+% (ismsa/reports/homeContent) runs the program eight times, because the area cards and
 % "Documents" change their places in every older programme, and the longest row of moved cards
 % can have seven cards.
 %

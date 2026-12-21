@@ -50,6 +50,12 @@ tests/module-documentation-links.sh
 
 The test `tests/improvements-reports.py` renders the reports of the Improvements list and the button "Record an improvement". It passes when it prints "PASS".
 
+The test `tests/report-solves.py` checks that the start page, the area cards, and the status block of an activity do not nest a report with a query. Each such report calculates the whole project again. It passes when it prints "PASS".
+
+----
+python3 tests/report-solves.py
+----
+
 The test `tests/area-cards-migration.py` copies the project to a temporary folder and runs the programs of the button "Add the area cards" on two test programmes: S5, with the area pages of a development version before 1.17.0, and L1, an older programme. Then it checks that nothing is left to move, that each activity is in the list of its area, and that the progress, the assessments, and "Needs attention" do not change. It takes a few minutes. It passes when it prints "PASS".
 
 ----

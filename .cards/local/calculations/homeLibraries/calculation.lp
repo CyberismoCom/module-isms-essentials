@@ -21,7 +21,7 @@
 % The planned evidence, such as the processes, is created with the buttons in the controls.
 % A library has one button on the home card of the new home. The button adds all parts of the
 % library that are missing, each to its extension point (the action macro, since 2026-12-02).
-% The report ismsa/reports/installLibraries shows the buttons of the libraries that the answers
+% The report ismsa/reports/homeContent shows the buttons of the libraries that the answers
 % on the home card require (ismsa/calculations/libraryChoice). The button label of a fact is
 % used only by ismsa/reports/installExtension, on the registers of the old home.
 
@@ -199,7 +199,7 @@ ismsa_homeFrameworkAdded(Home, Framework) :-
     ismsa_libraryAdded(Home, Library).
 
 % ismsa_homeLibraryNotCovered(Home, Library, NotCovered): the text "Does not cover" of the library
-% in the programme (ismsa/reports/homeLibraryCoverage).
+% in the programme (ismsa/reports/homeContent).
 
 ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
     ismsa_libraryCoverageWithFramework(Library, Framework, NotCovered),

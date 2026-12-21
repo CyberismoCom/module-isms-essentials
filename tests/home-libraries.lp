@@ -1037,7 +1037,7 @@ result(("FAIL AI asset is not an asset", Title)) :-
     not ismsa_asset(Asset, "AI asset").
 
 %
-% The button of a library (the action macro in ismsa/reports/installLibraries)
+% The button of a library (the action macro in ismsa/reports/homeContent)
 %
 % Each library that is not in the home in full has one button. The button adds every missing
 % part of the library and of the libraries that it includes, in the first two runs of

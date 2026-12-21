@@ -12,7 +12,7 @@
 %
 % A library of the home is a template. Install it with a fact that names one of these
 % identifiers as the ExtensibleCard. In the new home, all buttons are on the home card:
-% ismsa/reports/installLibraries groups the facts by their module description, and shows one
+% ismsa/reports/homeContent groups the facts by their module description, and shows one
 % button for each library that is not in the home in full. The button creates each missing part
 % under its extension point (see "Adding the parts of a library with one click" below). The
 % registers of the new home do not show buttons.
@@ -69,8 +69,7 @@
 %
 % Library parts of a home
 %
-% These rules are used by the reports ismsa/reports/installLibraries and
-% ismsa/reports/homeLibrarySection on the home card.
+% These rules are used by the section "Libraries" of the home card (ismsa/reports/homeContent).
 %
 % ismsa_libraryPart(Home, Library, Template, Target): a part of a library that can be installed
 % in the home. Target is the card under which the button creates the template: the home card, or
@@ -114,8 +113,7 @@ ismsa_libraryPartInstalled(Home, Template) :-
 %
 % Adding the parts of a library with one click
 %
-% The buttons of the home card are action macros (ismsa/reports/homeSetUp and
-% ismsa/reports/installLibraries). A click runs the same logic program three times. Each run
+% The buttons of the home card are action macros (ismsa/reports/homeContent). A click runs the same logic program three times. Each run
 % creates the missing parts, and it ranks the registers of the home
 % (ismsa/calculations/homeRegisterOrder). This rule gives the parts:
 %

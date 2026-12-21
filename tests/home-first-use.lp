@@ -372,7 +372,7 @@ result(("FAIL stored answer lost", Id, Question)) :-
     not ismsa_homeAnswer(Home, Question, Value).
 
 %
-% The button that adds the libraries (the action macro in ismsa/reports/homeSetUp)
+% The button that adds the libraries (the action macro in ismsa/reports/homeContent)
 %
 % One click adds every missing part of every library that the answers need. The button runs
 % its logic program three times, and each run creates the cards that
@@ -489,7 +489,7 @@ result(("FAIL order of a part", Id, Template, Order)) :-
     ismsa_installableExtension(_, Library, Template, _, _),
     not ismsa_libraryRank(Library, Order).
 
-% The button of one library in the section "Libraries" (ismsa/reports/installLibraries) uses
+% The button of one library in the section "Libraries" (ismsa/reports/homeContent) uses
 % ismsa_libraryPartToAdd/4 without the answers. L6 has no answers and no libraries, so each part
 % that has its extension point in the home can be added with the button of its library: ten
 % parts. The register "AI tools" is not one of them, because L6 has no asset register yet.

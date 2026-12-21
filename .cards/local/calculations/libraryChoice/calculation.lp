@@ -3,7 +3,7 @@
 %
 % The home card asks seven yes or no questions, and an eighth when a module gives a library for
 % ISO/IEC 27001. The answers are hidden fields of the home card
-% type, edited with field macros in the section "Libraries" (ismsa/reports/homeLibrarySection).
+% type, edited with field macros in the section "Libraries" (ismsa/reports/homeContent).
 % These rules decide which libraries the home needs, and why the other libraries are not needed.
 %
 % A "yes" always adds and a "no" always removes (E10-D11, 2026-11-23):

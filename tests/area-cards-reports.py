@@ -24,9 +24,9 @@ import tempfile
 CHECKS = [
     ('homeContent', 'ismsa_tunfxhm0', 'Information security management basics. Missing: Improvements.',
      'the notice of a partly added library in L7 names the list that the library misses'),
-    ('homeDashboard', 'ismsa_nq41qqwn', '5 cards of evidence are not in their places yet',
+    ('homeContent', 'ismsa_nq41qqwn', '5 cards of evidence are not in their places yet',
      'the dashboard of N1 shows the notice of the button "Move the cards"'),
-    ('homeDashboard', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',
+    ('homeContent', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',
      'the notice counts the lists Risks, Incidents, and Compliance requirements that are still on the home'),
     ('areaPage', 'ismsa_ci61mi74', 'activity_ismsa_egy50w0a',
      'the Risks card shows the activity of its list that is in no step'),
@@ -36,14 +36,20 @@ CHECKS = [
      'the table of "Owners and status" has a row for the Assets card'),
     ('homeContent', 'ismsa_nq41qqwn', 'Owners and status',
      'the home card shows "Owners and status", because the Activities lists are hidden'),
-    ('homeDocuments', 'ismsa_z2b44k4i', 'ismsa_lfrehnrd',
-     'the Documents list shows the activity of a document under an area card'),
-    ('homeDocuments', 'ismsa_z2b44k4i', 'ismsa_4c00ahul',
-     'the Documents list shows the area card that a document is under'),
+    # The blocks that homeContent, areaPage, and activityStatus have themselves, and not in a nested
+    # report
+    ('homeContent', 'ismsa_nq41qqwn', '*One activity needs attention.*',
+     'the home card shows the block "Needs attention"'),
+    ('homeContent', 'ismsa_g04dsanv', '* [x] *Security response and compliance basics*: added. Chosen because',
+     'the section "Libraries" lists the libraries that the answers need'),
+    ('areaPage', 'ismsa_ci61mi74', 'Decide whether the governance programme needs this activity.',
+     'an area card asks whether an open activity is needed'),
+    ('activityStatus', 'ismsa_egy50w0a', 'Decide whether the governance programme needs this activity.',
+     'the status block of an open activity asks whether the activity is needed'),
     # Home C1 (ismsa_yt892ym6): the content measures of Assets and Risks (E20-D15, E20-D16)
-    ('homeDashboard', 'ismsa_yt892ym6', 'Asset management: 33%',
+    ('homeContent', 'ismsa_yt892ym6', 'Asset management: 33%',
      'the tile Asset management shows the share of the assets that are evaluated'),
-    ('homeDashboard', 'ismsa_yt892ym6', 'Risk management: 33%, 1 too high',
+    ('homeContent', 'ismsa_yt892ym6', 'Risk management: 33%, 1 too high',
      'the tile Risk management shows the share of the open risks with a treatment plan, and the risks over the acceptable level'),
     ('areaContentSummary', 'ismsa_lqjfube6', '1 of 3 assets evaluated',
      'the card Assets shows the summary of the assets'),
@@ -68,29 +74,30 @@ CHECKS = [
      'an area card lists a document under Documents that is evidence of an activity of the area'),
     ('areaPage', 'ismsa_4c00ahul', 'The documents of all areas are in the list <<ismsa_z2b44k4i>>',
      'an area card points to the list Documents'),
-    ('homeDocuments', 'ismsa_z2b44k4i', '|<<ismsa_6pui5jrd>>\n|Draft\n|<<ismsa_4c00ahul>>',
-     'the Documents list shows the area of a document under it, from its activity'),
-    ('installLibraries', 'ismsa_nq41qqwn', 'The lists go to their area cards',
+    ('homeContent', 'ismsa_nq41qqwn', 'The lists go to their area cards',
      'the library button says where its lists go'),
-    ('homeDashboard', 'ismsa_9tkdylid', 'Work done in each area. Click a tile to open the area.',
+    ('homeContent', 'ismsa_9tkdylid', 'Work done in each area. Click a tile to open the area.',
      'the legend is short, so that the tiles do not cut it off'),
-    ('homeDocuments', 'ismsa_6zjh4vyd', 'has no current documents yet',
-     'the empty Documents card says where the documents are'),
-    ('homeDocuments', 'ismsa_wx1u7gyh', '<<ismsa_m72tyk05>>, <<ismsa_kw2h7vr9>>',
-     'a document of two activities shows both activities, for example the training and awareness plan'),
     # E20-D31: each step of "All steps" names the area card of its activity. Home L7 (ismsa_tunfxhm0)
     # has all libraries. The training is in the group "Plan continuous improvement", but in the
     # area Foundation.
-    ('gettingStarted', 'ismsa_tunfxhm0', '[Run security training and awareness] (not started, area Foundation)',
+    ('homeContent', 'ismsa_tunfxhm0', '[Run security training and awareness] (not started, area Foundation)',
      'a step names its area, also when the area is not the area of most steps of its group'),
-    ('gettingStarted', 'ismsa_tunfxhm0', '[Handle nonconformities and improvements] (not started, area Evaluation and improvement)',
+    ('homeContent', 'ismsa_tunfxhm0', '[Handle nonconformities and improvements] (not started, area Evaluation and improvement)',
      'a step names its area'),
-    # E20 I6: L10 (ismsa_85xta2fg) answers "yes" only to the AI question. Step 5 says why it adds
-    # the asset and risk management library.
+    # E20 I6: step 5 says why it adds a library that no answer chose. L9 (ismsa_cgk8g484) has the
+    # recommended answers and shows the guided set-up.
+    ('homeContent', 'ismsa_cgk8g484', 'Security response and compliance basics (needed by Information security management basics)',
+     'step 5 on the home card names the library that needs an included library'),
+    # L10 (ismsa_85xta2fg) answers "yes" only to the AI question. Its home card shows the dashboard,
+    # so only the deprecated report shows this reason.
     ('homeSetUp', 'ismsa_85xta2fg', 'Asset and risk management (needed by AI use basics), AI use basics',
-     'step 5 names the library that needs an included library'),
+     'step 5 of the deprecated report names the library that needs an included library'),
+    # L11 (ismsa_b9ndxx9h) shows the guided set-up. ABSENT checks that its step 5 gives no reason.
+    ('homeContent', 'ismsa_b9ndxx9h', 'Guided set-up',
+     'the home card of L11 shows the guided set-up'),
     # E20 I5: L1 (ismsa_g04dsanv) has no ISO/IEC 27001 library, so the coverage asks to add it
-    ('homeLibraryCoverage', 'ismsa_g04dsanv', 'Add the ISO/IEC 27001 library for these',
+    ('homeContent', 'ismsa_g04dsanv', 'Add the ISO/IEC 27001 library for these',
      'the coverage asks to add the ISO/IEC 27001 library when the programme does not have it'),
     # E20-D34 (N5): without the ISO/IEC 27001 library, the coverage keeps the text of a starter kit.
     ('homeContent', 'ismsa_g04dsanv', 'It does not mean ready for certification',
@@ -111,31 +118,45 @@ CHECKS = [
 WITH_PARAMETERS = [
     # E20-D30 (M1): L7 has the activity "Handle nonconformities and improvements", but not the
     # Improvements list. The notice names the library that is partly added.
-    ('homeSetUp', 'ismsa_tunfxhm0', {'notice': True},
+    ('homeContent', 'ismsa_tunfxhm0', {},
      'does not have all the content of this library that you chose: Information security management basics',
      'the notice names a library that is partly added'),
     # L5 (ismsa_qu1v00mj) has an open question and two libraries that are not added in full. The
     # notice shows both, so that the open question does not hide the libraries.
-    ('homeSetUp', 'ismsa_qu1v00mj', {'notice': True}, '*Answers:*',
+    ('homeContent', 'ismsa_qu1v00mj', {}, '*Answers:*',
      'the notice shows the open question'),
-    ('homeSetUp', 'ismsa_qu1v00mj', {'notice': True}, 'these libraries that you chose: Asset and risk management, NIS2 basics',
+    ('homeContent', 'ismsa_qu1v00mj', {}, 'these libraries that you chose: Asset and risk management, NIS2 basics',
      'the notice shows the libraries also while a question is open'),
+    ('homeRegisterContent', 'ismsa_z2b44k4i', {'register': 'processes'}, 'ismsa_lfrehnrd',
+     'the Documents list shows the activity of a document under an area card'),
+    ('homeRegisterContent', 'ismsa_z2b44k4i', {'register': 'processes'}, 'ismsa_4c00ahul',
+     'the Documents list shows the area card that a document is under'),
+    ('homeRegisterContent', 'ismsa_z2b44k4i', {'register': 'processes'}, '|<<ismsa_6pui5jrd>>\n|Draft\n|<<ismsa_4c00ahul>>',
+     'the Documents list shows the area of a document under it, from its activity'),
+    ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'has no current documents yet',
+     'the empty Documents card says where the documents are'),
+    ('homeRegisterContent', 'ismsa_wx1u7gyh', {'register': 'processes'}, '<<ismsa_m72tyk05>>, <<ismsa_kw2h7vr9>>',
+     'a document of two activities shows both activities, for example the training and awareness plan'),
     # E20-D41: the Documents card of a programme with area cards has the buttons that create
     # documents.
     ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
      'the Documents card of a programme with area cards has the buttons that create documents'),
 ]
 
+# The deprecated reports, which ismsa/reports/homeContent replaces, still render on N1.
+DEPRECATED = ['homeSetUp', 'homeDashboard', 'gettingStarted', 'homeLibrarySection',
+              'installLibraries', 'homeLibraryCoverage']
+
 # (report, card, parameters, text that the output must not contain, what the check means)
 ABSENT = [
     # E20-D34 (N5): only a programme with the ISO/IEC 27001 library names the certification body.
     ('homeContent', 'ismsa_g04dsanv', {}, 'certification body',
      'the coverage of L1, without the ISO/IEC 27001 library, does not say that the library covers the clauses'),
-    ('homeSetUp', 'ismsa_b9ndxx9h', {}, '(needed by',
+    ('homeContent', 'ismsa_b9ndxx9h', {}, '(needed by',
      'step 5 of L11 gives no reason, because L11 answers "yes" to the question about the asset risks'),
     ('areaPage', 'ismsa_lqjfube6', {}, 'Write a policy, a process, or a plan of this area here',
      'an area card has no buttons that create documents: they are on the list Documents (E20-D41)'),
-    ('installLibraries', 'ismsa_nq41qqwn', {}, 'area cards Asset management and Risk management',
+    ('homeContent', 'ismsa_nq41qqwn', {}, 'area cards Asset management and Risk management',
      'the lists of the information security management library go to Foundation and to Evaluation and improvement, so the text does not name Assets and Risks'),
 ]
 
@@ -183,6 +204,10 @@ def main():
                 failures.append(f'{report} on {card}: the output has an error')
             if text in out:
                 failures.append(f'{report} on {card}: {meaning} ("{text}" found)')
+        for report in DEPRECATED:
+            out = render(report, 'ismsa_nq41qqwn', folder)
+            if 'rror' in out or not out.strip():
+                failures.append(f'{report}: the deprecated report does not render')
     for failure in failures:
         print('FAIL', failure)
     if failures:

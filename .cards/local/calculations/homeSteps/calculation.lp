@@ -1,9 +1,8 @@
 %
 % Steps of the ISMS home
 %
-% The home card shows the steps in two places: the checklist "All steps"
-% (ismsa/reports/gettingStarted) and the dashboard (ismsa/reports/homeDashboard). Both use the facts
-% of this calculation, so that they always agree.
+% The home card (ismsa/reports/homeContent) shows the steps in two places: the checklist "All steps"
+% and the dashboard. Both use the facts of this calculation, so that they always agree.
 %
 % The steps are only for the homes made from ismsa/templates/moduleHome2 (ismsa_newHome/1 in
 % ismsa/calculations/homeControl).
@@ -75,7 +74,7 @@ ismsa_homeShownAnswer(Home, Question, "no") :-
 % Libraries are not removed, so a home with a library keeps the dashboard.
 %
 % Set-up steps that are open in a home with the dashboard show as a notice above the dashboard
-% (ismsa/reports/homeSetUp with the parameter "notice"). For example, a new "yes" answer chooses
+% (ismsa/reports/homeContent). For example, a new "yes" answer chooses
 % a library that is not in the home yet.
 %
 
@@ -104,7 +103,7 @@ ismsa_homeSetUpStepNext(Home, N) :-
 % The libraries in the set-up
 %
 % The set-up and the set-up notice show one button that adds every missing part of every library
-% that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs its
+% that the answers need (the action macro in ismsa/reports/homeContent). The button runs its
 % program three times, as the buttons of the libraries do. It adds the parts that the buttons of the
 % required libraries add (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
 %

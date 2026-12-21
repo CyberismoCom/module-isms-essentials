@@ -2,7 +2,7 @@
 % Needs attention
 %
 % These rules find what needs attention in a governance programme (ismsa_newHome). The block
-% "Needs attention" of the dashboard (ismsa/reports/homeAttention) shows a count and a list
+% "Needs attention" of the dashboard (ismsa/reports/homeContent) shows a count and a list
 % for each kind. The rules follow the block of secdeva/reports/projectDashboard.
 %
 
