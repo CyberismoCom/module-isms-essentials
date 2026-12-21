@@ -27,6 +27,14 @@
         {
             "name": "ismsa/fieldTypes/controlOrigin",
             "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/controlSoaScope",
+            "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/identifier",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -37,7 +45,9 @@
         "ismsa/fieldTypes/controlSummary"
     ],
     "optionallyVisibleFields": [
-        "ismsa/fieldTypes/controlOrigin"
+        "ismsa/fieldTypes/controlOrigin",
+        "ismsa/fieldTypes/controlSoaScope",
+        "base/fieldTypes/identifier"
     ],
     "displayName": "Control",
     "description": "A cybersecurity control or mitigation measure"

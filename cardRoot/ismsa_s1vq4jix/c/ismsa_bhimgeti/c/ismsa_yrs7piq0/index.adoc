@@ -25,6 +25,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/risk-acceptance.lp`: the acceptance of risks.
 * `tests/incident-times.lp`: the time fields of an incident. "Detected at" is required, and "Start date and time" is not.
 * `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, the programme that it belongs to, and an activity that is not needed. It also loads the queries of the reports `activityStatus` and `areaPage`, and checks that they have no button for the evidence in the main group.
+* `tests/control-implementation.lp`: the links from the activities to the Annex A controls, and that each mapping names a template of a control and of an activity.
 * `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.

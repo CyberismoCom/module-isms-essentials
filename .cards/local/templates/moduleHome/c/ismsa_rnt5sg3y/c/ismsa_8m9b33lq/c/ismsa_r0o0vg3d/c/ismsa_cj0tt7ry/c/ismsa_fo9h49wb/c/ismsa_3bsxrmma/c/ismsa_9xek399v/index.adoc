@@ -73,4 +73,4 @@ Implementing a Mobile Device Management (MDM) solution to protect laptops and mo
 
 == Relevant evidence
 
-#TODO#: Add relevant evidence
+An activity of the programme that implements this control is linked to it, and the Statement of Applicability lists it. #TODO#: Add other evidence, or remove this line.

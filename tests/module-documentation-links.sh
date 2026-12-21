@@ -39,7 +39,7 @@ test_keys="$(card_keys "$TESTS_DIR")"
 
 count=0
 while IFS= read -r file; do
-  for key in $(grep -oE 'ismsa_[a-z0-9]{8}([^A-Za-z0-9_]|$)' "$file" | cut -c1-14 | sort -u); do
+  for key in $(grep -oE 'ismsa_[a-z0-9]{8}([^A-Za-z0-9_-]|$)' "$file" | cut -c1-14 | sort -u); do
     count=$((count + 1))
     card="$(basename "$(dirname "$file")")"
     if grep -qx "$key" <<<"$test_keys"; then
