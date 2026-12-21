@@ -257,7 +257,12 @@ field(Card, "base/fieldTypes/progress", Percent) :-
     field(Card, "ismsa/fieldTypes/progress", "compliance-score"),
     ismsa_scoreTotal(Card, Percent).
 
+% The condition is the external part count, not "not ismsa_scoreTotal": the
+% total reads the assessments, so a negation of it in a field rule makes the
+% field facts depend on themselves through a negation, and grounding grows.
+
 field(Card, "base/fieldTypes/progress", Percent) :-
     field(Card, "ismsa/fieldTypes/progress", "compliance-score"),
     ismsa_scoreProjectWork(Card, Percent),
-    not ismsa_scoreTotal(Card, _).
+    ismsa_scoreExternalPartCount(Card, Count),
+    Count > 0.
