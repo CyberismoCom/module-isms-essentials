@@ -1,0 +1,5 @@
+The test plans two pieces of evidence for this control. One is a passed review. The other is an archived document, which does not count, so planned evidence is missing.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

@@ -1,11 +1,11 @@
 {
     "rank": "0|n",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-05T19:06:53.810Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 13: Implemented by a task closed as done",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-05T19:06:53.812Z"
+    "lastUpdated": "2026-12-07T22:04:28.131Z"
 }

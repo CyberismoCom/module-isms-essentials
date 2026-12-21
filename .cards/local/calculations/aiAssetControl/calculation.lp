@@ -101,11 +101,12 @@ notification(Asset, "ISMS", "The tool processes personal data",
     ismsa_aiAssetWithPersonalData(Asset),
     not ismsa_disableAssetControl(Asset).
 
-% The register "AI tools" is on the home card when the home had no asset register. When the
-% home gets one later, the register belongs under the supporting assets.
+% An earlier version of the AI use basics library put the register "AI tools" on the home card
+% when the home had no asset register. When such a home gets the asset register, the register
+% "AI tools" stays on the home card. The notification tells the user to move it.
 
-notification(Register, "ISMS", "Move this register to the supporting assets",
-        "This home now has an asset register. Move this register under \"Supporting assets\", so that the AI tools are with the other assets. The controls and the reviews work in both places.") :-
+notification(Register, "ISMS", "Move this list to the supporting assets",
+        "This governance programme has an Assets list. Move this list under \"Supporting assets\", so that the AI tools are with the other assets. The activities and the reviews work in both places.") :-
     field(Register, "base/fieldTypes/identifier", "ismsa_register_ai-tools"),
     parent(Register, Home),
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
@@ -116,10 +117,10 @@ notification(Register, "ISMS", "Move this register to the supporting assets",
 % high-risk use marks the requirement out of scope. The check tells when the requirement is out
 % of scope and the home still has a high-risk AI tool that is not deactivated (2026-11-27).
 
-policyCheckFailure(Requirement, "Compliance requirement", "The home has a high-risk AI tool",
-        "This requirement is out of scope, but an AI tool of this home has the EU AI Act risk category 'High risk'. Mark the requirement in scope, or correct the risk category of the tool.") :-
+policyCheckFailure(Requirement, "Compliance requirement", "The governance programme has a high-risk AI tool",
+        "This requirement is marked as not needed, but an AI tool of this governance programme has the EU AI Act risk category 'High risk'. Mark the requirement as needed, or correct the risk category of the tool.") :-
     field(Requirement, "base/fieldTypes/identifier", "ismsa_aiact_art-26"),
-    field(Requirement, "workflowState", "Out of scope"),
+    field(Requirement, "workflowState", "Not needed"),
     ismsa_closestHome(Requirement, Home),
     ismsa_aiAsset(Asset),
     ismsa_closestHome(Asset, Home),

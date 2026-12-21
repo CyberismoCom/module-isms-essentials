@@ -1,0 +1,5 @@
+Facts: the fixture "Security requirement test: implementation task closed as not applicable" implements this requirement. The task is in the state "Closed as not applicable" and has no assessment, so it is not done work.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

@@ -1,0 +1,11 @@
+{
+    "rank": "0|b",
+    "workflowState": "Active",
+    "createdAt": "2026-12-11T16:49:18.054Z",
+    "links": [],
+    "cardType": "base/cardTypes/checklistItem",
+    "title": "Test checklist item of an expired review",
+    "templateCardKey": "base_ue4gfkxj",
+    "base/fieldTypes/checklistResult": "open",
+    "lastUpdated": "2026-12-11T16:49:18.056Z"
+}

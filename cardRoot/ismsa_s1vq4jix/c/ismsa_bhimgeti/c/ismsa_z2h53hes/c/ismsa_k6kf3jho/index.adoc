@@ -1,0 +1,10 @@
+== Parameters
+
+* `Card`: the key of a card with `ismsa_scoredCard`
+* `Percent`: the share of the counted requirements whose assessment is OK, from 0 to 100
+
+== Description
+
+A requirement that is external as a whole (`ismsa_assessedRequirementWhollyExternal`) is left out. A requirement with an external part counts with the assessment of its other implementations. The fact is missing when no requirement is counted.
+
+The progress of a card with the progress label "compliance-score" is this score.

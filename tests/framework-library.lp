@@ -70,3 +70,22 @@ result(("FAIL library choice complete without the framework library")) :-
 result(("FAIL framework library added by another question", Question)) :-
     ismsa_questionAdds(Question, "the test CRA library", _),
     Question != "cra".
+
+% A required library without a rank is created after the libraries that have one: the button
+% that adds the libraries gives its parts the order 1000 (ismsa_requiredLibraryPartToAdd/4 in
+% ismsa/calculations/homeSteps). This test library has a part and no ismsa_libraryRank fact.
+
+ismsa_frameworkLibrary("cra", "the test library without a rank", "Test library without a rank").
+
+ismsa_installableExtension(
+    "ismsa_register_compliance",
+    "the test library without a rank",
+    "ismsa/templates/testLibraryWithoutRank",
+    "Add the test library without a rank",
+    "ismsa_test_library-without-rank"
+).
+
+result(("FAIL order of a library without a rank", Id)) :-
+    ismsa_fwExpect(Id, "required", _),
+    ismsa_fwTestHome(Id, Home),
+    not ismsa_requiredLibraryPartToAdd(Home, "ismsa/templates/testLibraryWithoutRank", _, 1000).

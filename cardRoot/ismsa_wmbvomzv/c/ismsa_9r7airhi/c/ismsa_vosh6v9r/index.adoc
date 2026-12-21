@@ -1,0 +1,5 @@
+The first review failed. A later review with the same identifier passed. The two reviews are of the same kind, so the later review decides, and the control is OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

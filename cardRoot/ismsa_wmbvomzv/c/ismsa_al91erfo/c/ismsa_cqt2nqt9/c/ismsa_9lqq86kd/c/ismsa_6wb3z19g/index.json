@@ -1,0 +1,14 @@
+{
+    "rank": "0|l",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-11T16:53:19.660Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Test activity S5: in no step",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-11T16:53:19.661Z",
+    "base/fieldTypes/identifier": "ismsa_test_activity-in-no-step"
+}

@@ -1,0 +1,7 @@
+== Parameters
+
+* `Card`: the key of a card
+
+== Description
+
+This module derives the fact for a card whose progress label (`ismsa/fieldTypes/progress`) is "compliance-score". A report can also declare the fact for the card that it shows, so that it can show the scores of any card. The scores count the needed assessed compliance requirements below the card.

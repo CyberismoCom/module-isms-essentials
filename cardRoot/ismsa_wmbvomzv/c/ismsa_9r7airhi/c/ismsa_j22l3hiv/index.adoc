@@ -1,0 +1,5 @@
+The latest review has a short review period and has expired. An earlier review has a long review period and is still valid, but it is superseded and does not count. The control has the policy check failure "All linked reviews have expired" and is Not OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

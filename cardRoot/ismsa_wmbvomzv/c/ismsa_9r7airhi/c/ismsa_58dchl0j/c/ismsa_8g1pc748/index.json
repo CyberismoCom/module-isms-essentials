@@ -1,0 +1,21 @@
+{
+    "rank": "0|b",
+    "workflowState": "Failed",
+    "createdAt": "2026-12-07T12:21:15.143Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_58dchl0j"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "Failed review 22 of kind A",
+    "templateCardKey": "ismsa_hxt7il95",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-07T12:21:16.518Z",
+    "base/fieldTypes/owner": "reviewer@example.com",
+    "base/fieldTypes/identifier": "ismsa_test_review-a",
+    "lastTransitioned": "2026-06-01T10:00:00.000Z",
+    "base/fieldTypes/lastReviewed": "2026-06-01"
+}

@@ -13,8 +13,10 @@
 %   answers to the questions about the work, and the user decides. When a recommended library
 %   is left out, the requirements of the framework show the gap.
 % - The question about the use of AI is a question of fact, like the questions about the
-%   frameworks: the EU AI Act applies to every organisation that uses AI. A "yes" adds only the
-%   AI use basics library, which works without the other libraries (2026-11-27).
+%   frameworks: the EU AI Act applies to every organisation that uses AI. A "yes" adds the AI
+%   use basics library and the asset and risk management library (2026-12-06). The AI tools are
+%   supporting assets of the asset register, and the home manages their risks with the other
+%   risks.
 % - The checklist of a framework can come from another module. That module declares
 %   ismsa_frameworkLibrary/3 (see below), for example eucra for the CRA.
 %
@@ -29,19 +31,52 @@ ismsa_homeQuestion("ownServices", "ismsa/fieldTypes/homeOwnServices").
 ismsa_homeQuestion("nis2", "ismsa/fieldTypes/homeNis2").
 ismsa_homeQuestion("aiUse", "ismsa/fieldTypes/homeAiUse").
 
-ismsa_homeAnswer(Home, Question, Answer) :-
+% ismsa_homeAnswer(Home, Question, Answer)
+%
+% Each rule names its field as a constant. Do not read the field through ismsa_homeQuestion with
+% a variable field name. Gringo finds the dependencies of a rule by unification, so
+% field(Home, Field, Answer) with a variable Field depends on every calculated field, also on
+% progress. Progress depends on hiddenInTreeView, which depends on these answers through the
+% set-up of the home. In that cycle, gringo cannot evaluate the counts of the progress
+% calculations, and grounds every combination of their values. A project with about 1,000 cards
+% then grounds 39 million rules and takes minutes for each query.
+% Keep these rules in step with ismsa_homeQuestion/2.
+
+ismsa_homeAnswer(Home, "centralWork", Answer) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
-    ismsa_homeQuestion(Question, Field),
-    field(Home, Field, Answer).
+    field(Home, "ismsa/fieldTypes/homeCentralWork", Answer).
+ismsa_homeAnswer(Home, "cra", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeCra", Answer).
+ismsa_homeAnswer(Home, "fullIsms", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeFullIsms", Answer).
+ismsa_homeAnswer(Home, "assetRisks", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeAssetRisks", Answer).
+ismsa_homeAnswer(Home, "ownServices", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeOwnServices", Answer).
+ismsa_homeAnswer(Home, "nis2", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeNis2", Answer).
+ismsa_homeAnswer(Home, "aiUse", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeAiUse", Answer).
 
 % A question is included in another question when a "yes" to the other question already adds
-% its libraries. The home card shows the text in place of the answer, and the question needs no
-% answer. A "yes" to the ISMS question adds the asset and risk management library.
+% its libraries. The home card shows "Yes, included in ..." in place of the answer, and the
+% question needs no answer. A "yes" to the ISMS question or to the AI question adds the asset
+% and risk management library. A question has one text, and the ISMS comes first.
 %
-% ismsa_questionIncluded(Home, Question, Text)
+% ismsa_questionIncluded(Home, Question, In): In completes the sentence "Yes, included in ...".
 
-ismsa_questionIncluded(Home, "assetRisks", "Included in the ISMS") :-
+ismsa_questionIncluded(Home, "assetRisks", "the ISMS") :-
     ismsa_homeAnswer(Home, "fullIsms", "yes").
+
+ismsa_questionIncluded(Home, "assetRisks", "AI use basics") :-
+    ismsa_homeAnswer(Home, "aiUse", "yes"),
+    not ismsa_homeAnswer(Home, "fullIsms", "yes").
 
 ismsa_homeQuestionDone(Home, Question) :-
     ismsa_homeAnswer(Home, Question, _).
@@ -71,17 +106,25 @@ ismsa_choiceLibrary("the AI use basics library", "AI use basics").
 %
 
 ismsa_questionAdds("centralWork", "the security response and compliance basics library",
-        "you do the central security work in this home").
+        "you do the shared work in this programme").
 ismsa_questionAdds("fullIsms", "the information security management basics library",
-        "you want an ISMS in this home").
+        "you want an ISMS in this programme").
 ismsa_questionAdds("fullIsms", "the asset and risk management library",
-        "you want an ISMS in this home").
+        "you want an ISMS in this programme").
 ismsa_questionAdds("assetRisks", "the asset and risk management library",
-        "you manage the risks of your assets in this home").
+        "you manage the risks of your assets in this programme").
 ismsa_questionAdds("ownServices", "the security operations basics library",
-        "you manage the security of your own IT or cloud services in this home").
+        "you manage the security of your own IT or cloud services in this programme").
 ismsa_questionAdds("nis2", "the NIS2 basics library", "you follow NIS2").
 ismsa_questionAdds("aiUse", "the AI use basics library", "you use AI tools in your work").
+
+% A question that adds a library also adds the libraries that it includes
+% (ismsa_libraryIncludes/2 in ismsa/calculations/extensions). So a "yes" to the AI question adds
+% the asset and risk management library.
+
+ismsa_questionAdds(Question, Included, Reason) :-
+    ismsa_questionAdds(Question, Library, Reason),
+    ismsa_libraryIncludes(Library, Included).
 
 %
 % Framework libraries of other modules
@@ -101,6 +144,26 @@ ismsa_frameworkApplies("nis2", "you follow NIS2", "You do not follow NIS2.").
 
 ismsa_choiceLibrary(Library, Title) :-
     ismsa_frameworkLibrary(_, Library, Title).
+
+%
+% The name of a library on the home card
+%
+% ismsa_libraryTitle(Library, Title): a choice library has its title. A library of another module
+% that the questions do not decide has no title, and the home card shows its module description.
+% The answers can require such a library, when a chosen library includes it
+% (ismsa_libraryIncludes/2).
+%
+
+ismsa_libraryTitle(Library, Title) :-
+    ismsa_choiceLibrary(Library, Title).
+
+ismsa_libraryTitle(Library, Library) :-
+    ismsa_installableExtension(_, Library, _, _, _),
+    not ismsa_choiceLibrary(Library, _).
+
+ismsa_libraryTitle(Library, Library) :-
+    ismsa_libraryIncludes(_, Library),
+    not ismsa_choiceLibrary(Library, _).
 
 ismsa_questionAdds(Framework, Library, Reason) :-
     ismsa_frameworkLibrary(Framework, Library, _),
@@ -172,20 +235,21 @@ ismsa_answerAgainstRecommendation(Home, Question) :-
 %
 
 ismsa_libraryNotNeededReason(Home, "the security response and compliance basics library",
-        "You do the central security work outside this home.") :-
+        "You do the shared work outside this programme.") :-
     ismsa_homeAnswer(Home, "centralWork", "no").
 
 ismsa_libraryNotNeededReason(Home, "the information security management basics library",
-        "You do not want an ISMS in this home.") :-
+        "You do not want an ISMS in this programme.") :-
     ismsa_homeAnswer(Home, "fullIsms", "no").
 
 ismsa_libraryNotNeededReason(Home, "the asset and risk management library",
-        "You do not want an ISMS in this home, and you do not manage the risks of your assets here.") :-
+        "You do not want an ISMS in this programme, you do not manage the risks of your assets here, and you do not use AI tools in your work.") :-
     ismsa_homeAnswer(Home, "fullIsms", "no"),
-    ismsa_homeAnswer(Home, "assetRisks", "no").
+    ismsa_homeAnswer(Home, "assetRisks", "no"),
+    ismsa_homeAnswer(Home, "aiUse", "no").
 
 ismsa_libraryNotNeededReason(Home, "the security operations basics library",
-        "You do not manage the security of your own IT or cloud services in this home.") :-
+        "You do not manage the security of your own IT or cloud services in this programme.") :-
     ismsa_homeAnswer(Home, "ownServices", "no").
 
 ismsa_libraryNotNeededReason(Home, "the NIS2 basics library", "You do not follow NIS2.") :-
@@ -216,22 +280,42 @@ ismsa_libraryUndecided(Home, Library) :-
 %
 % The state of each library in a home
 %
-% A library is added when all its parts are in the home (see ismsa_libraryPart/5 in
-% ismsa/calculations/extensions), and partly added when only some are.
+% A library is added when all its parts are in the home (see ismsa_libraryPart/4 in
+% ismsa/calculations/extensions), and every library that it includes is added
+% (ismsa_libraryIncludes/2). It is partly added when the home has only some of this.
 %
 
 ismsa_libraryInHome(Home, Library) :-
-    ismsa_libraryPart(Home, Library, _, _, _).
+    ismsa_libraryPart(Home, Library, _, _).
 
 ismsa_libraryAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
-    ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _, _).
+    ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _);
+    ismsa_libraryAdded(Home, Included) : ismsa_libraryIncludes(Library, Included).
 
 ismsa_libraryPartlyAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
     not ismsa_libraryAdded(Home, Library),
-    ismsa_libraryPart(Home, Library, Template, _, _),
+    ismsa_libraryPart(Home, Library, Template, _),
     ismsa_libraryPartInstalled(Home, Template).
+
+% ismsa_libraryOfOtherModule(Home, Library): a library in the home that the questions do not
+% decide. The home card lists it under "Libraries of other modules", unless the answers require
+% it. A required library is listed once, with the libraries that the user chose.
+
+ismsa_libraryOfOtherModule(Home, Library) :-
+    ismsa_libraryInHome(Home, Library),
+    not ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired(Home, Library).
+
+% The parts of a library can all go to a register of a library that it includes. The library
+% then has no part in the home before the included library is added. The home card lists it
+% when its button can add a part (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
+
+ismsa_libraryOfOtherModule(Home, Library) :-
+    ismsa_libraryButtonPartToAdd(Home, Library, _, _, _),
+    not ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired(Home, Library).
 
 % The choice is complete when every question is answered and every required library is added.
 

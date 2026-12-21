@@ -1,0 +1,19 @@
+{
+    "rank": "0|zy",
+    "workflowState": "Closed as not applicable",
+    "createdAt": "2026-12-05T18:50:42.773Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_czieypaw"
+        }
+    ],
+    "cardType": "base/cardTypes/task",
+    "title": "Security requirement test: implementation task closed as not applicable",
+    "templateCardKey": "base_3",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-05T18:51:11.436Z",
+    "base/fieldTypes/owner": "owner@example.com",
+    "base/fieldTypes/justification": "The work is not needed for this product.",
+    "lastTransitioned": "2026-12-05T18:51:11.435Z"
+}

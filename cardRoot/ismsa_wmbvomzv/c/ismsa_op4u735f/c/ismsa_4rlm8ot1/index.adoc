@@ -1,0 +1,7 @@
+Facts: the fixture "Security review asks for changes" refines this requirement with "refines". That fixture is Not OK, so the refinement is a failing verification.
+
+Expected stage in the test: "Not OK", the same as in the app.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

@@ -1,16 +1,24 @@
 {
     "title": "Internal control 3: Valid document evidence",
     "cardType": "ismsa/cardTypes/internalControl",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|aad",
     "base/fieldTypes/owner": "a@example.com",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
-    "lastUpdated": "2026-09-04T19:18:01.128Z",
+    "lastUpdated": "2026-12-07T22:04:24.068Z",
     "links": [
         {
             "linkType": "ismsa/linkTypes/implements",
             "cardKey": "ismsa_8vpdufxq"
+        },
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_rici52sl"
+        },
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "ismsa_hgmnjzt2"
         }
     ],
     "base/fieldTypes/reviewMonth": "january",

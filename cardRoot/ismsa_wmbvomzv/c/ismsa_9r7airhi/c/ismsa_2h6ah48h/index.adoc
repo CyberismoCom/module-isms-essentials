@@ -1,0 +1,5 @@
+This control has an archived document and a document in the Draft state. The draft is not ready, so the control is in progress.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

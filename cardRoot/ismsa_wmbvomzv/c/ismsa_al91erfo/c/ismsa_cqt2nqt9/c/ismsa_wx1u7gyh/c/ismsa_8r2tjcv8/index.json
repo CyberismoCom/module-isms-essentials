@@ -1,0 +1,17 @@
+{
+    "rank": "0|e",
+    "workflowState": "Archived",
+    "createdAt": "2026-12-11T16:49:22.421Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_wetcdils"
+        }
+    ],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "Test archived document S5: a task is open under it",
+    "templateCardKey": "ismsa_hl0pimt0",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-11T16:49:40.805Z"
+}

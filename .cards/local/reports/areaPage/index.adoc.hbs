@@ -1,0 +1,86 @@
+{{#each results}}
+{{#if this.noActivities}}
+
+This governance programme has no activities in this area yet. To add them, add a library in the section "Libraries" of xref:{{this.home}}.adoc[{{{this.homeTitle}}}].
+
+{{/if}}
+{{#if this.total}}
+
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done or not needed",
+  "segments": [
+    { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
+    { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_open}}", "count": {{this.count_open}}, "colour": "blue" },
+    { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
+    { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
+  ]
+{{/report}}
+
+{{/if}}
+{{#each this.active}}
+[.{{this.tone}}]
+====
+[discrete#activity_{{this.key}}]
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} - [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
+
+{{#if this.nextStep}}
+_The next step of the governance programme._
+
+{{/if}}
+{{this.stepText}}.
+
+{{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#if (eq this.workflowState "Open")}}
+{{#report}}
+  "name": "ismsa/reports/activityScoping",
+  "cardKey": "{{this.key}}"
+{{/report}}
+{{/if}}
+
+{{#each this.items}}
+{{#if this.own}}
+* [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
+{{else}}
+* {{#if this.label}}[.badge.{{this.tone}}]*{{this.label}}* {{/if}}xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}{{#if this.failures}}: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
+{{/if}}
+{{/if}}
+{{/each}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
+{{/each}}
+
+{{#if this.canCreate}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/if}}
+{{/each}}
+--
+{{/if}}
+====
+
+{{/each}}
+{{#if this.done}}
+.Done and not needed ({{this.doneCount}})
+[%collapsible]
+====
+{{#each this.done}}
+* [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+{{/each}}
+====
+{{/if}}
+{{/each}}

@@ -1,0 +1,9 @@
+== Parameters
+
+* `Control`: the key of an activity
+* `Assessment`: the key of a value of `base/fieldTypes/assessment`
+* `Explanation`: the text of the assessment explanation
+
+== Description
+
+Each activity gets exactly one fact. The fields "Assessment" and "Assessment explanation" are derived from it, unless a person overrides the assessment. Read this predicate to get the calculated value, also when the field is overridden.

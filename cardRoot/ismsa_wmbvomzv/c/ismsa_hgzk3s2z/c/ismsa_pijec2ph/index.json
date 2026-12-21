@@ -1,11 +1,11 @@
 {
     "rank": "0|m",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-05T19:06:52.274Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 12: Implemented only by a task closed as not applicable",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-05T19:06:52.277Z"
+    "lastUpdated": "2026-12-07T22:04:28.130Z"
 }

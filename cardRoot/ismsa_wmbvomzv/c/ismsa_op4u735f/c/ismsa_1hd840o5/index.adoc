@@ -1,0 +1,1 @@
+A review that has passed but has no owner, so it fails a policy check of base. It verifies "Two failing verifications, one of them a review without an owner".

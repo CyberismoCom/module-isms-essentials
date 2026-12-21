@@ -1,0 +1,14 @@
+{
+    "rank": "0|zz",
+    "workflowState": "Closed as not applicable",
+    "createdAt": "2026-12-05T18:50:44.301Z",
+    "links": [],
+    "cardType": "base/cardTypes/task",
+    "title": "Security requirement test: verifying task closed as not applicable",
+    "templateCardKey": "base_3",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-05T18:51:13.090Z",
+    "base/fieldTypes/owner": "owner@example.com",
+    "base/fieldTypes/justification": "The work is not needed for this product.",
+    "lastTransitioned": "2026-12-05T18:51:13.090Z"
+}

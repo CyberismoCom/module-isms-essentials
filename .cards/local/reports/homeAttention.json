@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/homeAttention",
+    "displayName": "Needs attention",
+    "category": "Governance programme",
+    "description": "Shows what needs attention in a governance programme, with a count and a list for each kind"
+}

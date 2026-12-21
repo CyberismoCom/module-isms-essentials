@@ -1,0 +1,5 @@
+A review failed in the morning. Another review passed in the afternoon of the same day. The review dates are the same, so the time of the last transition decides, and the control is OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

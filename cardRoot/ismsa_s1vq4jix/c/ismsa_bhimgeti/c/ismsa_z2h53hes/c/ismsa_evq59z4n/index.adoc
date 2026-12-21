@@ -1,0 +1,11 @@
+== Parameters
+
+* `ControlIdentifier`: the identifier of the activity
+* `EvidenceIdentifier`: the identifier of the evidence card
+* `EvidenceTitle`: the title of the evidence, for the button and the messages
+
+== Description
+
+A card with the evidence identifier in the same programme is linked to the activity as evidence. While it is missing, the activity is not OK. The facts of this module are in `ismsa/calculations/homeLibraries`.
+
+The fact does not create a button. To show a button that creates the evidence, the content of the activity calls the report `ismsa/reports/createEvidence` with the parameters `identifier` and `template`, and optionally `buttonLabel`. Without `template`, the report shows no button. The parameter `hint` then tells the user where the evidence is.

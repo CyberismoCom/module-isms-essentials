@@ -1,0 +1,18 @@
+{
+    "title": "Draft doc 29",
+    "cardType": "base/cardTypes/controlledDocument",
+    "workflowState": "Draft",
+    "rank": "0|c",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_2h6ah48h"
+        }
+    ],
+    "templateCardKey": "base_5",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z"
+}

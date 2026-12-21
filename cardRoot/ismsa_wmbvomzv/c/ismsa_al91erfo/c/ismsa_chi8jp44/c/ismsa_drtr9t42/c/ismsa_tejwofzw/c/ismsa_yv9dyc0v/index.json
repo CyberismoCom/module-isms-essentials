@@ -1,6 +1,6 @@
 {
     "rank": "0|e",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-25T20:43:59.645Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
@@ -10,5 +10,5 @@
     "base/fieldTypes/identifier": "ismsa_aiact_art-50",
     "ismsa/fieldTypes/requirementOrigin": "EU AI Act (Regulation (EU) 2024/1689)",
     "base/fieldTypes/adoptionStep": "step2",
-    "lastUpdated": "2026-11-25T20:43:59.653Z"
+    "lastUpdated": "2026-12-07T22:04:28.145Z"
 }

@@ -1,0 +1,5 @@
+The first review failed. A later review passed and was then reopened. The reopened review is a draft that still has a review date. A draft does not supersede another review, so the failed review counts, and the control is Not OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

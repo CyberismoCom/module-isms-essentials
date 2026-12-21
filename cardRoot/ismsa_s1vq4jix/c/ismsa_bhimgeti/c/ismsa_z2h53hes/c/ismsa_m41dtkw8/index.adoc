@@ -1,0 +1,10 @@
+== Parameters
+
+* `Requirement`: the key of an assessed compliance requirement
+* `Identifier`: the identifier of the programme implementation
+
+== Description
+
+The module that maps the requirement declares this fact in place of `ismsa_missingImplementation`. This module declares it for the planned activities of `ismsa_plannedImplementation`. The secure development essentials module declares it for its shared activities.
+
+The requirement is assessed on the rest of its implementation. A requirement with nothing else is external as a whole (`ismsa_assessedRequirementWhollyExternal`). Only a requirement that is needed has an external part.

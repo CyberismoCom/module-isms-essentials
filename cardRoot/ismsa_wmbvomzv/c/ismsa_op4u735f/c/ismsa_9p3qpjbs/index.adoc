@@ -1,0 +1,7 @@
+Facts: the external item `ismsa-test:SR-WORK-NA-1` implements this requirement. The test gives the item the assessment "notApplicable". Outside the test, the item has no facts.
+
+Expected stage in the test: "Content ready". Implementation work that is not applicable does not count.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

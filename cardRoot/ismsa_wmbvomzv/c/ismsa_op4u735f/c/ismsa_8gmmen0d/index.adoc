@@ -1,0 +1,5 @@
+Facts: a rule in the test file adds a calculated "evidences" link from the fixture "Security requirement test: verifying task closed as not applicable", as a module can. The link type does not allow a task as its source, so a person cannot create this link. The task is in the state "Closed as not applicable" and has no assessment, so it is not a complete verification.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

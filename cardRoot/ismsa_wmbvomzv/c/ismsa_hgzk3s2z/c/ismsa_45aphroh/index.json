@@ -13,7 +13,6 @@
     "templateCardKey": "base_3",
     "base/fieldTypes/informationClassification": "internal",
     "lastUpdated": "2026-12-05T19:07:09.813Z",
-    "base/fieldTypes/owner": "owner@example.com",
     "base/fieldTypes/justification": "The work is not needed for this requirement.",
     "lastTransitioned": "2026-12-05T19:07:09.812Z"
 }

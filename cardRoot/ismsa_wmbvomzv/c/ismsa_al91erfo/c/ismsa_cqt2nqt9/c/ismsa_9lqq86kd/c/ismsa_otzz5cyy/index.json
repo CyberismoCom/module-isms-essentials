@@ -1,0 +1,11 @@
+{
+    "rank": "0|e",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-10T11:32:07.226Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/areaPage",
+    "title": "AI",
+    "templateCardKey": "ismsa_hex28wi8",
+    "base/fieldTypes/identifier": "ismsa_area_ai",
+    "lastUpdated": "2026-12-10T11:32:07.229Z"
+}

@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/homeDocuments",
+    "displayName": "Documents of a governance programme",
+    "category": "Governance programme",
+    "description": "Lists the current documents of a governance programme with area pages, with their state and the activity that each document is under"
+}

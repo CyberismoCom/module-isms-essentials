@@ -1,0 +1,13 @@
+{
+    "rank": "0|i",
+    "workflowState": "Treatment planned",
+    "createdAt": "2026-12-11T16:51:21.364Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/risk",
+    "title": "L1 risk, treatment planned, hidden by the test",
+    "templateCardKey": "ismsa_cu9vhbb0",
+    "lastUpdated": "2026-12-11T16:51:21.365Z",
+    "ismsa/fieldTypes/riskInitialLikelihood": "moderate",
+    "ismsa/fieldTypes/riskInitialImpact": "moderate",
+    "ismsa/fieldTypes/riskMitigationStrategy": "mitigate"
+}

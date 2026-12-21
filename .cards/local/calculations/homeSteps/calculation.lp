@@ -18,16 +18,16 @@
 % ismsa_homeSetUpStep(Ordinal, Text)
 %
 
-ismsa_homeSetUpStep(1, "Write the scope of the home in the title").
+ismsa_homeSetUpStep(1, "Name the governance programme").
 ismsa_homeSetUpStep(2, "Describe the scope").
-ismsa_homeSetUpStep(3, "Set the owner of the home").
+ismsa_homeSetUpStep(3, "Set the owner of the governance programme").
 ismsa_homeSetUpStep(4, "Answer the questions about the libraries").
 ismsa_homeSetUpStep(5, "Add the libraries that you chose").
 
 ismsa_homeSetUpStepDone(Home, 1) :-
     ismsa_newHome(Home),
     field(Home, "title", Title),
-    Title != "ISMS home for (scope)".
+    not ismsa_homeDefaultTitle(Title).
 
 ismsa_homeSetUpStepDone(Home, 2) :-
     ismsa_newHome(Home),
@@ -54,8 +54,8 @@ ismsa_homeSetUp(Home) :-
 % that, also when the home still stores an older answer to it. For example, a home answers "no"
 % to the asset risks and later "yes" to the ISMS, which includes the asset risks.
 
-ismsa_homeShownAnswer(Home, Question, "included in the ISMS") :-
-    ismsa_questionIncluded(Home, Question, _).
+ismsa_homeShownAnswer(Home, Question, @concatenate("included in ", In)) :-
+    ismsa_questionIncluded(Home, Question, In).
 
 ismsa_homeShownAnswer(Home, Question, "yes") :-
     ismsa_homeAnswer(Home, Question, "yes"),
@@ -103,72 +103,35 @@ ismsa_homeSetUpStepNext(Home, N) :-
 %
 % The libraries in the set-up
 %
-% The set-up shows one button: the next part of the libraries that the answers need. The parts
-% come in the order of the libraries (ismsa_libraryRank/2), and within a library the controls
-% first, then the registers on the home card, the requirements, and the other parts. Some parts
-% can be added only after an earlier part, because their target is a register of the earlier
-% part.
+% The set-up and the set-up notice show one button that adds every missing part of every library
+% that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs its
+% program three times, as the buttons of the libraries do. It adds the parts that the buttons of the
+% required libraries add (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
 %
-% ismsa_libraryPartKind(Home, Template, Kind): 1 controls, 2 registers, 3 requirements, 4 other
+% ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order)
 %
 
-ismsa_homeMissingPart(Home, Library, Template, Label, Target) :-
-    ismsa_newHome(Home),
+ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order) :-
     ismsa_libraryRequired(Home, Library),
-    ismsa_libraryPart(Home, Library, Template, Label, Target),
-    not ismsa_libraryPartInstalled(Home, Template).
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order).
 
-ismsa_libraryPartKind(Home, Template, 1) :-
-    ismsa_homeMissingPart(Home, _, Template, _, Target),
-    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls").
+% A required library that is not in the home in full is in one of two groups:
+%
+% ismsa_requiredLibraryToAdd(Home, Library): the button adds a part of the library, or of a
+% library that it includes. The label of the button counts these libraries. A library that is
+% added has no such part.
+% ismsa_requiredLibraryBlocked(Home, Library): the library has no part to add, because the home
+% does not have the register that its content goes to. The set-up names these libraries in a
+% warning, also when the button can add other libraries.
 
-ismsa_libraryPartKind(Home, Template, 2) :-
-    ismsa_homeMissingPart(Home, _, Template, _, Home).
-
-ismsa_libraryPartKind(Home, Template, 3) :-
-    ismsa_homeMissingPart(Home, _, Template, _, Target),
-    field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
-
-ismsa_libraryPartKind(Home, Template, 4) :-
-    ismsa_homeMissingPart(Home, _, Template, _, _),
-    not ismsa_libraryPartKind(Home, Template, 1),
-    not ismsa_libraryPartKind(Home, Template, 2),
-    not ismsa_libraryPartKind(Home, Template, 3).
-
-ismsa_homeMissingPartOrder(Home, Template, Key) :-
-    ismsa_homeMissingPart(Home, Library, Template, _, _),
-    ismsa_libraryRank(Library, Rank),
-    ismsa_libraryPartKind(Home, Template, Kind),
-    Key = 10 * Rank + Kind.
-
-ismsa_homeNextPartKey(Home, Key) :-
-    ismsa_homeMissingPartOrder(Home, _, _),
-    Key = #min { K : ismsa_homeMissingPartOrder(Home, _, K) }.
-
-ismsa_homeNextPartLabel(Home, Label) :-
-    ismsa_homeNextPartKey(Home, Key),
-    Label = #min { L : ismsa_homeMissingPartOrder(Home, T, Key), ismsa_homeMissingPart(Home, _, T, L, _) }.
-
-% ismsa_homeNextLibraryPart(Home, Template, ButtonLabel, Target)
-
-ismsa_homeNextLibraryPart(Home, Template, Label, Target) :-
-    ismsa_homeNextPartKey(Home, Key),
-    ismsa_homeNextPartLabel(Home, Label),
-    ismsa_homeMissingPartOrder(Home, Template, Key),
-    ismsa_homeMissingPart(Home, _, Template, Label, Target).
-
-% The number of parts that are left, also the parts whose target is not in the home yet
-
-ismsa_homePartLeft(Home, Template) :-
-    ismsa_newHome(Home),
+ismsa_requiredLibraryToAdd(Home, Library) :-
     ismsa_libraryRequired(Home, Library),
-    ismsa_installableExtension(_, Library, Template, _, _),
-    ismsa_libraryOfferedInHome(Template, Home),
-    not ismsa_libraryPartInstalled(Home, Template).
+    ismsa_libraryButtonPartToAdd(Home, Library, _, _, _).
 
-ismsa_homeLibraryPartsLeft(Home, N) :-
-    ismsa_newHome(Home),
-    N = #count { T : ismsa_homePartLeft(Home, T) }.
+ismsa_requiredLibraryBlocked(Home, Library) :-
+    ismsa_libraryRequired(Home, Library),
+    not ismsa_libraryAdded(Home, Library),
+    not ismsa_requiredLibraryToAdd(Home, Library).
 
 %
 % Control steps
@@ -177,6 +140,9 @@ ismsa_homeLibraryPartsLeft(Home, N) :-
 % (ismsa/templates/moduleHome). Each step is done with an internal control of the home. A home
 % shows only the steps whose control is in the home, so the steps of libraries that are not added
 % are left out.
+%
+% Another module can add its own steps with these facts: a group, its steps, and the area of the
+% group. The CRA library of eucra adds a group after the central controls, for example.
 %
 % ismsa_homeStep(Group, Ordinal, ControlIdentifier, StepText)
 %
@@ -213,16 +179,18 @@ ismsa_homeStep("improvement", 2, "ismsa_control_human-resources-security", "Agre
 ismsa_homeStep("improvement", 3, "ismsa_control_measure-security-effectiveness", "Choose the security metrics, and measure them").
 ismsa_homeStep("improvement", 4, "ismsa_control_plan-and-review-isms", "Set the yearly targets, plan the annual wheel, and hold the management review").
 
-% ismsa_homeStepGroup(Group, Rank, Heading): the groups of the checklist, in order.
+% ismsa_homeStepGroup(Group, Rank, Heading): the groups of the checklist, in order. The ranks
+% leave gaps of ten, so that another module can put a group between two groups of ismsa. Two
+% groups must not have the same rank. The ordinal of a step must be below 100.
 
-ismsa_homeStepGroup("start", 1, "Get started").
-ismsa_homeStepGroup("central", 2, "Set up the central controls").
-ismsa_homeStepGroup("assets", 3, "Manage the assets that need protection").
-ismsa_homeStepGroup("risks", 4, "Manage the risks").
-ismsa_homeStepGroup("suppliers", 5, "Manage the suppliers").
-ismsa_homeStepGroup("operations", 6, "Run security operations and plan business continuity").
-ismsa_homeStepGroup("ai", 7, "Use AI safely").
-ismsa_homeStepGroup("improvement", 8, "Plan continuous improvement").
+ismsa_homeStepGroup("start", 10, "Get started").
+ismsa_homeStepGroup("central", 20, "Set up the shared activities").
+ismsa_homeStepGroup("assets", 30, "Manage the assets that need protection").
+ismsa_homeStepGroup("risks", 40, "Manage the risks").
+ismsa_homeStepGroup("suppliers", 50, "Manage the suppliers").
+ismsa_homeStepGroup("operations", 60, "Run security operations and plan business continuity").
+ismsa_homeStepGroup("ai", 70, "Use AI safely").
+ismsa_homeStepGroup("improvement", 80, "Plan continuous improvement").
 
 % The control of a step in a home. If a home has two controls with the same identifier, the first
 % card key is used.
@@ -281,7 +249,7 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 % ismsa_homeArea(Group, Area, Rank, Label)
 %
 
-ismsa_homeArea("central", "central", 1, "Central work").
+ismsa_homeArea("central", "central", 1, "Shared work").
 ismsa_homeArea("start", "management", 2, "Management").
 ismsa_homeArea("improvement", "management", 2, "Management").
 ismsa_homeArea("assets", "assetsRisks", 3, "Assets and risks").
@@ -328,28 +296,142 @@ ismsa_homeAreaControl(Home, Area, Control) :-
     ismsa_homeStepControl(Home, Group, Ordinal, Control).
 
 %
-% NIS2 requirements
+% Area pages
 %
-% When the home has the NIS2 basics library, the dashboard also shows the share of the NIS2
-% requirements in scope that are met.
+% Each area of work has a page (ismsa/cardTypes/areaPage) under the Activities list. The page
+% lists the activities of the area with their status (ismsa/reports/areaPage). A new home gets
+% the pages from its template. An older home gets them with the button of the dashboard
+% (ismsa/templates/homeAreaPages).
+%
+% ismsa_homeAreaPage(Area, Identifier): the identifier of the page of the area
 %
 
-ismsa_homeNis2Register(Home, Register) :-
+ismsa_homeAreaPage("central", "ismsa_area_central").
+ismsa_homeAreaPage("management", "ismsa_area_management").
+ismsa_homeAreaPage("assetsRisks", "ismsa_area_assetsRisks").
+ismsa_homeAreaPage("operations", "ismsa_area_operations").
+ismsa_homeAreaPage("ai", "ismsa_area_ai").
+
+% ismsa_homeAreaPageCard(Home, Area, Card): the page of the area in the home. If a home has two
+% pages with the same identifier, the first card key is used.
+
+ismsa_homeAreaPageCandidate(Home, Area, Card) :-
+    ismsa_homeAreaPage(Area, Identifier),
+    base_projectCardType(Card, "ismsa/cardTypes/areaPage"),
+    field(Card, "base/fieldTypes/identifier", Identifier),
+    ismsa_closestHome(Card, Home).
+
+ismsa_homeAreaPageCard(Home, Area, Card) :-
+    ismsa_homeAreaPageCandidate(Home, Area, _),
+    Card = #min { C : ismsa_homeAreaPageCandidate(Home, Area, C) }.
+
+ismsa_homeHasAreaPages(Home) :-
+    ismsa_homeAreaPageCard(Home, _, _).
+
+% ismsa_activityAreaPage(Home, Control, Page): the page Page of the area of the activity Control. In
+% a home with area pages, the activity belongs under this page (ismsa/calculations/homeStructure).
+
+ismsa_activityAreaPage(Home, Control, Page) :-
+    ismsa_homeStepControl(Home, Group, _, Control),
+    ismsa_homeArea(Group, Area, _, _),
+    ismsa_homeAreaPageCard(Home, Area, Page).
+
+% A tile of the dashboard opens the page of its area. A home without the area pages keeps the
+% earlier target: the first open activity of the area.
+
+ismsa_homeAreaTarget(Home, Area, Card) :-
+    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaPageCard(Home, Area, Card).
+
+ismsa_homeAreaTarget(Home, Area, Control) :-
+    ismsa_homeAreaControl(Home, Area, Control),
+    not ismsa_homeAreaPageCard(Home, Area, _).
+
+% ismsa_homeAreaPagesTarget(Home, Register): a home with activities and without area pages gets the
+% pages under its Activities list. The button of the dashboard then ranks them first, in the order
+% of the areas. ismsa_homeAreaPageIndex(Home, Card, N) gives the place N of each page, and
+% ismsa_homeAreaPageRank(Home, N, Card, After) ranks page N after page N - 1. The button runs one
+% program for each N, because the rank effects of one program read the ranks from before the
+% program.
+
+ismsa_homeAreaPagesTarget(Home, Register) :-
+    ismsa_newHome(Home),
+    ismsa_homeStepControl(Home, _, _, _),
+    not ismsa_homeHasAreaPages(Home),
+    field(Register, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_closestHome(Register, Home).
+
+ismsa_homeAreaPageOrder(Home, Card, Rank) :-
+    ismsa_homeAreaPageCard(Home, Area, Card),
+    ismsa_homeArea(_, Area, Rank, _).
+
+ismsa_homeAreaPageIndex(Home, Card, N) :-
+    ismsa_homeAreaPageOrder(Home, Card, Rank),
+    N = #count { R : ismsa_homeAreaPageOrder(Home, _, R), R <= Rank }.
+
+ismsa_homeAreaPageRank(Home, N, Card, After) :-
+    ismsa_homeAreaPageIndex(Home, Card, N),
+    ismsa_homeAreaPageIndex(Home, After, N - 1).
+
+% The tree shows the progress of the area on its page, and hides the page of an area that has
+% no activities in the home, for example the AI area before the AI use basics library is added.
+
+field(Card, "progress", Value) :-
+    ismsa_homeAreaPageCard(Home, Area, Card),
+    ismsa_homeAreaProgress(Home, Area, _, _, Value).
+
+% The rule reads only whether the area has a step, and not its progress. The progress depends on
+% the assessments, and these depend on rules that skip hidden cards. A rule for hiddenInTreeView
+% that reads the progress makes a cycle through hiddenInTreeView, and the calculation then takes
+% minutes in a large project.
+
+hiddenInTreeView(Card) :-
+    ismsa_homeAreaPageCandidate(Home, Area, Card),
+    not ismsa_homeAreaStep(Home, Area, _).
+
+%
+% Requirement tiles
+%
+% When the home has a register of assessed compliance requirements that is listed here, the
+% dashboard shows the share of its requirements in scope that are met. Another module can add a
+% register with the same fact.
+%
+% ismsa_homeRequirementsTile(RegisterIdentifier, Rank, Label)
+%
+
+ismsa_homeRequirementsTile("ismsa_register_nis2", 9, "NIS2 requirements").
+
+ismsa_homeRequirementsRegister(Home, Identifier, Register) :-
+    ismsa_homeRequirementsTile(Identifier, _, _),
     ismsa_newHome(Home),
     ismsa_closestHome(Register, Home),
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_nis2").
+    field(Register, "base/fieldTypes/identifier", Identifier).
 
-ismsa_homeNis2Requirement(Home, Requirement) :-
-    ismsa_homeNis2Register(Home, Register),
+ismsa_homeRequirementsRequirement(Home, Identifier, Requirement) :-
+    ismsa_homeRequirementsRegister(Home, Identifier, Register),
     parent(Requirement, Register),
     base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement").
 
-ismsa_homeNis2Progress(Home, Value) :-
-    ismsa_homeNis2Requirement(Home, _),
-    Total = #count { R : ismsa_homeNis2Requirement(Home, R), not field(R, "base/fieldTypes/assessment", "notApplicable") },
+% ismsa_homeRequirementsProgress(Home, RegisterIdentifier, Value): the share of the requirements in
+% scope that are OK, in per cent.
+
+ismsa_homeRequirementsProgress(Home, Identifier, Value) :-
+    ismsa_homeRequirementsRequirement(Home, Identifier, _),
+    Total = #count { R : ismsa_homeRequirementsRequirement(Home, Identifier, R), not field(R, "base/fieldTypes/assessment", "notApplicable") },
     Total > 0,
-    Done = #count { R : ismsa_homeNis2Requirement(Home, R), field(R, "base/fieldTypes/assessment", "ok") },
+    Done = #count { R : ismsa_homeRequirementsRequirement(Home, Identifier, R), field(R, "base/fieldTypes/assessment", "ok") },
     Value = 100 * Done / Total.
+
+% The NIS2 rules of ismsa 1.13.0, kept for the modules that use them
+
+ismsa_homeNis2Register(Home, Register) :-
+    ismsa_homeRequirementsRegister(Home, "ismsa_register_nis2", Register).
+
+ismsa_homeNis2Requirement(Home, Requirement) :-
+    ismsa_homeRequirementsRequirement(Home, "ismsa_register_nis2", Requirement).
+
+ismsa_homeNis2Progress(Home, Value) :-
+    ismsa_homeRequirementsProgress(Home, "ismsa_register_nis2", Value).
 
 %
 % The registers in the tree

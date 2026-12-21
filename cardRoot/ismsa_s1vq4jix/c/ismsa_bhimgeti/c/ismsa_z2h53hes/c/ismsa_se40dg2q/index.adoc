@@ -1,0 +1,8 @@
+== Parameters
+
+* `Identifier`: the identifier of the list
+* `N`: a number. A smaller number comes first
+
+== Description
+
+The buttons of the start page rank the lists in this order. A card under the start page without a fact is not moved. For example: `ismsa_homeRegisterOrder("mymodule_register_audits", 85).`

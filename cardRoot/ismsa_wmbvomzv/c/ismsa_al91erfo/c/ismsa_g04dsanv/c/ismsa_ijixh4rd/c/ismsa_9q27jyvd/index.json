@@ -1,6 +1,6 @@
 {
     "rank": "0|j",
-    "workflowState": "Out of scope",
+    "workflowState": "Not needed",
     "createdAt": "2026-11-19T19:28:24.360Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -11,7 +11,7 @@
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/reviewMonth": "september",
     "base/fieldTypes/identifier": "ismsa_control_continuity-and-recovery",
-    "lastUpdated": "2026-11-19T19:28:50.296Z",
+    "lastUpdated": "2026-12-07T22:04:25.154Z",
     "lastTransitioned": "2026-11-19T19:28:50.296Z",
     "base/fieldTypes/justification": "The test organisation runs no IT of its own."
 }

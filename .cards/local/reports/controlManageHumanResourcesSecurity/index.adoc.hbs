@@ -1,9 +1,13 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The people who work for the organisation are suitable for their roles and know their security duties. They lose their access when they change roles or leave.
 
-== How to decide if this control is required
+== How to decide if this activity is needed
 
-This control is required when the organisation runs an ISMS, or when NIS2 applies. NIS2 requires human resources security. This control covers employees, contractors, and trainees. The security of suppliers is in the control "Manage the security of suppliers".
+This activity is needed when the organisation runs an ISMS, or when NIS2 applies. NIS2 requires human resources security. This activity covers employees, contractors, and trainees. The security of suppliers is in the activity "Manage the security of suppliers".
 
 == How to implement
 
@@ -17,20 +21,7 @@ Agree with the people who handle HR how security is part of the employment:
 
 Check once a year that this works, for example with a sample of the people who joined, changed roles, or left during the year.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_human-resources-security",
-  "template": "ismsa/templates/humanResourcesSecurityReview",
-  "buttonLabel": "Create a human resources security review"
-{{/report}}
-
 Check that the review of the year has passed, and that the access of the leavers was removed in time.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

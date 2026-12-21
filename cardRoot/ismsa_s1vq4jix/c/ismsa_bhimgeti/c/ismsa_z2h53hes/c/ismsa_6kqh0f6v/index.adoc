@@ -1,0 +1,7 @@
+== Parameters
+
+* `Card`: the key of an asset
+
+== Description
+
+True for every card that `ismsa_asset(Card, Kind)` gives. The checks of the assets apply to these cards.

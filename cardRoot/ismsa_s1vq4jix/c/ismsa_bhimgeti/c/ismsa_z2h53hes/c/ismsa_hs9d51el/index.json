@@ -1,0 +1,13 @@
+{
+    "rank": "0|bf",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-17T16:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_programmeExternalDeclared(Card)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-17T16:00:00.000Z",
+    "base/fieldTypes/category": "Cards",
+    "base/fieldTypes/briefDescription": "A module declares that the governance programme of a card is in another workspace",
+    "lastTransitioned": "2026-12-17T16:00:00.000Z"
+}

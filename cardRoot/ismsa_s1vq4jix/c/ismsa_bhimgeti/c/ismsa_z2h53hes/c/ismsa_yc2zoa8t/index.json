@@ -1,0 +1,13 @@
+{
+    "rank": "0|x",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:42:13.312Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_homeStepGroup(Group, Rank, Heading)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:42:32.531Z",
+    "base/fieldTypes/category": "Governance programme start page",
+    "base/fieldTypes/briefDescription": "A group of steps on the start page",
+    "lastTransitioned": "2026-12-09T15:42:32.530Z"
+}

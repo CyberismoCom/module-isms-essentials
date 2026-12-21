@@ -1,0 +1,5 @@
+This area identifies the assets that need protection, manages their risks, and checks the security of the suppliers.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

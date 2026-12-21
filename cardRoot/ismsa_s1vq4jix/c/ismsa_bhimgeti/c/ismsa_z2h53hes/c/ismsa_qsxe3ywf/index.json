@@ -1,0 +1,13 @@
+{
+    "rank": "0|s",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:05.671Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_libraryRank(ModuleDescription, N)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:34.773Z",
+    "base/fieldTypes/category": "Governance programme libraries",
+    "base/fieldTypes/briefDescription": "The order of a library on the home card",
+    "lastTransitioned": "2026-12-07T22:08:34.772Z"
+}

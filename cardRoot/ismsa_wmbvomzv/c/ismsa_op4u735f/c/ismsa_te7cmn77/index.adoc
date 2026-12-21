@@ -1,0 +1,7 @@
+Facts: the external item `ismsa-test:SR-WORK-1` implements this requirement. The test gives the item the workflow state category "active". Outside the test, the external items have no facts.
+
+Expected stage in the test: "Implementation in progress"
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

@@ -1,0 +1,20 @@
+{
+    "title": "Review 30",
+    "cardType": "base/cardTypes/review",
+    "workflowState": "Passed",
+    "rank": "0|b",
+    "base/fieldTypes/owner": "a@example.com",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/lastReviewed": "2026-12-08",
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "templateCardKey": "ismsa_hxt7il95",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_v17h4vo5"
+        }
+    ],
+    "base/fieldTypes/identifier": "ismsa_test_planned-review"
+}

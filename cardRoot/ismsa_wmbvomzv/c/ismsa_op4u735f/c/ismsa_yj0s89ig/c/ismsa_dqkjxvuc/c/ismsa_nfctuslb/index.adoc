@@ -1,0 +1,5 @@
+The requirement has no override of "Requirement review". The card above it has the value "Not in use", and the card above that one has the value "Four roles". The nearest value decides, so the field shows "Not in use" as a calculated value.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

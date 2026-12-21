@@ -12,7 +12,7 @@ resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeDashboardView(Home).
 
-% One progress tile for each area of work, and one for the NIS2 requirements
+% One progress tile for each area of work, and one for each register of requirements
 
 childResultCollection(result, "tiles").
 
@@ -32,30 +32,59 @@ resultField(("tile", Area), "value", Value, "integer") :-
     ismsa_hdHome(Home),
     ismsa_homeAreaProgress(Home, Area, _, _, Value).
 
-resultField(("tile", Area), "cardKey", Control, "shortText") :-
+resultField(("tile", Area), "cardKey", Card, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaControl(Home, Area, Control).
+    ismsa_homeAreaTarget(Home, Area, Card).
 
-childResult(result, ("tile", "nis2"), "tiles") :-
+resultField(result, "areaPages", "yes", "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _).
+    ismsa_homeHasAreaPages(Home).
 
-resultField(("tile", "nis2"), "rank", 9, "integer") :-
-    ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _).
+% A home without area pages gets a button that adds them under its Activities list
 
-resultField(("tile", "nis2"), "label", "NIS2 requirements", "shortText") :-
+resultFields(result,
+    "addAreaPages", "yes", "shortText",
+    "activities", Register, "shortText",
+    "activitiesTitle", Title, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _).
+    ismsa_homeAreaPagesTarget(Home, Register),
+    field(Register, "title", Title).
 
-resultField(("tile", "nis2"), "value", Value, "integer") :-
-    ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, Value).
+% A home with area pages that still has activities or evidence in the old places gets a button
+% that moves them (ismsa/calculations/homeStructure)
 
-resultField(("tile", "nis2"), "cardKey", Register, "shortText") :-
+resultFields(result,
+    "moveCards", "yes", "shortText",
+    "activitiesToMove", Activities, "integer",
+    "evidenceToMove", Evidence, "integer") :-
     ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _),
-    ismsa_homeNis2Register(Home, Register).
+    ismsa_homeHasAreaPages(Home),
+    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
+    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
+    Activities + Evidence > 0.
+
+% The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
+
+ismsa_hdRequirements(Id, Rank, Label, Value, Register) :-
+    ismsa_hdHome(Home),
+    ismsa_homeRequirementsProgress(Home, Id, Value),
+    ismsa_homeRequirementsTile(Id, Rank, Label),
+    ismsa_homeRequirementsRegister(Home, Id, Register).
+
+childResult(result, ("requirements", Id), "tiles") :-
+    ismsa_hdRequirements(Id, _, _, _, _).
+
+resultField(("requirements", Id), "rank", Rank, "integer") :-
+    ismsa_hdRequirements(Id, Rank, _, _, _).
+
+resultField(("requirements", Id), "label", Label, "shortText") :-
+    ismsa_hdRequirements(Id, _, Label, _, _).
+
+resultField(("requirements", Id), "value", Value, "integer") :-
+    ismsa_hdRequirements(Id, _, _, Value, _).
+
+resultField(("requirements", Id), "cardKey", Register, "shortText") :-
+    ismsa_hdRequirements(Id, _, _, _, Register).
 
 % The next five open steps. The first one is the next step.
 

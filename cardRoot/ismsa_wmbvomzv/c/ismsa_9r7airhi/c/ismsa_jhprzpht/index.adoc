@@ -1,0 +1,5 @@
+The only evidence of this control is an archived document. The control is assessed as if it had no evidence.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

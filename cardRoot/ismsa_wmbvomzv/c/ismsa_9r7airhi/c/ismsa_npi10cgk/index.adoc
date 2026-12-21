@@ -1,0 +1,5 @@
+This control has a passed review and an archived document. The archived document does not apply, so the control is OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

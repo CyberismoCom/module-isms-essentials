@@ -1,0 +1,152 @@
+% Run with: cyberismo calc run tests/home-attention.lp
+% The test passes when "results" is empty and "error" is null. Each result is one failure.
+% The rules are in ismsa/calculations/homeAttention. The fixtures are the test homes in
+% cardRoot, under "Test content" (see tests/home-libraries.lp). The card keys of the fixtures
+% do not change.
+
+% Risks over the acceptable level "low": two open risks with the level "moderate"
+ismsa_expectRisk(ismsa_l866q2o1, ismsa_w7znzrm5, "moderate", "low").
+ismsa_expectRisk(ismsa_g04dsanv, ismsa_jse9dl12, "moderate", "low").
+ismsa_expectRiskCount(2).
+
+% Open incidents: Test home S5 has one incident in the state Open. The open incident of Test
+% home L6 is not counted: the tree hides the lists of L6 until its set-up is done, and the
+% counts leave out the cards that the tree hides (ismsa_countedCard), as the failure count does.
+ismsa_expectIncident(ismsa_cqt2nqt9, ismsa_sadxg2fg).
+ismsa_expectIncidentCount(1).
+
+% A risk that is closed, or that the tree hides, is not counted. Home L1 has a closed risk with
+% the level "moderate", and the test hides another one.
+hiddenInTreeView(ismsa_bslw2ae1).
+ismsa_expectNoRisk(ismsa_84bjwait).
+ismsa_expectNoRisk(ismsa_bslw2ae1).
+
+% A closed incident is not counted. Test home S5 has one.
+ismsa_expectNoIncident(ismsa_nxldwnsz).
+
+% A policy check that fails on a risk is counted for its home
+ismsa_expectFailure(ismsa_g04dsanv, ismsa_jse9dl12, "Controls must be identified unless risk level is acceptable").
+
+% A policy check that fails on an activity that the tree hides for the area pages is counted
+ismsa_expectFailure(ismsa_cqt2nqt9, ismsa_m72tyk05, "Owner is a required field").
+
+% Activities that need attention: their assessment is "notOk"
+ismsa_expectAttention(ismsa_cqt2nqt9, ismsa_m72tyk05).
+ismsa_expectAttention(ismsa_l866q2o1, ismsa_u7wh9pho).
+ismsa_expectAttentionCount(2).
+
+% A due review: the activity "Assign the security roles" of S5 is needed, and its only review is
+% from 2020 with a review period of 365 days. The review is due on any date of a test run.
+ismsa_expectReviewDue(ismsa_cqt2nqt9, ismsa_l0pvmy8z, ismsa_nm6ax9jg).
+ismsa_expectReviewDueCount(2).
+
+result(("FAIL risk", H, R)) :-
+    ismsa_expectRisk(H, R, L, A),
+    not ismsa_homeRiskOverAcceptable(H, R, L, A).
+result(("FAIL riskCount", N)) :-
+    ismsa_expectRiskCount(E),
+    N = #count { H, R : ismsa_homeRiskOverAcceptable(H, R, _, _) },
+    N != E.
+
+result(("FAIL incident", H, I)) :-
+    ismsa_expectIncident(H, I),
+    not ismsa_homeOpenIncident(H, I).
+result(("FAIL incidentCount", N)) :-
+    ismsa_expectIncidentCount(E),
+    N = #count { H, I : ismsa_homeOpenIncident(H, I) },
+    N != E.
+
+result(("FAIL failure", H, C, T)) :-
+    ismsa_expectFailure(H, C, T),
+    not ismsa_homePolicyFailure(H, C, _, T, _).
+
+% A review is due only for an activity in the state "Needed". The business continuity activity
+% of the fixture is not needed and has a recovery test from 2020, so this check does not depend
+% on the date.
+result(("FAIL review due for an activity that is not needed", Review, Control)) :-
+    ismsa_homeReviewDue(_, Review, Control, _, _),
+    not field(Control, "workflowState", "Needed").
+
+% A review is due only when the policy check "All linked reviews have expired" fails for its
+% activity. In home L1, "Review access rights" has a valid review and an older review, linked by
+% hand, that has expired. So the activity has no due review. The check compares two rules, so
+% it does not depend on the date. The policy check also reads the reviews in the test content, so
+% the check skips an activity that has such a review (see the end of this file).
+ismsa_hatTestReview(Control) :-
+    link(Review, Control, "ismsa/linkTypes/evidences"),
+    ismsa_hiddenTestContent(Review).
+
+result(("FAIL review due, but the policy check passes", Review, Control)) :-
+    ismsa_homeReviewDue(_, Review, Control, _, _),
+    not ismsa_hatTestReview(Control),
+    not base_policyCheckFailure(Control, _, "All linked reviews have expired", _).
+
+% A review is due only when more days than its review period have passed
+result(("FAIL reviewDue", R)) :-
+    ismsa_homeReviewDue(_, R, _, Days, Period),
+    Days <= Period.
+
+% An activity needs attention only when its assessment is "notOk"
+result(("FAIL activity", C)) :-
+    ismsa_homeActivityAttention(_, C),
+    not field(C, "base/fieldTypes/assessment", "notOk").
+
+% A closed risk is never over the acceptable level
+result(("FAIL closedRisk", R)) :-
+    ismsa_homeRiskOverAcceptable(_, R, _, _),
+    field(R, "workflowStateCategory", "closed").
+
+result(("FAIL risk that is closed or hidden", R)) :-
+    ismsa_expectNoRisk(R),
+    ismsa_homeRiskOverAcceptable(_, R, _, _).
+
+result(("FAIL risk fixture missing", R)) :-
+    ismsa_expectNoRisk(R),
+    not card(R).
+
+result(("FAIL closed incident", I)) :-
+    ismsa_expectNoIncident(I),
+    ismsa_homeOpenIncident(_, I).
+
+result(("FAIL incident fixture missing", I)) :-
+    ismsa_expectNoIncident(I),
+    not card(I).
+
+result(("FAIL attention", H, C)) :-
+    ismsa_expectAttention(H, C),
+    not ismsa_homeActivityAttention(H, C).
+
+result(("FAIL attentionCount", N)) :-
+    ismsa_expectAttentionCount(E),
+    N = #count { H, C : ismsa_homeActivityAttention(H, C) },
+    N != E.
+
+result(("FAIL review due", H, R, C)) :-
+    ismsa_expectReviewDue(H, R, C),
+    not ismsa_homeReviewDue(H, R, C, _, _).
+
+result(("FAIL reviewDueCount", N)) :-
+    ismsa_expectReviewDueCount(E),
+    N = #count { R, C : ismsa_homeReviewDue(_, R, C, _, _) },
+    N != E.
+
+% The reviews of "Reviews that are due" count only when they are not in the test content of an
+% export. Every fixture is test content in an export, so the test marks two reviews of home L1 as
+% hidden test content (ismsa_hiddenTestContent in ismsa/calculations/activityStatus), and links
+% them to needed activities of L1:
+% - the expired review ismsa_cqkryq33 is the only review of "ismsa_klij0r88", so it is not due
+% - the valid review ismsa_l48mr87l and the expired review ismsa_ng7qzwze are the reviews of
+%   "ismsa_8ppvaopx". The valid review does not count, so the expired review is due.
+ismsa_hiddenTestContent(ismsa_cqkryq33).
+ismsa_hiddenTestContent(ismsa_l48mr87l).
+link(ismsa_cqkryq33, ismsa_klij0r88, "ismsa/linkTypes/evidences").
+link(ismsa_l48mr87l, ismsa_8ppvaopx, "ismsa/linkTypes/evidences").
+link(ismsa_ng7qzwze, ismsa_8ppvaopx, "ismsa/linkTypes/evidences").
+ismsa_expectReviewDue(ismsa_g04dsanv, ismsa_ng7qzwze, ismsa_8ppvaopx).
+
+result(("FAIL review due in the test content", ismsa_cqkryq33)) :-
+    ismsa_homeReviewDue(_, ismsa_cqkryq33, _, _, _).
+
+result(("FAIL review fixture missing", C)) :-
+    C = (ismsa_cqkryq33; ismsa_l48mr87l; ismsa_klij0r88),
+    not card(C).

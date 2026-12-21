@@ -1,0 +1,13 @@
+{
+    "rank": "0|p",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-07T22:04:02.130Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_reviewTaskPolicyFailure(Document)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-07T22:08:26.990Z",
+    "base/fieldTypes/category": "Documents",
+    "base/fieldTypes/briefDescription": "A review task of a document has failed policy checks",
+    "lastTransitioned": "2026-12-07T22:08:26.990Z"
+}

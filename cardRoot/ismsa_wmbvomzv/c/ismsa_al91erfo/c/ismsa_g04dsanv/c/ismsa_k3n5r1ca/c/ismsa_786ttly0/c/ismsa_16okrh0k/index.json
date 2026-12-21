@@ -1,6 +1,6 @@
 {
     "rank": "0|i",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-19T19:28:25.533Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
@@ -10,5 +10,5 @@
     "base/fieldTypes/identifier": "ismsa_nis2_art-21-2-f",
     "ismsa/fieldTypes/requirementOrigin": "NIS2 (Directive (EU) 2022/2555)",
     "base/fieldTypes/adoptionStep": "step2",
-    "lastUpdated": "2026-11-19T19:28:25.539Z"
+    "lastUpdated": "2026-12-07T22:04:28.140Z"
 }

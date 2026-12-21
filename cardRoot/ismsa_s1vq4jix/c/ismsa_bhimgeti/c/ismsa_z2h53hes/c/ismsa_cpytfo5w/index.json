@@ -1,0 +1,13 @@
+{
+    "rank": "0|bb",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-17T16:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_programmeOf(Card, Home)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-17T16:00:00.000Z",
+    "base/fieldTypes/category": "Cards",
+    "base/fieldTypes/briefDescription": "The governance programme that does the central work for a card",
+    "lastTransitioned": "2026-12-17T16:00:00.000Z"
+}

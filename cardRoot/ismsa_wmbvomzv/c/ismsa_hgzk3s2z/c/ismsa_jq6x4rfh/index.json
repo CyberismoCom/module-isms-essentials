@@ -1,13 +1,13 @@
 {
     "rank": "0|r",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-05T21:32:40.889Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Requirement 15: Implemented only by an external item closed as not applicable",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-05T21:32:48.715Z",
+    "lastUpdated": "2026-12-07T22:04:28.129Z",
     "externalLinks": [
         {
             "linkType": "ismsa/linkTypes/implements",

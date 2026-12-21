@@ -1,0 +1,7 @@
+== Parameters
+
+* `Document`: the key of a controlled document
+
+== Description
+
+True when a review task directly under the document has a policy check failure.

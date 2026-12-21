@@ -1,0 +1,5 @@
+A review failed. A later review passed, but it has another identifier, so it is a review of another kind. It does not supersede the failed review, and the control is Not OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

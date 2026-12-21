@@ -1,0 +1,7 @@
+Facts: the external item `ismsa-test:SR-WORK-3` implements this requirement. The test gives the item a title and no workflow state category, as a connector does when it cannot map the state of the item. Outside the test, the external items have no facts.
+
+Expected stage in the test: "Implementation in progress". An item without a state is open work.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

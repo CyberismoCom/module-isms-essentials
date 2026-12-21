@@ -1,0 +1,20 @@
+{
+    "rank": "0|c",
+    "workflowState": "Failed",
+    "createdAt": "2026-12-07T12:09:12.689Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_5dq7902f"
+        }
+    ],
+    "cardType": "base/cardTypes/review",
+    "title": "New failed review 19",
+    "templateCardKey": "ismsa_hxt7il95",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-07T12:09:14.036Z",
+    "base/fieldTypes/owner": "reviewer@example.com",
+    "lastTransitioned": "2026-09-01T10:00:00.000Z",
+    "base/fieldTypes/lastReviewed": "2026-09-01"
+}

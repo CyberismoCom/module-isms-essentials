@@ -1,0 +1,8 @@
+== Parameters
+
+* `Level1`: a risk level
+* `Level2`: a higher risk level
+
+== Description
+
+The order of the risk levels: "veryLow", "low", "moderate", "high", and "veryHigh". Use it to compare a risk with the acceptable risk level.

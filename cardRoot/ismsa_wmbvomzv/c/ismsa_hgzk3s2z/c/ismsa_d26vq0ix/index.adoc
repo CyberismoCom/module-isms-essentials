@@ -1,0 +1,1 @@
+Two reviews are direct evidence of this requirement. The first review failed, and a later review passed. The later review supersedes the failed review, so the requirement is OK.

@@ -1,0 +1,5 @@
+The first review passed. A later review failed. The later review decides, so the control is Not OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

@@ -1,0 +1,7 @@
+The requirement review is not in use for this requirement. The external item `ismsa-test:SR-DONE-1` implements it, and the test file gives the item the workflow state category "closed". Outside the test, the item has no facts.
+
+Expected stage in the test: "To be verified".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

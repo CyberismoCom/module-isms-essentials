@@ -1,0 +1,7 @@
+Two verifications of this requirement are failing. The review "test review passed without an owner" has passed, but it has no owner, so it fails a policy check of base. Facts: the external test `ismsa-test:SR-TEST-FAIL-2` verifies this requirement, and the test file gives it the assessment "notOk". Outside the test, the external test has no facts.
+
+Expected stage in the test: "Not OK". The explanation names the review, which comes first by title, and counts the other failing verification. In the app, only the review fails.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
