@@ -1,0 +1,8 @@
+== Parameters
+
+* `Requirement`: the key of a requirement with `ismsa_requirementProject`
+* `Identifier`: the identifier of the missing card
+
+== Description
+
+A missing planned activity, or a missing card (`ismsa_missingImplementation`) whose identifier is a programme implementation (`ismsa_programmeImplementation`). It is work of the programme, so it does not lower the score of the project work.

@@ -1,0 +1,13 @@
+{
+    "rank": "0|ov",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-21T20:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_requirementProgrammeImplementation(Requirement, Card)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-21T20:00:00.000Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "A linked implementation of the programme",
+    "lastTransitioned": "2026-12-21T20:00:00.000Z"
+}

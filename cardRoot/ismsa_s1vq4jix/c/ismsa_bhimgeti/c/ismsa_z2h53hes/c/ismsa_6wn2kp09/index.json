@@ -1,0 +1,13 @@
+{
+    "rank": "0|oz",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-21T20:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_assessedRequirementProjectPartOk(Requirement)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-21T20:00:00.000Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "The project part of the requirement is OK",
+    "lastTransitioned": "2026-12-21T20:00:00.000Z"
+}
