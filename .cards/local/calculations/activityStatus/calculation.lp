@@ -158,6 +158,7 @@ ismsa_evidenceTemplate("ismsa_document_security-monitoring-plan", "ismsa/templat
 ismsa_evidenceTemplate("ismsa_review_incident-response-exercise", "ismsa/templates/incidentResponseExercise", "Create an incident response exercise").
 ismsa_evidenceTemplate("ismsa_document_continuity-and-recovery-plan", "ismsa/templates/continuityAndRecoveryPlan", "Create the business continuity and recovery plan").
 ismsa_evidenceTemplate("ismsa_review_recovery-test", "ismsa/templates/recoveryTest", "Create a recovery test").
+ismsa_evidenceTemplate("ismsa_document_access-control-policy", "ismsa/templates/accessControlPolicy", "Create the access control and acceptable use policy").
 ismsa_evidenceTemplate("ismsa_review_access-rights", "ismsa/templates/accessRightsReview", "Create an access rights review").
 ismsa_evidenceTemplate("ismsa_review_basic-security-practices", "ismsa/templates/basicSecurityPracticesReview", "Create a basic security practices review").
 ismsa_evidenceTemplate("ismsa_document_vulnerability-and-update-management-process", "ismsa/templates/vulnerabilityAndUpdateManagementProcess", "Create the process for managing vulnerabilities and updates").

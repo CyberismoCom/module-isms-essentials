@@ -166,7 +166,7 @@ ismsa_homeStep("suppliers", 1, "ismsa_control_manage-supplier-security", "Set se
 ismsa_homeStep("operations", 1, "ismsa_control_continuity-and-recovery", "Plan business continuity and recovery, and test the recovery").
 ismsa_homeStep("operations", 2, "ismsa_control_exercise-incident-response", "Exercise incident response").
 ismsa_homeStep("operations", 3, "ismsa_control_operate-security-monitoring", "Plan and operate security monitoring").
-ismsa_homeStep("operations", 4, "ismsa_control_review-access-rights", "Review the access rights").
+ismsa_homeStep("operations", 4, "ismsa_control_review-access-rights", "Set the access control policy and review the access rights").
 ismsa_homeStep("operations", 5, "ismsa_control_apply-basic-security-practices", "Check the basic security practices").
 ismsa_homeStep("operations", 6, "ismsa_control_manage-vulnerabilities-and-updates", "Document how vulnerabilities are found and updates installed").
 

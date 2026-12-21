@@ -60,7 +60,7 @@
 % An activity whose own policy check fails needs attention, also without evidence (E20-D30). The
 % checks of the lists fail for "Manage information security risks" in L4 and L5, and for "Manage
 % the AI tools in use" in L8.
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 2).
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 3).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_training-and-awareness", "ok", "The training is run by the parent company, and its records were checked on 19 November 2026.", 0).
@@ -135,6 +135,7 @@ ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "ismsa
 ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "ismsa_review_risk-register", "ismsa_register_risks").
 ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_exercise-incident-response", "ismsa_review_incident-response-exercise", "ismsa_register_incidents").
 ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ismsa_review_access-rights", "ismsa_register_processes").
+ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ismsa_document_access-control-policy", "ismsa_register_processes").
 % Home L2 has no incident register. The incident management process is in the process register
 % in every home.
 ismsa_expectTarget("ismsa_test_lib_home-2", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_incident-management-process", "ismsa_register_processes").
@@ -726,6 +727,12 @@ ismsa_expectNoRoleNeeded("ismsa_test_lib_home-6").
 
 ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "owns the document and also reviews it").
 ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "owns the document and also approves it").
+
+% The owner cannot approve their own document (2026-12-21).
+result(("FAIL the owner can approve their own document", Title)) :-
+    Title = "Test document L6: the owner approves and reviews it",
+    field(Document, "title", Title),
+    not transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
 
 ismsa_expectInheritedOwner("Test incident L6: the owner comes from the home", "home-l6@example.com").
 

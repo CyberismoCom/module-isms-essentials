@@ -50,6 +50,21 @@ The documents of the information security management basics library:
 * Step 1 of the risk management process also identifies opportunities, and records them in the Opportunities list of the ISMS pro module, or as improvement ideas.
 * The business context analysis marks the sections for products and OT systems as optional for an ISMS. "Target of evaluation" is now "Scope", and the damage scenarios of OT systems (NIST SP 800-82) are separate from the general ones.
 
+Policies, processes, and checks:
+
+* The new template "Access control and acceptable use policy" (`ismsa/templates/accessControlPolicy`, identifier `ismsa_document_access-control-policy`) covers ISO/IEC 27001 A 5.15 to 5.18 and NIS2 Article 21(2)(i). It is planned evidence of the activity "Review access rights" of the security operations basics library, and the topic-specific policies of the information security policy list it. An existing programme with this library shows the activity "In progress" until the policy is created and approved.
+* The incident card types have the new fields "Detected at" (`ismsa/fieldTypes/incidentDetectedDateTime`) and "Reportable at" (`ismsa/fieldTypes/incidentReportableDateTime`), as the incident management process uses them. The near miss has "Detected at". "Detected at" is required, and "Start date and time" is optional. An open incident that was created before this version fails the check until "Detected at" is set.
+* The owner of a document of the governance programme cannot approve it: the transition "Approve" is denied. The information security policy says that another person approves the rules and procedures. Approved documents keep their state.
+* The block "Needs attention" counts the open risks that have no risk level, and lists them. While no assessed risk is over the acceptable level, it says "No assessed risks are over the acceptable level" (`ismsa_homeRiskUnassessed`).
+* The EU AI Act requirements follow the Digital Omnibus on AI (Regulation (EU) 2026/1744): the dates of the high-risk obligations (Article 26), the two new prohibited practices (Article 5), and the amended AI literacy (Article 4).
+* The coordinated vulnerability disclosure policy covers the reports and the notifications to the users and to the maintainers. The notifications to authorities follow step 3.2 of the incident management process, and the role "Product security operations responsible" gives the facts to the incident response lead.
+* The AI policy names the AI responsible, the training and awareness plan, and the incident management process, in place of the TODO notes that they answer.
+* The records retention plan has rows for the logs, the backups, the training records, the confirmations of the policies and the roles, the reviews, and the assessments of the AI tools. The security monitoring plan refers to it.
+* The annual security review also lists the audit results, the feedback of the interested parties, the recovery test, the incident response exercise, and the review of the AI tools as inputs.
+* The asset management process and the risk management process are rewritten in the style of the other documents. Data assets are primary assets only.
+* The Finnish references (Traficom 11.1 to 11.13, NCSC-FI, and the Data Protection Ombudsman) are marked as examples.
+* The changes to the content of templates apply to new documents. Existing documents do not change, except the texts that come from reports: the EU AI Act requirements and the activity pages.
+
 The questions of the programme:
 
 * A new question asks whether you aim for ISO/IEC 27001 certification (`ismsa/fieldTypes/homeIso27001`). The start page asks it only when a module declares a library for it with `ismsa_frameworkLibrary("iso27001", ...)`, for example the ISMS pro module. A "yes" adds that library. Without such a module, the programme has seven questions, as before.
