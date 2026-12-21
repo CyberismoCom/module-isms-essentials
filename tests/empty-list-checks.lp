@@ -23,3 +23,20 @@ result("FAIL the check of an empty list is a failure of the activity itself") :-
 
 result("FAIL the activity with an empty list needs attention") :-
     ismsa_homeActivityAttention(_, ismsa_77psvt0s).
+
+% When all planned evidence of the activity is there and its list is still empty, the activity
+% needs attention, and the chip of the check agrees. "Manage the assets of the organisation" of
+% Test home N1 (ismsa_lfrehnrd) has its planned evidence, and the Assets list of N1 is empty.
+
+result("FAIL fixture: N1 asset activity misses planned evidence") :-
+    ismsa_internalControlMissingEvidence(ismsa_lfrehnrd).
+
+result("FAIL fixture: the check of the empty Assets list of N1 does not fail") :-
+    not base_policyCheckFailure(ismsa_lfrehnrd, _, "No assets have been identified", _).
+
+result(("FAIL empty list chip differs from the assessment", Chip)) :-
+    ismsa_activityFailureAssessment(ismsa_lfrehnrd, "No assets have been identified", _, Chip),
+    not field(ismsa_lfrehnrd, "base/fieldTypes/assessment", Chip).
+
+result("FAIL empty list check of N1 has no Needs attention chip") :-
+    not ismsa_activityFailureAssessment(ismsa_lfrehnrd, "No assets have been identified", _, "notOk").

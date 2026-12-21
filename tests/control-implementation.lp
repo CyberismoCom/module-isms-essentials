@@ -8,6 +8,7 @@
 ismsa_ciCard(ismsa_tstcihome, "ismsa/cardTypes/moduleHome", "ismsa_home").
 ismsa_ciCard(ismsa_tstciact, "ismsa/cardTypes/internalControl", "ismsa_control_notify-about-vulnerabilities-and-incidents").
 ismsa_ciCard(ismsa_tstcictl, "ismsa/cardTypes/control", "ismsa_iso27001-annex-a_5-24").
+ismsa_ciCard(ismsa_tstciassets, "ismsa/cardTypes/internalControl", "ismsa_control_manage-assets").
 ismsa_ciCard(ismsa_tstcinotimpl, "ismsa/cardTypes/control", "ismsa_iso27001-annex-a_7-1").
 ismsa_ciCard(ismsa_tstcihome2, "ismsa/cardTypes/moduleHome", "ismsa_home").
 ismsa_ciCard(ismsa_tstciact2, "ismsa/cardTypes/internalControl", "ismsa_control_exercise-incident-response").
@@ -19,6 +20,7 @@ field(Card, "base/fieldTypes/identifier", Identifier) :- ismsa_ciCard(Card, _, I
 
 parent(ismsa_tstciact, ismsa_tstcihome).
 parent(ismsa_tstcictl, ismsa_tstcihome).
+parent(ismsa_tstciassets, ismsa_tstcihome).
 parent(ismsa_tstcinotimpl, ismsa_tstcihome).
 parent(ismsa_tstcitask, ismsa_tstcihome).
 parent(ismsa_tstciact2, ismsa_tstcihome2).
@@ -27,6 +29,11 @@ parent(ismsa_tstciact2, ismsa_tstcihome2).
 
 result("FAIL the incident activity does not implement 5.24") :-
     not link(ismsa_tstciact, ismsa_tstcictl, "ismsa/linkTypes/implements").
+
+% "Manage the assets" is in the same programme, but it does not implement 5.24.
+
+result("FAIL an activity that does not implement 5.24 is linked to it") :-
+    link(ismsa_tstciassets, ismsa_tstcictl, "ismsa/linkTypes/implements").
 
 % The incident exercise also implements 5.24, but it is in another programme.
 
@@ -56,3 +63,10 @@ result(("FAIL no template has the control", Control)) :-
 result(("FAIL no template has the activity", Activity)) :-
     ismsa_controlImplementation(_, Activity),
     not ismsa_ciTemplateIdentifier(Activity).
+
+% The module has 63 facts. A change in the count is either a new mapping or a lost one, and the
+% references of the activities must show it.
+
+result(("FAIL the count of the Annex A mappings changed", N)) :-
+    N = #count { Control, Activity : ismsa_controlImplementation(Control, Activity) },
+    N != 63.

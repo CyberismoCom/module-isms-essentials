@@ -98,8 +98,8 @@ Green: in the programme. Orange: chosen, and not added in full. Grey: not chosen
 | {{#field}}"field": "ismsa/fieldTypes/homeAiUse", "display": "inline", "showLabel": false{{/field}}
 
 | Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?
-| {{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
-Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}
+| {{#if this.centralWorkIncluded}}Yes, included in {{this.centralWorkIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
+Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}{{/if}}
 
 | Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?
 | {{#field}}"field": "ismsa/fieldTypes/homeFullIsms", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultFullIsms}} (recommended){{/if}}{{#if this.againstFullIsms}} +

@@ -140,10 +140,12 @@ ismsa_libraryPartToAdd(Home, Library, Template, Target) :-
 % with an area (ismsa_listArea/2 in ismsa/calculations/homeStructure). The button of the library
 % creates the list on the home card, as the other lists of a library, and then moves it under its
 % area card. An example is the Improvements list in a programme that got the activity "Handle
-% nonconformities and improvements" from the button of the library.
+% nonconformities and improvements" from the button of the library. An activity that is not
+% needed does not need its list.
 
 ismsa_libraryListToAdd(Home, Library, Template) :-
     ismsa_plannedEvidenceInHome(Activity, ListIdentifier, Home),
+    not field(Activity, "workflowState", "Not needed"),
     ismsa_listArea(ListIdentifier, _),
     not ismsa_identifierInHome(Home, ListIdentifier),
     field(Activity, "base/fieldTypes/identifier", ActivityIdentifier),

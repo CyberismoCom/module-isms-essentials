@@ -187,3 +187,16 @@ field(C, "base/fieldTypes/informationClassification", "internal") :- ismsa_cmRis
 result(("FAIL risk has no treatment plan", State)) :-
     ismsa_cmRiskState(Risk, State),
     not ismsa_riskTreatmentPlanned(Risk).
+
+% A home whose risks are all closed has content, so it is not empty. It has nothing to measure,
+% so its measure is 100. Test home L12 (ismsa_j2whjt1j) has one risk, closed as accepted
+% (ismsa_11opsxj1).
+
+result("FAIL fixture: the risk of L12 is not closed") :-
+    not field(ismsa_11opsxj1, "workflowStateCategory", "closed").
+
+result("FAIL a home with only closed risks shows No risks") :-
+    ismsa_homeAreaEmpty(ismsa_j2whjt1j, "risks").
+
+result("FAIL a home with only closed risks does not measure 100") :-
+    not ismsa_homeAreaMeasure(ismsa_j2whjt1j, "risks", 100).

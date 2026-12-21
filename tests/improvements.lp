@@ -245,3 +245,27 @@ result(("FAIL an improvement with its own title has the notification of the titl
 result(("FAIL an improvement with a kind and its own title is not recorded", Card)) :-
     Card = (ismsa_yv0b2ykc; ismsa_dx06rqdb),
     not ismsa_recordedImprovement(ismsa_anydtrd3, Card).
+
+% A list has only one assessment. The list "Improvements with an untitled overdue nonconformity"
+% (ismsa_4hrlbmwz, under "Improvement tests") has only a nonconformity after its due date that
+% still has the default title. The overdue nonconformity wins: the list is "notOk", not "open".
+
+result(("FAIL list has more than one assessment", List)) :-
+    ismsa_improvementList(List),
+    #count { A : field(List, "base/fieldTypes/assessment", A) } > 1.
+
+result(("FAIL untitled overdue nonconformity does not make the list notOk", ismsa_4hrlbmwz)) :-
+    not field(ismsa_4hrlbmwz, "base/fieldTypes/assessment", "notOk").
+
+% An improvement needs a kind and its own title to count. The list "Improvements with a titled
+% improvement without a kind" (ismsa_c3kuxoez, under "Improvement tests") has only an improvement with its
+% own title and no kind (ismsa_e2m0tmgj). The list is not recorded, and it is "open".
+
+result(("FAIL fixture: the improvement has a kind", ismsa_e2m0tmgj)) :-
+    field(ismsa_e2m0tmgj, "ismsa/fieldTypes/improvementKind", _).
+
+result(("FAIL an improvement without a kind is recorded", ismsa_e2m0tmgj)) :-
+    ismsa_recordedImprovement(ismsa_c3kuxoez, ismsa_e2m0tmgj).
+
+result(("FAIL a list with an improvement without a kind is not open", ismsa_c3kuxoez)) :-
+    not field(ismsa_c3kuxoez, "base/fieldTypes/assessment", "open").

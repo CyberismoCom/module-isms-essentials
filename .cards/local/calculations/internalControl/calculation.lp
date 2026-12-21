@@ -42,8 +42,10 @@ ismsa_internalControlEvidenceFailure(Control) :-
 % other modules keep the assessment "Not started" or "In progress" while evidence is missing.
 %
 % A check of an empty list (ismsa_emptyListCheck in ismsa/calculations/libraryControlChecks) is
-% not a failure of this kind. An empty list means that the work has not started, so a new
-% programme does not need attention only because its lists are empty.
+% not a failure of this kind while planned evidence of the activity is missing. An empty list
+% then means that the work has not started, so a new programme does not need attention only
+% because its lists are empty. When all planned evidence is there and the list is still empty,
+% the activity needs attention, and the chip of the check is "notOk" too.
 %
 % ismsa_activityFailureAssessment(Control, Title, Message, Assessment): the policy check of the
 % activity itself with the title Title and the message Message fails, and the status block and the
@@ -59,7 +61,25 @@ ismsa_activityFailureAssessment(Control, Title, Message, "notOk") :-
 ismsa_activityFailureAssessment(Control, Title, Message, "notStarted") :-
   ismsa_activity(Control),
   base_policyCheckFailure(Control, _, Title, Message),
-  ismsa_emptyListCheck(Title).
+  ismsa_emptyListCheck(Title),
+  ismsa_activityWorkNotDone(Control).
+
+ismsa_activityFailureAssessment(Control, Title, Message, "notOk") :-
+  ismsa_activity(Control),
+  base_policyCheckFailure(Control, _, Title, Message),
+  ismsa_emptyListCheck(Title),
+  not ismsa_activityWorkNotDone(Control).
+
+% ismsa_activityWorkNotDone(Control): planned evidence of the activity is missing, or none of its
+% evidence counts.
+
+ismsa_activityWorkNotDone(Control) :-
+  ismsa_activity(Control),
+  ismsa_internalControlMissingEvidence(Control).
+
+ismsa_activityWorkNotDone(Control) :-
+  ismsa_activity(Control),
+  not ismsa_internalControlHasCountedEvidence(Control).
 
 ismsa_activityOwnFailure(Control) :-
   ismsa_activityFailureAssessment(Control, _, _, "notOk").

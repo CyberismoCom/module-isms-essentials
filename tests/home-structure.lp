@@ -73,6 +73,21 @@ result(("FAIL move count", Home, N)) :-
     },
     N != Expected.
 
+% A new home without area cards has no list "Documents": it keeps the list "Processes" of the
+% older template. Test homes ismsa_g04dsanv and ismsa_qu1v00mj are such homes.
+
+result(("FAIL a home without area cards has a Documents list", Home, Register)) :-
+    Home = (ismsa_g04dsanv; ismsa_qu1v00mj),
+    ismsa_homeDocumentList(Home, Register).
+
+result(("FAIL fixture: the home is not new", Home)) :-
+    Home = (ismsa_g04dsanv; ismsa_qu1v00mj),
+    not ismsa_newHome(Home).
+
+result(("FAIL fixture: the home has area cards", Home)) :-
+    Home = (ismsa_g04dsanv; ismsa_qu1v00mj),
+    ismsa_homeHasAreaCards(Home).
+
 result(("FAIL document list", Home, Register)) :-
     ismsa_expectDocumentList(Home, Register),
     not ismsa_homeDocumentList(Home, Register).

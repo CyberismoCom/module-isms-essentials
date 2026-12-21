@@ -6,13 +6,13 @@ An improvement (`ismsa/cardTypes/improvement`) has a kind: a nonconformity, an o
 
 The workflow of an improvement has the states Open, In progress, Effectiveness review, and Closed.
 
-The incidents, the recovery tests, the incident response exercises, and the reviews have the button "Record an improvement". It creates an improvement in the Improvements list of the same programme, sets the source, and links the new card to the card with the button. Under the button, the card lists the improvements that were recorded from it. An improvement counts in the list only when its kind is set. An improvement without a kind fails a policy check.
+The incidents, the recovery tests, the incident response exercises, and the reviews have the button "Record an improvement". It creates an improvement in the Improvements list of the same programme, sets the source, and links the new card to the card with the button. Under the button, the card lists the improvements that were recorded from it. An improvement counts in the list only when it has a kind and its own title. An improvement without a kind fails a policy check.
 
 == What the rules check
 
 * A nonconformity that is not closed after its due date fails a policy check.
-* "Close" is denied for a nonconformity without an effectiveness review.
-* The list is "Not OK" when it has a nonconformity that is open after its due date, "OK" when it has improvements and none is overdue, and "Open" when it is empty. The activity reads this assessment as it reads the assessment of a document.
+* "Close" is denied for a nonconformity without an effectiveness review. When the review shows that the actions did not remove the cause, "Return to actions" takes the nonconformity back to "In progress".
+* The list is "Needs attention" when it has a nonconformity that is open after its due date. Otherwise it is "OK" when it has an improvement with a kind and its own title, and "Open" when it has none. The activity reads this assessment as it reads the assessment of a document.
 
 == What you see
 
