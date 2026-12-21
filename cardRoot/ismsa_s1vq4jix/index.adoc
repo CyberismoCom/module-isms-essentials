@@ -10,7 +10,7 @@ The names that users see changed in version 1.15.0. The identifiers, predicates,
 
 The ISMS essentials module is open content. You can use it under the Creative Commons Attribution-ShareAlike 4.0 International Public License. The source is in the repository https://github.com/CyberismoCom/module-isms-essentials[module-isms-essentials] on GitHub.
 
-The module needs Cyberismo 1.6.0 or later.
+The module needs Cyberismo 1.7.0 or later.
 
 == Dependencies
 

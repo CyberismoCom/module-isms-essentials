@@ -43,6 +43,33 @@ resultField(("activity", Control, Activity), "activityTitle", Title, "shortText"
     ismsa_annexAControlActivity(Control, Activity),
     field(Activity, "title", Title).
 
+% The audit targets of each control. A module that plans audits declares
+% ismsa_controlAuditTarget(Control, Target), for example ISMS pro from its links "in audit scope".
+% The tables show the column "Audit targets" only when a control of the programme has a target.
+
+% A control that is left out of the tables does not show the column.
+
+ismsa_soaAuditTarget(Control, Target) :-
+    ismsa_soaControl(Control),
+    1 { ismsa_soaAnnexA(Control); ismsa_soaOwn(Control) },
+    ismsa_controlAuditTarget(Control, Target).
+
+resultField(result, "hasAuditTargets", "yes", "shortText") :- ismsa_soaAuditTarget(_, _).
+resultField(Control, "showAuditTargets", "yes", "shortText") :-
+    ismsa_soaControl(Control),
+    ismsa_soaAuditTarget(_, _).
+
+childResult(Control, ("target", Control, Target), "auditTargets") :-
+    ismsa_soaAuditTarget(Control, Target),
+    1 { ismsa_soaAnnexA(Control); ismsa_soaOwn(Control) }.
+
+resultField(("target", Control, Target), "targetKey", Target, "shortText") :-
+    ismsa_soaAuditTarget(Control, Target).
+
+resultField(("target", Control, Target), "targetTitle", Title, "shortText") :-
+    ismsa_soaAuditTarget(Control, Target),
+    field(Target, "title", Title).
+
 % The controls are in several lists, and a rank orders only the cards of one list. The order key
 % is the rank of the list and the rank of the control, so the controls are in the order of the
 % tree.
@@ -56,3 +83,4 @@ resultField(Control, "order", @concatenate(ListRank, " - ", Rank), "shortText") 
 order(2, "annexA", 1, "order", "ASC").
 order(2, "own", 1, "order", "ASC").
 order(3, "activities", 1, "activityTitle", "ASC").
+order(3, "auditTargets", 1, "targetTitle", "ASC").

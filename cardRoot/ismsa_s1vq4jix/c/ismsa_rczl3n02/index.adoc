@@ -2,7 +2,7 @@ The changes in each version, newest first.
 
 == 1.17.0
 
-This version needs base 1.16.0 or later.
+This version needs Cyberismo 1.7.0 or later, because the module is now at schema version 10. It needs base 1.16.0 or later.
 
 The structure of the governance programme:
 
@@ -65,7 +65,7 @@ Policies, processes, and checks:
 * The risk matrix of the risk management process has its colours in a PDF export too, because it gives them as hex values. The dark red and the dark green are lighter, so that the text in these cells can be read, and the columns of the risk levels are wider.
 * The Finnish references (Traficom 11.1 to 11.13, NCSC-FI, and the Data Protection Ombudsman) are marked as examples.
 * The Annex A controls have the field Identifier, for example `ismsa_iso27001-annex-a_5-24` for control 5.24. The new calculation `ismsa/calculations/controlImplementation` links each control to the activities of its programme that implement it, with "implements" links. A module adds its own mappings with `ismsa_controlImplementation(ControlIdentifier, ActivityIdentifier)`. Control cards made before 1.17.0 have no identifier and get no links. To get the links, set the identifier of the control.
-* The Statement of Applicability (`ismsa/reports/statementOfApplicability`) has two tables: the Annex A controls with the activities that implement them, and the own controls of the organisation. A control without a status is "Not assessed". The new field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) of the card type Control can leave an own control out of the statement.
+* The Statement of Applicability (`ismsa/reports/statementOfApplicability`) has two tables: the Annex A controls with the activities that implement them, and the own controls of the organisation. A control without a status is "Not assessed". The new field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) of the card type Control can leave an own control out of the statement. A module that plans audits can declare `ismsa_controlAuditTarget(Control, Target)`, and then both tables have the column "Audit targets".
 * The control templates ask for the roles that implement the control, not the names of people.
 * The cryptography rules accept mechanisms of ACM or of another recognised standard. The NIS2 requirements name Implementing Regulation (EU) 2024/2690 for the digital providers, NIS2 through customer contracts, and the secure development process for Article 21(2)(e).
 * The new field "Audit frequency" (`ismsa/fieldTypes/auditFrequency`: every year, every 2 years, or once in the audit cycle) of the card types Control and Assessed compliance requirement says how often the internal audits must cover the card. The Annex A controls have "Once in the audit cycle". A module that plans audits, for example ISMS pro, uses the field.
