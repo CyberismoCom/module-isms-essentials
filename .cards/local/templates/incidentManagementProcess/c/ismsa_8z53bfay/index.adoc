@@ -16,7 +16,7 @@ The security roles are assigned in the security role assignments of this program
 a|
 * Receives and analyses the reported security events.
 * Records the incidents and the near misses in the Incidents list.
-* Decides if an incident is reportable, and records the time of the decision.
+* Decides if an incident is reportable, and records when the organisation became aware that it is.
 * Organises the incident response.
 * Escalates high-severity incidents to the management.
 
@@ -72,7 +72,7 @@ Anyone who sees a security event reports it to the incident response lead with t
 The incident response lead records each incident in the Incidents list with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The incident has these fields for the times:
 
 * *Detected at*: when the organisation first became aware of the event. This field is required.
-* *Reportable at*: when the incident response lead decided that the incident must be reported. The reporting deadlines start from this time. Leave the field empty when the incident is not reportable.
+* *Reportable at*: when the organisation became aware that the incident meets the criteria of a regulation in the table of step 3.2, for example that it is a significant incident. The reporting deadlines start from this time. A later decision to report does not change it. If the criteria were clearly met at the detection, use the same time as in *Detected at*. Leave the field empty when the incident is not reportable.
 * *Start date and time* and *End date and time*: when the incident started and ended, if they are known.
 
 === Step 2: Analyse the event
@@ -113,7 +113,7 @@ a|
 
 Record the justification of the severity in the incident.
 
-Then the incident response lead decides if the incident is reportable under the regulations in the table of step 3.2, and records the time of the decision.
+The incident response lead also decides if the incident is reportable under the regulations in the table of step 3.2. Make this decision without delay, because the deadlines do not wait for it. If the incident is reportable, record in *Reportable at* when the organisation became aware that the incident meets the criteria, not when the decision was made.
 
 === Step 3.1: Respond to the incident
 
@@ -166,7 +166,7 @@ The external communications responsible sends the notifications to the authoriti
 | #TODO#
 |===
 
-The deadlines start when the organisation becomes aware of the reportable event: the time *Reportable at*. Check the national law for the exact deadlines and the receiving authority. The authority can also ask for intermediate reports.
+The deadlines start when the organisation becomes aware of the reportable event: the time *Reportable at*. They do not start from the decision to report. Check the national law for the exact deadlines and the receiving authority. The authority can also ask for intermediate reports.
 
 The organisation can also report incidents that are not significant, and vulnerabilities that are not actively exploited, if the report helps others.
 
