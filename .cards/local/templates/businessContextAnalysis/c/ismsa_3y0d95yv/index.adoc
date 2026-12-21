@@ -38,7 +38,7 @@ The main services/uses cases of the #add company, system or product# are:
 
 * #add services/use cases#
 
-The stakeholders of the #add company, system or product# with there needs and expectation are listed in the following table.
+The stakeholders of the #add company, system or product# with their needs and expectations are listed in the following table.
 
 [cols="1,2"]
 |===

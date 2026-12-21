@@ -65,7 +65,7 @@ Implementing a Mobile Device Management (MDM) solution to protect laptops and mo
 
 === Responsible(s)
 
-#TODO#: Add implementation responsible(s)
+#TODO#: Name the roles that implement the control. Use roles, not the names of people.
 
 === Target date
 

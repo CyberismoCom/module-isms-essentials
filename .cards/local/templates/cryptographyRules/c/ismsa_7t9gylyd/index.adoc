@@ -6,7 +6,7 @@ These rules are based on ACM version 2.0 (April 2025). The ECCG revises ACM ever
 
 == Basic rules
 
-* Use only mechanisms that ACM lists as agreed.
+* Use only mechanisms that ACM lists as agreed, or that another recognised standard approves, for example a national cryptography guideline. #TODO: Name the other standards that the organisation accepts, or remove them.#
 * Use "recommended" mechanisms in all new systems and products.
 * Use "legacy" mechanisms only when an older system needs them. Record each one as an exception with a phase-out date.
 * Stop using a legacy mechanism when its ACM deadline passes.

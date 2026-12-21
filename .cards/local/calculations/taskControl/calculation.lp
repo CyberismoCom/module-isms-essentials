@@ -1,4 +1,4 @@
-policyCheckFailure(Card, "ISMS", "Due date is a required field", "Due date has not been defined for this target. Set this field..") :-
+policyCheckFailure(Card, "ISMS", "Due date is a required field", "Due date has not been defined for this target. Set this field.") :-
     base_projectCardType(Card, "ismsa/cardTypes/securityTarget"),
     not field(Card, "base/fieldTypes/dueDate", _).
 
