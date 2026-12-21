@@ -4,8 +4,12 @@
     "createdAt": "2026-11-23T10:37:26.271Z",
     "links": [
         {
-            "linkType": "ismsa/linkTypes/refines",
+            "linkType": "ismsa/linkTypes/partOfRequirement",
             "cardKey": "ismsa_4rlm8ot1"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_ykemr63a"
         }
     ],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
@@ -16,7 +20,7 @@
     "ismsa/fieldTypes/securityReview": "deviation",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-07T22:04:32.236Z",
+    "lastUpdated": "2026-12-21T21:01:39.931Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_changes-needed",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",

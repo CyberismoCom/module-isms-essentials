@@ -1,0 +1,7 @@
+Facts: two fixtures are parts of this requirement. The stage of "Reviewed, test review passed" is "OK". The stage of "Security review asks for changes" is "Not OK", so that part is failing.
+
+Expected stage: "Not OK". The explanation names the failing part.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

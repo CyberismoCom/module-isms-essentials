@@ -2,7 +2,16 @@
     "rank": "0|f",
     "workflowState": "Needed",
     "createdAt": "2026-11-23T10:37:27.085Z",
-    "links": [],
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_hemicvpa"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_bpehwe22"
+        }
+    ],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
     "title": "Security requirement test: Reviewed, not verified",
     "templateCardKey": "ismsa_zp2gja5c",
@@ -11,7 +20,7 @@
     "ismsa/fieldTypes/securityReview": "ok",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-07T22:04:32.241Z",
+    "lastUpdated": "2026-12-21T21:01:41.813Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_not-verified",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",

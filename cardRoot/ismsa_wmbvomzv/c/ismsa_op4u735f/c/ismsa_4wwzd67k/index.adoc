@@ -1,0 +1,7 @@
+Facts: the fixture "Out of scope, with a justification" is a part of this requirement. That fixture is not needed, so the rules ignore the part.
+
+Expected stage: "Content ready", as for a requirement that nothing implements or verifies.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

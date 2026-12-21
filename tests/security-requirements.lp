@@ -62,6 +62,22 @@ field(("ismsa-test", "SR-NA-2"), "title", "External verification closed as not a
 field(("ismsa-test", "SR-NA-2"), "workflowStateCategory", "closed").
 closedNotApplicable(("ismsa-test", "SR-NA-2")).
 
+% Items of the fixtures with parts: a test that passed, an issue closed as
+% done, a verification closed as not applicable, and an issue in progress.
+externalItem(("ismsa-test", "SR-TEST-PASS-5")).
+field(("ismsa-test", "SR-TEST-PASS-5"), "title", "Test that passed").
+field(("ismsa-test", "SR-TEST-PASS-5"), "base/fieldTypes/assessment", "ok").
+externalItem(("ismsa-test", "SR-DONE-2")).
+field(("ismsa-test", "SR-DONE-2"), "title", "External item closed as done").
+field(("ismsa-test", "SR-DONE-2"), "workflowStateCategory", "closed").
+externalItem(("ismsa-test", "SR-NA-3")).
+field(("ismsa-test", "SR-NA-3"), "title", "External verification closed as not applicable").
+field(("ismsa-test", "SR-NA-3"), "workflowStateCategory", "closed").
+closedNotApplicable(("ismsa-test", "SR-NA-3")).
+externalItem(("ismsa-test", "SR-WORK-4")).
+field(("ismsa-test", "SR-WORK-4"), "title", "External item in progress").
+field(("ismsa-test", "SR-WORK-4"), "workflowStateCategory", "active").
+
 % A task in the state "Closed as not applicable" verifies
 % "verification-task-not-applicable" through a calculated link, as a module can
 % emit it. The task has no identifier, so the rule names its card key.
@@ -79,11 +95,11 @@ ismsa_test_expectSr("ismsa_test_sr_archived-document", "contentReady", "The requ
 ismsa_test_expectSr("ismsa_test_sr_implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_test-passed", "ok", "The requirement has been reviewed and verified").
-ismsa_test_expectSr("ismsa_test_sr_test-failed", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Test that failed").
-ismsa_test_expectSr("ismsa_test_sr_test-not-run", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
-ismsa_test_expectSr("ismsa_test_sr_review-pending", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_test-failed", "notOk", "The requirement has been reviewed, but a verification or a part is failing or has failed policy checks: Test that failed").
+ismsa_test_expectSr("ismsa_test_sr_test-not-run", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_review-pending", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_review-passed", "ok", "The requirement has been reviewed and verified").
-ismsa_test_expectSr("ismsa_test_sr_verification-failing", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Security requirement test: Security review asks for changes").
+ismsa_test_expectSr("ismsa_test_sr_part-failing", "notOk", "The requirement has been reviewed, but a verification or a part is failing or has failed policy checks: Security requirement test: Security review asks for changes").
 ismsa_test_expectSr("ismsa_test_sr_implementation-task-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 ismsa_test_expectSr("ismsa_test_sr_implementation-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_implementation-task-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
@@ -92,13 +108,32 @@ ismsa_test_expectSr("ismsa_test_sr_implementation-external-done", "toBeVerified"
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-not-applicable", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verification-external-not-applicable", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_test_expectSr("ismsa_test_sr_verified-implementation-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
-ismsa_test_expectSr("ismsa_test_sr_test-mixed", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Test that failed").
+ismsa_test_expectSr("ismsa_test_sr_test-mixed", "notOk", "The requirement has been reviewed, but a verification or a part is failing or has failed policy checks: Test that failed").
 ismsa_test_expectSr("ismsa_test_sr_implementation-external-no-state", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_test_expectSr("ismsa_test_sr_review-record-missing", "notOk", "The requirement has failed policy checks").
 ismsa_test_expectSr("ismsa_test_sr_review-comment-missing", "notOk", "The requirement has failed policy checks").
-ismsa_test_expectSr("ismsa_test_sr_verification-complete-and-pending", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
-ismsa_test_expectSr("ismsa_test_sr_refinement-passed", "ok", "The requirement has been reviewed and verified").
-ismsa_test_expectSr("ismsa_test_sr_two-failing-verifications", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks: Security requirement test: test review passed without an owner and 1 more").
+ismsa_test_expectSr("ismsa_test_sr_verification-complete-and-pending", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_two-failing-verifications", "notOk", "The requirement has been reviewed, but a verification or a part is failing or has failed policy checks: Security requirement test: test review passed without an owner and 1 more").
+
+% Parts: detailed requirements that are linked to the fixture with "is part of
+% requirement". A part is a condition and not a verification. A part that is
+% open or that fails holds the requirement back ("part-failing" is above). A
+% part that is OK does not verify the requirement: without a verification of
+% the requirement itself, the stage is "to be verified", also when the
+% implementation work is done or the only verification is not applicable. A
+% part that is not needed is ignored.
+ismsa_test_expectSr("ismsa_test_sr_part-open", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_part-done", "toBeVerified", "The parts of the requirement are done, but nothing verifies the requirement itself yet").
+ismsa_test_expectSr("ismsa_test_sr_part-done-verified", "ok", "The requirement has been reviewed and verified").
+ismsa_test_expectSr("ismsa_test_sr_part-not-needed", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
+ismsa_test_expectSr("ismsa_test_sr_part-done-work-done", "toBeVerified", "The parts of the requirement are done, but nothing verifies the requirement itself yet").
+ismsa_test_expectSr("ismsa_test_sr_part-done-verification-not-applicable", "toBeVerified", "The parts of the requirement are done, but nothing verifies the requirement itself yet").
+
+% A part that is OK does not hide the other parts or the implementation work:
+% a failing part, an open part, and open work each decide before it.
+ismsa_test_expectSr("ismsa_test_sr_part-done-part-failing", "notOk", "The requirement has been reviewed, but a verification or a part is failing or has failed policy checks: Security requirement test: Security review asks for changes").
+ismsa_test_expectSr("ismsa_test_sr_part-done-part-open", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_part-done-work-open", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 
 % The requirement review is optional. The fixtures above have the field
 % "Requirement review" overridden with "Four roles". The fixtures below cover
@@ -114,9 +149,9 @@ ismsa_test_expectSr("ismsa_test_sr_reviews-off-nearest", "notStarted", "The requ
 
 % Each stage that does not come from the reviews has its own explanation when
 % the reviews are not in use.
-ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-failing", "notOk", "A verification of the requirement is failing or has failed policy checks: Test that failed").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-failing", "notOk", "A verification or a part of the requirement is failing or has failed policy checks: Test that failed").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-implementation-open", "implementationInProgress", "The implementation work is under way").
-ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-pending", "verificationInProgress", "A verification of the requirement is not ready yet").
+ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-pending", "verificationInProgress", "A verification or a part of the requirement is not ready yet").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-implementation-done", "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 ismsa_test_expectSr("ismsa_test_sr_reviews-off-verification-not-applicable", "notStarted", "The requirement is needed, but everything that verifies it is not applicable").
 
@@ -136,6 +171,7 @@ ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-implementation-open", "off
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verification-pending", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-implementation-done", "off").
 ismsa_test_expectSrReviews("ismsa_test_sr_reviews-off-verification-not-applicable", "off").
+ismsa_test_expectSrReviews("ismsa_test_sr_part-done-work-done", "off").
 
 % An overridden stage keeps its value and has no calculated explanation.
 % ismsa_test_expectSrOverride(Identifier, Stage)
@@ -207,6 +243,30 @@ ismsa_test_failure(Id, @concatenate("explanation is not: ", Expected)) :-
 ismsa_test_failure(Id, "more than one calculated stage") :-
     ismsa_test_srFixture(Id, Card),
     #count { Stage : ismsa_securityRequirementStage(Card, Stage, _) } > 1.
+
+% The steps of the stage are mutually exclusive and cover every requirement:
+% each requirement gets exactly one stage case and exactly one stage with one
+% explanation. This holds for every requirement of the project, not only for
+% the fixtures of this file.
+ismsa_test_failure(Card, @concatenate("the number of stage cases is not 1: ", Count)) :-
+    ismsa_securityRequirement(Card),
+    Count = #count { Case : ismsa_securityRequirementStageCase(Card, Case) },
+    Count != 1.
+
+ismsa_test_failure(Card, @concatenate("the number of calculated stages is not 1: ", Count)) :-
+    ismsa_securityRequirement(Card),
+    Count = #count { Stage, Explanation : ismsa_securityRequirementStage(Card, Stage, Explanation) },
+    Count != 1.
+
+% Each stage case has a text with and without the reviews, except the three
+% cases of the reviews, which occur only with them.
+ismsa_test_failure(Case, @concatenate("the stage case has no text for the reviews ", Reviews)) :-
+    ismsa_securityRequirementStageCase(_, Case),
+    Reviews = ("on"; "off"),
+    not ismsa_securityRequirementStageText(Case, Reviews, _, _),
+    not ismsa_test_reviewOnlyCase(Case, Reviews).
+
+ismsa_test_reviewOnlyCase(("changesNeeded"; "notReviewed"; "partlyReviewed"), "off").
 
 % The assessment follows the stage for every fixture, overridden or not.
 ismsa_test_failure(Id, "the assessment does not follow the stage") :-
@@ -285,6 +345,7 @@ ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-implementation-op
 ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-verification-pending", "notInUse").
 ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-implementation-done", "notInUse").
 ismsa_test_expectSrReviewCalculated("ismsa_test_sr_reviews-off-verification-not-applicable", "notInUse").
+ismsa_test_expectSrReviewCalculated("ismsa_test_sr_part-done-work-done", "notInUse").
 
 ismsa_test_failure(Id, @concatenate("the calculated Requirement review is not ", Expected)) :-
     ismsa_test_expectSrReviewCalculated(Id, Expected),

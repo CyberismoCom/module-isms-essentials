@@ -1,0 +1,7 @@
+Facts: the fixture "Reviewed, test review passed" is a part of this requirement, and its stage is "OK". The external test `ismsa-test:SR-TEST-PASS-5` verifies this requirement itself. The test gives it the assessment "ok". Outside the test, the external item has no facts, and it counts as a verification that is not ready.
+
+Expected stage in the test: "OK". In the app: "Verification in progress".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

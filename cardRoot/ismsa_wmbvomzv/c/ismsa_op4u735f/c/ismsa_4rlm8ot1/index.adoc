@@ -1,6 +1,6 @@
-Facts: the fixture "Security review asks for changes" refines this requirement with "refines". That fixture is Not OK, so the refinement is a failing verification.
+Facts: the fixture "Security review asks for changes" is a part of this requirement, with the link "is part of requirement". The stage of that fixture is "Not OK", so the part is failing.
 
-Expected stage in the test: "Not OK", the same as in the app.
+Expected stage in the test: "Not OK", the same as in the app. The explanation names the part.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

@@ -1,0 +1,7 @@
+Facts: the fixture "Reviewed, test review passed" is a part of this requirement, and its stage is "OK". The external item `ismsa-test:SR-WORK-4` implements this requirement. The test gives the item the workflow state category "active", so it is open work. Outside the test, the item has no facts, and it also counts as open work.
+
+Expected stage: "Implementation in progress", the same as in the app.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
