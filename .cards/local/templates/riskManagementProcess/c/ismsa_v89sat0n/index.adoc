@@ -247,6 +247,8 @@ Severe
 | Moderate {set:cellbgcolor:yellow}
 |=========================================================
 
+:cellbgcolor!:
+
 The risk acceptance criteria: a risk is acceptable if its level is #TODO: for example, Low or Very Low#. The top management sets the criteria and approves them with this process. A risk above the criteria can be accepted only in exceptional cases, with a recorded decision of the management.
 
 
