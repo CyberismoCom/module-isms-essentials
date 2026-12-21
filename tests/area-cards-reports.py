@@ -42,6 +42,20 @@ CHECKS = [
      'the home card shows the block "Needs attention"'),
     ('homeContent', 'ismsa_g04dsanv', '* [x] *Security response and compliance basics*: added. Chosen because',
      'the section "Libraries" lists the libraries that the answers need'),
+    # The table of open requirements in "Owners and status". C1 has the open requirement Article
+    # 21(2)(i) (ismsa_q7w3nx5e). The programme has one of its planned activities, "Manage the
+    # assets of the organisation", and two are missing. ABSENT checks that the table does not name the first one.
+    ('homeContent', 'ismsa_yt892ym6', '[Article 21(2)(i): Human resources security, access control, and asset management]',
+     'the table of open requirements has a row for a requirement that is not OK'),
+    ('homeContent', 'ismsa_yt892ym6', '* Manage human resources security: not in this programme. It comes from the information security management basics library.',
+     'an open requirement names a missing activity and its library'),
+    ('homeContent', 'ismsa_yt892ym6', '* Review access rights: not in this programme. It comes from the security operations basics library.',
+     'an open requirement names each missing activity'),
+    # I1 has one requirement, Article 23 (ismsa_t4k8mz2c), which is not needed. N1 has none.
+    ('homeContent', 'ismsa_9tkdylid', 'No compliance requirement of the governance programme is open.',
+     'a requirement that is not needed is not open'),
+    ('homeContent', 'ismsa_nq41qqwn', 'The Compliance requirements list is empty.',
+     'the text for an empty requirements list'),
     ('areaPage', 'ismsa_ci61mi74', 'Decide whether the governance programme needs this activity.',
      'an area card asks whether an open activity is needed'),
     ('activityStatus', 'ismsa_egy50w0a', 'Decide whether the governance programme needs this activity.',
@@ -154,6 +168,8 @@ ABSENT = [
      'the coverage of L1, without the ISO/IEC 27001 library, does not say that the library covers the clauses'),
     ('homeContent', 'ismsa_b9ndxx9h', {}, '(needed by',
      'step 5 of L11 gives no reason, because L11 answers "yes" to the question about the asset risks'),
+    ('homeContent', 'ismsa_yt892ym6', {}, 'Manage the assets of the organisation: not in this programme',
+     'an open requirement does not name an activity that the programme has'),
     ('areaPage', 'ismsa_lqjfube6', {}, 'Write a policy, a process, or a plan of this area here',
      'an area card has no buttons that create documents: they are on the list Documents (E20-D41)'),
     ('homeContent', 'ismsa_nq41qqwn', {}, 'area cards Asset management and Risk management',

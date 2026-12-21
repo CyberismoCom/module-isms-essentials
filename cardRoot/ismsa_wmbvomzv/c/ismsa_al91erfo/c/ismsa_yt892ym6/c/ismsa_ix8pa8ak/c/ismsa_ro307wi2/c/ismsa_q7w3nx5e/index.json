@@ -1,0 +1,14 @@
+{
+    "rank": "0|a",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-22T08:00:00.000Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 21(2)(i): Human resources security, access control, and asset management",
+    "templateCardKey": "ismsa_xk9eobqf",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_nis2_art-21-2-i",
+    "ismsa/fieldTypes/requirementOrigin": "NIS2 (Directive (EU) 2022/2555)",
+    "base/fieldTypes/adoptionStep": "step2",
+    "lastUpdated": "2026-12-22T08:00:00.000Z"
+}
