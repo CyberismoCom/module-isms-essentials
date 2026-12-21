@@ -259,8 +259,8 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 %
 
 ismsa_area("foundation", 1, "Foundation").
-ismsa_area("assets", 2, "Assets").
-ismsa_area("risks", 3, "Risks").
+ismsa_area("assets", 2, "Asset management").
+ismsa_area("risks", 3, "Risk management").
 ismsa_area("operations", 4, "Operations").
 ismsa_area("evaluation", 5, "Evaluation and improvement").
 
@@ -327,7 +327,7 @@ ismsa_homeAreaProgress(Home, Area, Value) :-
 %
 % Content measures (E20-D15 and E20-D16)
 %
-% The tiles of Assets and Risks show how much of the content of the area is done, and not the
+% The tiles of Asset management and Risk management show how much of the content of the area is done, and not the
 % progress of their few activities. A card with a failed policy check is not done.
 %
 % ismsa_measuredArea(Area, EmptyText): the tile of the area shows a content measure. EmptyText is

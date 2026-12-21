@@ -218,12 +218,13 @@ result(("FAIL list to move is ordered on the home card", List)) :-
     ismsa_acExpectListMove(List, _),
     ismsa_parentOrderCard(ismsa_nq41qqwn, List, _, _).
 
-% The evidence goes to the list that owns it, or to the area card of its activity (E20-D16)
+% A document goes to the list "Documents" (ismsa_z2b44k4i, E20-D41). Other evidence goes to the list
+% that owns it, or to the area card of its activity (E20-D16).
 
-ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_document_asset-management-process", ismsa_4c00ahul).
+ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_document_asset-management-process", ismsa_z2b44k4i).
 ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_review_asset-register", ismsa_lgmx3kjw).
 ismsa_acExpectTarget(ismsa_6wl0uf6b, "ismsa_review_supplier-security", ismsa_lgmx3kjw).
-ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_document_risk-management-process", ismsa_ci61mi74).
+ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_document_risk-management-process", ismsa_z2b44k4i).
 ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_review_risk-register", ismsa_bvx7rhub).
 
 result(("FAIL evidence target", Control, Evidence, Card)) :-
@@ -237,7 +238,7 @@ result(("FAIL unexpected evidence target", Control, Evidence, Card)) :-
 
 % A new home does not use the list "Security reviews". The test gives N1 a list with that
 % identifier and makes it the owner of the asset management process. The process still goes to
-% the Assets card.
+% the list "Documents", because a document goes there before the list that owns it.
 
 field(ismsa_rqgukpw0, "base/fieldTypes/identifier", "ismsa_register_security-reviews").
 ismsa_evidenceLocation("ismsa_document_asset-management-process", "ismsa_register_security-reviews").
@@ -249,10 +250,12 @@ ismsa_acFixture(ismsa_egy50w0a).
 result(("FAIL activity in no step has no area card", ismsa_egy50w0a)) :-
     not ismsa_activityAreaCard(ismsa_egy50w0a, ismsa_ci61mi74).
 
-% Evidence that is not under its target moves there. The draft document in Documents goes to
-% the Assets card, and the reviews of the Assets list go to the list.
+% Evidence that is not under its target moves there. The draft document in Documents stays there.
+% The approved and the archived documents under the Assets card go to Documents (E20-D41), and the
+% reviews of the Assets list go to the list.
 
-ismsa_acExpectEvidenceMove(ismsa_6pui5jrd, ismsa_4c00ahul).
+ismsa_acExpectEvidenceMove(ismsa_f2x6bkk9, ismsa_z2b44k4i).
+ismsa_acExpectEvidenceMove(ismsa_xp8y5jaj, ismsa_z2b44k4i).
 ismsa_acExpectEvidenceMove(ismsa_3mqnu7h1, ismsa_lgmx3kjw).
 ismsa_acExpectEvidenceMove(ismsa_wkekepim, ismsa_lgmx3kjw).
 ismsa_acExpectEvidenceMove(ismsa_cgiy1px0, ismsa_lgmx3kjw).
@@ -268,7 +271,7 @@ result(("FAIL unexpected evidence move", Evidence, Card)) :-
 %
 % Closed records (E20-D14)
 %
-% The evidence of "Manage the assets of the organisation" under the Assets card:
+% The evidence of "Manage the assets of the organisation", under the Assets card and in Documents:
 %
 
 ismsa_acClosed(ismsa_cgiy1px0).   % failed review that the passed review replaces
@@ -388,3 +391,28 @@ result(("FAIL test fixture: deprecated home without activities or list", Home)) 
 result(("FAIL test fixture: deprecated home without activities or list", Home)) :-
     Home = (ismsa_w3dawss4; ismsa_0yp0y2y5),
     not ismsa_homeCentralList(Home, _).
+
+%
+% Documents of the areas (E20-D41)
+%
+% A template that makes a document gives document evidence. A review is not document evidence. The
+% draft asset management process of N1 is under Documents, and its activity gives its area: the card
+% Asset management. The approved one is still under that card, so it belongs there too.
+%
+
+result(("FAIL a process is not document evidence")) :-
+    not ismsa_documentEvidence("ismsa_document_asset-management-process").
+
+result(("FAIL a review is document evidence")) :-
+    ismsa_documentEvidence("ismsa_review_asset-register").
+
+ismsa_acExpectDocumentArea(ismsa_6pui5jrd, ismsa_4c00ahul).
+ismsa_acExpectDocumentArea(ismsa_f2x6bkk9, ismsa_4c00ahul).
+
+result(("FAIL document has no area", Document, Card)) :-
+    ismsa_acExpectDocumentArea(Document, Card),
+    not ismsa_documentAreaCard(ismsa_nq41qqwn, Document, Card).
+
+result(("FAIL unexpected document area", Document, Card)) :-
+    ismsa_documentAreaCard(ismsa_nq41qqwn, Document, Card),
+    not ismsa_acExpectDocumentArea(Document, Card).

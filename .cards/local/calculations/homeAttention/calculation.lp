@@ -32,7 +32,7 @@ ismsa_homeOpenIncident(Home, Incident) :-
     ismsa_countedCard(Incident),
     not field(Incident, "workflowStateCategory", "closed").
 
-% ismsa_homeOpenRisk(Home, Risk): the risk is not closed. The tile Risks and the card Risks use the
+% ismsa_homeOpenRisk(Home, Risk): the risk is not closed. The tile Risk management and the card Risk management use the
 % same open risks (ismsa_homeAreaContent in ismsa/calculations/homeSteps).
 
 ismsa_homeOpenRisk(Home, Risk) :-

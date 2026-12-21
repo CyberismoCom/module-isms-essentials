@@ -94,19 +94,21 @@ Add an activity of your own to this area, if needed. Link its evidence to it wit
   "variant": "outlined"
 {{/createCards}}
 
-Write a policy, a process, or a plan of this area here, if no activity plans it. The card "Documents" of the programme lists the current documents of all areas.
+{{/if}}
+{{#if this.documents}}
 
-{{#createCards}}
-  "template": "base/templates/processDescription",
-  "buttonLabel": "Create a process document",
-  "variant": "outlined"
-{{/createCards}}
+.Documents of this area
+[cols="3,1",options="header"]
+|===
+|Document |State
+{{#each this.documents}}
+|{{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+|{{this.state}}
+{{/each}}
+|===
+{{/if}}
+{{#if this.documentList}}
 
-{{#createCards}}
-  "template": "base/templates/controlledDocument",
-  "buttonLabel": "Create another controlled document",
-  "variant": "outlined"
-{{/createCards}}
-
+The documents of all areas are in the list {{#xref}}"cardKey": "{{this.documentList}}"{{/xref}}. A planned document is linked to its activity, so it shows on the card of its area. To write a document that no activity plans, use the buttons of the list.
 {{/if}}
 {{/each}}

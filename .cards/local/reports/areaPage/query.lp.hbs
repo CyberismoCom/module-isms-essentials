@@ -201,3 +201,35 @@ resultField(Card, "canCreate", "true", "shortText") :-
     childResult(Card, ("missing", Card, Identifier), "missing"),
     not ismsa_apUnidentified(Card, Identifier),
     ismsa_activityCreate(Card, Identifier, _, _, _).
+
+% The current documents of the area (ismsa_documentAreaCard in ismsa/calculations/homeStructure,
+% E20-D41). The documents are under the list "Documents" of the programme, and the card links them.
+% The key "areaDocument" keeps them apart from the evidence of the activities, which has the same
+% cards.
+
+ismsa_apDocument(Document) :-
+    ismsa_apArea(Home, _),
+    ismsa_documentAreaCard(Home, Document, {{cardKey}}).
+
+childResultCollection(result, "documents") :-
+    ismsa_apDocument(_).
+
+childResult(result, ("areaDocument", Document), "documents") :-
+    ismsa_apDocument(Document).
+
+resultFields(("areaDocument", Document),
+    "card", Document, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_apDocument(Document),
+    field(Document, "workflowState", State),
+    field(Document, "title", Title).
+
+order(2, "documents", 1, "order", "ASC").
+
+% The list "Documents" of the programme, for the buttons that create other documents
+
+resultField(result, "documentList", List, "shortText") :-
+    ismsa_apArea(Home, _),
+    List = #min { L : ismsa_homeDocumentList(Home, L) },
+    ismsa_homeDocumentList(Home, _).

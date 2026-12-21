@@ -21,4 +21,4 @@ A module can turn off these checks for one asset with `ismsa_disableAssetControl
 
 An asset with a missing required field shows the policy check failure and the error status indicator. The Assets list shows its progress.
 
-The area card Assets and the tile Assets of the dashboard show the share of the assets in use that are evaluated. An asset is evaluated when it is classified, it has an owner, and it passes its policy checks. The area card also counts the assets in use by kind, and lists the assets that need work.
+The area card Asset management and the tile Asset management of the dashboard show the share of the assets in use that are evaluated. An asset is evaluated when it is classified, it has an owner, and it passes its policy checks. The area card also counts the assets in use by kind, and lists the assets that need work.

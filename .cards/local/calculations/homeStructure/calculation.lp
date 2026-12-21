@@ -5,10 +5,12 @@
 % cards follow the areas of work, as the cards of secdeva follow the phases (E20-D12):
 %
 % - each activity of a step is in the list "Activities" of its area card
-% - the planned evidence of an activity is under its area card, or under the list that it belongs
-%   to (ismsa_evidenceTarget in ismsa/calculations/centralControls)
+% - the planned documents are under the list "Documents" (E20-D41). Other planned evidence of an
+%   activity is under its area card, or under the list that it belongs to (ismsa_evidenceTarget in
+%   ismsa/calculations/centralControls)
 % - each list is under the area card that owns it, except Tasks and Documents
-% - the list "Documents" shows the current documents of the whole programme, wherever they are.
+% - the list "Documents" shows the current documents of the whole programme, wherever they are, and
+%   each area card shows the current documents of its area (ismsa_documentAreaCard).
 %
 % The tree hides the lists "Activities" (ismsa/calculations/activityStatus). An activity that is
 % in no step, for example an activity of another module, stays in the list "Activities" of
@@ -126,6 +128,24 @@ ismsa_homeCurrentDocument(Home, Document) :-
     ismsa_closestHome(Document, Home),
     ismsa_countedCard(Document),
     not field(Document, "workflowState", "Archived").
+
+% ismsa_documentAreaCard(Home, Document, Card): the current document belongs to the area card Card.
+% A planned document is under the list "Documents", and the activity that it is evidence of gives
+% its area (ismsa_activityAreaCard in ismsa/calculations/homeSteps). A document of two activities
+% can belong to two areas. A document under an area card, for example from a development version
+% before 1.17.0, belongs to that area. A document that is not evidence, under the list "Documents",
+% belongs to no area.
+
+ismsa_documentAreaCard(Home, Document, Card) :-
+    ismsa_homeCurrentDocument(Home, Document),
+    ismsa_homeAreaCard(Home, _, Card),
+    ancestor(Document, Card).
+
+ismsa_documentAreaCard(Home, Document, Card) :-
+    ismsa_homeCurrentDocument(Home, Document),
+    link(Document, Activity, "ismsa/linkTypes/evidences"),
+    ismsa_closestHome(Activity, Home),
+    ismsa_activityAreaCard(Activity, Card).
 
 field(Register, "base/fieldTypes/progress", 100 * Ok / Total) :-
     ismsa_homeDocumentList(Home, Register),

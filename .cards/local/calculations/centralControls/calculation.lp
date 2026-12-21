@@ -133,7 +133,8 @@ ismsa_internalControlMissingEvidence(Control) :-
 % buttons of ismsa/reports/createEvidence and ismsa/reports/activityStatus create the evidence
 % of the control:
 %
-% 0. in a home with area cards (ismsa_homeHasTopAreaCards), the list that owns the evidence, if the
+% 0. in a home with area cards (ismsa_homeHasTopAreaCards), the list "Documents", if the evidence is
+%    a document (ismsa_documentEvidence, E20-D41). Otherwise, the list that owns the evidence, if the
 %    evidence has an ismsa_evidenceLocation fact and the home has that list (E20-D16). The list
 %    "Security reviews" is left out: a new home does not use it.
 % 1. in a home with area cards, the area card of the first activity that plans the evidence
@@ -170,9 +171,27 @@ ismsa_evidenceFirstActivity(Home, EvidenceIdentifier, Activity) :-
     ismsa_evidenceActivity(Home, EvidenceIdentifier, Key, Activity),
     Key = #min { K : ismsa_evidenceActivity(Home, EvidenceIdentifier, K, _) }.
 
+% ismsa_documentEvidence(EvidenceIdentifier): the template that creates the evidence makes a
+% document (ismsa_assessedDocumentType in ismsa/calculations/documentAssessment), for example a
+% process or the Statement of Applicability. The card type comes from the card of the template
+% that has the identifier.
+
+ismsa_documentEvidence(EvidenceIdentifier) :-
+    templateCard(Card),
+    field(Card, "base/fieldTypes/identifier", EvidenceIdentifier),
+    field(Card, "cardType", CardType),
+    ismsa_assessedDocumentType(CardType).
+
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
     ismsa_homeHasTopAreaCards(Home),
+    ismsa_documentEvidence(EvidenceIdentifier),
+    ismsa_homeDocumentList(Home, Register).
+
+ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
+    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
+    ismsa_homeHasTopAreaCards(Home),
+    not ismsa_documentEvidence(EvidenceIdentifier),
     ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier),
     RegisterIdentifier != "ismsa_register_security-reviews",
     field(Register, "base/fieldTypes/identifier", RegisterIdentifier),

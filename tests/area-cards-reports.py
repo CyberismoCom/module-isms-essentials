@@ -24,7 +24,7 @@ import tempfile
 CHECKS = [
     ('homeContent', 'ismsa_tunfxhm0', 'Information security management basics. Missing: Improvements.',
      'the notice of a partly added library in L7 names the list that the library misses'),
-    ('homeDashboard', 'ismsa_nq41qqwn', '4 cards of evidence are not in their places yet',
+    ('homeDashboard', 'ismsa_nq41qqwn', '5 cards of evidence are not in their places yet',
      'the dashboard of N1 shows the notice of the button "Move the cards"'),
     ('homeDashboard', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',
      'the notice counts the lists Risks, Incidents, and Compliance requirements that are still on the home'),
@@ -41,10 +41,10 @@ CHECKS = [
     ('homeDocuments', 'ismsa_z2b44k4i', 'ismsa_4c00ahul',
      'the Documents list shows the area card that a document is under'),
     # Home C1 (ismsa_yt892ym6): the content measures of Assets and Risks (E20-D15, E20-D16)
-    ('homeDashboard', 'ismsa_yt892ym6', 'Assets: 33%',
-     'the tile Assets shows the share of the assets that are evaluated'),
-    ('homeDashboard', 'ismsa_yt892ym6', 'Risks: 33%, 1 too high',
-     'the tile Risks shows the share of the open risks with a treatment plan, and the risks over the acceptable level'),
+    ('homeDashboard', 'ismsa_yt892ym6', 'Asset management: 33%',
+     'the tile Asset management shows the share of the assets that are evaluated'),
+    ('homeDashboard', 'ismsa_yt892ym6', 'Risk management: 33%, 1 too high',
+     'the tile Risk management shows the share of the open risks with a treatment plan, and the risks over the acceptable level'),
     ('areaContentSummary', 'ismsa_lqjfube6', '1 of 3 assets evaluated',
      'the card Assets shows the summary of the assets'),
     ('areaContentSummary', 'ismsa_lqjfube6', 'No classification',
@@ -59,8 +59,17 @@ CHECKS = [
      'the card Risks lists the risks over the acceptable level'),
     ('areaContentSummary', 'ismsa_6omm3oo3', '(Analysed)',
      'the card Risks lists the analysed risk without a treatment plan'),
-    ('areaPage', 'ismsa_lqjfube6', 'Write a policy, a process, or a plan of this area here',
-     'an area card has the buttons that create documents (E20-D16 (2)); the command line leaves out the buttons'),
+    # E20-D41: the documents are under the list Documents, and each area card lists the documents of
+    # its area. In N1, the approved asset management process is still under the card Asset
+    # management (ismsa_4c00ahul), and the draft one is under Documents (ismsa_z2b44k4i).
+    ('areaPage', 'ismsa_4c00ahul', '.Documents of this area',
+     'an area card lists the documents of its area'),
+    ('areaPage', 'ismsa_4c00ahul', '|<<ismsa_6pui5jrd>>',
+     'an area card lists a document under Documents that is evidence of an activity of the area'),
+    ('areaPage', 'ismsa_4c00ahul', 'The documents of all areas are in the list <<ismsa_z2b44k4i>>',
+     'an area card points to the list Documents'),
+    ('homeDocuments', 'ismsa_z2b44k4i', '|<<ismsa_6pui5jrd>>\n|Draft\n|<<ismsa_4c00ahul>>',
+     'the Documents list shows the area of a document under it, from its activity'),
     ('installLibraries', 'ismsa_nq41qqwn', 'The lists go to their area cards',
      'the library button says where its lists go'),
     ('homeDashboard', 'ismsa_9tkdylid', 'Work done in each area. Click a tile to open the area.',
@@ -111,11 +120,10 @@ WITH_PARAMETERS = [
      'the notice shows the open question'),
     ('homeSetUp', 'ismsa_qu1v00mj', {'notice': True}, 'these libraries that you chose: Asset and risk management, NIS2 basics',
      'the notice shows the libraries also while a question is open'),
-    # The list Documents of I1 (ismsa_f4hm5y97) has only a Statement of Applicability under it
-    # (ismsa_i1soadoc). The statement is a document of the programme (ismsa_assessedDocument).
-    ('homeRegisterContent', 'ismsa_f4hm5y97', {'register': 'processes'},
-     'Some documents are still under this card',
-     'the Documents card says that a Statement of Applicability is still under it'),
+    # E20-D41: the Documents card of a programme with area cards has the buttons that create
+    # documents.
+    ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
+     'the Documents card of a programme with area cards has the buttons that create documents'),
 ]
 
 # (report, card, parameters, text that the output must not contain, what the check means)
@@ -123,13 +131,11 @@ ABSENT = [
     # E20-D34 (N5): only a programme with the ISO/IEC 27001 library names the certification body.
     ('homeContent', 'ismsa_g04dsanv', {}, 'certification body',
      'the coverage of L1, without the ISO/IEC 27001 library, does not say that the library covers the clauses'),
-    ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Add other documents here',
-     'the Documents card of a programme with area cards has no buttons that create documents'),
     ('homeSetUp', 'ismsa_b9ndxx9h', {}, '(needed by',
      'step 5 of L11 gives no reason, because L11 answers "yes" to the question about the asset risks'),
-    ('homeRegisterContent', 'ismsa_6zjh4vyd', {'register': 'processes'}, 'Some documents are still under this card',
-     'the Documents card without documents under it does not say that documents are under it'),
-    ('installLibraries', 'ismsa_nq41qqwn', {}, 'area cards Assets and Risks',
+    ('areaPage', 'ismsa_lqjfube6', {}, 'Write a policy, a process, or a plan of this area here',
+     'an area card has no buttons that create documents: they are on the list Documents (E20-D41)'),
+    ('installLibraries', 'ismsa_nq41qqwn', {}, 'area cards Asset management and Risk management',
      'the lists of the information security management library go to Foundation and to Evaluation and improvement, so the text does not name Assets and Risks'),
 ]
 
