@@ -61,7 +61,13 @@ The management approves this policy and gives the resources for the safe use of 
 == Communication and acknowledgement
 
 * The policy is available to all personnel in #TODO: location#.
-* Each employee and contractor reads this policy and confirms it when they start, and again after each significant change.
+* Each employee and contractor reads this policy and confirms it when they start, and again after each significant change. #TODO: State where the confirmations are recorded.#
+
+After each approval, the owner of the policy:
+
+. tells the employees and the relevant contractors about the policy
+. asks them to confirm it
+. checks that the confirmations are recorded.
 
 == Compliance and exceptions
 

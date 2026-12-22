@@ -3,6 +3,11 @@
 
 result(result).
 
+% A PDF export shows the source code of the diagram when the Mermaid command-line tool is not
+% installed. The set-up is work in the app, so an exported document has only the table.
+resultField(result, "diagram", "yes", "shortText") :-
+    not exportedDocument.
+
 {{#if collapsed}}
 resultField(result, "collapsed", "yes", "shortText").
 {{/if}}

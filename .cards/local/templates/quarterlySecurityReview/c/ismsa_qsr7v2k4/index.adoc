@@ -1,6 +1,6 @@
 == Participants
 
-#TODO: List the participants, for example the person in charge of information security and the owners of the activities.#
+#TODO: List the participants, for example the security lead and the owners of the activities.#
 
 == Inputs
 

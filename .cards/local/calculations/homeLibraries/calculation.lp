@@ -341,6 +341,9 @@ ismsa_plannedImplementation("ismsa_nis2_art-21-2-c", "ismsa_control_continuity-a
 ismsa_plannedImplementation("ismsa_nis2_art-21-2-d", "ismsa_control_manage-supplier-security").
 ismsa_plannedImplementation("ismsa_nis2_art-21-2-e", "ismsa_control_receive-security-issue-notifications").
 ismsa_plannedImplementation("ismsa_nis2_art-21-2-e", "ismsa_control_manage-vulnerabilities-and-updates").
+% The planned controls cover only the vulnerability reports and the updates. The organisation
+% links its own implementation of secure acquisition and development.
+ismsa_plannedImplementationPartial("ismsa_nis2_art-21-2-e").
 ismsa_plannedImplementation("ismsa_nis2_art-21-2-f", "ismsa_control_plan-and-review-isms").
 ismsa_plannedImplementation("ismsa_nis2_art-21-2-f", "ismsa_control_measure-security-effectiveness").
 ismsa_plannedImplementation("ismsa_nis2_art-21-2-g", "ismsa_control_training-and-awareness").

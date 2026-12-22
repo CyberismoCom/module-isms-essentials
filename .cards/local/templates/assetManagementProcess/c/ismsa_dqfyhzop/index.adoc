@@ -32,7 +32,7 @@ The assets are recorded in the Assets list. If the details of some assets are al
 === Step 1: Identify the primary assets, their owners, and their locations
 
 * The core business processes, functions, and services.
-* The critical information and data in all forms, for example in storage and in transmission, with their locations and backups. Record them with the template "Data asset".
+* The critical information and data in all forms, for example in storage and in transmission, with their locations and backups. Record them in the list Data assets, with the template "Data asset".
 
 === Step 2: Identify the supporting assets, their owners, and their locations
 
@@ -50,7 +50,7 @@ All assets are classified at least with these fields:
 * *Overall asset criticality*: High, Medium, or Low.
 * *Criticality of confidentiality*: High (disclosure has significant business impacts), Medium (disclosure is not wanted, but it can be tolerated), Low (the asset is public, or disclosure causes no harm), or Not applicable.
 * *Criticality of integrity*: High (unauthorised changes have significant business impacts), Medium (some changes can be tolerated), Low (integrity does not matter for decisions or for the business), or Not applicable.
-* *Criticality of availability*: High (days), Medium (weeks), Low (months), or Not applicable.
+* *Criticality of availability*: High (an outage of hours has significant business impacts), Medium (days), Low (weeks or longer), or Not applicable. Use the same limits as the maximum outage in the business continuity and recovery plan.
 * *Criticality for health, safety and environment (HSE)*: High, Medium, Low, or Not applicable.
 * *Criticality for compliance*: how much the asset matters for meeting laws, regulations, and contracts.
 * *Risk evaluation needed*: Yes or No.
@@ -90,7 +90,7 @@ The process is followed when:
 
 * #TODO: Name the criteria that show that the process works, for example the deadlines of the steps, the approvals, and the records that each step leaves.#
 
-The owner of the process checks the criteria at least once a year, and in the quarterly security review when something has changed.
+The owner of the process checks the criteria at least once a year, and when something has changed. When the programme has the Security reviews list, the quarterly security reviews in that list also check them.
 
 == Maintenance
 
