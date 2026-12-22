@@ -1,0 +1,13 @@
+{
+    "rank": "0|oh",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-22T10:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_plannedImplementationPartial(RequirementIdentifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-22T10:00:00.000Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "The planned activities cover only a part of a requirement",
+    "lastTransitioned": "2026-12-22T10:00:00.000Z"
+}

@@ -274,7 +274,7 @@ The process is followed when:
 
 * #TODO: Name the criteria that show that the process works, for example the deadlines of the steps, the approvals, and the records that each step leaves.#
 
-The owner of the process checks the criteria at least once a year, and in the quarterly security review when something has changed.
+The owner of the process checks the criteria at least once a year, and when something has changed. When the programme has the Security reviews list, the quarterly security reviews in that list also check them.
 
 == Maintenance
 

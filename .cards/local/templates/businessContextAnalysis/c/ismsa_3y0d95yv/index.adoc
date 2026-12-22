@@ -174,7 +174,7 @@ The most important requirements for #add scope# are
 [%collapsible]
 ====
 
-This section should describe the most suppliers for company, system or product. 
+This section should describe the most important suppliers for the company, system, or product.
 Include also considerations about the security posture of the key suppliers.
 ====
 
@@ -299,7 +299,7 @@ This section should describe how the geopolitical situation could affect the com
 .Review instructions
 [%collapsible]
 ====
-This section should lists the most important assets categories that need protection. Assets may include
+This section should list the most important asset categories that need protection. Assets may include
 
 * information assets
 * connected systems

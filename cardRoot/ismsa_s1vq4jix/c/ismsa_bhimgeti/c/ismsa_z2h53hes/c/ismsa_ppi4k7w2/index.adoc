@@ -1,0 +1,11 @@
+== Parameters
+
+* `RequirementIdentifier`: the identifier of an assessed compliance requirement
+
+== Description
+
+The activities of `ismsa_plannedImplementation` cover only a part of the requirement. When all of them are OK, the requirement is "In progress" until the organisation links another card that implements it. A linked card that is not needed does not count.
+
+This module declares the fact for NIS2 Article 21(2)(e). The planned activities cover the vulnerability reports and the updates, and not the secure acquisition and development of systems.
+
+When the programme of the requirement is in another workspace (`ismsa_programmeExternal`), the fact has no effect.

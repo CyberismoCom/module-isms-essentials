@@ -56,6 +56,12 @@ The management approves this policy and gives the resources for information secu
 * #TODO: Decide whether the policy, or a public version of it, is given to customers, suppliers, or other interested parties, and how.#
 * If there is a public version, update it each time this policy changes.
 
+After each approval, the owner of the policy:
+
+. tells the employees and the relevant contractors about the policy
+. asks them to confirm it
+. checks that the confirmations are recorded.
+
 == Compliance and exceptions
 
 #TODO: Describe how compliance is checked, for example in the basic security practices review and in audits.#
