@@ -6,8 +6,7 @@
 %
 % - each activity of a step is in the list "Activities" of its area card
 % - the planned documents are under the list "Documents" (E20-D41). Other planned evidence of an
-%   activity is under its area card, or under the list that it belongs to (ismsa_evidenceTarget in
-%   ismsa/calculations/centralControls)
+%   activity is under its area card (ismsa_evidenceTarget in ismsa/calculations/centralControls)
 % - each list is under the area card that owns it, except Tasks and Documents
 % - the list "Documents" shows the current documents of the whole programme, wherever they are, and
 %   each area card shows the current documents of its area (ismsa_documentAreaCard).
@@ -52,8 +51,8 @@ ismsa_movableEvidence(Evidence) :-
 % Other documents stay where they are. Earlier evidence, for example an old review, moves too, so
 % that all the records of an activity are together. The evidence moves only in a home with area
 % cards or area pages (levels 0 and 1 of ismsa_evidenceTarget). In a home with area cards, the
-% target is the list that owns the evidence or the area card of its activity. In a home with area
-% pages, it is the activity.
+% target is the list "Documents" or the area card of its activity. In a home with area pages, it is
+% the activity.
 
 ismsa_evidenceToMove(Home, Evidence, Target) :-
     ismsa_newHome(Home),

@@ -218,21 +218,26 @@ result(("FAIL list to move is ordered on the home card", List)) :-
     ismsa_acExpectListMove(List, _),
     ismsa_parentOrderCard(ismsa_nq41qqwn, List, _, _).
 
-% A document goes to the list "Documents" (ismsa_z2b44k4i, E20-D41). Other evidence goes to the list
-% that owns it, or to the area card of its activity (E20-D16).
+% A document goes to the list "Documents" (ismsa_z2b44k4i, E20-D41). Other evidence goes to the
+% area card of its activity, also when a list owns its topic (E20-D60).
 
 ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_document_asset-management-process", ismsa_z2b44k4i).
-ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_review_asset-register", ismsa_lgmx3kjw).
-ismsa_acExpectTarget(ismsa_6wl0uf6b, "ismsa_review_supplier-security", ismsa_lgmx3kjw).
+ismsa_acExpectTarget(ismsa_lfrehnrd, "ismsa_review_asset-register", ismsa_4c00ahul).
+ismsa_acExpectTarget(ismsa_6wl0uf6b, "ismsa_review_supplier-security", ismsa_4c00ahul).
 ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_document_risk-management-process", ismsa_z2b44k4i).
-ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_review_risk-register", ismsa_bvx7rhub).
+ismsa_acExpectTarget(ismsa_8xhe1nv1, "ismsa_review_risk-register", ismsa_ci61mi74).
 
-% Two more homes check the area card of the activity (level 1) and the list that owns the
-% evidence (level 0): the Improvements list of Test home I1 goes to Evaluation and improvement,
-% and the review of the risk register in another home goes to its Risks list.
+% Two more homes check the area card of the activity (level 1): the Improvements list of Test home
+% I1 goes to Evaluation and improvement, and the review of the Risks list in another home goes to
+% its area card Risk management, and not to its Risks list.
 
 ismsa_acExpectTarget(ismsa_aecgj8l7, "ismsa_register_improvements", ismsa_cy7zzbjt).
-ismsa_acExpectTarget(ismsa_sifyy7jb, "ismsa_review_risk-register", ismsa_t82na2u9).
+ismsa_acExpectTarget(ismsa_sifyy7jb, "ismsa_review_risk-register", ismsa_6omm3oo3).
+
+result(("FAIL two evidence targets", Control, Evidence, Card)) :-
+    ismsa_acExpectTarget(Control, Evidence, Card),
+    ismsa_evidenceTarget(Control, Evidence, Other),
+    Other != Card.
 
 result(("FAIL evidence target", Control, Evidence, Card)) :-
     ismsa_acExpectTarget(Control, Evidence, Card),
@@ -267,14 +272,13 @@ result(("FAIL activity in no step has no area card", ismsa_egy50w0a)) :-
     not ismsa_activityAreaCard(ismsa_egy50w0a, ismsa_ci61mi74).
 
 % Evidence that is not under its target moves there. The draft document in Documents stays there.
-% The approved and the archived documents under the Assets card go to Documents (E20-D41), and the
-% reviews of the Assets list go to the list.
+% The approved and the archived documents under the Assets card go to Documents (E20-D41). The draft
+% review in the Assets list goes to the area card (E20-D60). The other reviews of the Assets list
+% are already there.
 
 ismsa_acExpectEvidenceMove(ismsa_f2x6bkk9, ismsa_z2b44k4i).
 ismsa_acExpectEvidenceMove(ismsa_xp8y5jaj, ismsa_z2b44k4i).
-ismsa_acExpectEvidenceMove(ismsa_3mqnu7h1, ismsa_lgmx3kjw).
-ismsa_acExpectEvidenceMove(ismsa_wkekepim, ismsa_lgmx3kjw).
-ismsa_acExpectEvidenceMove(ismsa_cgiy1px0, ismsa_lgmx3kjw).
+ismsa_acExpectEvidenceMove(ismsa_3mqnu7h1, ismsa_4c00ahul).
 
 result(("FAIL evidence not moved", Evidence, Card)) :-
     ismsa_acExpectEvidenceMove(Evidence, Card),

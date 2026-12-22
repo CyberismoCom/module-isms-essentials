@@ -134,12 +134,12 @@ ismsa_internalControlMissingEvidence(Control) :-
 % of the control:
 %
 % 0. in a home with area cards (ismsa_homeHasTopAreaCards), the list "Documents", if the evidence is
-%    a document (ismsa_documentEvidence, E20-D41). Otherwise, the list that owns the evidence, if the
-%    evidence has an ismsa_evidenceLocation fact and the home has that list (E20-D16). The list
-%    "Security reviews" is left out: a new home does not use it.
+%    a document (ismsa_documentEvidence, E20-D41)
 % 1. in a home with area cards, the area card of the first activity that plans the evidence
-%    (E20-D12, ismsa_activityAreaCard in ismsa/calculations/homeSteps). In a home with area pages
-%    under the list "Activities", that activity.
+%    (E20-D12, ismsa_activityAreaCard in ismsa/calculations/homeSteps). This includes the reviews
+%    and the exercises of a list, for example the review of the Assets list, so that the tree
+%    shows them when the list is closed (E20-D60). In a home with area pages under the list
+%    "Activities", that activity.
 % 2. the register that owns the evidence, in the same home as the control, if the evidence has
 %    an ismsa_evidenceLocation fact
 % 3. otherwise, or if the home does not have that register, the process register of the home
@@ -187,15 +187,6 @@ ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
     ismsa_homeHasTopAreaCards(Home),
     ismsa_documentEvidence(EvidenceIdentifier),
     ismsa_homeDocumentList(Home, Register).
-
-ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 0, Register) :-
-    ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),
-    ismsa_homeHasTopAreaCards(Home),
-    not ismsa_documentEvidence(EvidenceIdentifier),
-    ismsa_evidenceLocation(EvidenceIdentifier, RegisterIdentifier),
-    RegisterIdentifier != "ismsa_register_security-reviews",
-    field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
-    ismsa_closestHome(Register, Home).
 
 ismsa_evidenceTargetCandidate(Control, EvidenceIdentifier, 1, Card) :-
     ismsa_plannedEvidenceInHome(Control, EvidenceIdentifier, Home),

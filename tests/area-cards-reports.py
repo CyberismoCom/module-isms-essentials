@@ -24,7 +24,7 @@ import tempfile
 CHECKS = [
     ('homeContent', 'ismsa_tunfxhm0', 'Information security management basics. Missing: Improvements.',
      'the notice of a partly added library in L7 names the list that the library misses'),
-    ('homeContent', 'ismsa_nq41qqwn', '5 cards of evidence are not in their places yet',
+    ('homeContent', 'ismsa_nq41qqwn', '3 cards of evidence are not in their places yet',
      'the dashboard of N1 shows the notice of the button "Move the cards"'),
     ('homeContent', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',
      'the notice counts the lists Risks, Incidents, and Compliance requirements that are still on the home'),
