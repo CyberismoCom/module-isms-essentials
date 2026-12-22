@@ -2,10 +2,11 @@ This document describes how the organisation manages its assets in the scope of 
 
 == Introduction
 
-An asset is anything that has value to the organisation and that needs protection. The assets are in two groups:
+An asset is anything that has value to the organisation and that needs protection. The assets are in three groups:
 
-* *Primary assets*: the business processes, functions, and services, and the information and data that they use.
-* *Supporting assets*: the assets that the primary assets depend on. Examples are information systems, suppliers, devices and equipment, AI tools, locations, and the people in their roles.
+* *Primary assets*: the business processes, functions, and services.
+* *Data assets*: the information and data. They are a group of their own, because the same data can be a primary asset in one organisation and a supporting asset in another.
+* *Supporting assets*: the assets that the primary assets and the data assets depend on. Examples are information systems, suppliers, devices and equipment, AI tools, locations, and the people in their roles.
 
 == Roles and responsibilities
 
@@ -29,7 +30,7 @@ a|
 
 The assets are recorded in the Assets list. If the details of some assets are already in another tool, a link to that tool is enough.
 
-=== Step 1: Identify the primary assets, their owners, and their locations
+=== Step 1: Identify the primary assets and the data assets, their owners, and their locations
 
 * The core business processes, functions, and services. Record them in the list Primary assets.
 * The critical information and data in all forms, for example in storage and in transmission, with their locations and backups. Record them in the list Data assets, with the template "Data asset".
@@ -41,7 +42,7 @@ The assets are recorded in the Assets list. If the details of some assets are al
 * Devices and equipment.
 * AI tools and services, and the AI features of other services. They are recorded in the AI tools list when the programme has the AI use basics library.
 
-Record in each supporting asset the primary assets that depend on it.
+Record in each supporting asset the primary assets and the data assets that depend on it.
 
 === Step 3: Classify the assets
 

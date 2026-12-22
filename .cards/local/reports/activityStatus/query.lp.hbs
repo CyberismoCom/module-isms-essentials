@@ -111,7 +111,7 @@ childResult(("missing", Identifier), Card, "unidentified") :-
 order(3, "unidentified", 1, "title", "ASC").
 
 % A button for each piece of planned evidence. The page shows the buttons for missing
-% evidence first, and the buttons that replace existing evidence apart, so that the user
+% evidence and for expired reviews (ismsa_activityReviewExpired) first, and the buttons that replace existing evidence apart, so that the user
 % does not create a duplicate by mistake. A programme has one list of each kind (ismsa_listArea in
 % ismsa/calculations/homeStructure), so a list that exists has no button.
 
@@ -123,12 +123,16 @@ ismsa_asCreateGroup(Identifier, "create") :-
     ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
     ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
     not ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, _).
+ismsa_asCreateGroup(Identifier, "create") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    ismsa_activityReviewExpired({{cardKey}}, Identifier).
 ismsa_asCreateGroup(Identifier, "createAnyway") :-
     ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
     ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, _).
 ismsa_asCreateGroup(Identifier, "replace") :-
     ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
     not ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    not ismsa_activityReviewExpired({{cardKey}}, Identifier),
     not ismsa_listArea(Identifier, _).
 
 childResult({{cardKey}}, (Group, Identifier), Group) :-

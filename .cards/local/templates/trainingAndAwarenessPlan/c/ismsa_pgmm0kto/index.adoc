@@ -31,7 +31,7 @@ This plan defines the security training and the awareness activities of the year
 
 == Competence
 
-The security roles need competence: education, training, or experience. The rows are the roles of the security role assignments. Delete the roles that the organisation does not use. List the competence that each role needs, and how the person in the role shows it.
+The security roles need competence: education, training, or experience. The rows are the roles of the list Security roles. Delete the roles that the organisation does not use. List the competence that each role needs, and how the person in the role shows it.
 
 [width="100%",cols="25%,40%,35%",options="header"]
 |===

@@ -1,0 +1,13 @@
+{
+    "rank": "0|l",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-22T14:22:54.868Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Security roles",
+    "templateCardKey": "ismsa_r7wq2xk9",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_register_security-roles",
+    "lastUpdated": "2026-12-22T14:22:54.869Z"
+}

@@ -7,7 +7,7 @@
 
 === Related assets
 
-This risk is linked to the AI tool under which it was created. See linked assets.
+See linked assets. The button of an AI tool links its risk to the tool. If you created the risk in the list, link it to the AI tool with the link type "affects asset".
 
 === Threat
 

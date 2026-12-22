@@ -1,0 +1,12 @@
+{
+    "rank": "0|c",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-22T14:22:58.123Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/securityRole",
+    "title": "Product security operations responsible",
+    "templateCardKey": "ismsa_3u4eci5a",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_role_product-security-operations",
+    "lastUpdated": "2026-12-22T14:22:58.124Z"
+}

@@ -54,7 +54,7 @@ ismsa_centralEvidence(
 ismsa_centralEvidence(
     "ismsa_control_assign-central-security-roles",
     "ismsa_review_central-role-assignments",
-    "Security role assignments"
+    "Review of the security roles"
 ).
 
 % ismsa_libraryEvidence(EvidenceIdentifier, Library): the evidence is planned only in a programme
@@ -332,8 +332,8 @@ ismsa_craGuidance :-
 % Security roles (2026-11-24)
 %
 % ismsa_controlRole(ControlIdentifier, RoleIdentifier, Template, Title): the control needs the
-% role. When the control is in a home and the role is not, the role assignments of the home
-% offer a button for the role (ismsa/reports/securityRoles).
+% role. When the control is in a home and the role is not, the list "Security roles" of the home
+% offers a button for the role (ismsa/reports/securityRoles).
 %
 
 ismsa_controlRole("ismsa_control_operate-security-monitoring", "ismsa_role_security-operations",
@@ -354,10 +354,23 @@ ismsa_roleNeeded(Home, RoleIdentifier) :-
     not ismsa_identifierInHome(Home, RoleIdentifier).
 
 % ismsa_roleTarget(Home, Card): where a control creates a role that the home needs, when the home
-% has no central security role assignments, for example a home with only the AI use basics
-% library. The role goes to the area card Foundation, to the process register, or to the home card
-% if there is neither. With the role assignments, the button is in the role assignments
-% (ismsa/reports/securityRoles).
+% has no list "Security roles", for example a home with only the AI use basics library. The role
+% goes to the area card Foundation, to the process register, or to the home card if there is
+% neither. With the list, the button is in the list (ismsa/reports/securityRoles). In a programme
+% made before the list, the button is in the review of the role assignments.
+
+% ismsa_homeRoleList(Home, List): the list "Security roles" of the home (E20-D62)
+
+ismsa_homeRoleList(Home, List) :-
+    ismsa_identifierInHome(Home, "ismsa_register_security-roles"),
+    List = #min {
+        C :
+            field(C, "base/fieldTypes/identifier", "ismsa_register_security-roles"),
+            ismsa_closestHome(C, Home)
+    }.
+
+ismsa_homeHasRoleAssignments(Home) :-
+    ismsa_homeRoleList(Home, _).
 
 ismsa_homeHasRoleAssignments(Home) :-
     ismsa_identifierInHome(Home, "ismsa_review_central-role-assignments").
@@ -384,7 +397,7 @@ ismsa_roleTarget(Home, Card) :-
     Card = #min { C : ismsa_roleTargetCandidate(Home, Level, C) }.
 
 % ismsa_dutyConflict(Document, Person, Text): a possible conflict of duties. The person reviews
-% a document that they own or approve. The role assignments show these. The owner of a document can
+% a document that they own or approve. The list "Security roles" shows these. The owner of a document can
 % also approve it (2026-12-22, review of Suvi, replaces E20-D42), so a small organisation needs two
 % people for a document. The review rules of base stop the approval when the reviewer is the owner or
 % the approver.

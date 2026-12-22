@@ -26,7 +26,7 @@ This plan lists the records that the organisation keeps, why it keeps them, for 
 |Evidence that the people know the policies and accept their roles
 |#TODO: For example, as long as the person works for the organisation, and one year after that#
 |#TODO#
-|#TODO: For example, the HR system, or the security role assignments of the governance programme#
+|#TODO: For example, the HR system, or the list Security roles of the governance programme#
 |#TODO#
 
 |Training records

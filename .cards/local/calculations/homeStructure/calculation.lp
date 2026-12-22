@@ -68,17 +68,18 @@ ismsa_evidenceToMove(Home, Evidence, Target) :-
 % Lists under their area cards
 %
 % ismsa_listArea(Identifier, Area): the list with the identifier belongs under the area card of the
-% area (E20-D13, E20-D19): Security targets and Compliance requirements under Foundation, Assets
-% under Assets, Risks under Risks, Incidents under Operations, and Security reviews and
-% Improvements under Evaluation and improvement (E20-D20). Tasks and Documents stay at the top,
+% area (E20-D13, E20-D19): Security roles and Compliance requirements under Foundation, Assets
+% under Assets, Risks under Risks, Incidents under Operations, and Security targets, Security
+% reviews, and Improvements under Evaluation and improvement (E20-D20, E20-D62). Tasks and Documents stay at the top,
 % because they cross the areas. Another module uses the same fact for its own lists.
 %
 
-ismsa_listArea("ismsa_register_security-targets", "foundation").
+ismsa_listArea("ismsa_register_security-roles", "foundation").
 ismsa_listArea("ismsa_register_compliance", "foundation").
 ismsa_listArea("ismsa_register_assets", "assets").
 ismsa_listArea("ismsa_register_risks", "risks").
 ismsa_listArea("ismsa_register_incidents", "operations").
+ismsa_listArea("ismsa_register_security-targets", "evaluation").
 ismsa_listArea("ismsa_register_security-reviews", "evaluation").
 ismsa_listArea("ismsa_register_improvements", "evaluation").
 
@@ -95,6 +96,40 @@ ismsa_listToMove(Home, List, Card) :-
     ismsa_closestHome(List, Home),
     ismsa_homeAreaCard(Home, Area, Card),
     not parent(List, Card).
+
+% ismsa_roleToMove(Home, Role, List): the security role is not in the list "Security roles" of the
+% home (E20-D62). Before the list, the role cards were under the review of the role assignments. In a
+% programme without the review, an activity created its role under Foundation, in Documents, or on
+% the start page. A role in another place stays there, for example a role of a security project. The roles under a review that a later review replaces are
+% a part of that record, so they stay too.
+%
+% A role to move is also an atom of ismsa_listToMove, so that every button that moves the lists also
+% moves the roles.
+
+ismsa_roleToMove(Home, Role, List) :-
+    ismsa_homeRoleList(Home, List),
+    ismsa_newHome(Home),
+    ismsa_roleHolder(Home, Holder),
+    parent(Role, Holder),
+    base_projectCardType(Role, "ismsa/cardTypes/securityRole").
+
+ismsa_roleHolder(Home, Home) :-
+    ismsa_newHome(Home).
+
+ismsa_roleHolder(Home, Card) :-
+    ismsa_homeAreaCard(Home, "foundation", Card).
+
+ismsa_roleHolder(Home, Register) :-
+    field(Register, "base/fieldTypes/identifier", "ismsa_register_processes"),
+    ismsa_closestHome(Register, Home).
+
+ismsa_roleHolder(Home, Review) :-
+    field(Review, "base/fieldTypes/identifier", "ismsa_review_central-role-assignments"),
+    ismsa_closestHome(Review, Home),
+    not ismsa_supersededReview(_, Review).
+
+ismsa_listToMove(Home, Role, List) :-
+    ismsa_roleToMove(Home, Role, List).
 
 % ismsa_centralListToMove(Home, List, Card): the old list "Activities" of the home belongs under
 % the area card Foundation, when that card has no list of its own.
