@@ -183,12 +183,12 @@ ismsa_expectInstalled("ismsa_test_lib_home-4", "ismsa/templates/securityResponse
 % (E20-D62). L1, L4, L5, and L7 have it. The activity for
 % the nonconformities and the improvements is a part of its own (E20-D20). L1 has it, as after a
 % click on the button of the library.
-ismsa_expectParts("ismsa_test_lib_home-1", 13, 10).
-ismsa_expectParts("ismsa_test_lib_home-4", 13, 8).
-ismsa_expectParts("ismsa_test_lib_home-5", 12, 4).
-ismsa_expectParts("ismsa_test_lib_home-6", 11, 0).
-ismsa_expectParts("ismsa_test_lib_home-8", 12, 5).
-ismsa_expectParts("ismsa_test_lib_home-10", 11, 2).
+ismsa_expectParts("ismsa_test_lib_home-1", 14, 11).
+ismsa_expectParts("ismsa_test_lib_home-4", 14, 9).
+ismsa_expectParts("ismsa_test_lib_home-5", 13, 4).
+ismsa_expectParts("ismsa_test_lib_home-6", 12, 0).
+ismsa_expectParts("ismsa_test_lib_home-8", 13, 6).
+ismsa_expectParts("ismsa_test_lib_home-10", 12, 2).
 
 % The library choice from the answers on the home card (ismsa/calculations/libraryChoice)
 %
@@ -1065,19 +1065,22 @@ result(("FAIL AI asset is not an asset", Title)) :-
 %
 
 % L5 has the asset and risk management controls. The library is partly added, and the button
-% adds only the registers.
+% adds only the registers and the list Own controls.
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/ownControlList", "ismsa_home").
 
 % L10 has only the AI use basics library. The button of the asset and risk management library
-% adds both parts. The button of AI use basics adds the same two parts, because the library
+% adds its three parts. The button of AI use basics adds the same parts, because the library
 % includes asset and risk management. The NIS2 basics library goes to the compliance register.
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/ownControlList", "ismsa_home").
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the NIS2 basics library", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 ismsa_testLibraryButtonChecked("ismsa_test_lib_home-5", "the asset and risk management library").

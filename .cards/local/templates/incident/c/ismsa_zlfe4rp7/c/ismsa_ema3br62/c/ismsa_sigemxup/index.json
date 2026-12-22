@@ -1,8 +1,9 @@
 {
     "title": "CRA authorities",
-    "cardType": "base/cardTypes/task",
+    "cardType": "base/cardTypes/checklistItem",
     "workflowState": "",
     "links": [],
     "rank": "0|a",
-    "lastUpdated": "2026-08-25T07:17:50.707Z"
+    "lastUpdated": "2026-12-22T15:20:00.000Z",
+    "base/fieldTypes/checklistResult": "open"
 }

@@ -1,23 +1,12 @@
-CRA requires that the manufacturer shall notify the relevant authorities of:
+For a manufacturer of products with digital elements (Cyber Resilience Act, Article 14). Report without undue delay:
 
-* any severe incident having an impact on the security of the product with digital elements
+* a severe incident that has an impact on the security of the product. The incident management process defines when an incident is severe
+* an actively exploited vulnerability in the product.
 
-* any actively exploited vulnerability contained in the product with digital elements
+The steps:
 
-without undue delay after becoming aware of it.
+* Early warning: within 24 hours of becoming aware
+* Notification of the incident or the vulnerability: within 72 hours of becoming aware
+* Final report: for a vulnerability, within 14 days after a corrective or mitigating measure is available. For a severe incident, within one month after the notification.
 
-Incident having an impact on the security of the product with digital elements shall be considered to be severe where:
-
-* (a) it negatively affects or is capable of negatively affecting the ability of a product with digital elements to protect the availability, authenticity, integrity or confidentiality of sensitive or important data or functions; or
-
-* (b) it has led or is capable of leading to the introduction or execution of malicious code in a product with digital elements or in the network and information systems of a user of the product with digital elements.
-
-Communication consists of the following steps
-
-* Early warning within 24 hours of becoming aware
-* Incident/vulnerability notification without undue delay (within 72 hours)
-* Final report:
-** for an actively exploited vulnerability, within 14 days after a corrective or mitigating measure is available
-** for a severe incident, within one month after the incident notification
-
-More guidelines: link:https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp[ENISA: Single Reporting Platform (SRP)]
+Guidelines: link:https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp[ENISA: Single Reporting Platform (SRP)]

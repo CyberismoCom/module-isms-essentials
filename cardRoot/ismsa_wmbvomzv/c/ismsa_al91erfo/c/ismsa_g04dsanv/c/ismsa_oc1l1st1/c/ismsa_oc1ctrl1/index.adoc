@@ -1,0 +1,1 @@
+This control is in the list Own controls of L1, and it mitigates a risk of L1 with a link. tests/area-cards-reports.py checks that the treatment plan of the risk and the list show it.

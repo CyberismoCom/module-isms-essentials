@@ -1,6 +1,6 @@
 == Purpose
 
-This policy says who gets access to the information and the systems of the organisation, and how the people use them (ISO/IEC 27001 A 5.10, 5.15, 5.16, 5.17, 5.18, and 8.5, NIS2 Article 21(2)(i) and (j)). It supports the information security policy.
+This policy says who gets access to the information and the systems of the organisation, how the information is classified and handled, and how the people use the information and the systems, also in remote work (ISO/IEC 27001 A 5.10, 5.12 to 5.18, 6.7, 7.10, and 8.5, NIS2 Article 21(2)(i) and (j)). It supports the information security policy.
 
 == Access control
 
@@ -14,15 +14,77 @@ This policy says who gets access to the information and the systems of the organ
 * Service accounts, API keys, AI agents, and integrations, for example MCP servers, each have an owner and only the access that their task needs.
 * The access rights of the critical systems are reviewed at least once a year in the access rights review, and the privileged rights more often.
 
+== Information classification and handling
+
+The owner of the information decides its classification. Documents show their classification in the document or in its metadata. Information without a label is handled as Internal. Customer information is Confidential, unless the customer agreement says otherwise.
+
+[cols="2,3,3,4",options="header"]
+|===
+|
+|Public
+|Internal
+|Confidential
+
+|What it is
+|Information that is approved for publication
+|Information for employees and contractors
+|Information that can cause significant harm if it is disclosed, for example customer information, sensitive personal data, and credentials
+
+|Who gets access
+|Everyone
+|Employees and contractors. Others only with a confidentiality agreement
+|Only the named people who need it
+
+|Storage
+|No restrictions
+|Approved services and devices
+|Approved services with limited access. Encrypted
+
+|Sharing
+|No restrictions
+|Approved services
+|Encrypted, and only to people who have the right to it. Not as a normal email attachment
+
+|AI tools
+|Approved tools
+|Tools that are approved for Internal
+|Tools that are approved for Confidential
+
+|Paper and removable media
+|No restrictions
+|Not left unattended
+|Only when necessary. Locked away, and removable media is encrypted
+
+|Disposal
+|No restrictions
+|Deleted when it is no longer needed
+|Deleted securely, or shredded
+|===
+
+Passwords, keys, and other secrets are kept only in the approved password manager or key vault. They are never given to an AI tool.
+
+#TODO: Change the levels if the organisation uses others, for example a level for information that is shared with customers and partners. If the programme has the document "Information classification and labelling rules" of the ISO/IEC 27001 library, replace the table with a reference to that document.#
+
 == Acceptable use
 
 * The IT of the organisation is used for work. #TODO: State whether limited personal use is allowed.#
 * Only approved software and cloud services are used for work. AI tools follow the AI policy.
-* Confidential information is handled according to its classification, and it is stored only in the approved services.
-* Devices are locked when they are left unattended, and their screens are protected in public places.
+* Devices are locked when they are left unattended.
+* Removable media, for example USB sticks, are used only when there is no approved service for the need. They are encrypted, and they are erased after use. Removable media from an unknown source is never connected to a device.
 * Lost or stolen devices, suspicious messages, and other security events are reported at once to #TODO: the incident reporting channel#.
 * Security controls, for example the antivirus, the updates, and the disk encryption, are not turned off.
 * At the end of the work, the person returns the devices and the information of the organisation.
+
+== Remote work
+
+* The same rules apply at the office, at home, and on a journey.
+* Other people, also family members, do not use the work devices, and they do not see or hear confidential information.
+* In public places, the screen is protected, devices are not left unattended, and confidential matters are not discussed.
+* A mobile hotspot is used in place of a public wireless network when possible. #TODO: State whether a VPN is required.#
+* Confidential paper material is taken out of the office only when necessary, and it is not put in household waste.
+* #TODO: State from which countries remote work is allowed, or who approves work from abroad.#
+
+#TODO: If the programme has the employee security handbook of the ISO/IEC 27001 library, replace the sections "Acceptable use" and "Remote work" with a reference to it.#
 
 == Responsibilities
 

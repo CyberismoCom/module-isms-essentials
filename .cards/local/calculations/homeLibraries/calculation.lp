@@ -109,6 +109,17 @@ ismsa_installableExtension(
     "ismsa_register_assets"
 ).
 
+% The list "Own controls" (2026-12-22, review of Suvi) is a part of its own, so that the button of the
+% library adds it also to a programme that has the Assets and Risks lists.
+
+ismsa_installableExtension(
+    "ismsa_home",
+    "the asset and risk management library",
+    "ismsa/templates/ownControlList",
+    "Add the Own controls list",
+    "ismsa_register_own-controls"
+).
+
 ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the security operations basics library",
@@ -201,7 +212,7 @@ ismsa_libraryCoverage("the information security management basics library",
     "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, and the full Annex A. Add the ISO/IEC 27001 library for these.").
 
 ismsa_libraryCoverage("the asset and risk management library",
-    "The Assets and Risks lists, their processes, the yearly reviews of the lists, and the security of the suppliers.",
+    "The Assets, Risks, and Own controls lists, the processes for the assets and the risks, the yearly reviews of the lists, and the security of the suppliers.",
     "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). These are in the ISO/IEC 27001 library.").
 
 ismsa_libraryCoverage("the security operations basics library",
@@ -256,6 +267,7 @@ ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
 ismsa_libraryForNewHomes("ismsa/templates/securityRoleList").
 ismsa_libraryForNewHomes("ismsa/templates/centralSecurityRoles").
 ismsa_libraryForNewHomes("ismsa/templates/nis2Requirements").
+ismsa_libraryForNewHomes("ismsa/templates/ownControlList").
 ismsa_libraryForNewHomes("ismsa/templates/aiUseControls").
 ismsa_libraryForNewHomes("ismsa/templates/aiToolRegister").
 ismsa_libraryForNewHomes("ismsa/templates/aiToolRiskList").

@@ -150,6 +150,20 @@ Information systems support the primary assets. In addition to the fields that a
 
 NOTE: If an information system is already in another asset register, add a link to it here, and make sure that the other register has the necessary information.
 {{/if}}
+{{#if (eq ../register "ownControls")}}
+This list holds the own controls of the organisation: the measures that lower its risks. The button "Add a control" of a risk creates the control here, and links it to the risk. So the controls are in one place, and one control can lower several risks.
+
+To use a control for another risk too, link the control to that risk with "mitigates". The tasks of a treatment plan stay under their risk.
+
+{{#createCards}}
+  "template": "ismsa/templates/control",
+  "buttonLabel": "Add a control"
+{{/createCards}}
+
+{{#report}}
+  "name": "ismsa/reports/ownControls"
+{{/report}}
+{{/if}}
 {{#if (eq ../register "primaryAssetRisks")}}
 Record the risks of the primary assets here. The risks of the data assets have their own list, "Risks related to data assets".
 

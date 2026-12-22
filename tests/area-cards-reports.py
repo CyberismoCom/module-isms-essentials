@@ -40,6 +40,13 @@ CHECKS = [
      'the Documents list shows the activity of a document under an area card'),
     ('homeDocuments', 'ismsa_z2b44k4i', 'ismsa_4c00ahul',
      'the Documents list shows the area card that a document is under'),
+    # The list Own controls of L1 (ismsa_oc1l1st1), and a risk of L1 with a control in it
+    ('riskTreatmentPlan', 'ismsa_84bjwait', '<<ismsa_oc1ctrl1>>',
+     'the treatment plan of a risk shows a control that is linked to the risk and not under it'),
+    ('riskTreatmentPlan', 'ismsa_84bjwait', 'A new control is created in the list',
+     'the treatment plan names the list of the new controls'),
+    ('ownControls', 'ismsa_oc1l1st1', '<<ismsa_84bjwait>>',
+     'the list Own controls shows the risk that its control mitigates'),
     # Home C1 (ismsa_yt892ym6): the content measures of Assets and Risks (E20-D15, E20-D16)
     ('homeDashboard', 'ismsa_yt892ym6', 'Asset management: 33%',
      'the tile Asset management shows the share of the assets that are evaluated'),
