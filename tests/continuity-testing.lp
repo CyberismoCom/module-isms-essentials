@@ -16,6 +16,8 @@ ismsa_ctCard(ismsa_tstctfailed, "ismsa/cardTypes/asset", "").
 ismsa_ctCard(ismsa_tstctsupplier, "ismsa/cardTypes/assetSupplier", "").
 ismsa_ctCard(ismsa_tstcthigh, "ismsa/cardTypes/assetInformationSystem", "").
 ismsa_ctCard(ismsa_tstctlow, "ismsa/cardTypes/assetInformationSystem", "").
+ismsa_ctCard(ismsa_tstctinactive, "ismsa/cardTypes/assetInformationSystem", "").
+ismsa_ctCard(ismsa_tstctinactivehigh, "ismsa/cardTypes/assetInformationSystem", "").
 ismsa_ctCard(ismsa_tstctrecent, "base/cardTypes/review", "ismsb_review_business-continuity-test").
 ismsa_ctCard(ismsa_tstctstale, "base/cardTypes/review", "ismsa_review_recovery-test").
 ismsa_ctCard(ismsa_tstctfail, "base/cardTypes/review", "ismsa_review_recovery-test").
@@ -37,6 +39,13 @@ field(ismsa_tstctsupplier, "ismsa/fieldTypes/assetContinuityTesting", "supplierT
 field(ismsa_tstctsupplier, "ismsa/fieldTypes/assetCriticalityForOperations", "high").
 field(ismsa_tstcthigh, "ismsa/fieldTypes/assetCriticalityForOperations", "high").
 field(ismsa_tstctlow, "ismsa/fieldTypes/assetCriticalityForOperations", "low").
+
+% An asset that is not in use needs no test and no decision
+
+field(ismsa_tstctinactive, "workflowState", "Inactive").
+field(ismsa_tstctinactive, "ismsa/fieldTypes/assetContinuityTesting", "weTest").
+field(ismsa_tstctinactivehigh, "workflowState", "Inactive").
+field(ismsa_tstctinactivehigh, "ismsa/fieldTypes/assetCriticalityForOperations", "high").
 
 field(ismsa_tstctrecent, "workflowState", "Passed").
 field(ismsa_tstctrecent, "base/fieldTypes/lastReviewed", @today).
@@ -78,6 +87,10 @@ result(("FAIL the activity does not name the asset", Asset)) :-
 result("FAIL the activity names the tested asset") :-
     policyCheckFailure(ismsa_tstctact, "ISMS", "Assets without a continuity test",
         @concatenate("No passed continuity test in the last 365 days: ", ismsa_tstcttested)).
+
+result("FAIL the activity names the inactive asset") :-
+    policyCheckFailure(ismsa_tstctact, "ISMS", "Assets without a continuity test",
+        @concatenate("No passed continuity test in the last 365 days: ", ismsa_tstctinactive)).
 
 result("FAIL another activity fails") :-
     policyCheckFailure(ismsa_tstctother, "ISMS", "Assets without a continuity test", _).
