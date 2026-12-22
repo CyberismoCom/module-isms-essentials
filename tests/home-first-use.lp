@@ -385,9 +385,10 @@ result(("FAIL stored answer lost", Id, Question)) :-
 % ismsa_fuExpectAdd(HomeId, Template, IdentifierOfTheTarget)
 %
 
-% L9 needs five libraries and has none. Each of the eight parts has its extension point in the
+% L9 needs five libraries and has none. Each of the nine parts has its extension point in the
 % home, so the first run adds them all: the controls go to the control register, the registers to the
-% home card, and the NIS2 requirements to the compliance register.
+% home card, and the NIS2 requirements to the compliance register. The security roles wait for the
+% second run, because the first run adds their list.
 
 ismsa_fuExpectAdd("L9", "ismsa/templates/securityResponseAndComplianceControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/informationSecurityManagementControls", "ismsa_register_central-controls").
@@ -396,6 +397,7 @@ ismsa_fuExpectAdd("L9", "ismsa/templates/improvementActivity", "ismsa_register_c
 ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
 ismsa_fuExpectAdd("L9", "ismsa/templates/securityOperations", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L9", "ismsa/templates/securityRoleList", "ismsa_home").
 ismsa_fuExpectAdd("L9", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 % L5 has the asset and risk management controls. The click adds only the two parts that are
@@ -491,13 +493,13 @@ result(("FAIL order of a part", Id, Template, Order)) :-
 
 % The button of one library in the section "Libraries" (ismsa/reports/installLibraries) uses
 % ismsa_libraryPartToAdd/4 without the answers. L6 has no answers and no libraries, so each part
-% that has its extension point in the home can be added with the button of its library: ten
+% that has its extension point in the home can be added with the button of its library: 11
 % parts. The register "AI tools" is not one of them, because L6 has no asset register yet.
 
 result(("FAIL parts of the library buttons of L6", Actual)) :-
     ismsa_fuHome("L6", Home),
     Actual = #count { T : ismsa_libraryPartToAdd(Home, _, T, _) },
-    Actual != 10.
+    Actual != 11.
 
 result(("FAIL the AI tools register of L6 without an asset register")) :-
     ismsa_fuHome("L6", Home),

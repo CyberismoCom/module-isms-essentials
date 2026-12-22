@@ -7,8 +7,8 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Library | Added to | Content
 
 | Security response and compliance basics
-| The Activities list
-| Six shared activities: assign the security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
+| The Activities list and the start page
+| Six shared activities: assign the security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The list Security roles with five roles. The incident management process
 
 | Information security management basics
 | The Activities list and the start page
@@ -88,6 +88,6 @@ A diagram at the top of the section shows each library as a box. The style of th
 
 The buttons keep the cards at the top of the programme in one order in the tree: the area cards Foundation, Asset management, Risk management, Operations, and Evaluation and improvement, then Tasks and Documents. The other lists are under their area cards, and the lists "Activities" are hidden. A programme with fewer libraries has the same order without the missing lists.
 
-The buttons also order the lists under each area card, in the same order as at the top: the list "Activities" first, and then, for example, Security targets before Compliance requirements under Foundation. A new programme and a programme that is moved to the area cards get the same order.
+The buttons also order the lists under each area card, in the same order as at the top: the list "Activities" first, and then, for example, Security roles before Compliance requirements under Foundation. A new programme and a programme that is moved to the area cards get the same order.
 
 A click ranks the lists that are not in their place. So a click also changes an order of these lists that you made by hand. The buttons do not move the other cards under the start page.

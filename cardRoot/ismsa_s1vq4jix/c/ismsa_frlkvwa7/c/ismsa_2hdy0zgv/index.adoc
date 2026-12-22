@@ -1,8 +1,8 @@
-The Assets list holds what the organisation must protect: the primary assets, such as information and services, and the supporting assets, such as systems, devices, and suppliers.
+The Assets list holds what the organisation must protect: the primary assets, such as business processes and services, the data assets, and the supporting assets, such as systems, devices, and suppliers.
 
 == How the cards work together
 
-The module has these card types for assets: generic asset, information system, data asset, device, supplier, and AI asset. Each asset has an owner, a criticality, and the field "Risk evaluation needed". A risk is linked to its asset, and the graph views `ismsa/graphViews/asset`, `ismsa/graphViews/risk`, and `ismsa/graphViews/control` show how the assets and risks connect with the activities, controls, and security requirements that mitigate the risks.
+The module has these card types for assets: generic asset, information system, data asset, device, supplier, and AI asset. Each asset has an owner, a criticality, and the field "Risk evaluation needed". A risk is linked to its asset. The button of an asset (`ismsa/reports/createAssetRisk`) creates the risk in the matching list of the Risks list, for example "Risks related to devices", and links it to the asset. The graph views `ismsa/graphViews/asset`, `ismsa/graphViews/risk`, and `ismsa/graphViews/control` show how the assets and risks connect with the activities, controls, and security requirements that mitigate the risks.
 
 The workflow of an asset has the states Draft, Active, and Inactive.
 

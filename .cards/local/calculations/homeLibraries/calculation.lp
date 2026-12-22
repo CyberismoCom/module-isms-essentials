@@ -36,6 +36,32 @@ ismsa_installableExtension(
     "ismsa_control_receive-security-issue-notifications"
 ).
 
+% The list "Security roles" and its five roles are two parts (E20-D62). In a programme made before the
+% list, the roles are under the review of the role assignments. The button then adds only the
+% list, and moves the existing roles to it (ismsa_roleToMove in ismsa/calculations/homeStructure).
+% Any of the five roles in the programme means that the part is there.
+
+ismsa_installableExtension(
+    "ismsa_home",
+    "the security response and compliance basics library",
+    "ismsa/templates/securityRoleList",
+    "Add the Security roles list",
+    "ismsa_register_security-roles"
+).
+
+ismsa_installableExtension(
+    "ismsa_register_security-roles",
+    "the security response and compliance basics library",
+    "ismsa/templates/centralSecurityRoles",
+    "Add the security roles",
+    "ismsa_role_security-lead"
+).
+
+ismsa_libraryPartIdentifier("ismsa/templates/centralSecurityRoles", "ismsa_role_product-security-operations").
+ismsa_libraryPartIdentifier("ismsa/templates/centralSecurityRoles", "ismsa_role_incident-response-lead").
+ismsa_libraryPartIdentifier("ismsa/templates/centralSecurityRoles", "ismsa_role_external-communications").
+ismsa_libraryPartIdentifier("ismsa/templates/centralSecurityRoles", "ismsa_role_compliance").
+
 ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the information security management basics library",
@@ -109,7 +135,7 @@ ismsa_libraryIncludes("the AI use basics library", "the asset and risk managemen
 % The information security management basics library includes the security response and compliance
 % basics library (2026-12-21, review of Suvi). An ISMS needs the security roles (ISO/IEC 27001
 % clause 5.3), the incident management process, and the protection of records (clause 7.5). The
-% information security policy and the risk management process refer to the role assignments and
+% information security policy and the risk management process refer to the security roles and
 % to the incident management process. In an older programme without the included library, the
 % notice of the guided set-up names the missing activities, and the library button adds them.
 
@@ -130,6 +156,18 @@ ismsa_installableExtension(
     "ismsa/templates/aiToolRegister",
     "Add the AI tools list",
     "ismsa_register_ai-tools"
+).
+
+% The list for the risks of the AI tools goes under the supporting asset risks (2026-12-22, review of
+% Suvi). A programme made before version 1.17.0 has no identifier in its list "Supporting asset
+% risks", so the part is not offered there, and the library is not shown as partly added.
+
+ismsa_installableExtension(
+    "ismsa_register_supporting-asset-risks",
+    "the AI use basics library",
+    "ismsa/templates/aiToolRiskList",
+    "Add the list for the risks of the AI tools",
+    "ismsa_register_ai-tool-risks"
 ).
 
 ismsa_installableExtension(
@@ -215,9 +253,12 @@ ismsa_homeLibraryNotCovered(Home, Library, NotCovered) :-
 % control register of the new home ("ismsa_register_central-controls"), so that the old homes
 % do not change.
 
+ismsa_libraryForNewHomes("ismsa/templates/securityRoleList").
+ismsa_libraryForNewHomes("ismsa/templates/centralSecurityRoles").
 ismsa_libraryForNewHomes("ismsa/templates/nis2Requirements").
 ismsa_libraryForNewHomes("ismsa/templates/aiUseControls").
 ismsa_libraryForNewHomes("ismsa/templates/aiToolRegister").
+ismsa_libraryForNewHomes("ismsa/templates/aiToolRiskList").
 ismsa_libraryForNewHomes("ismsa/templates/aiActRequirements").
 
 

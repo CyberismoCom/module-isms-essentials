@@ -22,7 +22,10 @@ The button creates the role in xref:{{this.roleTarget}}.adoc[{{this.roleTargetTi
   "cardKey": "{{this.roleTarget}}"
 {{/createCards}}
 {{else}}
-{{#if this.hasRoleAssignments}}
+{{#if this.roleList}}
+
+The role is in the list xref:{{this.roleList}}.adoc[Security roles]. If it is not there yet, add it with the button in the list.
+{{else if this.hasRoleAssignments}}
 
 The role is in the security role assignments of the governance programme. If it is not there yet, add it with the button in the role assignments.
 {{/if}}

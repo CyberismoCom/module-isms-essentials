@@ -6,7 +6,7 @@ A practised incident management process keeps a security event from growing into
 
 == Roles and responsibilities
 
-The security roles are assigned in the security role assignments of this programme. Each role has a deputy, and the role assignments name the deputies.
+The security roles are assigned in the list Security roles of this programme. Each role has a deputy, and the list names the deputies.
 
 [cols="1,3"]
 |===

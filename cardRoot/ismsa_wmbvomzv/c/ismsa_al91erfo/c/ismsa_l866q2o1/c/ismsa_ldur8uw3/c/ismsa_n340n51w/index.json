@@ -1,0 +1,12 @@
+{
+    "rank": "0|f",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-22T14:23:02.529Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/securityRole",
+    "title": "Compliance responsible",
+    "templateCardKey": "ismsa_lzathhu9",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_role_compliance",
+    "lastUpdated": "2026-12-22T14:23:02.530Z"
+}

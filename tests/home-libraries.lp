@@ -178,15 +178,17 @@ ismsa_expectInstalled("ismsa_test_lib_home-4", "ismsa/templates/securityResponse
 % how many of them have been added. The section "Libraries" of the home card shows these.
 % The AI use basics library adds three parts (2026-11-25). Its register "AI tools" goes under
 % the supporting assets, so it is offered only in a home that has the asset register
-% (2026-12-06). L5, L6, and L10 have no asset register, so they have ten parts. The activity for
+% (2026-12-06). L5, L6, and L10 have no asset register, so they have one part less. The five security
+% roles go to the list "Security roles", so they are offered only in a home that has the list
+% (E20-D62). L1, L4, L5, and L7 have it. The activity for
 % the nonconformities and the improvements is a part of its own (E20-D20). L1 has it, as after a
 % click on the button of the library.
-ismsa_expectParts("ismsa_test_lib_home-1", 11, 8).
-ismsa_expectParts("ismsa_test_lib_home-4", 11, 6).
-ismsa_expectParts("ismsa_test_lib_home-5", 10, 2).
-ismsa_expectParts("ismsa_test_lib_home-6", 10, 0).
-ismsa_expectParts("ismsa_test_lib_home-8", 11, 5).
-ismsa_expectParts("ismsa_test_lib_home-10", 10, 2).
+ismsa_expectParts("ismsa_test_lib_home-1", 13, 10).
+ismsa_expectParts("ismsa_test_lib_home-4", 13, 8).
+ismsa_expectParts("ismsa_test_lib_home-5", 12, 4).
+ismsa_expectParts("ismsa_test_lib_home-6", 11, 0).
+ismsa_expectParts("ismsa_test_lib_home-8", 12, 5).
+ismsa_expectParts("ismsa_test_lib_home-10", 11, 2).
 
 % The library choice from the answers on the home card (ismsa/calculations/libraryChoice)
 %

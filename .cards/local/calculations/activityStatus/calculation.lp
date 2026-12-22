@@ -131,6 +131,37 @@ notification(Card, "ISMS", "This card is not the evidence of its activity",
     field(Control, "title", Title).
 
 %
+% Planned reviews that have expired
+%
+% ismsa_activityReviewExpired(Control, EvidenceIdentifier): the activity is needed, and the review
+% period has passed for each counted review with the identifier. The status block shows the button for
+% a new review directly (E20-D62). A draft review has no review date yet, so the button is not shown
+% while the new review is a draft.
+%
+
+ismsa_activityReviewExpired(Control, EvidenceIdentifier) :-
+    ismsa_activityHasEvidence(Control, EvidenceIdentifier),
+    field(Control, "workflowState", "Needed"),
+    ismsa_expiredReview(Control, _, EvidenceIdentifier),
+    not ismsa_activityCurrentEvidence(Control, EvidenceIdentifier).
+
+ismsa_expiredReview(Control, Review, EvidenceIdentifier) :-
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Review),
+    base_projectCardType(Review, "base/cardTypes/review"),
+    field(Review, "base/fieldTypes/identifier", EvidenceIdentifier),
+    not field(Review, "workflowState", "Draft"),
+    field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
+    field(Review, "base/fieldTypes/reviewPeriod", ReviewPeriod),
+    @daysSince(LastReviewed) > ReviewPeriod.
+
+ismsa_activityCurrentEvidence(Control, EvidenceIdentifier) :-
+    ismsa_activity(Control),
+    ismsa_internalControlCountedEvidence(Control, Evidence),
+    field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
+    not ismsa_expiredReview(Control, Evidence, EvidenceIdentifier).
+
+%
 % Templates for creating planned evidence
 %
 % ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel) means that the planned
@@ -169,7 +200,7 @@ ismsa_evidenceTemplate("ismsa_document_incident-management-process", "ismsa/temp
 ismsa_evidenceTemplate("ismsa_document_authority-contacts", "ismsa/templates/authorityContacts", "Create the authority contacts").
 ismsa_evidenceTemplate("ismsa_review_regulation-changes", "ismsa/templates/regulationReview", "Create a review of changes in regulation").
 ismsa_evidenceTemplate("ismsa_document_records-retention-plan", "ismsa/templates/recordsRetentionPlan", "Create the records retention plan").
-ismsa_evidenceTemplate("ismsa_review_central-role-assignments", "ismsa/templates/centralRoleAssignments", "Create the security role assignments").
+ismsa_evidenceTemplate("ismsa_review_central-role-assignments", "ismsa/templates/centralRoleAssignments", "Create a review of the security roles").
 
 % ismsa_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Target) means that
 % a button labelled ButtonLabel creates the planned evidence EvidenceIdentifier of Control
@@ -194,10 +225,16 @@ ismsa_evidenceNextAction(Review, "Fix what the review found, and then create a n
     base_projectCardType(Review, "base/cardTypes/review"),
     field(Review, "workflowState", "Failed").
 
+ismsa_evidenceNextAction(Review, "The review has expired. Create a new review.") :-
+    field(Review, "workflowState", "Passed"),
+    ismsa_expiredReview(Control, Review, EvidenceIdentifier),
+    ismsa_activityReviewExpired(Control, EvidenceIdentifier).
+
 ismsa_evidenceNextAction(Review, "Open the review and fix its policy check failures.") :-
     base_projectCardType(Review, "base/cardTypes/review"),
     field(Review, "workflowState", "Passed"),
-    base_policyCheckFailure(Review, _, _, _).
+    base_policyCheckFailure(Review, _, _, _),
+    not ismsa_expiredReview(_, Review, _).
 
 ismsa_evidenceNextAction(Document, "Write the document, and then approve it.") :-
     ismsa_assessedDocument(Document),

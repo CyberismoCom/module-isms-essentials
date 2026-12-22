@@ -1,0 +1,5 @@
+{
+    "name": "ismsa/calculations/riskLists",
+    "displayName": "Risk lists of the assets",
+    "description": "The list under Risks in which the button of an asset creates its risk"
+}
