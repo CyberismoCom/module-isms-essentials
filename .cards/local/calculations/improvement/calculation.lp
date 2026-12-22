@@ -75,6 +75,21 @@ notification(Card, "Improvement", "The improvement has no title",
     base_projectCardType(Card, "ismsa/cardTypes/improvement"),
     not ismsa_namedImprovement(Card).
 
+% A nonconformity needs a due date until it is closed. Without a due date, it is never overdue
+% (2026-12-22, review of Suvi).
+
+policyCheckFailure(
+    Card,
+    "Improvement",
+    "'Due date' is a required field",
+    "Set the due date of the nonconformity. Without a due date, the nonconformity never becomes overdue.",
+    "base/fieldTypes/dueDate"
+) :-
+    base_projectCardType(Card, "ismsa/cardTypes/improvement"),
+    field(Card, "ismsa/fieldTypes/improvementKind", "nonconformity"),
+    not field(Card, "workflowState", "Closed"),
+    not field(Card, "base/fieldTypes/dueDate", _).
+
 % ismsa_overdueNonconformity(Card): the nonconformity is not closed, and its due date has passed.
 
 ismsa_overdueNonconformity(Card) :-

@@ -25,6 +25,11 @@
             "isCalculated": false
         },
         {
+            "name": "base/fieldTypes/dueDate",
+            "displayName": "Target date",
+            "isCalculated": false
+        },
+        {
             "name": "ismsa/fieldTypes/controlOrigin",
             "isCalculated": false
         },
@@ -45,6 +50,7 @@
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
         "ismsa/fieldTypes/controlStatus",
+        "base/fieldTypes/dueDate",
         "ismsa/fieldTypes/controlJustification",
         "ismsa/fieldTypes/controlSummary"
     ],

@@ -742,21 +742,33 @@ ismsa_expectRoleNeeded("ismsa_test_lib_home-7", "ismsa_role_supplier-security").
 ismsa_expectNoRoleNeeded("ismsa_test_lib_home-6").
 
 ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "owns the document and also reviews it").
-ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "owns the document and also approves it").
+ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "approves the document and also reviews it").
 
-% The owner cannot approve their own document (2026-12-21).
-result(("FAIL the owner can approve their own document", Title)) :-
-    Title = "Test document L6: the owner approves and reviews it",
-    field(Document, "title", Title),
-    not transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
+% The owner of a document can also approve it (2026-12-22). The test adds a document in Test home L6
+% with the same owner and approver, and another reviewer. It has no conflict of duties, and ismsa
+% does not deny its approval because of the owner.
+ismsa_testOwnerApproval(ismsa_tstownerdoc, ismsa_tstownertask).
 
-% The rule applies only in a governance programme. "Doc 4" (ismsa_wpqg631h) is in no programme,
-% and its owner is also its approver.
-result("FAIL the owner approval of a document outside a programme is denied") :-
-    transitionDenied(ismsa_wpqg631h, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
+projectCard(Card) :- ismsa_testOwnerApproval(Document, Task), Card = (Document; Task).
+field(Document, "cardType", "base/cardTypes/controlledDocument") :- ismsa_testOwnerApproval(Document, _).
+field(Document, "base/fieldTypes/owner", "same@example.com") :- ismsa_testOwnerApproval(Document, _).
+field(Document, "base/fieldTypes/approver", "same@example.com") :- ismsa_testOwnerApproval(Document, _).
+field(Task, "cardType", "base/cardTypes/reviewTask") :- ismsa_testOwnerApproval(_, Task).
+field(Task, "base/fieldTypes/owner", "reviewer@example.com") :- ismsa_testOwnerApproval(_, Task).
+parent(Task, Document) :- ismsa_testOwnerApproval(Document, Task).
+parent(Document, Home) :- ismsa_testOwnerApproval(Document, _), ismsa_testHomeKey("ismsa_test_lib_home-6", Home).
 
-result("FAIL Doc 4 no longer has the same owner and approver") :-
-    not ismsa_dutyConflict(ismsa_wpqg631h, _, "owns the document and also approves it").
+result(("FAIL the owner approval is a conflict of duties", Text)) :-
+    ismsa_testOwnerApproval(Document, _),
+    ismsa_dutyConflict(Document, _, Text).
+
+result("FAIL the owner cannot be the approver") :-
+    ismsa_testOwnerApproval(Document, _),
+    transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
+
+result("FAIL test fixture: the document is not in home L6") :-
+    ismsa_testOwnerApproval(Document, _),
+    not ismsa_inNewHome(Document).
 
 ismsa_expectInheritedOwner("Test incident L6: the owner comes from the home", "home-l6@example.com").
 

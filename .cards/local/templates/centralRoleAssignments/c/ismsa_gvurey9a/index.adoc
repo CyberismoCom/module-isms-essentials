@@ -19,7 +19,7 @@ To add a role of your own, click the button. Write its responsibilities, its aut
 * Check that each assignee and deputy has confirmed the role. Then select *Assign* on the role card.
 * Check that the management has approved the assignments. Record who approved them, and when.
 * Check that the assignees have the competence that their roles need.
-* Check the segregation of duties: nobody approves or reviews their own work. For example, a document owner does not review their own document, and an administrator does not review their own access rights. Where the duties cannot be separated, record a compensating measure, for example a review by the management.
+* Check the segregation of duties: nobody reviews their own work. For example, an administrator does not review their own access rights. The owner of a document can also approve it, but the reviewer must be another person than the owner and the approver. Where the duties cannot be separated, record a compensating measure, for example a review by the management.
 
 #TODO: Record the approval of the management, and the compensating measures.#
 

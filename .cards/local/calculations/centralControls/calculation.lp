@@ -272,7 +272,11 @@ onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed") :-
 % overridable gets the owner of its parent card. So the owner of the home is the owner of the
 % registers, the controls, the evidence, and the records, until someone overrides it. All card
 % types of this module with an owner work like this (2026-11-24), except the home itself. The tasks
-% of base work as described below. The owner of a role assignment is the person in the role, so it is not inherited. Such a home has a control register
+% of base work in the same way: a task gets the owner of the list, the record, or the task that it is
+% under (2026-12-22, review of Suvi; before, only the tasks under an incident did, E20-D38). A stored
+% owner wins over the calculated owner, so a user can change the owner of a task. The owner of a role
+% assignment is the person in the role, so it is not inherited. The owner of a review task is the
+% reviewer, who must be another person than the owner of the document, so it is not calculated. Such a home has a control register
 % with the identifier "ismsa_register_central-controls". The control register of the old home
 % template (ismsa/templates/moduleHome) has another identifier, so its cards do not change.
 %
@@ -287,48 +291,8 @@ fieldCalculated(Card, "base/fieldTypes/owner", Owner) :-
     parent(Card, Parent),
     field(Parent, "base/fieldTypes/owner", Owner),
     base_projectCardType(Card, CardType),
-    not ismsa_taskCardType(CardType),
     calculatedField(CardType, "base/fieldTypes/owner"),
     overridableField(CardType, "base/fieldTypes/owner").
-
-% The owner of the task types of base is calculated and overridable. Base does not calculate it. In
-% such a home, a task under a record gets the owner of its parent: the owner of the record, or of
-% the task that it is under. Other tasks get no owner from this module. A stored owner wins over the
-% calculated owner, so a user can change the owner of a task (E20-D38).
-%
-% ismsa_taskOwnerRecordType(CardType): the tasks under a record of this card type get the owner of
-% the record. Another module adds a fact for its own records, for example ismsb for the audits.
-% ismsa_recordTask(Task): the task is under a record of such a card type, also under its tasks.
-
-ismsa_taskCardType("base/cardTypes/task").
-ismsa_taskCardType("base/cardTypes/monthlyTask").
-ismsa_taskCardType("base/cardTypes/quarterlyTask").
-ismsa_taskCardType("base/cardTypes/annualTask").
-
-ismsa_taskOwnerRecordType("ismsa/cardTypes/incident").
-
-ismsa_recordTask(Task) :-
-    base_projectCardType(Task, TaskType),
-    ismsa_taskCardType(TaskType),
-    parent(Task, Record),
-    base_projectCardType(Record, RecordType),
-    ismsa_taskOwnerRecordType(RecordType).
-
-ismsa_recordTask(Task) :-
-    base_projectCardType(Task, TaskType),
-    ismsa_taskCardType(TaskType),
-    parent(Task, ParentTask),
-    ismsa_recordTask(ParentTask).
-
-fieldCalculated(Task, "base/fieldTypes/owner", Owner) :-
-    ismsa_recordTask(Task),
-    ismsa_closestHome(Task, Home),
-    ismsa_homeWithCentralControls(Home),
-    parent(Task, Parent),
-    field(Parent, "base/fieldTypes/owner", Owner),
-    base_projectCardType(Task, TaskType),
-    calculatedField(TaskType, "base/fieldTypes/owner"),
-    overridableField(TaskType, "base/fieldTypes/owner").
 
 %
 % Progress of a register of internal controls
@@ -429,7 +393,10 @@ ismsa_roleTarget(Home, Card) :-
     Card = #min { C : ismsa_roleTargetCandidate(Home, Level, C) }.
 
 % ismsa_dutyConflict(Document, Person, Text): a possible conflict of duties. The person reviews
-% or approves their own document. The role assignments show these.
+% a document that they own or approve. The role assignments show these. The owner of a document can
+% also approve it (2026-12-22, review of Suvi, replaces E20-D42), so a small organisation needs two
+% people for a document. The review rules of base stop the approval when the reviewer is the owner or
+% the approver.
 
 ismsa_dutyConflict(Document, Person, "owns the document and also reviews it") :-
     ismsa_assessedDocument(Document),
@@ -438,15 +405,9 @@ ismsa_dutyConflict(Document, Person, "owns the document and also reviews it") :-
     base_projectCardType(Task, "base/cardTypes/reviewTask"),
     field(Task, "base/fieldTypes/owner", Person).
 
-ismsa_dutyConflict(Document, Person, "owns the document and also approves it") :-
+ismsa_dutyConflict(Document, Person, "approves the document and also reviews it") :-
     ismsa_assessedDocument(Document),
-    field(Document, "base/fieldTypes/owner", Person),
-    field(Document, "base/fieldTypes/approver", Person).
-
-% The owner of a document of the governance programme cannot approve it (2026-12-21, review of
-% Suvi). The notice of the conflict alone did not stop the approval. A document that is already
-% approved keeps its state, and the role assignments still show the conflict.
-
-transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field") :-
-    ismsa_dutyConflict(Document, _, "owns the document and also approves it"),
-    ismsa_inNewHome(Document).
+    field(Document, "base/fieldTypes/approver", Person),
+    parent(Task, Document),
+    base_projectCardType(Task, "base/cardTypes/reviewTask"),
+    field(Task, "base/fieldTypes/owner", Person).

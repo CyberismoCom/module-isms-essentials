@@ -10,6 +10,7 @@ The incidents, the recovery tests, the incident response exercises, and the revi
 
 == What the rules check
 
+* A nonconformity without a due date fails a policy check until it is closed.
 * A nonconformity that is not closed after its due date fails a policy check.
 * "Close" is denied for a nonconformity without an effectiveness review. When the review shows that the actions did not remove the cause, "Return to actions" takes the nonconformity back to "In progress".
 * The list is "Needs attention" when it has a nonconformity that is open after its due date. Otherwise it is "OK" when it has an improvement with a kind and its own title, and "Open" when it has none. The activity reads this assessment as it reads the assessment of a document.
