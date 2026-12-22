@@ -161,6 +161,19 @@ transitionDenied(Asset, "Activate", "Nominate owner before activating" ):-
     not ismsa_disableAssetControl(Asset),
     not field(Asset, "base/fieldTypes/owner", _).
 
+% The asset management process requires a risk evaluation for each asset with a high overall
+% criticality (2026-12-22). It is a notification and not a failed check, so that an existing programme
+% does not fail. An AI asset with a high-risk use already fails a check in
+% ismsa/calculations/aiAssetControl.
+notification(Asset, "ISMS", "A critical asset needs a risk evaluation",
+    "The overall criticality of this asset is high, but 'Risk evaluation needed' is 'No'. Set 'Risk evaluation needed' to 'Yes', and link the risks of the asset.") :-
+    ismsa_asset(Asset),
+    not ismsa_disableAssetControl(Asset),
+    not field(Asset, "workflowState", "Inactive"),
+    field(Asset, "ismsa/fieldTypes/assetCriticalityForOperations", "high"),
+    field(Asset, "ismsa/fieldTypes/assetRiskEvaluationNeeded", "no"),
+    not field(Asset, "ismsa/fieldTypes/assetAiRiskCategory", "highRisk").
+
 % At least one risk needs to be linked, if risk evaluation is needed
 policyCheckFailure(Asset, "ISMS", "Risks must be reported if risk evaluation is needed", "Risk evaluation is needed for this asset, but no risks have been reported. Link this asset to one or more risks.") :-
     ismsa_asset(Asset),

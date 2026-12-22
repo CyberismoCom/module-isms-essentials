@@ -112,3 +112,32 @@ result("FAIL an overdue control passes") :-
 result(("FAIL a control is overdue", Control)) :-
     Control = (ismsa_tstrffuture; ismsa_tstrfverify),
     ismsa_overdueControl(Control).
+
+% A risk evaluation of a critical asset
+%
+% ismsa_rfEvaluation(Asset, CardType, Criticality, RiskEvaluationNeeded, State)
+
+ismsa_rfEvaluation(ismsa_tstrfhigh, "ismsa/cardTypes/assetSupplier", "high", "no", "Active").
+ismsa_rfEvaluation(ismsa_tstrfhighai, "ismsa/cardTypes/aiAsset", "high", "no", "Active").
+ismsa_rfEvaluation(ismsa_tstrfhighyes, "ismsa/cardTypes/assetSupplier", "high", "yes", "Active").
+ismsa_rfEvaluation(ismsa_tstrfmedium, "ismsa/cardTypes/assetSupplier", "medium", "no", "Active").
+ismsa_rfEvaluation(ismsa_tstrfinactive, "ismsa/cardTypes/assetSupplier", "high", "no", "Inactive").
+ismsa_rfEvaluation(ismsa_tstrfhighoff, "ismsa/cardTypes/assetSupplier", "high", "no", "Active").
+ismsa_rfEvaluation(ismsa_tstrfhighrisk, "ismsa/cardTypes/aiAsset", "high", "no", "Active").
+ismsa_rfCard(Asset, CardType, "", ismsa_tstrfoveralllist) :- ismsa_rfEvaluation(Asset, CardType, _, _, _).
+field(Asset, "ismsa/fieldTypes/assetCriticalityForOperations", Value) :- ismsa_rfEvaluation(Asset, _, Value, _, _).
+field(Asset, "ismsa/fieldTypes/assetRiskEvaluationNeeded", Value) :- ismsa_rfEvaluation(Asset, _, _, Value, _).
+field(Asset, "workflowState", State) :- ismsa_rfEvaluation(Asset, _, _, _, State).
+field(ismsa_tstrfhighrisk, "ismsa/fieldTypes/assetAiRiskCategory", "highRisk").
+ismsa_disableAssetControl(ismsa_tstrfhighoff).
+
+ismsa_rfEvaluationExpected(ismsa_tstrfhigh; ismsa_tstrfhighai).
+
+result(("FAIL a critical asset has no notification of the risk evaluation", Asset)) :-
+    ismsa_rfEvaluationExpected(Asset),
+    not notification(Asset, "ISMS", "A critical asset needs a risk evaluation", _).
+
+result(("FAIL an asset has the notification of the risk evaluation", Asset)) :-
+    ismsa_rfEvaluation(Asset, _, _, _, _),
+    not ismsa_rfEvaluationExpected(Asset),
+    notification(Asset, "ISMS", "A critical asset needs a risk evaluation", _).
