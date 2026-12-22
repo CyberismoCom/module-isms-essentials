@@ -1,0 +1,9 @@
+== Parameters
+
+* `Requirement`: the key of an assessed compliance requirement
+
+== Description
+
+The requirement has a programme part, and nothing of the project counts: no included implementation of the project, no failing one, and no missing one. The score of the project work leaves it out. A requirement that is external as a whole (`ismsa_assessedRequirementWhollyExternal`) also has only programme work.
+
+A requirement whose assessment is overridden, or that fails a policy check of its own, does not have only programme work. The score of the project work counts it with its assessment.

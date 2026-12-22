@@ -40,7 +40,20 @@ A requirement with a governance programme in this workspace is never external, a
 
 A list with the progress label "compliance-score" (`ismsa/fieldTypes/progress`) shows a compliance score as its progress in the tree. The Compliance requirements list, the NIS2 requirements, and the EU AI Act requirements have this label. The score is the share of the needed requirements below the list whose assessment is "OK". A requirement that is not needed, or that is hidden in the tree, does not count.
 
-When a governance programme in another workspace assesses a part of the work, the score is the score of the project work. A requirement that is external as a whole does not count. A requirement with an external part counts with the assessment of its other implementations. Without external requirements, the score of the project work is the total score.
+A list has two compliance scores:
+
+* The total score counts each requirement with its assessment, with the work of the project and of the governance programme together.
+* The score of the project work counts only what the project can influence. A requirement with only programme work does not count. A requirement with a programme part counts with its project part: the part is OK when no implementation of the project is failing, not ready, or missing, and at least one is complete.
+
+The programme part of a requirement is the work of its governance programme:
+
+* An activity or other card in the programme that implements the requirement, for example a planned activity or a shared activity. The requirement must be in a security project that is linked to the programme with "governed by". A card of the project is always project work.
+* A missing planned activity, or a missing card whose identifier is a programme implementation, in such a project.
+* An external implementation, when the programme is in another workspace.
+
+A requirement inside a governance programme has no programme part. This also covers a project inside its programme (the original structure). Its two scores are then the same number. Move the project to the root of the workspace and link it to its programme to get a score of the project work.
+
+The progress in the tree is the total score. When a governance programme in another workspace assesses a part of the work, this workspace has no total score, and the progress is the score of the project work.
 
 == What you see
 

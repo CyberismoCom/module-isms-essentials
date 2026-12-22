@@ -1,0 +1,13 @@
+{
+    "rank": "0|zj",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-21T20:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_scoreProgrammePartCount(Card, Count)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-21T20:00:00.000Z",
+    "base/fieldTypes/category": "Compliance scores",
+    "base/fieldTypes/briefDescription": "The number of requirements with a programme part",
+    "lastTransitioned": "2026-12-21T20:00:00.000Z"
+}

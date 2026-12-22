@@ -1,0 +1,8 @@
+== Parameters
+
+* `Requirement`: the key of a needed assessed compliance requirement
+* `Project`: the key of the card with the nearest "governed by" link that applies to the requirement
+
+== Description
+
+Only a requirement that is linked to its governance programme through a "governed by" link has a project. It is the same card that gives the requirement its programme in `ismsa_programmeOf`. A requirement inside a governance programme has no project, also when it is in a project inside the programme.

@@ -105,6 +105,12 @@ Policies, processes, and checks:
 * The new template `quarterlySecurityReview` is a review with a review period of 92 days, for the quarterly security reviews. The list of the reviews of a year adds it. The template `securityReview` (a memo page) is deprecated.
 * The training and awareness plan has a section "Competence" for the competence of the roles. The asset management, incident management, risk management, and vulnerability and update management processes have a section "Process criteria".
 * The changes to the content of templates apply to new documents. Existing documents do not change, except the texts that come from reports: the EU AI Act requirements and the activity pages.
+* A risk has the calculated fields Assessment and "Assessment explanation" (`ismsa/calculations/riskStatus`), which work as on an activity. An open risk is "Not started", and a risk with an unfinished treatment is "In progress". A treated, monitored, accepted, transferred, or avoided risk is "OK". A risk that fails a policy check is "Not OK", except an open risk and a risk that is closed as a duplicate or as not applicable. A user can override the assessment, and a policy check then asks for an explanation.
+
+Compliance scores:
+
+* The score of the project work (`ismsa_scoreProjectWork` in `ismsa/calculations/complianceProgress`) counts only what the project can influence, also when the governance programme is in the same workspace. A requirement of a project with a "governed by" link to its programme can have a programme part. A requirement with only programme work is left out, and a requirement with a programme part counts with its project part. The total score (`ismsa_scoreTotal`) counts the full assessments. The new shared predicates are `ismsa_scoreProgrammePartCount`, `ismsa_requirementProject`, `ismsa_requirementProgrammeImplementation`, `ismsa_missingProgrammeImplementation`, `ismsa_assessedRequirementProgrammePart`, `ismsa_assessedRequirementWhollyProgramme`, and `ismsa_assessedRequirementProjectPartOk`.
+* A project inside its governance programme has no score of its own for the project work: its two scores are the same number. To get one, move the project to the root of the workspace and link it to its programme.
 
 The questions of the programme:
 
@@ -134,6 +140,7 @@ Migration:
 * A risk management process made before this version keeps its risk matrix. A PDF export does not show the colours of its cells, and the Reviews table after the matrix takes the colour of the last cell. To fix the document, copy the risk matrix from the template: it gives the colours as hex values, and clears the colour with `:cellbgcolor!:` after the matrix.
 * A data asset without the criticality of confidentiality, and an open nonconformity without a due date, fail a policy check after the update. An existing Assets list has no value in "Asset criticality requirement", and works as with "Overall criticality required".
 * Existing controls keep the section "Target date" in their content. To flag an overdue control, set the field "Target date".
+* The status dot of a risk in the tree comes from its assessment, and not from its workflow state.
 * The progress of the list Tasks can change, because it counts the monthly, quarterly, and yearly tasks.
 * Activities of the asset management, risk management, and AI use libraries whose planned evidence is there but whose list is empty change from "Not started" to "Needs attention".
 
