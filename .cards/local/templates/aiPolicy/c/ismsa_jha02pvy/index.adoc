@@ -13,7 +13,8 @@ This policy covers the AI tools and services that the organisation uses, and the
 == High-level objectives
 
 * Only approved AI tools are used for work. The active AI tools in the AI tools list are the approved tools.
-* Each approved AI tool has a highest classification of information that it can get. People do not give a tool information above that classification.
+* Each approved AI tool has a highest classification of information that it can get. The levels are Public, Internal, and Confidential, and information without a label is handled as Internal. People do not give a tool information above that classification.
+* Passwords, keys, and other secrets are never given to an AI tool.
 * Customer information is given to an AI tool only when the contract with the customer allows it.
 * Personal data is given to an AI tool only when the tool is approved for it and the processing has a legal basis.
 * The data of the organisation is not used to train AI models, unless the owner of the data approves it.

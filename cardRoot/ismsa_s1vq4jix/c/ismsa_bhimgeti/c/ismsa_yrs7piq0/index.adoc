@@ -24,6 +24,8 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
 * `tests/asset-risk-lists.lp`: the list in which the button of an asset creates its risk, and the list for the risks of the AI tools in the AI use basics library.
+* `tests/own-controls.lp`: the list Own controls, in which the button of a risk creates a control, and the library that adds it.
+* `tests/incident-checklist.lp`: the checklist of the groups to inform about an incident, the template of the incident, and the table of the open tasks and targets. It also loads the query of the report `tasksByOwner`.
 * `tests/security-roles.lp`: the list Security roles, the roles that move to it, and the button for a new review when a review has expired.
 * `tests/required-fields.lp`: the required criticality fields of the assets, the notification of a critical asset without a risk evaluation, the due date of a nonconformity, the notification of a risk without an asset, and the target date of a control.
 * `tests/incident-times.lp`: the time fields of an incident. "Detected at" is required, and "Start date and time" is not.
@@ -64,6 +66,12 @@ The test `tests/area-cards-reports.py` renders reports of the test programmes N1
 
 ----
 python3 tests/area-cards-reports.py
+----
+
+The test `tests/report-card-keys.py` reads the templates of the reports, and checks that a button in a loop knows its card. The command-line tool does not render buttons, so no other test checks this. It passes when it prints "PASS".
+
+----
+python3 tests/report-card-keys.py
 ----
 
 == Test content

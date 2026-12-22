@@ -53,18 +53,8 @@ See linked assets. The button of an AI tool links its risk to the tool. If you c
 === Risk treatment plan
 
 {{#report}}
-  "name": "base/reports/childrenTable"
+  "name": "ismsa/reports/riskTreatmentPlan"
 {{/report}}
-
-{{#createCards}}
-  "template": "base/templates/oneTimeTask",
-  "buttonLabel": "Add new tasks to treatment plan"
-{{/createCards}}
-
-{{#createCards}}
-  "template": "ismsa/templates/control",
-  "buttonLabel": "Add new controls to treatment plan"
-{{/createCards}}
 
 
 === Justification for the residual risk

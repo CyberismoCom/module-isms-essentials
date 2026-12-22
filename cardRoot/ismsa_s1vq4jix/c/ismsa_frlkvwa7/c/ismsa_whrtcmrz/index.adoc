@@ -16,7 +16,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 
 | Asset and risk management
 | The Activities list and the start page
-| Activities for asset management, supplier security, and risk management. The Assets list and the Risks list. The asset management process and the risk management process
+| Activities for asset management, supplier security, and risk management. The lists Assets, Risks, and Own controls. The asset management process and the risk management process
 
 | Security operations basics
 | The Activities list

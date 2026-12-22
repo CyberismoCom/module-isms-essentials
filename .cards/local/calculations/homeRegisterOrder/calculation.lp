@@ -32,6 +32,7 @@ ismsa_homeRegisterOrder("ismsa_area_evaluation", 15).
 ismsa_homeRegisterOrder("ismsa_register_processes", 95).
 ismsa_homeRegisterOrder("ismsa_register_assets", 20).
 ismsa_homeRegisterOrder("ismsa_register_risks", 30).
+ismsa_homeRegisterOrder("ismsa_register_own-controls", 31).
 ismsa_homeRegisterOrder("ismsa_register_central-controls", 40).
 ismsa_homeRegisterOrder("ismsa_register_security-roles", 42).
 ismsa_homeRegisterOrder("ismsa_register_security-targets", 50).

@@ -7,7 +7,7 @@ This policy states the commitment of the management to information security, and
 == High-level objectives
 
 * The organisation protects the confidentiality, integrity, and availability of customer information and of its own information.
-* Information is classified and protected according to its classification, for example with access control and encryption. Access is given only when the work needs it. The cryptography rules give the details of encryption.
+* Information is classified and protected according to its classification, for example with access control and encryption. The levels are Public, Internal, and Confidential. Information without a label is handled as Internal. The access control and acceptable use policy tells how to handle each level, when the organisation has that policy. Access is given only when the work needs it. The cryptography rules give the details of encryption.
 * Information security management is risk based. Risks are assessed and treated according to the risk management process. Security-aware people, documented processes, and suitable security technologies manage the risks.
 * Incidents and weaknesses are reported without undue delay, according to the incident management process.
 * The organisation uses AI systems in a controlled way. Information is given to an AI service only when the service is approved for that classification. People check the results of AI before they use them. The AI policy gives the details.
@@ -34,7 +34,7 @@ Topic-specific policies give the direction for specific topics. The management a
 |Topic
 
 |Access control and acceptable use policy
-|Who gets access to the information and the systems, how access is approved, changed, and removed, and how the IT of the organisation is used. Delete this row if the organisation does not use the security operations basics library
+|Who gets access to the information and the systems, how access is approved, changed, and removed, how information is classified and handled, and how the IT of the organisation is used, also in remote work. Delete this row if the organisation does not use the security operations basics library
 
 |#TODO#
 |#Other topics, for example supplier security and backup#

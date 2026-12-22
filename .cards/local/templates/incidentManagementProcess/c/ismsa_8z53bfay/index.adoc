@@ -22,9 +22,9 @@ a|
 
 | External communications responsible
 a|
-* Sends the notifications to the authorities, within the deadlines below.
+* Sends the notifications to the authorities and to the customers, within the deadlines below.
 * Gives the public statements about the incident, if they are needed.
-* Communicates with the customers and the users about the incident, if needed.
+* Communicates with the users about the incident, if needed.
 
 | Security lead
 a|
@@ -129,7 +129,7 @@ Record the completed steps in the task "Incident response" of the incident. If y
 
 === Step 3.2: Report and communicate
 
-The external communications responsible sends the notifications to the authorities. If they are not available, the incident response lead sends them. The contact details are in the authority contacts of this programme.
+The external communications responsible sends the notifications to the authorities and to the customers. If they are not available, the incident response lead sends them. The contact details are in the authority contacts of this programme.
 
 [cols="2,2,1,1,2"]
 |===
@@ -159,6 +159,18 @@ The external communications responsible sends the notifications to the authoriti
 | Without undue delay and, where feasible, within 72 hours
 | -
 
+| GDPR, Article 33(2)
+| A personal data breach in the data that the organisation processes for a customer. The notification goes to the customer
+| -
+| Without undue delay
+| -
+
+| Customer contracts
+| #TODO: For example, an incident that affects the information or the services of the customer#
+| #TODO: The shortest deadline in the contracts, for example within 24 hours#
+| #TODO#
+| #TODO#
+
 | #TODO: National law, for example the Cybersecurity Act in Finland#
 | #TODO#
 | #TODO#
@@ -166,13 +178,13 @@ The external communications responsible sends the notifications to the authoriti
 | #TODO#
 |===
 
-The deadlines start when the organisation becomes aware of the reportable event: the time *Reportable at*. They do not start from the decision to report. Check the national law for the exact deadlines and the receiving authority. The authority can also ask for intermediate reports.
+The deadlines start when the organisation becomes aware of the reportable event: the time *Reportable at*. They do not start from the decision to report. Check the national law for the exact deadlines and the receiving authority. Check each customer contract for its deadline, for the event that starts it, and for the contact person of the customer. The authority can also ask for intermediate reports.
 
 The organisation can also report incidents that are not significant, and vulnerabilities that are not actively exploited, if the report helps others.
 
 The external communications responsible plans the internal and the external communication. Use secured channels. If the normal channels are not available, use the backup channels of the business continuity plan. Only the named people give public statements.
 
-Record the completed steps in the task "Incident communication" of the incident.
+The task "Incident communication" of the incident has a checklist with one item for each group to inform. Set the result of each item, and give the reason when an item is not applicable. The task cannot be closed as done while an item is open.
 
 === Step 4: Complete the post-incident actions
 
