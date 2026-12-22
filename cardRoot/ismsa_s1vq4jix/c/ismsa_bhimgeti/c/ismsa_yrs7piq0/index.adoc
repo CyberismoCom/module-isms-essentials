@@ -29,6 +29,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/continuity-testing.lp`: the checks of the assets that the organisation tests (a passed test of the right kind from the last 365 days), the check of the continuity activity of the same programme, and the notification of a high-criticality asset without a decision.
 * `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
+* `tests/partial-implementation.lp`: a requirement whose planned activities cover only a part of it (`ismsa_plannedImplementationPartial`).
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.
 
 Go to the root of the repository and run a test, for example:

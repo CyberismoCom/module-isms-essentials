@@ -62,18 +62,7 @@ Check the registrations in the review of this document. Update the information w
 
 == Reporting deadlines
 
-[width="100%",cols="30%,40%,30%",options="header"]
-|===
-|Regulation |Event |Deadline
-
-|GDPR (Regulation (EU) 2016/679), Article 33
-|A personal data breach
-|Without undue delay and, where feasible, within 72 hours
-
-|#TODO: Add the other regulations in the Compliance requirements list#
-|
-|
-|===
+The reporting deadlines of NIS2, the CRA, and the GDPR are in the table of step 3.2 of the incident management process. Add the deadlines of other regulations to that table.
 
 == Reviews
 

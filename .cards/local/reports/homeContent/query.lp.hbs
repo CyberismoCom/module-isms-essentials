@@ -1002,6 +1002,11 @@ childResult(result, librarySection, "librarySection").
 resultField(librarySection, "complete", "yes", "shortText") :-
     ismsa_libraryChoiceComplete({{cardKey}}).
 
+% A PDF export shows the source code of the diagram when the Mermaid command-line tool is not
+% installed. The set-up is work in the app, so an exported document has only the table.
+resultField(librarySection, "diagram", "yes", "shortText") :-
+    not exportedDocument.
+
 resultField(librarySection, "requiredCount", N, "integer") :-
     N = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
 

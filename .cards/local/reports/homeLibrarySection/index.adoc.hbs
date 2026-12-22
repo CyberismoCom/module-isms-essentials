@@ -24,8 +24,9 @@
 {{/if}}
 {{/if}}
 ====
-A library adds activities, lists, and requirements to the governance programme. The diagram shows the libraries and their state in this programme. To change the libraries, click an answer below the diagram.
+A library adds activities, lists, and requirements to the governance programme.{{#if this.diagram}} The diagram shows the libraries and their state in this programme. To change the libraries, click an answer below the diagram.{{/if}}
 
+{{#if this.diagram}}
 [mermaid]
 ----
 %%{init: { "flowchart": { "wrappingWidth": 150 } } }%%
@@ -83,6 +84,7 @@ flowchart TB
 ----
 
 Green: in the programme. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
+{{/if}}
 
 [cols="6,3"]
 |===
