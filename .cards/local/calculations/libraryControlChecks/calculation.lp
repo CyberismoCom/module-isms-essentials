@@ -47,7 +47,7 @@ policyCheckFailure(
     Control,
     "Activity",
     "No assets have been identified",
-    "The Assets list of this governance programme has no assets. Identify the primary and supporting assets, and add them to the Assets list."
+    "The Assets list of this governance programme has no assets. Identify the primary assets, the supporting assets, and the data assets, and add them to the Assets list."
 ) :-
     ismsa_checkedLibraryControl(Control, "ismsa_control_manage-assets", Home),
     not ismsa_assetInHome(_, Home).
