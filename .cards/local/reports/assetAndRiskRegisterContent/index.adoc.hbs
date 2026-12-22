@@ -28,9 +28,10 @@ The activity "Manage the AI tools in use" belongs to the area Asset management. 
 {{/report}}
 {{/if}}
 {{#if (eq ../register "assets")}}
-An asset is anything that has value to the organisation and needs protection. This list holds the assets of the organisation in four subregisters:
+An asset is anything that has value to the organisation and needs protection. This list holds the assets of the organisation in these subregisters:
 
-* Primary assets: the business processes, functions, and services, and the information that they use.
+* Primary assets: the business processes, functions, and services.
+* Data assets: the information that the primary assets use, for example customer data, personal data, and source code.
 * Supporting assets: the hardware, devices, software, roles, locations, and the organisational infrastructure, such as policies, procedures, and supporting ICT services. The AI tools are supporting assets too. The AI use basics library adds the AI tools list for them.
 * Suppliers: the external providers of products, processes, or services.
 * Security projects: the projects that develop custom software or hardware.
@@ -137,7 +138,7 @@ Information systems support the primary assets. In addition to the fields that a
 NOTE: If an information system is already in another asset register, add a link to it here, and make sure that the other register has the necessary information.
 {{/if}}
 {{#if (eq ../register "primaryAssetRisks")}}
-Record the risks of the primary assets here.
+Record the risks of the primary assets here. The risks of the data assets have their own list, "Risks related to data assets".
 
 {{#createCards}}
   "template": "ismsa/templates/risk",
@@ -145,7 +146,7 @@ Record the risks of the primary assets here.
 {{/createCards}}
 {{/if}}
 {{#if (eq ../register "primaryAssets")}}
-Primary assets are the core business processes, functions, and services, and the information that the business processes and activities of the organisation use. Record the information in the list Data assets.
+Primary assets are the core business processes, functions, and services. Record the information that they use in the list Data assets.
 
 The main purpose of asset management is to give the primary assets enough protection.
 
