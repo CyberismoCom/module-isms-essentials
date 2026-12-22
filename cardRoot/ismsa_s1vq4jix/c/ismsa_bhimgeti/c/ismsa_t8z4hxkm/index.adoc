@@ -16,6 +16,7 @@ Other modules and the rules of this module find cards by the field "Identifier" 
 
 * `ismsa_register_assets`, `ismsa_register_primary-assets`, `ismsa_register_supporting-assets`, and `ismsa_register_suppliers`: the Assets list and its parts.
 * `ismsa_register_risks`: the Risks list.
+* `ismsa_register_own-controls`: the list Own controls, for the controls that mitigate the risks.
 * `ismsa_register_primary-asset-risks`, `ismsa_register_data-asset-risks`, `ismsa_register_supporting-asset-risks`, `ismsa_register_information-system-risks`, `ismsa_register_device-risks`, `ismsa_register_supplier-risks`, and `ismsa_register_ai-tool-risks`: the parts of the Risks list. The lists of a programme made before version 1.17.0 do not have these identifiers.
 * `ismsa_register_security-roles`: the list Security roles of the security response and compliance basics library.
 * `ismsa_register_security-targets`, `ismsa_register_security-reviews`, and `ismsa_register_isms-tasks`: the lists of the information security management basics library. In the deprecated template (`ismsa/templates/moduleHome`), the task list has the identifier `ismsa_register_tasks`.

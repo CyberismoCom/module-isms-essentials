@@ -385,7 +385,7 @@ result(("FAIL stored answer lost", Id, Question)) :-
 % ismsa_fuExpectAdd(HomeId, Template, IdentifierOfTheTarget)
 %
 
-% L9 needs five libraries and has none. Each of the nine parts has its extension point in the
+% L9 needs five libraries and has none. Each of the ten parts has its extension point in the
 % home, so the first run adds them all: the controls go to the control register, the registers to the
 % home card, and the NIS2 requirements to the compliance register. The security roles wait for the
 % second run, because the first run adds their list.
@@ -396,14 +396,16 @@ ismsa_fuExpectAdd("L9", "ismsa/templates/informationSecurityManagementRegisters"
 ismsa_fuExpectAdd("L9", "ismsa/templates/improvementActivity", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L9", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L9", "ismsa/templates/securityOperations", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/securityRoleList", "ismsa_home").
 ismsa_fuExpectAdd("L9", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
-% L5 has the asset and risk management controls. The click adds only the two parts that are
-% missing.
+% L5 has the asset and risk management controls. The click adds only the three parts
+% that are missing.
 
 ismsa_fuExpectAdd("L5", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L5", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L5", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 % L11 (ismsa_b9ndxx9h, made on 2026-12-02) answers "yes" to AI and to the asset risks, and has no
@@ -412,6 +414,7 @@ ismsa_fuExpectAdd("L5", "ismsa/templates/nis2Requirements", "ismsa_register_comp
 
 ismsa_fuExpectAdd("L11", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L11", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L11", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L11", "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L11", "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
 
@@ -421,6 +424,7 @@ ismsa_fuExpectAdd("L11", "ismsa/templates/aiActRequirements", "ismsa_register_co
 % not added again.
 
 ismsa_fuExpectAdd("L12", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L12", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L12", "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L12", "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
 ismsa_fuExpectAdd("L12", "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
@@ -493,13 +497,13 @@ result(("FAIL order of a part", Id, Template, Order)) :-
 
 % The button of one library in the section "Libraries" (ismsa/reports/homeContent) uses
 % ismsa_libraryPartToAdd/4 without the answers. L6 has no answers and no libraries, so each part
-% that has its extension point in the home can be added with the button of its library: 11
+% that has its extension point in the home can be added with the button of its library: 12
 % parts. The register "AI tools" is not one of them, because L6 has no asset register yet.
 
 result(("FAIL parts of the library buttons of L6", Actual)) :-
     ismsa_fuHome("L6", Home),
     Actual = #count { T : ismsa_libraryPartToAdd(Home, _, T, _) },
-    Actual != 11.
+    Actual != 12.
 
 result(("FAIL the AI tools register of L6 without an asset register")) :-
     ismsa_fuHome("L6", Home),
@@ -516,15 +520,19 @@ result(("FAIL the AI tools register of L6 without an asset register")) :-
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/aiUseControls").
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/aiActRequirements").
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/ownControlList").
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters").
 ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/ownControlList").
 ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters").
 
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiUseControls").
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiActRequirements").
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiToolRegister").
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/ownControlList").
 ismsa_fuExpectButton("L12", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L12", "the asset and risk management library", "ismsa/templates/ownControlList").
 
 ismsa_fuButton(Id, Library, Template) :-
     ismsa_fuHome(Id, Home),

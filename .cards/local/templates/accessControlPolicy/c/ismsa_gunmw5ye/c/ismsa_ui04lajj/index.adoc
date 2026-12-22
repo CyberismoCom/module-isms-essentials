@@ -7,6 +7,8 @@ Review the access control and acceptable use policy.
 ====
 * Check that the policy covers the systems and the services in use, including the AI tools and the integrations.
 * Check that the approvers and the owners of access are named and still correct.
+* Check that the classification levels and handling rules suit the information of the organisation.
+* Check that the rules for remote work and removable media match how people work.
 * Check the findings of the access rights reviews of the year, and change the policy if they show a gap.
 * Check that each exception has a reason, a risk, and an end date, and that expired exceptions are closed.
 ====

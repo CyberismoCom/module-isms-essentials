@@ -68,7 +68,7 @@ ismsa_evidenceToMove(Home, Evidence, Target) :-
 %
 % ismsa_listArea(Identifier, Area): the list with the identifier belongs under the area card of the
 % area (E20-D13, E20-D19): Security roles and Compliance requirements under Foundation, Assets
-% under Assets, Risks under Risks, Incidents under Operations, and Security targets, Security
+% under Assets, Risks and Own controls under Risks, Incidents under Operations, and Security targets, Security
 % reviews, and Improvements under Evaluation and improvement (E20-D20, E20-D62). Tasks and Documents stay at the top,
 % because they cross the areas. Another module uses the same fact for its own lists.
 %
@@ -77,6 +77,7 @@ ismsa_listArea("ismsa_register_security-roles", "foundation").
 ismsa_listArea("ismsa_register_compliance", "foundation").
 ismsa_listArea("ismsa_register_assets", "assets").
 ismsa_listArea("ismsa_register_risks", "risks").
+ismsa_listArea("ismsa_register_own-controls", "risks").
 ismsa_listArea("ismsa_register_incidents", "operations").
 ismsa_listArea("ismsa_register_security-targets", "evaluation").
 ismsa_listArea("ismsa_register_security-reviews", "evaluation").

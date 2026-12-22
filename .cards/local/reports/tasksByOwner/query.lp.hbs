@@ -1,11 +1,17 @@
-% The tasks and the security targets, by owner. In a governance programme, the report shows all the
+% The open tasks and security targets, by owner. In a governance programme, the report shows all the
 % tasks and targets of the programme, also the tasks under the incidents, the risks, and the
 % reviews. Elsewhere, it shows the ones under the card.
 
 select("title"; "workflowState"; "base/fieldTypes/owner").
 
-ismsa_tboCard(Card) :- ismsa_task(Card).
-ismsa_tboCard(Card) :- base_projectCardType(Card, "ismsa/cardTypes/securityTarget").
+ismsa_tboType(Card) :- ismsa_task(Card).
+ismsa_tboType(Card) :- base_projectCardType(Card, "ismsa/cardTypes/securityTarget").
+
+% A closed task or target needs no more work, so it is not shown (2026-12-22, review of Suvi)
+
+ismsa_tboCard(Card) :-
+    ismsa_tboType(Card),
+    not field(Card, "workflowStateCategory", "closed").
 
 result(Card) :-
     ismsa_tboCard(Card),

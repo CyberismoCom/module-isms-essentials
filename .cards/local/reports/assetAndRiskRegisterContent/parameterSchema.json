@@ -25,6 +25,7 @@
         "devices",
         "informationSystemRisks",
         "informationSystems",
+        "ownControls",
         "primaryAssetRisks",
         "primaryAssets",
         "risks",

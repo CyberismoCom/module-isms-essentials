@@ -1,0 +1,14 @@
+{
+    "rank": "0|fn",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-22T15:10:00.000Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Own controls",
+    "templateCardKey": "ismsa_w3nc8ltq",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step2",
+    "ismsa/fieldTypes/progress": "control-progress",
+    "base/fieldTypes/identifier": "ismsa_register_own-controls",
+    "lastUpdated": "2026-12-22T15:10:00.000Z"
+}

@@ -7,7 +7,7 @@ Review the business context analysis.
 ====
 * Check that the scope is clear, and that it agrees with the scope of the governance programme.
 * Check that the internal and external issues are up to date, including climate change and the geopolitical situation.
-* Check that the interested parties and their requirements are up to date, and that the Compliance requirements list covers the laws, regulations, and contracts.
+* Check that the stakeholders, their needs, and the expectations towards them are up to date, and that the Compliance requirements list covers the laws, regulations, and contracts.
 * Check that the most important suppliers and assets are named, and that they agree with the Assets list.
 * Check that the threats and the damage scenarios agree with the Risks list.
 * Check that the optional sections are filled in or removed.

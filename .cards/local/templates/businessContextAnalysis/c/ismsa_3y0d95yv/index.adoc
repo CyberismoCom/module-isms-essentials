@@ -26,7 +26,7 @@ The scope is the company, the part of the company, the system, or the product th
 
 * the purpose of the company, system or product
 * high level system architecture (for a system or a product), or the main locations and functions (for an organisation)
-* users, stake holders and collaborators
+* users, stakeholders, and collaborators
 * main use cases
 ====
 
@@ -38,58 +38,72 @@ The main services/use cases of the #add company, system or product# are:
 
 * #add services/use cases#
 
-The stakeholders of the #add company, system or product# with their needs and expectations are listed in the following table.
+The following table lists the stakeholders of the #add company, system or product#, their needs and expectations, and the expectations of the organisation towards each stakeholder. #TODO: The rows are examples. Change them, and add or delete stakeholders. Split a group when its members have different needs, for example the customers of each service.#
 
-[cols="1,2"]
+[cols="1,2,2",options="header"]
 |===
-|Stakeholder | Needs and expectations
+|Stakeholder
+|Needs and expectations
+|Expectations towards the stakeholder
 
-| #Add stakeholder 1#
-a| * #Add needs and expectations#
+|Customers
+a|
+* Protection of the customer information
+* Reliable and secure products and services
+* Fast information about incidents and vulnerabilities
+a|
+* Clear security requirements
+* Fast reports of suspected incidents and security issues
+* Protection of their own user accounts
+
+|Employees
+a|
+* Protection of the personal data of employees
+* Clear security guidelines and training
+a|
+* Compliance with the policies and the guidelines
+* Reports of security events without delay
+* Completion of the security training
+
+|Subcontractors
+a|
+* Clear security requirements and guidelines
+* Protection of the subcontractor information
+a|
+* Compliance with the security requirements of the organisation and its customers
+* Confidentiality of the information that they get
+* Reports of incidents without delay
+
+|Suppliers and service providers
+a|
+* Clear requirements
+* Compliance with the agreement and the payment terms
+a|
+* Compliance with the agreed security requirements and service levels
+* Fast notifications of incidents and vulnerabilities
+* Processing of personal data according to the GDPR and the agreement
+
+|Shareholders
+a|
+* Compliance with laws and regulations
+* Management of the business risks
+a|
+* Resources and decisions for information security
+
+|Authorities
+a|
+* Compliance with laws and regulations
+* Reports of incidents, vulnerabilities, and personal data breaches within the deadlines
+a|
+* Clear guidance on the obligations
+* Information about threats and vulnerabilities
+
+|#Add stakeholder#
+a|
 * #Add needs and expectations#
-* #Add needs and expectations#
-
-| #Add stakeholder 2#
-a| * #Add needs and expectations#
-* #Add needs and expectations#
-* #Add needs and expectations#
-
-| Customers 
-a| 
-
-| Employees
-a| 
-
-| Subcontractors
-a| 
-
-
-| Suppliers
-a| 
-
-
-| Shareholders
-a| 
-
-
-| Authorities
-a| 
-
-
-|
-a| 
-
-
-|
-a| 
-
-
-|
-a| 
-
+a|
+* #Add expectations towards the stakeholder#
 |===
-
-
 
 == Motivation
 
@@ -406,7 +420,7 @@ The most relevant threat categories for the #add scope# are:
 ====
 Identifying possible threat agents is an OPTIONAL step in business context analysis.
 
-You may identify potential attacker to understand their motivations and capabilities. Consider the following aspects
+You can identify potential attackers to understand their motivations and capabilities. Consider the following aspects:
 
 * Targeted - Untargeted
 * Authenticated - Unauthenticated

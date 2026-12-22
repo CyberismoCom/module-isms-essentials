@@ -60,3 +60,29 @@ ismsa_assetRiskList(Asset, List) :-
     ismsa_assetRiskListCandidate(Asset, _, _),
     Level = #min { L : ismsa_assetRiskListCandidate(Asset, L, _) },
     List = #min { C : ismsa_assetRiskListCandidate(Asset, Level, C) }.
+
+%
+% The list in which the button of a risk creates a control (2026-12-22, review of Suvi)
+%
+% A control under its risk is easy to forget, and it looks like a control for that risk only. The
+% button of a risk (ismsa/reports/riskTreatmentPlan) creates the control in the list "Own controls" of
+% the programme, and links it to the risk.
+%
+% ismsa_ownControlList(Risk, List): the list of the same programme. If a programme has two lists with
+% the identifier, the first card key is used. Only a risk in the Risks list of the programme has the
+% fact. A risk of a security project, a risk under an asset, and a risk in a programme without the
+% list have none, and their button creates the control under the risk.
+%
+
+ismsa_ownControlListOfHome(Home, List) :-
+    field(List, "base/fieldTypes/identifier", "ismsa_register_own-controls"),
+    ismsa_closestHome(List, Home).
+
+ismsa_ownControlList(Risk, List) :-
+    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+    ismsa_closestHome(Risk, Home),
+    base_projectCardType(Register, "ismsa/cardTypes/riskRegister"),
+    ancestor(Risk, Register),
+    ismsa_closestHome(Register, Home),
+    ismsa_ownControlListOfHome(Home, _),
+    List = #min { C : ismsa_ownControlListOfHome(Home, C) }.

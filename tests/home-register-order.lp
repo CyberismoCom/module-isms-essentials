@@ -385,7 +385,7 @@ result(("FAIL rank after a card that is later in the order", Parent, Card, After
 % before Tasks (70), so the first program ranks Tasks after Improvements. Incidents waits for the
 % next program, because Tasks is moved.
 
-ismsa_roCardExpect(ismsa_g04dsanv, "ismsa_register_central-controls", "ismsa_register_risks").
+ismsa_roCardExpect(ismsa_g04dsanv, "ismsa_register_central-controls", "ismsa_register_own-controls").
 ismsa_roCardExpect(ismsa_g04dsanv, "ismsa_register_isms-tasks", "ismsa_register_improvements").
 
 ismsa_roCardRank(Home, Identifier, AfterIdentifier) :-
