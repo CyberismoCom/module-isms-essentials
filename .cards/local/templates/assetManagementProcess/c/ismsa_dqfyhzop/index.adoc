@@ -56,7 +56,7 @@ The other criticality fields give the details behind the overall criticality:
 * *Criticality of integrity*: High (unauthorised changes have significant business impacts), Medium (some changes can be tolerated), Low (integrity does not matter for decisions or for the business), or Not applicable.
 * *Criticality of availability*: High (an outage of hours has significant business impacts), Medium (days), Low (weeks or longer), or Not applicable. Use the same limits as the maximum outage in the business continuity and recovery plan.
 * *Criticality for health, safety and environment (HSE)*: High, Medium, Low, or Not applicable.
-* *Criticality for compliance*: how much the asset matters for meeting laws, regulations, and contracts.
+* *Criticality for compliance*: High, Medium, Low, or Not applicable. It says how much the asset matters for meeting laws, regulations, and contracts.
 
 The overall asset criticality summarises the other criticalities. It is usually at least as high as the highest of them.
 
@@ -66,6 +66,8 @@ The field *Asset criticality requirement* of the Assets list says which critical
 * *All criticality fields required*: each asset needs all the criticality fields above. AI assets have only the overall criticality.
 
 A risk evaluation is required for each asset that is critical for the operations (Overall asset criticality: High). It can also be made for other assets when there is a reason, for example the protection of the brand.
+
+When the overall criticality of a supporting asset is High, set the field *Continuity testing* too. It says whether the organisation or the supplier tests the continuity and the recovery of the asset, or that nobody tests them. AI assets do not have this field.
 
 [NOTE]
 ====
