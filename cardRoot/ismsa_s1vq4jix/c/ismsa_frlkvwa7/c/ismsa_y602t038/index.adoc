@@ -8,7 +8,7 @@ The workflow of an incident has the states Open, Analysed, Response in progress,
 
 == What the rules check
 
-* An incident needs a start date and time.
+* An open incident needs the time "Detected at".
 * "Complete analysis" is denied while the incident has policy check failures.
 
 == What you see

@@ -2,7 +2,7 @@
 
 The assertion tests are in the folder `tests` of the module repository:
 
-* `tests/central-controls.lp`: the shared activities and their evidence, and the calculated owner of the tasks of an incident.
+* `tests/central-controls.lp`: the shared activities and their evidence, and the calculated owner of the tasks.
 * `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
 * `tests/home-area-cards.lp`: the area cards at the top of a new programme, the hidden list "Activities" of each area, and the page "Assets and risks" of an older programme.
 * `tests/area-cards-content.lp`: the content measures of the tiles Asset management and Risk management, the same value in the tree, and the place of a new role in a programme with area cards.
@@ -12,7 +12,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/empty-list-checks.lp`: a check of an empty list, such as an empty AI tools list, does not make an activity "Needs attention".
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
-* `tests/home-libraries.lp`: the libraries of the governance programme, and the denied approval of a document by its owner.
+* `tests/home-libraries.lp`: the libraries of the governance programme, and the conflicts of duties of a document.
 * `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
 * `tests/home-register-order.lp`: the order of the lists of a programme, and of the lists under each area card.
 * `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules, and the question about ISO/IEC 27001.
@@ -23,6 +23,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
+* `tests/required-fields.lp`: the required criticality fields of the assets, the due date of a nonconformity, the notification of a risk without an asset, and the target date of a control.
 * `tests/incident-times.lp`: the time fields of an incident. "Detected at" is required, and "Start date and time" is not.
 * `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, the programme that it belongs to, and an activity that is not needed. It also loads the queries of the reports `activityStatus` and `areaPage`, and checks that they have no button for the evidence in the main group.
 * `tests/control-implementation.lp`: the links from the activities to the Annex A controls, and that each mapping names a template of a control and of an activity.

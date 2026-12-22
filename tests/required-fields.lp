@@ -1,0 +1,114 @@
+% Run with: cyberismo calc run tests/required-fields.lp
+% The test passes when "results" is empty and "error" is null. Each result is one failure.
+%
+% The required fields of assets, nonconformities, and risks, and the target date of controls
+% (2026-12-22, review of Suvi). The rules are in the calculations assetControl, improvement,
+% riskControl, and controlControl. The test adds the cards below as facts. They are not in the
+% project. Each case fails when its condition is removed from the rules.
+%
+% Programme "all" requires all the criticality fields. Programme "overall" has no value in the
+% field "Asset criticality requirement", so it requires only the overall criticality.
+
+ismsa_rfCard(ismsa_tstrfall, "ismsa/cardTypes/moduleHome", "ismsa_home", "").
+ismsa_rfCard(ismsa_tstrfalllist, "ismsa/cardTypes/register", "ismsa_register_assets", ismsa_tstrfall).
+ismsa_rfCard(ismsa_tstrfallsystem, "ismsa/cardTypes/assetInformationSystem", "", ismsa_tstrfalllist).
+ismsa_rfCard(ismsa_tstrfallset, "ismsa/cardTypes/assetInformationSystem", "", ismsa_tstrfalllist).
+ismsa_rfCard(ismsa_tstrfallai, "ismsa/cardTypes/aiAsset", "", ismsa_tstrfalllist).
+ismsa_rfCard(ismsa_tstrfalldisabled, "ismsa/cardTypes/asset", "", ismsa_tstrfalllist).
+ismsa_rfCard(ismsa_tstrfoverall, "ismsa/cardTypes/moduleHome", "ismsa_home", "").
+ismsa_rfCard(ismsa_tstrfoveralllist, "ismsa/cardTypes/register", "ismsa_register_assets", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfsystem, "ismsa/cardTypes/assetInformationSystem", "", ismsa_tstrfoveralllist).
+ismsa_rfCard(ismsa_tstrfdata, "ismsa/cardTypes/assetData", "", ismsa_tstrfoveralllist).
+ismsa_rfCard(ismsa_tstrfrisks, "ismsa/cardTypes/riskRegister", "ismsa_register_risks", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfrisk, "ismsa/cardTypes/risk", "", ismsa_tstrfrisks).
+ismsa_rfCard(ismsa_tstrflinked, "ismsa/cardTypes/risk", "", ismsa_tstrfrisks).
+ismsa_rfCard(ismsa_tstrfclosed, "ismsa/cardTypes/risk", "", ismsa_tstrfrisks).
+ismsa_rfCard(ismsa_tstrfoutside, "ismsa/cardTypes/risk", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfnodate, "ismsa/cardTypes/improvement", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfdated, "ismsa/cardTypes/improvement", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfdone, "ismsa/cardTypes/improvement", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfidea, "ismsa/cardTypes/improvement", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrflate, "ismsa/cardTypes/control", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrffuture, "ismsa/cardTypes/control", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfverify, "ismsa/cardTypes/control", "", ismsa_tstrfoverall).
+
+projectCard(Card) :- ismsa_rfCard(Card, _, _, _).
+card(Card) :- ismsa_rfCard(Card, _, _, _).
+field(Card, "cardType", CardType) :- ismsa_rfCard(Card, CardType, _, _).
+field(Card, "base/fieldTypes/identifier", Identifier) :- ismsa_rfCard(Card, _, Identifier, _), Identifier != "".
+parent(Card, Parent) :- ismsa_rfCard(Card, _, _, Parent), Parent != "".
+
+% Criticality
+
+field(ismsa_tstrfalllist, "ismsa/fieldTypes/assetCriticalityRequirement", "allRequired").
+ismsa_disableAssetControl(ismsa_tstrfalldisabled).
+
+ismsa_rfField(1, "ismsa/fieldTypes/assetConfidentiality").
+ismsa_rfField(2, "ismsa/fieldTypes/assetIntegrity").
+ismsa_rfField(3, "ismsa/fieldTypes/assetAvailability").
+ismsa_rfField(4, "ismsa/fieldTypes/assetHse").
+ismsa_rfField(5, "ismsa/fieldTypes/assetCompliance").
+
+field(ismsa_tstrfallset, Field, "N/A") :- ismsa_rfField(_, Field).
+
+ismsa_rfExpected(ismsa_tstrfallsystem, Field) :- ismsa_rfField(_, Field).
+ismsa_rfExpected(ismsa_tstrfdata, Field) :- ismsa_rfField(N, Field), N <= 3.
+
+ismsa_rfAsset(ismsa_tstrfallsystem; ismsa_tstrfallset; ismsa_tstrfallai; ismsa_tstrfalldisabled; ismsa_tstrfsystem; ismsa_tstrfdata).
+
+result(("FAIL criticality is not required", Asset, Field)) :-
+    ismsa_rfExpected(Asset, Field),
+    not policyCheckFailure(Asset, "ISMS", _, _, Field).
+
+result(("FAIL criticality is required", Asset, Field)) :-
+    ismsa_rfAsset(Asset),
+    ismsa_rfField(_, Field),
+    not ismsa_rfExpected(Asset, Field),
+    policyCheckFailure(Asset, "ISMS", _, _, Field).
+
+% The overall criticality is required in both programmes
+
+result(("FAIL overall criticality is not required", Asset)) :-
+    Asset = (ismsa_tstrfallsystem; ismsa_tstrfallai; ismsa_tstrfsystem; ismsa_tstrfdata),
+    not policyCheckFailure(Asset, "ISMS", _, _, "ismsa/fieldTypes/assetCriticalityForOperations").
+
+% The due date of a nonconformity
+
+field(Card, "ismsa/fieldTypes/improvementKind", "nonconformity") :-
+    Card = (ismsa_tstrfnodate; ismsa_tstrfdated; ismsa_tstrfdone).
+field(ismsa_tstrfidea, "ismsa/fieldTypes/improvementKind", "observation").
+field(ismsa_tstrfdated, "base/fieldTypes/dueDate", "2999-12-31").
+field(ismsa_tstrfdone, "workflowState", "Closed").
+
+result("FAIL a nonconformity without a due date passes") :-
+    not policyCheckFailure(ismsa_tstrfnodate, "Improvement", "'Due date' is a required field", _, "base/fieldTypes/dueDate").
+
+result(("FAIL a due date is required", Card)) :-
+    Card = (ismsa_tstrfdated; ismsa_tstrfdone; ismsa_tstrfidea),
+    policyCheckFailure(Card, "Improvement", "'Due date' is a required field", _, _).
+
+% A risk without an asset
+
+field(ismsa_tstrfclosed, "workflowStateCategory", "closed").
+link(ismsa_tstrfsystem, ismsa_tstrflinked, "ismsa/linkTypes/presentsRisk").
+
+result("FAIL a risk without an asset has no notification") :-
+    not notification(ismsa_tstrfrisk, "ISMS", "No asset is linked to this risk", _).
+
+result(("FAIL a risk has the notification of a missing asset", Risk)) :-
+    Risk = (ismsa_tstrflinked; ismsa_tstrfclosed; ismsa_tstrfoutside),
+    notification(Risk, "ISMS", "No asset is linked to this risk", _).
+
+% The target date of a control
+
+field(ismsa_tstrflate, "base/fieldTypes/dueDate", "2020-01-31").
+field(ismsa_tstrffuture, "base/fieldTypes/dueDate", "2999-12-31").
+field(ismsa_tstrfverify, "base/fieldTypes/dueDate", "2020-01-31").
+field(ismsa_tstrfverify, "workflowStateCategory", "closed").
+
+result("FAIL an overdue control passes") :-
+    not policyCheckFailure(ismsa_tstrflate, "ISMS", "The target date has passed", _, "base/fieldTypes/dueDate").
+
+result(("FAIL a control is overdue", Control)) :-
+    Control = (ismsa_tstrffuture; ismsa_tstrfverify),
+    ismsa_overdueControl(Control).

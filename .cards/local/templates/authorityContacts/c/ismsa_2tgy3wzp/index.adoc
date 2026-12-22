@@ -18,6 +18,11 @@ This document lists the authorities that the organisation must or can contact, w
 |#TODO#
 |#TODO#
 
+|ENISA Single Reporting Platform (CRA)
+|An actively exploited vulnerability in a product, or a severe incident that has an impact on the security of a product. One notification on the platform goes to the CSIRT that is the coordinator and to ENISA. #TODO: Delete this row if the CRA does not apply#
+|link:https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp[ENISA: Single Reporting Platform (SRP)] #TODO: Record the account of the organisation#
+|#TODO#
+
 |Data protection authority
 |A personal data breach
 |#TODO#

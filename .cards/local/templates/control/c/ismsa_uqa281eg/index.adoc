@@ -13,10 +13,6 @@
 
 #TODO: Name the roles that implement the control. Use roles, not the names of people.#
 
-=== Target date
-
-#TODO: Add implementation target date#
-
 == Relevant evidence
 
 #TODO: Add relevant evidence#

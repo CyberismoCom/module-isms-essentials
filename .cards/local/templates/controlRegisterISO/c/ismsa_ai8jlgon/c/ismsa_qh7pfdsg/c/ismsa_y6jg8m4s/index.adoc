@@ -8,10 +8,6 @@
 
 #TODO#: Name the roles that implement the control. Use roles, not the names of people.
 
-=== Target date 
-
-#TODO#: Add implementation target date
-
 == Relevant evidence
 
 When an activity of the programme implements this control, the activity is linked to the control, and the Statement of Applicability lists it. #TODO#: Add other evidence, or remove this line.

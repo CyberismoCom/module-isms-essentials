@@ -55,17 +55,67 @@ policyCheckFailure(Asset, "ISMS", "'Logging and monitoring' is a required field"
     base_projectCardType(Asset, "ismsa/cardTypes/assetInformationSystem"),
     not field(Asset, "ismsa/fieldTypes/assetLoggingAndMonitoring", _).
 
-% Integrity, availability, data categories and location are mandatory for data assets
-policyCheckFailure(Asset, "ISMS", "'Criticality of integrity' is a required field", "'Criticality of integrity' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetIntegrity") :-
-    not ismsa_disableAssetControl(Asset),
-    base_projectCardType(Asset, "ismsa/cardTypes/assetData"),
-    not field(Asset, "ismsa/fieldTypes/assetIntegrity", _).
+% The criticality fields (2026-12-22, review of Suvi)
+%
+% The overall criticality is required for all assets (above). The field "Asset criticality
+% requirement" of the Assets list says whether the other criticality fields are required too:
+%
+% - "overallRequired": only data assets need more, the criticality of confidentiality, integrity,
+%   and availability. A list without a value works in the same way.
+% - "allRequired": each asset needs all the criticality fields that its card type has. An AI asset
+%   has only the overall criticality.
+%
+% The field works as the field of the asset register of a security project in
+% secdeva/calculations/assetCriticality. "Not applicable" is an accepted answer.
+%
+% ismsa_assetCriticalityField(Field, CheckTitle, CheckText)
+% ismsa_requiredCriticalityField(Asset, Field): the asset needs a value in the field.
 
-policyCheckFailure(Asset, "ISMS", "'Criticality of availability' is a required field", "'Criticality of availability' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetAvailability") :-
-    not ismsa_disableAssetControl(Asset),
-    base_projectCardType(Asset, "ismsa/cardTypes/assetData"),
-    not field(Asset, "ismsa/fieldTypes/assetAvailability", _).
+ismsa_assetCriticalityField("ismsa/fieldTypes/assetConfidentiality",
+    "'Criticality of confidentiality' is a required field",
+    "'Criticality of confidentiality' has not been defined for this asset. Set this field. If confidentiality does not matter for this asset, select 'Not Applicable'.").
+ismsa_assetCriticalityField("ismsa/fieldTypes/assetIntegrity",
+    "'Criticality of integrity' is a required field",
+    "'Criticality of integrity' has not been defined for this asset. Set this field. If integrity does not matter for this asset, select 'Not Applicable'.").
+ismsa_assetCriticalityField("ismsa/fieldTypes/assetAvailability",
+    "'Criticality of availability' is a required field",
+    "'Criticality of availability' has not been defined for this asset. Set this field. If availability does not matter for this asset, select 'Not Applicable'.").
+ismsa_assetCriticalityField("ismsa/fieldTypes/assetHse",
+    "'Criticality for health, safety and environment (HSE)' is a required field",
+    "'Criticality for health, safety and environment (HSE)' has not been defined for this asset. Set this field. If the asset has no effect on health, safety, or the environment, select 'Not applicable'.").
+ismsa_assetCriticalityField("ismsa/fieldTypes/assetCompliance",
+    "'Criticality for compliance' is a required field",
+    "'Criticality for compliance' has not been defined for this asset. Set this field. If the asset does not matter for compliance, select 'Not applicable'.").
 
+ismsa_dataAssetCriticalityField("ismsa/fieldTypes/assetConfidentiality").
+ismsa_dataAssetCriticalityField("ismsa/fieldTypes/assetIntegrity").
+ismsa_dataAssetCriticalityField("ismsa/fieldTypes/assetAvailability").
+
+ismsa_homeRequiresAllCriticality(Home) :-
+    field(List, "base/fieldTypes/identifier", "ismsa_register_assets"),
+    field(List, "ismsa/fieldTypes/assetCriticalityRequirement", "allRequired"),
+    ismsa_closestHome(List, Home).
+
+ismsa_requiredCriticalityField(Asset, Field) :-
+    base_projectCardType(Asset, "ismsa/cardTypes/assetData"),
+    ismsa_dataAssetCriticalityField(Field).
+
+ismsa_requiredCriticalityField(Asset, Field) :-
+    ismsa_homeRequiresAllCriticality(Home),
+    ismsa_asset(Asset),
+    ismsa_closestHome(Asset, Home),
+    base_projectCardType(Asset, CardType),
+    ismsa_assetCriticalityField(Field, _, _),
+    customField(CardType, Field).
+
+policyCheckFailure(Asset, "ISMS", CheckTitle, CheckText, Field) :-
+    ismsa_requiredCriticalityField(Asset, Field),
+    ismsa_assetCriticalityField(Field, CheckTitle, CheckText),
+    not ismsa_disableAssetControl(Asset),
+    not field(Asset, Field, _).
+
+% Data categories and location are mandatory for data assets
+%
 % 'Data categories' replaces the deprecated field 'Contains personal information'. A data
 % asset that has a value in the deprecated field still passes the check.
 policyCheckFailure(Asset, "ISMS", "'Data categories' is a required field", "'Data categories' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/dataCategories") :-

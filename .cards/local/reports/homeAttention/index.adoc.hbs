@@ -55,7 +55,10 @@
 [%collapsible]
 ======
 {{#each this.failures}}
-* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+{{#each this.checks}}
+** {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+{{/each}}
 {{/each}}
 ======
 
