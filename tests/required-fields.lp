@@ -92,11 +92,19 @@ result(("FAIL a due date is required", Card)) :-
 field(ismsa_tstrfclosed, "workflowStateCategory", "closed").
 link(ismsa_tstrfsystem, ismsa_tstrflinked, "ismsa/linkTypes/presentsRisk").
 
+% A risk in a Risks list outside a programme, as in a security project, and a risk in a list of
+% another kind
+
+ismsa_rfCard(ismsa_tstrfprojectrisks, "ismsa/cardTypes/riskRegister", "", "").
+ismsa_rfCard(ismsa_tstrfprojectrisk, "ismsa/cardTypes/risk", "", ismsa_tstrfprojectrisks).
+ismsa_rfCard(ismsa_tstrfotherlist, "ismsa/cardTypes/register", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfotherrisk, "ismsa/cardTypes/risk", "", ismsa_tstrfotherlist).
+
 result("FAIL a risk without an asset has no notification") :-
     not notification(ismsa_tstrfrisk, "ISMS", "No asset is linked to this risk", _).
 
 result(("FAIL a risk has the notification of a missing asset", Risk)) :-
-    Risk = (ismsa_tstrflinked; ismsa_tstrfclosed; ismsa_tstrfoutside),
+    Risk = (ismsa_tstrflinked; ismsa_tstrfclosed; ismsa_tstrfoutside; ismsa_tstrfprojectrisk; ismsa_tstrfotherrisk),
     notification(Risk, "ISMS", "No asset is linked to this risk", _).
 
 % The target date of a control
@@ -109,9 +117,29 @@ field(ismsa_tstrfverify, "workflowStateCategory", "closed").
 result("FAIL an overdue control passes") :-
     not policyCheckFailure(ismsa_tstrflate, "ISMS", "The target date has passed", _, "base/fieldTypes/dueDate").
 
+% The user sets the Status before the transitions "Ready for verification" and "Not applicable", so
+% a control with the Status "Implemented" or "N/A" is not overdue. A task with a due date in the past
+% is not a control.
+
+ismsa_rfCard(ismsa_tstrfimplemented, "ismsa/cardTypes/control", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfnotapplicable, "ismsa/cardTypes/control", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrfplanned, "ismsa/cardTypes/control", "", ismsa_tstrfoverall).
+ismsa_rfCard(ismsa_tstrftask, "base/cardTypes/task", "", ismsa_tstrfoverall).
+
+field(Card, "base/fieldTypes/dueDate", "2020-01-31") :-
+    Card = (ismsa_tstrfimplemented; ismsa_tstrfnotapplicable; ismsa_tstrfplanned; ismsa_tstrftask).
+field(ismsa_tstrfimplemented, "ismsa/fieldTypes/controlStatus", "implemented").
+field(ismsa_tstrfnotapplicable, "ismsa/fieldTypes/controlStatus", "notApplicable").
+field(ismsa_tstrfplanned, "ismsa/fieldTypes/controlStatus", "planned").
+
+result("FAIL an overdue control that is planned passes") :-
+    not ismsa_overdueControl(ismsa_tstrfplanned).
+
 result(("FAIL a control is overdue", Control)) :-
-    Control = (ismsa_tstrffuture; ismsa_tstrfverify),
-    ismsa_overdueControl(Control).
+    ismsa_overdueControl(Control),
+    ismsa_rfCard(Control, _, _, _),
+    Control != ismsa_tstrflate,
+    Control != ismsa_tstrfplanned.
 
 % A risk evaluation of a critical asset
 %

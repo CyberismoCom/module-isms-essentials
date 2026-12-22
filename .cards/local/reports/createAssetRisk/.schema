@@ -2,6 +2,6 @@
     {
         "version": 1,
         "id": "reportSchema",
-        "file": "../relatedRisks.json"
+        "file": "../createAssetRisk.json"
     }
 ]

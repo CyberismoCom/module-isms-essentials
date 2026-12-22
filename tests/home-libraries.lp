@@ -760,6 +760,18 @@ field(Task, "base/fieldTypes/owner", "reviewer@example.com") :- ismsa_testOwnerA
 parent(Task, Document) :- ismsa_testOwnerApproval(Document, Task).
 parent(Document, Home) :- ismsa_testOwnerApproval(Document, _), ismsa_testHomeKey("ismsa_test_lib_home-6", Home).
 
+% The same person also has an ordinary task under the document, and the review task of another
+% document. Neither is a review of their own document.
+
+ismsa_testOtherTask(ismsa_tstplaintask, "base/cardTypes/task", ismsa_tstownerdoc).
+ismsa_testOtherTask(ismsa_tstothertask, "base/cardTypes/reviewTask", ismsa_tstotherdoc).
+projectCard(ismsa_tstotherdoc).
+field(ismsa_tstotherdoc, "cardType", "base/cardTypes/controlledDocument").
+projectCard(Task) :- ismsa_testOtherTask(Task, _, _).
+field(Task, "cardType", CardType) :- ismsa_testOtherTask(Task, CardType, _).
+field(Task, "base/fieldTypes/owner", "same@example.com") :- ismsa_testOtherTask(Task, _, _).
+parent(Task, Document) :- ismsa_testOtherTask(Task, _, Document).
+
 result(("FAIL the owner approval is a conflict of duties", Text)) :-
     ismsa_testOwnerApproval(Document, _),
     ismsa_dutyConflict(Document, _, Text).

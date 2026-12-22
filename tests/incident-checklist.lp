@@ -30,6 +30,14 @@ ismsa_ticCard((ismsa_ticitem, Name, N), "base/cardTypes/checklistItem", "Active"
 field((ismsa_ticitem, Name, N), "base/fieldTypes/checklistResult", Result) :- ismsa_ticItem(Name, N, Result).
 field((ismsa_ticitem, "complete", 2), "base/fieldTypes/comment", "No personal data").
 
+% A recurring task and a review with an open item under the incident. The rule does not apply to them:
+% a recurring task has no such checklist, and base has its own rule for a review.
+
+ismsa_ticCard((ismsa_tictask, "recurring"), "base/cardTypes/monthlyTask", "Open", ismsa_ticincident).
+ismsa_ticItem("recurring", 1, "open").
+ismsa_ticCard((ismsa_tictask, "review"), "base/cardTypes/review", "Draft", ismsa_ticincident).
+ismsa_ticItem("review", 1, "open").
+
 % Closed tasks and targets, and a target in progress
 
 ismsa_ticCard((ismsa_tictask, "done"), "base/cardTypes/task", "Closed as done", ismsa_ticlist).
@@ -83,7 +91,7 @@ result(("FAIL checklist items of the template", N)) :-
 
 % The open tasks and targets
 
-ismsa_ticShown((ismsa_tictask, ("open"; "comment"; "complete"; "none"; "outside"))).
+ismsa_ticShown((ismsa_tictask, ("open"; "comment"; "complete"; "none"; "outside"; "recurring"))).
 ismsa_ticShown((ismsa_tictarget, "executing")).
 
 result(("FAIL open task or target is not in the table", Card)) :-
