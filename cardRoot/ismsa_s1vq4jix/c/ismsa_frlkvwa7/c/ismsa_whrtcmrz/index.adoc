@@ -31,7 +31,7 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Activities for the AI policy, the AI tools in use, and AI literacy training. The AI tools list. The requirements of the EU AI Act as assessed compliance requirements
 |===
 
-A library brings its activities to the list "Activities" of Foundation, and its lists to the start page. Its button then moves each activity of a step to the hidden list of its area card, and each list under the area card that owns it. You create the planned evidence of an activity, such as a process, with the button in the activity. The evidence goes under the area card of the activity, or to the list that it belongs to.
+A library brings its activities to the list "Activities" of Foundation, and its lists to the start page. Its button then moves each activity of a step to the hidden list of its area card, and each list under the area card that owns it. You create the planned evidence of an activity, such as a process, with the button in the activity. A document goes to the Documents list, and other evidence goes under the area card of the activity.
 
 Other modules can add libraries of their own.
 

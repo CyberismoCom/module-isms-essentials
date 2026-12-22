@@ -663,3 +663,21 @@ result(("FAIL test fixture: no home with Documents", AreaCards)) :-
 result(("FAIL list with an area has no place", Identifier)) :-
     ismsa_listArea(Identifier, _),
     not ismsa_homeRegisterOrder(Identifier, _).
+
+%
+% The area of each list of ismsa
+%
+
+ismsa_troListArea("ismsa_register_security-roles", "foundation").
+ismsa_troListArea("ismsa_register_compliance", "foundation").
+ismsa_troListArea("ismsa_register_assets", "assets").
+ismsa_troListArea("ismsa_register_risks", "risks").
+ismsa_troListArea("ismsa_register_own-controls", "risks").
+ismsa_troListArea("ismsa_register_incidents", "operations").
+ismsa_troListArea("ismsa_register_security-targets", "evaluation").
+ismsa_troListArea("ismsa_register_security-reviews", "evaluation").
+ismsa_troListArea("ismsa_register_improvements", "evaluation").
+
+result(("FAIL area of a list", Identifier, Area)) :-
+    ismsa_troListArea(Identifier, Area),
+    not ismsa_listArea(Identifier, Area).

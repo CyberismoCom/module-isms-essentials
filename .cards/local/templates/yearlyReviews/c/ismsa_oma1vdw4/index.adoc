@@ -1,4 +1,4 @@
-This list holds the security reviews of one year: the quarterly security reviews, and the annual security review with the top management.
+This list holds the quarterly security reviews of one year. Create the annual security review with the top management in the activity "Plan and review the ISMS".
 
 {{#createCards}}
   "template": "ismsa/templates/quarterlySecurityReview",
