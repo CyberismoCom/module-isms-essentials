@@ -29,6 +29,14 @@ ismsa_tocCard((Home, "risk-sub"), "ismsa/cardTypes/risk", "", (Home, "sublist"))
 ismsa_tocCard((Home, "risk-asset"), "ismsa/cardTypes/risk", "", (Home, "asset")) :- ismsa_tocHome(Home).
 ismsa_tocCard((Home, "risk-project"), "ismsa/cardTypes/risk", "", (Home, "project")) :- ismsa_tocHome(Home).
 
+% A programme under the Risks list of the programme "new". It has the list Own controls, and no Risks
+% list of its own. Its risk is under a Risks list, but of another programme, so it has no list for
+% its controls.
+
+ismsa_tocCard(ismsa_tocinner, "ismsa/cardTypes/moduleHome", "ismsa_home", (ismsa_tocnew, "risks")).
+ismsa_tocCard((ismsa_tocinner, "own"), "ismsa/cardTypes/register", "ismsa_register_own-controls", ismsa_tocinner).
+ismsa_tocCard((ismsa_tocinner, "risk"), "ismsa/cardTypes/risk", "", ismsa_tocinner).
+
 projectCard(Card) :- ismsa_tocCard(Card, _, _, _).
 card(Card) :- ismsa_tocCard(Card, _, _, _).
 field(Card, "cardType", CardType) :- ismsa_tocCard(Card, CardType, _, _).
@@ -56,6 +64,15 @@ result("FAIL the list is not added") :-
 result(("FAIL the list is added again", Home)) :-
     Home = (ismsa_tocnew; ismsa_toctwo),
     ismsa_libraryPartToAdd(Home, _, "ismsa/templates/ownControlList", _).
+
+% A programme of the old template, without the list "Activities", does not get the list Own controls.
+% Test home L3 (ismsa_6c54egay) is such a programme.
+
+result("FAIL test home L3 is not found") :-
+    not base_projectCardType(ismsa_6c54egay, "ismsa/cardTypes/moduleHome").
+
+result("FAIL the list is offered in a programme of the old template") :-
+    ismsa_libraryOfferedInHome("ismsa/templates/ownControlList", ismsa_6c54egay).
 
 result("FAIL the area of the list") :-
     not ismsa_listArea("ismsa_register_own-controls", "risks").

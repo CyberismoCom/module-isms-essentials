@@ -1,0 +1,7 @@
+== Parameters
+
+* `Requirement`: the key of a needed assessed compliance requirement
+
+== Description
+
+The governance programme has a part of the requirement: a linked implementation (`ismsa_requirementProgrammeImplementation`), a missing one (`ismsa_missingProgrammeImplementation`), or an external one (`ismsa_assessedRequirementExternalImplementation`).

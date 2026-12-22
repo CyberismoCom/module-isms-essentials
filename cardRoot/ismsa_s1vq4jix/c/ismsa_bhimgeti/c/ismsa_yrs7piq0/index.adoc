@@ -23,6 +23,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
+* `tests/risk-status.lp`: the assessment of a risk in each workflow state, with and without a failed policy check, and an overridden assessment.
 * `tests/asset-risk-lists.lp`: the list in which the button of an asset creates its risk, and the list for the risks of the AI tools in the AI use basics library.
 * `tests/own-controls.lp`: the list Own controls, in which the button of a risk creates a control, and the library that adds it.
 * `tests/incident-checklist.lp`: the checklist of the groups to inform about an incident, the template of the incident, and the table of the open tasks and targets. It also loads the query of the report `tasksByOwner`.
@@ -36,6 +37,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
 * `tests/partial-implementation.lp`: a requirement whose planned activities cover only a part of it (`ismsa_plannedImplementationPartial`).
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.
+* `tests/compliance-score-programme.lp`: the score of the project work for a project that is linked to its governance programme in the same workspace.
 
 Go to the root of the repository and run a test, for example:
 

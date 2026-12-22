@@ -1,10 +1,10 @@
 == Parameters
 
 * `Card`: the key of a card with `ismsa_scoredCard`
-* `Percent`: the share of the counted requirements whose assessment is OK, from 0 to 100
+* `Percent`: the share of the counted requirements whose project part is OK (`ismsa_assessedRequirementProjectPartOk`), from 0 to 100
 
 == Description
 
-A requirement that is external as a whole (`ismsa_assessedRequirementWhollyExternal`) is left out. A requirement with an external part counts with the assessment of its other implementations. The fact is missing when no requirement is counted.
+The score of what the project can influence. A requirement with only programme work (`ismsa_assessedRequirementWhollyProgramme`) is left out, and so is a requirement that is external as a whole. A requirement with a programme part counts with its project part. A requirement without a programme part counts with its assessment. The fact is missing when no requirement is counted.
 
-The progress of a card with the progress label "compliance-score" is this score.
+The score exists in every topology. The progress of a card with the progress label "compliance-score" is this score when the card has no total score (`ismsa_scoreTotal`).

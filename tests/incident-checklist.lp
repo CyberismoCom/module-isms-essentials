@@ -21,6 +21,11 @@ ismsa_ticItem("comment", 1, "ok"). ismsa_ticItem("comment", 2, "notApplicable").
 ismsa_ticItem("complete", 1, "ok"). ismsa_ticItem("complete", 2, "notApplicable").
 ismsa_ticItem("outside", 1, "open").
 
+% A card with an open item under the incident that is not a task
+
+ismsa_ticCard((ismsa_tictask, "page"), "base/cardTypes/page", "Draft", ismsa_ticincident).
+ismsa_ticItem("page", 1, "open").
+
 ismsa_ticCard((ismsa_ticitem, Name, N), "base/cardTypes/checklistItem", "Active", (ismsa_tictask, Name)) :- ismsa_ticItem(Name, N, _).
 field((ismsa_ticitem, Name, N), "base/fieldTypes/checklistResult", Result) :- ismsa_ticItem(Name, N, Result).
 field((ismsa_ticitem, "complete", 2), "base/fieldTypes/comment", "No personal data").
@@ -53,6 +58,18 @@ result(("FAIL transition is denied", Name, Transition)) :-
     transitionDenied((ismsa_tictask, Name), Transition, _),
     Transition = ("Done"; "Mark as done"),
     not ismsa_ticDenied(Name).
+
+% The rule applies only to the tasks of an incident that have a checklist
+
+ismsa_ticApplies("open"; "comment"; "complete").
+
+result(("FAIL the rule does not apply to the task", Name)) :-
+    ismsa_ticApplies(Name),
+    not ismsa_incidentChecklistTask((ismsa_tictask, Name)).
+
+result(("FAIL the rule applies to the card", Name)) :-
+    ismsa_incidentChecklistTask((ismsa_tictask, Name)),
+    not ismsa_ticApplies(Name).
 
 % The template: three tasks under the incident, and the eight groups to inform as checklist items
 

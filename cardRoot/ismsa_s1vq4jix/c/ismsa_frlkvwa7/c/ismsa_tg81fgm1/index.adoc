@@ -23,6 +23,8 @@ The page of a risk shows its treatment plan (`ismsa/reports/riskTreatmentPlan`):
 
 The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment in progress, Treatment complete, and Needs monitoring. A risk can also be closed as accepted, transferred, avoided, duplicate, or not applicable.
 
+The Assessment of a risk is calculated from its workflow state and its policy checks (`ismsa/calculations/riskStatus`), and the field "Assessment explanation" says why. A user can override the assessment.
+
 == What the rules check
 
 * "Complete analysis" is denied until the risk has an owner, an information classification, an initial likelihood, an initial impact, and a mitigation strategy.
