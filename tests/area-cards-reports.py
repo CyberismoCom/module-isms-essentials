@@ -66,6 +66,10 @@ CHECKS = [
      'the card Risks lists the risks over the acceptable level'),
     ('areaContentSummary', 'ismsa_6omm3oo3', '(Analysed)',
      'the card Risks lists the analysed risk without a treatment plan'),
+    # C1 also has the list Own controls (ismsa_occ1l1st) under the card Risks. Its key sorts before
+    # the key of the list Risks, so a report that takes any list of the area links to the wrong one.
+    ('areaContentSummary', 'ismsa_6omm3oo3', 'ismsa_t82na2u9.adoc[Risks]',
+     'the link "Risks" of the summary opens the list Risks, and not another list of the area'),
     # E20-D41: the documents are under the list Documents, and each area card lists the documents of
     # its area. In N1, the approved asset management process is still under the card Asset
     # management (ismsa_4c00ahul), and the draft one is under Documents (ismsa_z2b44k4i).

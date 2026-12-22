@@ -13,6 +13,8 @@
 % - "Not tested": no check.
 % - Empty: an asset with the criticality "high" gets a notification that asks for a decision.
 %
+% An inactive asset is not in use, so it needs no test and no decision.
+%
 
 ismsa_continuityTestReview(Review) :-
     base_projectCardType(Review, "base/cardTypes/review"),
@@ -20,7 +22,8 @@ ismsa_continuityTestReview(Review) :-
 
 ismsa_assetWithContinuityTesting(Asset) :-
     base_projectCardType(Asset, ("ismsa/cardTypes/asset"; "ismsa/cardTypes/assetDevice";
-        "ismsa/cardTypes/assetInformationSystem"; "ismsa/cardTypes/assetSupplier")).
+        "ismsa/cardTypes/assetInformationSystem"; "ismsa/cardTypes/assetSupplier")),
+    not field(Asset, "workflowState", "Inactive").
 
 ismsa_assetTestedByUs(Asset) :-
     ismsa_assetWithContinuityTesting(Asset),

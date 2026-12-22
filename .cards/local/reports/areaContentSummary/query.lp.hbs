@@ -26,8 +26,11 @@ resultField(result, "otherCount", N, "integer") :-
     ismsa_acsArea(Home, Area),
     N = #count { Card : ismsa_homeAreaContent(Home, Area, Card), not ismsa_homeAreaMeasuredCard(Home, Area, Card) }.
 
-% The list of the area, for example the list Assets (ismsa_listArea in
-% ismsa/calculations/homeStructure)
+% The list that holds the measured cards of the area. An area can have other lists too, for example
+% Own controls on the card Risk management (ismsa_listArea in ismsa/calculations/homeStructure).
+
+ismsa_acsMainList("assets", "ismsa_register_assets").
+ismsa_acsMainList("risks", "ismsa_register_risks").
 
 resultField(result, "list", List, "shortText") :-
     ismsa_acsArea(Home, Area),
@@ -36,7 +39,7 @@ resultField(result, "list", List, "shortText") :-
 
 ismsa_acsList(Home, Area, List) :-
     ismsa_acsArea(Home, Area),
-    ismsa_listArea(Identifier, Area),
+    ismsa_acsMainList(Area, Identifier),
     field(List, "base/fieldTypes/identifier", Identifier),
     ismsa_closestHome(List, Home).
 
