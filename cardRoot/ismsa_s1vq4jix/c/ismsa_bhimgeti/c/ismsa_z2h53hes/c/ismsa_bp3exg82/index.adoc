@@ -1,7 +1,0 @@
-== Parameters
-
-* `CardType`: the card type of a record, for example `ismsa/cardTypes/incident`
-
-== Description
-
-A task under a record of this card type gets the owner of the record. A task under one of its tasks gets the owner of that task. The owner is calculated, and a stored owner wins, so the user can change it. Only the tasks in a programme made from the template "Governance programme" get an owner. This module declares the fact for the incidents. The ISMS pro module declares it for the audits.

@@ -607,20 +607,28 @@ resultField(attention, "unassessedRiskCount", N, "integer") :-
 
 childResultCollection(attention, "failures").
 
-% One row for each failure, as in the count. A card can have several failures with the same
-% title and other messages, so the row shows the message too.
+% One row for each card, with its failures under it (2026-12-22). A card can have several failures
+% with the same title and other messages, so a failure shows the message too. The count is the
+% number of failures.
 
-childResult(attention, ("failure", Card, Category, Title, Message), "failures") :-
+childResult(attention, ("failures", Card), "failures") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, _, _, _).
+
+resultFields(("failures", Card),
+    "card", Card, "shortText",
+    "order", CardTitle, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, _, _, _),
+    field(Card, "title", CardTitle).
+
+childResult(("failures", Card), ("failure", Card, Category, Title, Message), "checks") :-
     ismsa_hcDashboard(Home),
     ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
 
-resultFields(("failure", Card, Category, Title, Message),
-    "card", Card, "shortText",
-    "check", Title, "shortText",
-    "order", CardTitle, "shortText") :-
+resultField(("failure", Card, Category, Title, Message), "check", Title, "shortText") :-
     ismsa_hcDashboard(Home),
-    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
-    field(Card, "title", CardTitle).
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
 
 resultField(("failure", Card, Category, Title, Message), "message", Message, "shortText") :-
     ismsa_hcDashboard(Home),
@@ -664,6 +672,7 @@ order(3, "activities", 1, "order", "ASC").
 order(3, "incidents", 1, "order", "ASC").
 order(3, "risks", 1, "order", "ASC").
 order(3, "failures", 1, "order", "ASC").
+order(4, "checks", 1, "check", "ASC").
 order(3, "reviews", 1, "order", "ASC").
 
 %

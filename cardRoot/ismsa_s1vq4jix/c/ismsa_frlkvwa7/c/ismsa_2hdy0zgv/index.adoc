@@ -12,6 +12,7 @@ An AI asset is an AI tool or service that the organisation uses, or an AI featur
 
 * "Activate" is denied until the asset has an owner.
 * Every asset needs the overall asset criticality and "Risk evaluation needed".
+* The field "Asset criticality requirement" (`ismsa/fieldTypes/assetCriticalityRequirement`) of the Assets list says whether the other criticality fields are required too. With "Overall criticality required", or without a value, only the data assets need more: the criticality of confidentiality, integrity, and availability. With "All criticality fields required", each asset needs all the criticality fields of its card type. "Not applicable" is an accepted answer. You can start with the overall criticality and require the other fields later.
 * An information system also needs access control, backups, security updates, and logging and monitoring. Other card types of assets have required fields of their own.
 * An AI asset needs the fields of its assessment: the information allowed, the training data use, the EU AI Act risk category, and the human oversight. A prohibited use fails a policy check. A high-risk use needs a risk evaluation, and it shows a notification that the management must approve it.
 

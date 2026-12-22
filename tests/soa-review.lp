@@ -125,13 +125,18 @@ ismsa_test_failure(Id, "has an identifier") :-
     field(Card, "base/fieldTypes/identifier", _).
 
 % The rules of ismsa that read documents include the statement (ismsa_assessedDocument): it is
-% evidence that moves, and an owner who also approves it is a conflict of duties. The test gives
-% "SoA made from the template" the same owner and approver.
+% evidence that moves, and a reviewer who also owns it is a conflict of duties. The test gives
+% "SoA made from the template" and its review task the same owner.
 
 field(Card, "base/fieldTypes/owner", "soa-owner@example.com") :-
     ismsa_test_soaFixture("SoA made from the template", Card).
-field(Card, "base/fieldTypes/approver", "soa-owner@example.com") :-
-    ismsa_test_soaFixture("SoA made from the template", Card).
+field(Task, "base/fieldTypes/owner", "soa-owner@example.com") :-
+    ismsa_test_soaFixture("SoA made from the template", Card),
+    parent(Task, Card),
+    base_projectCardType(Task, "base/cardTypes/reviewTask").
+
+% The same person as owner and reviewer also fails a policy check of the document.
+ismsa_test_expectPolicy("SoA made from the template", "Reviewer cannot be the same as document owner").
 
 ismsa_test_failure("SoA made from the template", "not evidence that moves") :-
     ismsa_test_soaFixture("SoA made from the template", Card),

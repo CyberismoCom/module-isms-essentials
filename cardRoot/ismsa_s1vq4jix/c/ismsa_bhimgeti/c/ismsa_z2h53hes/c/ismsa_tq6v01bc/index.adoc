@@ -1,6 +1,6 @@
 == Parameters
 
-* `Task`: the key of a card of the type `base/cardTypes/task` or `base/cardTypes/recurringTask`
+* `Task`: the key of a card of the type `base/cardTypes/task`, `base/cardTypes/monthlyTask`, `base/cardTypes/quarterlyTask`, or `base/cardTypes/annualTask`
 
 == Description
 

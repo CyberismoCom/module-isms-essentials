@@ -41,6 +41,15 @@ The subregisters can have more subregisters, if needed.
   "directOnly": true
 {{/report}}
 
+== Criticality of the assets
+
+Each asset needs its overall criticality. Choose here whether the other criticality fields are required too. For a light start, require only the overall criticality. Data assets then still need the criticality of confidentiality, integrity, and availability. You can require all the criticality fields later.
+
+{{#field}}
+  "field": "ismsa/fieldTypes/assetCriticalityRequirement",
+  "display": "row"
+{{/field}}
+
 == Activity and process
 
 The activity "Manage the assets of the organisation" belongs to the area Asset management. The Documents list shows the asset management process. The activity shows the process, or the button that creates it.

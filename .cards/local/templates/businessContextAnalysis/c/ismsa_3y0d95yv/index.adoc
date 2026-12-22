@@ -34,7 +34,7 @@ This cybersecurity business context analysis concerns the #add scope#.
 
 The goal of the #add company, system or product# is to #add goal or purpose#. 
 
-The main services/uses cases of the #add company, system or product# are:
+The main services/use cases of the #add company, system or product# are:
 
 * #add services/use cases#
 
@@ -382,7 +382,7 @@ The most important damage scenarios for the #add scope# are:
 .Review instructions
 [%collapsible]
 ====
-What kinds of threats intelligence sources are relevant for the company, system or product.
+What kinds of threat intelligence sources are relevant for the company, system or product.
 
 What kinds of threat are most relevant for the company, system or product, see for example https://www.enisa.europa.eu/publications/interoperable-eu-risk-management-toolbox
 ====

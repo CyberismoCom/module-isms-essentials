@@ -36,7 +36,11 @@ A programme made before version 1.15.0 keeps the old titles of its lists, for ex
 
 A card of the programme whose owner is calculated gets the owner of its parent card. So the owner of the programme is the owner of the lists, the activities, the evidence, and the records, until someone sets another owner. The owner of a role assignment is the person in the role, so it is not inherited.
 
-The owner of a task under an incident, for example "Incident response", is calculated. The task gets the owner of the incident, and a task under another task gets the owner of that task. So a change to the owner of the incident also changes the owners of its tasks. A task that has a stored owner keeps it, and you can set another owner on any task. Other tasks, for example the tasks in the list Tasks, get no owner from this module.
+A task gets the owner of the list, the record, or the task that it is under. For example, a task in the list Tasks gets the owner of the list, and the task "Incident response" gets the owner of the incident. So a change to the owner of the incident also changes the owners of its tasks. A task that has a stored owner keeps it, and you can set another owner on any task. The owner of a review task is the reviewer, so it is not inherited.
+
+The list Tasks shows all the tasks and security targets of the programme by owner, also the tasks under the incidents, the risks, and the reviews.
+
+The owner of a document can also be its approver. The reviewer must be another person than the owner and the approver.
 
 == Security projects
 

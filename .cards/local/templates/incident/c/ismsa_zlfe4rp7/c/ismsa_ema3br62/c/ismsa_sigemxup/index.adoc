@@ -16,6 +16,8 @@ Communication consists of the following steps
 
 * Early warning within 24 hours of becoming aware
 * Incident/vulnerability notification without undue delay (within 72 hours)
-* Final report in according to CRA requirements
+* Final report:
+** for an actively exploited vulnerability, within 14 days after a corrective or mitigating measure is available
+** for a severe incident, within one month after the incident notification
 
 More guidelines: link:https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp[ENISA: Single Reporting Platform (SRP)]

@@ -281,7 +281,10 @@ The governance programme has no activities yet. Add a library in the section "Li
 [%collapsible]
 ======
 {{#each this.failures}}
-* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+{{#each this.checks}}
+** {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+{{/each}}
 {{/each}}
 ======
 

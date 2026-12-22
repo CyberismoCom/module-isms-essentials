@@ -40,6 +40,9 @@ CHECKS = [
     # report
     ('homeContent', 'ismsa_nq41qqwn', '*One activity needs attention.*',
      'the home card shows the block "Needs attention"'),
+    ('homeContent', 'ismsa_nq41qqwn',
+     '* <<ismsa_f2x6bkk9>>\n** Approval date is a required field. Fill in the approval date field.\n** Approver is a required field.',
+     'the failed policy checks are grouped by card'),
     ('homeContent', 'ismsa_g04dsanv', '* [x] *Security response and compliance basics*: added. Chosen because',
      'the section "Libraries" lists the libraries that the answers need'),
     # The table of open requirements in "Owners and status". C1 has the open requirement Article

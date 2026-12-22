@@ -28,6 +28,7 @@ The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment 
 * A risk whose initial risk is higher than the acceptable risk level fails a policy check until something mitigates it.
 * A risk whose residual risk is lower than its initial risk fails a policy check until something mitigates it.
 * A risk that is closed as accepted fails a policy check when its risk is higher than the acceptable risk level.
+* An open risk in the Risks list of a governance programme shows a notification until an asset is linked to it with the link type "presents risk" (`ismsa/linkTypes/presentsRisk`).
 
 == What you see
 

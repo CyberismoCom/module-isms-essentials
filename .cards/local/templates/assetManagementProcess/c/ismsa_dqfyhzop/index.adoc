@@ -45,17 +45,25 @@ Record in each supporting asset the primary assets that depend on it.
 
 === Step 3: Classify the assets
 
-All assets are classified at least with these fields:
+Each asset has an owner and these fields:
 
 * *Overall asset criticality*: High, Medium, or Low.
+* *Risk evaluation needed*: Yes or No.
+
+The other criticality fields give the details behind the overall criticality:
+
 * *Criticality of confidentiality*: High (disclosure has significant business impacts), Medium (disclosure is not wanted, but it can be tolerated), Low (the asset is public, or disclosure causes no harm), or Not applicable.
 * *Criticality of integrity*: High (unauthorised changes have significant business impacts), Medium (some changes can be tolerated), Low (integrity does not matter for decisions or for the business), or Not applicable.
 * *Criticality of availability*: High (an outage of hours has significant business impacts), Medium (days), Low (weeks or longer), or Not applicable. Use the same limits as the maximum outage in the business continuity and recovery plan.
 * *Criticality for health, safety and environment (HSE)*: High, Medium, Low, or Not applicable.
 * *Criticality for compliance*: how much the asset matters for meeting laws, regulations, and contracts.
-* *Risk evaluation needed*: Yes or No.
 
 The overall asset criticality summarises the other criticalities. It is usually at least as high as the highest of them.
+
+The field *Asset criticality requirement* of the Assets list says which criticality fields are required:
+
+* *Overall criticality required*: each asset needs only the overall criticality. This is a light start. Data assets also need the criticality of confidentiality, integrity, and availability.
+* *All criticality fields required*: each asset needs all the criticality fields above. AI assets have only the overall criticality.
 
 A risk evaluation is required for each asset that is critical for the operations (Overall asset criticality: High). It can also be made for other assets when there is a reason, for example the protection of the brand.
 
@@ -68,7 +76,29 @@ The field *Classification of this card* (public, internal, or confidential) says
 How sensitive the *asset* is, is recorded in *Criticality of confidentiality*.
 ====
 
-Data assets and information systems also have the field *Data categories*, for example personal data, sensitive personal data, credentials, and operational data.
+Each type of asset also has required fields of its own:
+
+[cols="1,3",options="header"]
+|===
+|Type of asset |Required fields
+
+|Data asset
+|Data categories (for example personal data, sensitive personal data, credentials, and operational data) and location
+
+|Information system
+|Access control, security updates, backups, and logging and monitoring
+
+|Device
+|Access control, security updates, and backups
+
+|Supplier
+|Provided services and contact details
+
+|AI asset
+|Information allowed, training data use, EU AI Act risk category, and human oversight
+|===
+
+The field *Data categories* is optional for the other types of assets. Set it when the asset processes personal data or other sensitive data.
 
 More fields can be added in the Assets list for each type of asset when they are needed.
 
