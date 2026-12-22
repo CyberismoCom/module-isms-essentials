@@ -136,7 +136,7 @@ notification(Card, "ISMS", "This card is not the evidence of its activity",
 % ismsa_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel) means that the planned
 % evidence EvidenceIdentifier is created from Template with a button labelled ButtonLabel.
 % The card goes to the place that ismsa_evidenceTarget gives (ismsa/calculations/centralControls):
-% the area card of the activity or the list that owns the evidence, under the activity on an area
+% the list "Documents" or the area card of the activity, under the activity on an area
 % page of a development version before 1.17.0, and otherwise the register that owns the evidence.
 % Other modules can add facts for their own planned evidence.
 %
