@@ -71,7 +71,7 @@ A module with project cards, such as the security projects of the secure develop
 
 The shared activities of `ismsa_centralEvidence` are programme implementations (`ismsa_programmeImplementation`). A module can declare its own shared activities in the same way. A module that maps programme implementations to compliance requirements declares `ismsa_externalImplementation` in place of `ismsa_missingImplementation` when the requirement has `ismsa_programmeExternal`. The requirement is then assessed on the rest of its implementation.
 
-A report shows the compliance scores of a card with `ismsa_scoredCard`, `ismsa_scoreProjectWork`, `ismsa_scoreTotal`, and `ismsa_scoreExternalPartCount`.
+A report shows the compliance scores of a card with `ismsa_scoredCard`, `ismsa_scoreProjectWork`, `ismsa_scoreTotal`, `ismsa_scoreProgrammePartCount`, and `ismsa_scoreExternalPartCount`. To show the status of one requirement, it reads `ismsa_assessedRequirementProgrammePart`, `ismsa_assessedRequirementWhollyProgramme`, and `ismsa_assessedRequirementProjectPartOk`.
 
 == Assets
 

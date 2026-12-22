@@ -1,0 +1,7 @@
+== Parameters
+
+* `Requirement`: the key of a needed assessed compliance requirement
+
+== Description
+
+A requirement without a programme part, or with an overridden assessment, has an OK project part when its assessment is OK. Otherwise no implementation of the project is failing, not ready, or missing, and at least one is complete. The programme part does not count.
