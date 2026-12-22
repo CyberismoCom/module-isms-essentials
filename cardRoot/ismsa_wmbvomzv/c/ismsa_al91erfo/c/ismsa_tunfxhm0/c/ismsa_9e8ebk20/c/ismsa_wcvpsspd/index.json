@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-22T14:22:58.124Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/securityRole",
+    "title": "Security lead",
+    "templateCardKey": "ismsa_tg92bqlc",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_role_security-lead",
+    "lastUpdated": "2026-12-22T14:22:58.126Z"
+}

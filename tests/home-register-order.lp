@@ -477,14 +477,14 @@ result(("FAIL card with a place is not directly under its parent", Parent, Card)
 % card then rank the lists of each area card in the same order as on the home card. The facts below
 % describe a home with area cards, as the cards of a project do.
 %
-% - Foundation (ismsa_roarf): Activities, Compliance requirements, Security targets. Security
-%   targets came last with the move. The longest row that ends last is Activities, Security
-%   targets, so Compliance requirements goes after Security targets.
+% - Foundation (ismsa_roarf): Activities, Compliance requirements, Security roles. Security
+%   roles came last with the move. The longest row that ends last is Activities, Security
+%   roles, so Compliance requirements goes after Security roles.
 % - Evaluation and improvement (ismsa_roare): Security reviews, Activities. The list "Activities"
 %   comes first, so Security reviews goes after it.
-% - Risks (ismsa_roarr): Security targets, Compliance requirements, Activities. Activities is the
+% - Risks (ismsa_roarr): Security roles, Compliance requirements, Activities. Activities is the
 %   first in the order, and it is moved, so it goes first.
-% - Operations (ismsa_roaro): Security targets, Activities. Security targets belongs under
+% - Operations (ismsa_roaro): Security roles, Activities. Security roles belongs under
 %   Foundation (ismsa_listArea), so the button moves it (ismsa_listToMove). The program must not
 %   also rank it, so it has no place under Operations, and nothing is ranked.
 % - A home with area pages (ismsa_roarhome2), without area cards at the top, has the same lists as
@@ -500,17 +500,17 @@ ismsa_homeAreaCard(ismsa_roarhome, "operations", ismsa_roaro).
 
 ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf1, "ismsa_register_central-controls", "0|a").
 ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf2, "ismsa_register_compliance", "0|b").
-ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf3, "ismsa_register_security-targets", "0|c").
+ismsa_roAreaCardList(ismsa_roarf, ismsa_roarf3, "ismsa_register_security-roles", "0|c").
 ismsa_roAreaCardList(ismsa_roare, ismsa_roare1, "ismsa_register_security-reviews", "0|a").
 ismsa_roAreaCardList(ismsa_roare, ismsa_roare2, "ismsa_register_area-activities", "0|b").
-ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr1, "ismsa_register_security-targets", "0|a").
+ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr1, "ismsa_register_security-roles", "0|a").
 ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr2, "ismsa_register_compliance", "0|b").
 ismsa_roAreaCardList(ismsa_roarr, ismsa_roarr3, "ismsa_register_area-activities", "0|c").
-ismsa_roAreaCardList(ismsa_roaro, ismsa_roaro1, "ismsa_register_security-targets", "0|a").
+ismsa_roAreaCardList(ismsa_roaro, ismsa_roaro1, "ismsa_register_security-roles", "0|a").
 ismsa_roAreaCardList(ismsa_roaro, ismsa_roaro2, "ismsa_register_area-activities", "0|b").
 ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp1, "ismsa_register_central-controls", "0|a").
 ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp2, "ismsa_register_compliance", "0|b").
-ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp3, "ismsa_register_security-targets", "0|c").
+ismsa_roAreaCardList(ismsa_roarp, ismsa_roarp3, "ismsa_register_security-roles", "0|c").
 
 ismsa_newHome(ismsa_roarhome2).
 ismsa_homeAreaCard(ismsa_roarhome2, "foundation", ismsa_roarp).

@@ -1,4 +1,4 @@
-This area identifies the assets that need protection, the suppliers, and the AI tools in use. It also checks the security of the suppliers. The list Assets under this card holds them, and the list Security projects under it holds the projects that develop custom software or hardware.
+This area identifies the assets that need protection, the suppliers, and the AI tools in use. It also checks the security of the suppliers. The list Assets under this card holds them. In that list, Security projects holds the projects that develop custom software or hardware.
 
 == Assets
 

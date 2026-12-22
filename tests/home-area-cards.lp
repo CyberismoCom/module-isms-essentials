@@ -198,6 +198,8 @@ ismsa_acFixture(ismsa_lgmx3kjw; ismsa_bvx7rhub; ismsa_4c00ahul; ismsa_ci61mi74).
 ismsa_acExpectListMove(ismsa_bvx7rhub, ismsa_ci61mi74).
 ismsa_acExpectListMove(ismsa_sroc2weo, ismsa_ka7t8rzr).
 ismsa_acExpectListMove(ismsa_rqgukpw0, ismsa_jjkvc6qu).
+% The role "AI responsible" is beside the list Security roles (E20-D62)
+ismsa_acExpectListMove(ismsa_a0znzt8f, ismsa_d334qj3j).
 
 % The test below gives the list Incidents also the identifier of "Security reviews", so the
 % list has a second target: Evaluation and improvement.

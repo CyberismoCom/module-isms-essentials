@@ -89,10 +89,16 @@ ismsa_hdMoveCounts(Activities, Lists, Evidence) :-
     ismsa_hdHome(Home),
     ismsa_homeHasTopAreaCards(Home),
     Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
-    Lists = #count { List : ismsa_listToMove(Home, List, _); List : ismsa_centralListToMove(Home, List, _) },
+    Lists = #count { List : ismsa_listToMove(Home, List, _), not ismsa_roleToMove(Home, List, _); List : ismsa_centralListToMove(Home, List, _) },
     Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
     Ranks = #count { 1 : ismsa_hdRankPending(Home) },
-    Activities + Lists + Evidence + Ranks > 0.
+    Roles = #count { Role : ismsa_roleToMove(Home, Role, _) },
+    Activities + Lists + Evidence + Ranks + Roles > 0.
+
+resultField(result, "rolesToMove", Roles, "integer") :-
+    ismsa_hdMoveCounts(_, _, _),
+    ismsa_hdHome(Home),
+    Roles = #count { Role : ismsa_roleToMove(Home, Role, _) }.
 
 resultField(result, "rankPending", "yes", "shortText") :-
     ismsa_hdMoveCounts(_, _, _),

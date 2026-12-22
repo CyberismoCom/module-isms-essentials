@@ -77,6 +77,8 @@
 % description of the ismsa_installableExtension fact.
 % ismsa_libraryPartInstalled(Home, Template): a card with the example identifier of the part is
 % in the home.
+% ismsa_libraryPartIdentifier(Template, Identifier): a card with this identifier also shows that the
+% part is in the home. Use it for a part whose example card a user can remove.
 %
 
 ismsa_libraryPointInHome(Point, Home, Home) :-
@@ -109,6 +111,11 @@ ismsa_libraryPartInstalled(Home, Template) :-
     ismsa_installableExtension(_, _, Template, _, ExampleIdentifier),
     field(Example, "base/fieldTypes/identifier", ExampleIdentifier),
     ismsa_closestHome(Example, Home).
+
+ismsa_libraryPartInstalled(Home, Template) :-
+    ismsa_libraryPart(Home, _, Template, _),
+    ismsa_libraryPartIdentifier(Template, Identifier),
+    ismsa_identifierInHome(Home, Identifier).
 
 %
 % Adding the parts of a library with one click

@@ -17,7 +17,7 @@ a|
 * Oversees the implementation of the approach and the measures.
 
 |Security lead
-|Named in the security role assignments
+|Named in the list Security roles
 a|
 * Takes part in the security reviews.
 * Writes a summary of the risk status for the top management.

@@ -28,6 +28,9 @@ CHECKS = [
      'the dashboard of N1 shows the notice of the button "Move the cards"'),
     ('homeContent', 'ismsa_nq41qqwn', '3 lists are not under their area cards yet',
      'the notice counts the lists Risks, Incidents, and Compliance requirements that are still on the home'),
+    # E20-D62: N1 has the list Security roles under Foundation, and the role "AI responsible" beside it
+    ('homeContent', 'ismsa_nq41qqwn', '1 security role is not in the list Security roles yet',
+     'the notice counts the security role that is outside the list Security roles'),
     ('areaPage', 'ismsa_ci61mi74', 'activity_ismsa_egy50w0a',
      'the Risks card shows the activity of its list that is in no step'),
     ('areaPage', 'ismsa_ci61mi74', 'Add an activity',

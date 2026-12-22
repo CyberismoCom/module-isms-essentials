@@ -181,6 +181,22 @@ This list holds the security reviews. Hold a security review at least once a qua
   "name": "base/reports/childrenList"
 {{/report}}
 {{/if}}
+{{#if (eq ../register "securityRoles")}}
+This list holds the security roles of the organisation. Set the assignee and the deputy of each role. When the assignee and the deputy have confirmed the role, select *Assign* on the role card. The roles of a single security project are assigned in that project.
+
+The activity "Assign the security roles" has the yearly review of the roles.
+
+{{#report}}
+  "name": "ismsa/reports/securityRoles"
+{{/report}}
+
+To add a role of your own, click the button. Write its responsibilities, its authority, and the competence that it needs.
+
+{{#createCards}}
+  "template": "ismsa/templates/securityRole",
+  "buttonLabel": "Add a security role"
+{{/createCards}}
+{{/if}}
 {{#if (eq ../register "securityTargets")}}
 The security targets are set once a year. Create a list for the targets of each year.
 

@@ -23,6 +23,7 @@
         "nis2Requirements",
         "processes",
         "securityReviews",
+        "securityRoles",
         "securityTargets",
         "tasks"
       ]
