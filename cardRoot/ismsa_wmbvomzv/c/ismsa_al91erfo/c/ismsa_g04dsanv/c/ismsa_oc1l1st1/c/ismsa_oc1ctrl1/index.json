@@ -1,0 +1,16 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-22T15:30:00.000Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/mitigates",
+            "cardKey": "ismsa_84bjwait"
+        }
+    ],
+    "cardType": "ismsa/cardTypes/control",
+    "title": "Test control OC1: in the list Own controls",
+    "templateCardKey": "ismsa_uqa281eg",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-22T15:30:00.000Z"
+}

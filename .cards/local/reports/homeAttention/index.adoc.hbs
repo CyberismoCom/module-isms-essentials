@@ -3,7 +3,10 @@
 
 * {{#if this.activityCount}}*{{#if (eq this.activityCount 1)}}One activity needs{{else}}{{this.activityCount}} activities need{{/if}} attention.*{{else}}No activities need attention.{{/if}}
 * {{#if this.incidentCount}}*{{#if (eq this.incidentCount 1)}}One incident is{{else}}{{this.incidentCount}} incidents are{{/if}} open.*{{else}}No incidents are open.{{/if}}
-* {{#if this.riskCount}}*{{#if (eq this.riskCount 1)}}One risk is{{else}}{{this.riskCount}} risks are{{/if}} over the acceptable level.*{{else}}No risks are over the acceptable level.{{/if}}
+* {{#if this.riskCount}}*{{#if (eq this.riskCount 1)}}One risk is{{else}}{{this.riskCount}} risks are{{/if}} over the acceptable level.*{{else}}{{#if this.unassessedRiskCount}}No assessed risks are over the acceptable level.{{else}}No risks are over the acceptable level.{{/if}}{{/if}}
+{{#if this.unassessedRiskCount}}
+* *{{#if (eq this.unassessedRiskCount 1)}}One risk is{{else}}{{this.unassessedRiskCount}} risks are{{/if}} not assessed yet.*
+{{/if}}
 * {{#if this.failureCount}}*{{#if (eq this.failureCount 1)}}One policy check fails.{{else}}{{this.failureCount}} policy checks fail.{{/if}}*{{else}}No policy checks fail.{{/if}}
 * {{#if this.reviewCount}}*{{#if (eq this.reviewCount 1)}}One review is{{else}}{{this.reviewCount}} reviews are{{/if}} due.*{{else}}No reviews are due.{{/if}}
 
@@ -37,12 +40,25 @@
 ======
 
 {{/if}}
+{{#if this.unassessedRisks}}
+.Risks that are not assessed yet
+[%collapsible]
+======
+{{#each this.unassessedRisks}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: set the initial risk level.
+{{/each}}
+======
+
+{{/if}}
 {{#if this.failures}}
 .Failed policy checks
 [%collapsible]
 ======
 {{#each this.failures}}
-* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+{{#each this.checks}}
+** {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+{{/each}}
 {{/each}}
 ======
 

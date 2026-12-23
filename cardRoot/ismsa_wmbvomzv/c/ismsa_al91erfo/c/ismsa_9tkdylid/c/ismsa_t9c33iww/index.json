@@ -1,0 +1,11 @@
+{
+    "rank": "0|e",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:22:32.471Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/areaPage",
+    "title": "Risks",
+    "templateCardKey": "ismsa_mxat2394",
+    "base/fieldTypes/identifier": "ismsa_area_risks",
+    "lastUpdated": "2026-12-17T21:22:32.472Z"
+}

@@ -1,0 +1,12 @@
+{
+    "rank": "0|c",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:50:37.832Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/asset",
+    "title": "Test asset C1: draft, not classified",
+    "templateCardKey": "ismsa_eezz5laa",
+    "lastUpdated": "2026-12-17T21:50:37.833Z",
+    "ismsa/fieldTypes/assetCriticalityForOperations": "low",
+    "ismsa/fieldTypes/assetRiskEvaluationNeeded": "no"
+}

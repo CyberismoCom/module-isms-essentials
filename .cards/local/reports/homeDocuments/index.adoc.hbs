@@ -1,15 +1,20 @@
 {{#each results}}
 {{#if this.documents}}
-[cols="3,1,3",options="header"]
+[cols="3,1,2,3",options="header"]
 |===
-|Document |State |Activity
+|Document |State |Area |Activity
 {{#each this.documents}}
 |{{#xref}}"cardKey": "{{this.card}}"{{/xref}}
 |{{this.state}}
-|{{#if this.activity}}{{#xref}}"cardKey": "{{this.activity}}"{{/xref}}{{/if}}
+|{{#each this.areas}}{{#xref}}"cardKey": "{{this.card}}"{{/xref}}{{#unless @last}}, {{/unless}}{{/each}}
+|{{#each this.activities}}{{#xref}}"cardKey": "{{this.card}}"{{/xref}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}
 |===
 {{else}}
+{{#if this.areaCards}}
+The governance programme has no current documents yet. Create the planned documents with the buttons of the activities on the area cards. The documents go under this list.
+{{else}}
 The programme has no documents yet. Create the planned documents with the buttons of the activities.
+{{/if}}
 {{/if}}
 {{/each}}

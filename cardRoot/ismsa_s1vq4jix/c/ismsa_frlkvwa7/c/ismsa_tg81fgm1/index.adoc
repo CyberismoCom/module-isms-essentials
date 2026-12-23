@@ -19,7 +19,11 @@ The residual risk level is calculated in the same way from the residual likeliho
 
 The Risks list (`ismsa/cardTypes/riskRegister`) has the field "Acceptable risk level". Activities, controls, tasks, and security requirements that lower the risk are linked to it with the link type "mitigates" (`ismsa/linkTypes/mitigates`). The diagram of the risk (`ismsa/graphViews/risk`) shows them.
 
+The page of a risk shows its treatment plan (`ismsa/reports/riskTreatmentPlan`): the tasks under the risk, and the cards that mitigate it. The button "Add a control" creates the control in the list Own controls (`ismsa_register_own-controls`), under Risk management, and links it to the risk. So the controls are in one place, and one control can mitigate several risks. For a risk that is not in the Risks list of a programme with that list, for example in a security project, the button creates the control under the risk, and the link is automatic.
+
 The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment in progress, Treatment complete, and Needs monitoring. A risk can also be closed as accepted, transferred, avoided, duplicate, or not applicable.
+
+The Assessment of a risk is calculated from its workflow state and its policy checks (`ismsa/calculations/riskStatus`), and the field "Assessment explanation" says why. A user can override the assessment.
 
 == What the rules check
 
@@ -28,7 +32,10 @@ The workflow of a risk goes from Open to Analysed, Treatment planned, Treatment 
 * A risk whose initial risk is higher than the acceptable risk level fails a policy check until something mitigates it.
 * A risk whose residual risk is lower than its initial risk fails a policy check until something mitigates it.
 * A risk that is closed as accepted fails a policy check when its risk is higher than the acceptable risk level.
+* An open risk in the Risks list of a governance programme shows a notification until an asset is linked to it with the link type "presents risk" (`ismsa/linkTypes/presentsRisk`).
 
 == What you see
 
-The Risks list shows the risk overview (`ismsa/reports/riskOverview`). The reports `ismsa/reports/risksByOwner` and `ismsa/reports/risksByAssetType` group the risks.
+The Risks list shows the risk overview (`ismsa/reports/riskOverview`). The list Own controls shows each control with its status and the risks that it mitigates (`ismsa/reports/ownControls`). The reports `ismsa/reports/risksByOwner` and `ismsa/reports/risksByAssetType` group the risks.
+
+The area card Risk management and the tile Risk management of the dashboard show the share of the open risks that have a treatment plan. A risk has a treatment plan when it is analysed, its treatment is planned or later, and it passes its policy checks. When open risks are over the acceptable level, the tile is red and shows their number, and the area card lists them. The area card also lists the risks that need work.

@@ -1,0 +1,14 @@
+{
+    "rank": "0|c",
+    "workflowState": "In progress",
+    "createdAt": "2026-12-17T21:22:46.189Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/improvement",
+    "title": "Improvement I1-B: nonconformity with a due date in the future",
+    "templateCardKey": "ismsa_f2ne0a16",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-17T21:22:46.191Z",
+    "ismsa/fieldTypes/improvementKind": "nonconformity",
+    "ismsa/fieldTypes/improvementSource": "review",
+    "base/fieldTypes/dueDate": "2999-12-31"
+}

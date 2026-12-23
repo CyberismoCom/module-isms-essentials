@@ -4,7 +4,7 @@ A compliance requirement is an external requirement from a regulation, a standar
 
 An assessed compliance requirement (`ismsa/cardTypes/assessedComplianceRequirement`) is needed when it is created, so a compliance score is available at once. To mark it as not needed, you give a justification.
 
-The activities, tasks, and other cards that implement the requirement are linked to it with the link type "implements". A library can declare the planned activities of a requirement with `ismsa_plannedImplementation`. When the planned activity is in the governance programme of the requirement, the activity is linked to the requirement automatically. While a planned activity is not in the programme, the requirement is not started.
+The activities, tasks, and other cards that implement the requirement are linked to it with the link type "implements". A library can declare the planned activities of a requirement with `ismsa_plannedImplementation`. When the planned activity is in the governance programme of the requirement, the activity is linked to the requirement automatically. While a planned activity is not in the programme, the requirement is not started. When the planned activities cover only a part of the requirement (`ismsa_plannedImplementationPartial`), the requirement is not OK until you link another activity or process to it. This is the case for NIS2 Article 21(2)(e).
 
 The governance programme of a requirement is the programme above it in the tree. A requirement in a security project that is not inside a programme has the programme that the project is linked to with "governed by". See xref:ismsa_nejdgx6j.adoc[The governance programme].
 

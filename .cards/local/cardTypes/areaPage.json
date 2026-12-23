@@ -1,6 +1,6 @@
 {
     "name": "ismsa/cardTypes/areaPage",
-    "displayName": "Area page",
+    "displayName": "Area card",
     "workflow": "base/workflows/page",
     "customFields": [
         {
@@ -20,5 +20,5 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "The activities of one area of work of a governance programme, with their status"
+    "description": "One area of work of a governance programme: the status of its activities, and its documents and lists"
 }

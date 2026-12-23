@@ -1,0 +1,12 @@
+{
+    "rank": "0|c",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T21:22:52.178Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Improvements list test: no improvements",
+    "templateCardKey": "ismsa_m4sv1upt",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_register_improvements",
+    "lastUpdated": "2026-12-17T21:22:52.179Z"
+}

@@ -4,16 +4,27 @@
 % cardRoot, under "Test content" (see tests/home-libraries.lp). The card keys of the fixtures
 % do not change.
 
-% Risks over the acceptable level "low": two open risks with the level "moderate"
+% Risks over the acceptable level "low": two open risks with the level "moderate", and one with
+% the level "high" in home C1 (tests/area-cards-content.lp)
 ismsa_expectRisk(ismsa_l866q2o1, ismsa_w7znzrm5, "moderate", "low").
 ismsa_expectRisk(ismsa_g04dsanv, ismsa_jse9dl12, "moderate", "low").
-ismsa_expectRiskCount(2).
+ismsa_expectRisk(ismsa_yt892ym6, ismsa_9cox1qby, "high", "low").
+ismsa_expectRiskCount(3).
+% An open risk without a risk level is not over the acceptable level, but it is counted as not
+% assessed (2026-12-21). "L4 risk, open" has no initial and no residual risk. A risk with a level
+% is not counted.
+ismsa_expectUnassessedRisk(ismsa_l866q2o1, ismsa_1ddaiuov).
+ismsa_expectUnassessedRiskCount(1).
 
 % Open incidents: Test home S5 has one incident in the state Open. The open incident of Test
 % home L6 is not counted: the tree hides the lists of L6 until its set-up is done, and the
 % counts leave out the cards that the tree hides (ismsa_countedCard), as the failure count does.
 ismsa_expectIncident(ismsa_cqt2nqt9, ismsa_sadxg2fg).
-ismsa_expectIncidentCount(1).
+% Test home I1 (tests/improvements.lp) has an open incident too.
+ismsa_expectIncident(ismsa_9tkdylid, ismsa_58k57ll6).
+% Incident T1 of tests/incident-times.lp is open in the same home.
+ismsa_expectIncident(ismsa_9tkdylid, ismsa_g2wg4xwu).
+ismsa_expectIncidentCount(3).
 
 % A risk that is closed, or that the tree hides, is not counted. Home L1 has a closed risk with
 % the level "moderate", and the test hides another one.
@@ -33,7 +44,71 @@ ismsa_expectFailure(ismsa_cqt2nqt9, ismsa_m72tyk05, "Owner is a required field")
 % Activities that need attention: their assessment is "notOk"
 ismsa_expectAttention(ismsa_cqt2nqt9, ismsa_m72tyk05).
 ismsa_expectAttention(ismsa_l866q2o1, ismsa_u7wh9pho).
-ismsa_expectAttentionCount(2).
+% In N1 (tests/home-area-cards.lp), "Manage the assets of the organisation" has a failed review
+% that no later review replaces, so it is not OK.
+ismsa_expectAttention(ismsa_nq41qqwn, ismsa_lfrehnrd).
+% In I1 (tests/improvements.lp), "Handle nonconformities and improvements" has a nonconformity
+% that is open after its due date.
+ismsa_expectAttention(ismsa_9tkdylid, ismsa_aecgj8l7).
+
+% An activity whose own policy check fails needs attention, also while its evidence is missing
+% (E20-D30). In L1, "Manage information security risks" (ismsa_t9byp5bg) misses evidence, and
+% its checks "Some risks have not been analysed" and "Some risks have no treatment plan" fail. The
+% other activities of this kind in the fixtures fail other checks of their lists or "Owner is a
+% required field".
+ismsa_expectAttention(ismsa_l866q2o1, ismsa_t9byp5bg).
+ismsa_expectAttentionCount(17).
+
+result(("FAIL own failure without its explanation", ismsa_t9byp5bg)) :-
+    not field(ismsa_t9byp5bg, "base/fieldTypes/assessmentExplanation", "The activity has failed policy checks").
+
+result(("FAIL fixture: activity L1 does not miss evidence", ismsa_t9byp5bg)) :-
+    not ismsa_activityMissingEvidence(ismsa_t9byp5bg, _, _).
+
+% A check of an empty list is not a failure of the activity itself (ismsa_emptyListCheck). In N1,
+% "Manage information security risks" (ismsa_8xhe1nv1) has no evidence, and its only failed check
+% is "No risks have been identified". So it is "Not started", and it does not need attention.
+
+result(("FAIL activity with only an empty list needs attention", ismsa_8xhe1nv1)) :-
+    ismsa_homeActivityAttention(_, ismsa_8xhe1nv1).
+
+result(("FAIL activity with only an empty list is not Not started", ismsa_8xhe1nv1)) :-
+    not field(ismsa_8xhe1nv1, "base/fieldTypes/assessment", "notStarted").
+
+result(("FAIL fixture: activity N1 does not fail the check of an empty list", ismsa_8xhe1nv1)) :-
+    not base_policyCheckFailure(ismsa_8xhe1nv1, _, "No risks have been identified", _).
+
+result(("FAIL fixture: activity N1 has another failed check", ismsa_8xhe1nv1, Title)) :-
+    base_policyCheckFailure(ismsa_8xhe1nv1, _, Title, _),
+    Title != "No risks have been identified".
+
+% The status block and the area card show the check of an empty list with the chip "Not started",
+% and another check of the activity with the chip "Needs attention" (E20-D34, N4).
+
+result(("FAIL the check of an empty list has no chip Not started", ismsa_8xhe1nv1)) :-
+    not ismsa_activityFailureAssessment(ismsa_8xhe1nv1, "No risks have been identified", _, "notStarted").
+
+result(("FAIL the check of an empty list has the chip Needs attention", ismsa_8xhe1nv1)) :-
+    ismsa_activityFailureAssessment(ismsa_8xhe1nv1, _, _, "notOk").
+
+result(("FAIL another check has no chip Needs attention", ismsa_t9byp5bg)) :-
+    not ismsa_activityFailureAssessment(ismsa_t9byp5bg, "Some risks have not been analysed", _, "notOk").
+
+result(("FAIL a failed check of an activity has no chip, or more than one", C, Title)) :-
+    ismsa_activity(C),
+    base_policyCheckFailure(C, _, Title, Message),
+    #count { A : ismsa_activityFailureAssessment(C, Title, Message, A) } != 1.
+
+% Each activity of a programme with a failed check of its own needs attention, and has exactly one
+% assessment.
+result(("FAIL activity with a failed check of its own does not need attention", C)) :-
+    ismsa_activityOwnFailure(C),
+    field(C, "workflowState", "Needed"),
+    not ismsa_internalControlAssessment(C, "notOk", _).
+
+result(("FAIL activity with more than one assessment", C)) :-
+    ismsa_activityOwnFailure(C),
+    #count { A : ismsa_internalControlAssessment(C, A, _) } > 1.
 
 % A due review: the activity "Assign the security roles" of S5 is needed, and its only review is
 % from 2020 with a review period of 365 days. The review is due on any date of a test run.
@@ -47,6 +122,17 @@ result(("FAIL riskCount", N)) :-
     ismsa_expectRiskCount(E),
     N = #count { H, R : ismsa_homeRiskOverAcceptable(H, R, _, _) },
     N != E.
+
+result(("FAIL unassessed risk", H, R)) :-
+    ismsa_expectUnassessedRisk(H, R),
+    not ismsa_homeRiskUnassessed(H, R).
+result(("FAIL unassessedRiskCount", N)) :-
+    ismsa_expectUnassessedRiskCount(E),
+    N = #count { H, R : ismsa_homeRiskUnassessed(H, R) },
+    N != E.
+result(("FAIL an unassessed risk is over the acceptable level", R)) :-
+    ismsa_homeRiskUnassessed(_, R),
+    ismsa_homeRiskOverAcceptable(_, R, _, _).
 
 result(("FAIL incident", H, I)) :-
     ismsa_expectIncident(H, I),

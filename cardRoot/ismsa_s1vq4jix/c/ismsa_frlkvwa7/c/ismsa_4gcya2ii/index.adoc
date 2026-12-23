@@ -1,0 +1,20 @@
+The Improvements list holds the nonconformities, the observations, and the improvement ideas of the programme. It is under the area card Evaluation and improvement, and it is the planned evidence of the activity "Handle nonconformities and improvements" (ISO/IEC 27001 clauses 10.1 and 10.2). The list is evidence only when it has at least one improvement with a kind and its own title. A new improvement has the title "Untitled improvement", and it does not count until you change the title. An empty list does not change the activity: the activity is "Not started" until you record an improvement. The status block of the activity shows the list and the next step.
+
+== How the cards work together
+
+An improvement (`ismsa/cardTypes/improvement`) has a kind: a nonconformity, an observation, or an improvement idea. It also has a source: an internal audit, an external audit, an incident, a review, a test, or another source. Corrective actions are not a kind of their own. They are the steps of a nonconformity: the immediate correction, the root cause, the corrective action, and the effectiveness review. The card shows these steps when its kind is a nonconformity.
+
+The workflow of an improvement has the states Open, In progress, Effectiveness review, and Closed.
+
+The incidents, the recovery tests, the incident response exercises, and the reviews have the button "Record an improvement". It creates an improvement in the Improvements list of the same programme, sets the source, and links the new card to the card with the button. Under the button, the card lists the improvements that were recorded from it. An improvement counts in the list only when it has a kind and its own title. An improvement without a kind fails a policy check.
+
+== What the rules check
+
+* A nonconformity without a due date fails a policy check until it is closed.
+* A nonconformity that is not closed after its due date fails a policy check.
+* "Close" is denied for a nonconformity without an effectiveness review. When the review shows that the actions did not remove the cause, "Return to actions" takes the nonconformity back to "In progress".
+* The list is "Needs attention" when it has a nonconformity that is open after its due date. Otherwise it is "OK" when it has an improvement with a kind and its own title, and "Open" when it has none. The activity reads this assessment as it reads the assessment of a document.
+
+== What you see
+
+The Improvements list shows a table of its improvements. The due date of an overdue nonconformity is red.

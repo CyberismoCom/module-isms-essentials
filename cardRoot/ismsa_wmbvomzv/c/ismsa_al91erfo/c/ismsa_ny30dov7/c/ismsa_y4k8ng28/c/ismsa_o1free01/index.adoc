@@ -1,0 +1,1 @@
+A task directly in the incident register, not under an incident. It gets no owner from ismsa, although the register has the owner of the programme.

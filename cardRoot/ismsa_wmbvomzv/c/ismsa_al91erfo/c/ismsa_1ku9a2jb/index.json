@@ -1,0 +1,21 @@
+{
+    "rank": "0|q",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-21T16:22:28.698Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "Test home L13: information security management basics without the shared work",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-12-21T16:22:28.700Z",
+    "ismsa/fieldTypes/homeFullIsms": "yes",
+    "ismsa/fieldTypes/homeCentralWork": "no",
+    "ismsa/fieldTypes/homeAiUse": "no",
+    "ismsa/fieldTypes/homeCra": "no",
+    "ismsa/fieldTypes/homeAssetRisks": "no",
+    "ismsa/fieldTypes/homeOwnServices": "no",
+    "ismsa/fieldTypes/homeNis2": "no",
+    "ismsa/fieldTypes/homeScopeDescription": "A test home that answers \"yes\" only to the ISMS question. The information security management basics library includes the security response and compliance basics library."
+}

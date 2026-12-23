@@ -1,0 +1,11 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-18T07:50:40.995Z",
+    "links": [],
+    "cardType": "base/cardTypes/reviewTask",
+    "title": "Document review - Statement of Applicability",
+    "templateCardKey": "ismsa_nnseebvp",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-18T07:50:40.997Z"
+}

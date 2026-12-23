@@ -7,16 +7,16 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Library | Added to | Content
 
 | Security response and compliance basics
-| The Activities list and the Documents list
-| Six shared activities: assign the security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The incident management process
+| The Activities list and the start page
+| Six shared activities: assign the security roles, receive notifications of security issues, notify about vulnerabilities and incidents, contact with authorities, protect records, and follow changes in regulation. The list Security roles with five roles. The incident management process
 
 | Information security management basics
 | The Activities list and the start page
-| Activities for the scope and context, the information security policy, training and awareness, and the planning and review of the ISMS. The lists Security targets, Security reviews, and Tasks
+| Activities for the scope and context, the information security policy, training and awareness, the planning and review of the ISMS, and the nonconformities and improvements. The lists Security targets, Security reviews, Tasks, and Improvements. A new programme has the Improvements list already
 
 | Asset and risk management
-| The Activities list, the start page, and the Documents list
-| Activities for asset management and risk management. The Assets list and the Risks list. The asset management process and the risk management process
+| The Activities list and the start page
+| Activities for asset management, supplier security, and risk management. The lists Assets, Risks, and Own controls. The asset management process and the risk management process
 
 | Security operations basics
 | The Activities list
@@ -31,13 +31,13 @@ A library is a set of templates that adds activities, lists, and processes to a 
 | Activities for the AI policy, the AI tools in use, and AI literacy training. The AI tools list. The requirements of the EU AI Act as assessed compliance requirements
 |===
 
-A library brings its activities to the Activities list and its lists to the start page. You create the planned evidence of an activity, such as a process, with the button in the activity.
+A library brings its activities to the list "Activities" of Foundation, and its lists to the start page. Its button then moves each activity of a step to the hidden list of its area card, and each list under the area card that owns it. You create the planned evidence of an activity, such as a process, with the button in the activity. A document goes to the Documents list, and other evidence goes under the area card of the activity.
 
 Other modules can add libraries of their own.
 
-== The seven questions
+== The questions
 
-The section "Libraries" of the start page asks seven yes or no questions:
+The section "Libraries" of the start page asks seven yes or no questions. When another module gives a library for ISO/IEC 27001, for example the ISMS pro module, the section asks an eighth question: "Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?"
 
 [cols="3,4"]
 |===
@@ -63,15 +63,18 @@ The section "Libraries" of the start page asks seven yes or no questions:
 
 | The use of AI tools
 | AI use basics, and asset and risk management
+
+| ISO/IEC 27001 certification
+| The ISO/IEC 27001 library of another module, if one is installed
 |===
 
 A "yes" chooses the library, and a "no" leaves it out. An answer only chooses. The buttons add the libraries (see "Add the libraries").
 
 A "no" does not remove cards that are already in the programme. Under "Libraries that you did not choose", the start page says which of these libraries already have content in the programme. You remove that content by hand, or keep it.
 
-The questions about NIS2 and the CRA add only the requirement checklist of the framework. A framework also recommends a "yes" to some of the first four questions: the shared security work, an ISMS, the risks of your assets, and your own IT or cloud services. For example, NIS2 recommends all four, and the CRA recommends the shared security work. A recommended answer is the default, and you can change it. When you leave out a recommended library, the requirements of the framework show the gap.
+The questions about NIS2 and the CRA add only the requirement checklist of the framework. A framework also recommends a "yes" to some of the first four questions: the shared security work, an ISMS, the risks of your assets, and your own IT or cloud services. For example, NIS2 recommends all four, and the CRA recommends the shared security work. A recommended answer is the default, and you can change it. When you leave out a recommended library, the requirements of the framework show the gap. The question about ISO/IEC 27001 adds only the library of the other module, and it recommends no answers.
 
-The AI use basics library includes the asset and risk management library, because the AI tools are supporting assets in the Assets list. So the button of the AI use basics library adds both libraries. When a "yes" already adds the libraries of another question, that question shows "Yes, included in ..." and needs no answer.
+The AI use basics library includes the asset and risk management library, because the AI tools are supporting assets in the Assets list. So the button of the AI use basics library adds both libraries. When a "yes" already adds the libraries of another question, that question shows "Yes, included in ..." and needs no answer. When a library is added only because other libraries include it, the last step of the guided set-up names these libraries, for example "Asset and risk management (needed by AI use basics)". So you see why a library is added, also when you answered "no" to its question.
 
 The answers are hidden fields of the start page. You answer them in the table of the section "Libraries".
 
@@ -83,6 +86,8 @@ A diagram at the top of the section shows each library as a box. The style of th
 
 == The order of the lists
 
-The buttons keep the lists of the programme in one order in the tree: Documents, Assets, Risks, Activities, Security targets, Security reviews, Tasks, Incidents, and Compliance requirements. A programme with fewer libraries has the same order without the missing lists.
+The buttons keep the cards at the top of the programme in one order in the tree: the area cards Foundation, Asset management, Risk management, Operations, and Evaluation and improvement, then Tasks and Documents. The other lists are under their area cards, and the lists "Activities" are hidden. A programme with fewer libraries has the same order without the missing lists.
+
+The buttons also order the lists under each area card, in the same order as at the top: the list "Activities" first, and then, for example, Security roles before Compliance requirements under Foundation. A new programme and a programme that is moved to the area cards get the same order.
 
 A click ranks the lists that are not in their place. So a click also changes an order of these lists that you made by hand. The buttons do not move the other cards under the start page.

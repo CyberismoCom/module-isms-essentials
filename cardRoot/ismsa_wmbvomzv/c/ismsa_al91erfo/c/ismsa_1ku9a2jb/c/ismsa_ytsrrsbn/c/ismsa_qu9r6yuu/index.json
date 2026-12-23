@@ -1,0 +1,14 @@
+{
+    "rank": "0|a",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-21T16:22:28.698Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Activities",
+    "templateCardKey": "ismsa_swegbcgz",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/progress": "internal-control-progress",
+    "base/fieldTypes/identifier": "ismsa_register_area-activities",
+    "lastUpdated": "2026-12-21T16:22:28.705Z"
+}

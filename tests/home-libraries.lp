@@ -57,7 +57,10 @@
 %
 
 % ismsa_expectLibControl(HomeId, ControlId, Assessment, Explanation, EvidenceLinks)
-ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 2).
+% An activity whose own policy check fails needs attention, also without evidence (E20-D30). The
+% checks of the lists fail for "Manage information security risks" in L4 and L5, and for "Manage
+% the AI tools in use" in L8.
+ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ok", "The activity is needed, and there is valid evidence", 3).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 2).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_manage-assets", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
 ismsa_expectLibControl("ismsa_test_lib_home-1", "ismsa_control_training-and-awareness", "ok", "The training is run by the parent company, and its records were checked on 19 November 2026.", 0).
@@ -67,9 +70,11 @@ ismsa_expectLibControl("ismsa_test_lib_home-2", "ismsa_control_notify-about-vuln
 % All planned evidence is linked, but a check of the register fails
 ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-assets", "notOk", "The activity has failed policy checks", 2).
 % Missing evidence comes before the checks
-ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_manage-risks", "notOk", "The activity has failed policy checks", 0).
 % The business context analysis in the process register is the evidence of the scope control
 ismsa_expectLibControl("ismsa_test_lib_home-4", "ismsa_control_isms-scope-and-context", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 1).
+% Only the check of an empty list fails, and evidence is missing. So the activity has not started
+% (ismsa_emptyListCheck).
 ismsa_expectLibControl("ismsa_test_lib_home-5", "ismsa_control_manage-risks", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % The controls added on 2026-11-23 (E10-D12), without evidence
@@ -130,6 +135,7 @@ ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "ismsa
 ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_manage-risks", "ismsa_review_risk-register", "ismsa_register_risks").
 ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_exercise-incident-response", "ismsa_review_incident-response-exercise", "ismsa_register_incidents").
 ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ismsa_review_access-rights", "ismsa_register_processes").
+ismsa_expectTarget("ismsa_test_lib_home-1", "ismsa_control_review-access-rights", "ismsa_document_access-control-policy", "ismsa_register_processes").
 % Home L2 has no incident register. The incident management process is in the process register
 % in every home.
 ismsa_expectTarget("ismsa_test_lib_home-2", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ismsa_document_incident-management-process", "ismsa_register_processes").
@@ -141,8 +147,8 @@ ismsa_expectTarget("ismsa_test_lib_home-7", "ismsa_control_apply-basic-security-
 ismsa_expectTarget("ismsa_test_lib_home-7", "ismsa_control_manage-vulnerabilities-and-updates", "ismsa_document_vulnerability-and-update-management-process", "ismsa_register_processes").
 
 % ismsa_expectLibProgress(HomeId, RegisterId, Progress)
-% 16 controls: 2 OK and 1 not applicable
-ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_central-controls", 18).
+% 17 controls: 2 OK and 1 not applicable
+ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_central-controls", 17).
 % 13 NIS2 requirements: only Article 20(2) is OK. Article 21(2)(g) is open, because L1 does not
 % have the controls that were added on 2026-11-23.
 ismsa_expectLibProgress("ismsa_test_lib_home-1", "ismsa_register_nis2", 7).
@@ -172,13 +178,17 @@ ismsa_expectInstalled("ismsa_test_lib_home-4", "ismsa/templates/securityResponse
 % how many of them have been added. The section "Libraries" of the home card shows these.
 % The AI use basics library adds three parts (2026-11-25). Its register "AI tools" goes under
 % the supporting assets, so it is offered only in a home that has the asset register
-% (2026-12-06). L5, L6, and L10 have no asset register, so they have nine parts.
-ismsa_expectParts("ismsa_test_lib_home-1", 10, 7).
-ismsa_expectParts("ismsa_test_lib_home-4", 10, 6).
-ismsa_expectParts("ismsa_test_lib_home-5", 9, 2).
-ismsa_expectParts("ismsa_test_lib_home-6", 9, 0).
-ismsa_expectParts("ismsa_test_lib_home-8", 10, 5).
-ismsa_expectParts("ismsa_test_lib_home-10", 9, 2).
+% (2026-12-06). L5, L6, and L10 have no asset register, so they have one part less. The five security
+% roles go to the list "Security roles", so they are offered only in a home that has the list
+% (E20-D62). L1, L4, L5, and L7 have it. The activity for
+% the nonconformities and the improvements is a part of its own (E20-D20). L1 has it, as after a
+% click on the button of the library.
+ismsa_expectParts("ismsa_test_lib_home-1", 14, 11).
+ismsa_expectParts("ismsa_test_lib_home-4", 14, 9).
+ismsa_expectParts("ismsa_test_lib_home-5", 13, 4).
+ismsa_expectParts("ismsa_test_lib_home-6", 12, 0).
+ismsa_expectParts("ismsa_test_lib_home-8", 13, 6).
+ismsa_expectParts("ismsa_test_lib_home-10", 12, 2).
 
 % The library choice from the answers on the home card (ismsa/calculations/libraryChoice)
 %
@@ -223,7 +233,39 @@ ismsa_expectNotComplete("ismsa_test_lib_home-6").
 
 ismsa_expectLibrary("ismsa_test_lib_home-7", "Security operations basics", "required").
 ismsa_expectLibrary("ismsa_test_lib_home-7", "NIS2 basics", "required").
-ismsa_expectComplete("ismsa_test_lib_home-7").
+ismsa_expectAdded("ismsa_test_lib_home-7", "NIS2 basics", "added").
+
+% L7 has the activity "Handle nonconformities and improvements", but not the Improvements list
+% that it plans as evidence. The library is partly added, and the choice is not complete, so the
+% dashboard shows the notice with the button that creates the list (E20-D30). L1 has the list.
+ismsa_expectAdded("ismsa_test_lib_home-7", "Information security management basics", "partly").
+ismsa_expectAdded("ismsa_test_lib_home-1", "Information security management basics", "added").
+ismsa_expectNotComplete("ismsa_test_lib_home-7").
+
+result(("FAIL list of an activity not added by the button of its library", Home)) :-
+    ismsa_testHome("ismsa_test_lib_home-7", Home),
+    not ismsa_libraryListToAdd(Home, "the information security management basics library", "ismsa/templates/improvementList").
+
+% An activity that is not needed does not need its list. Test home L12 has the activity "Handle
+% nonconformities and improvements" (ismsa_6qa8z9jh) as not needed, and no Improvements list.
+
+result("FAIL fixture: the activity of L12 is not marked as not needed") :-
+    not field(ismsa_6qa8z9jh, "workflowState", "Not needed").
+
+result(("FAIL list of an activity that is not needed is added", Template)) :-
+    ismsa_libraryListToAdd(ismsa_j2whjt1j, _, Template).
+
+% A "yes" to the ISMS question includes the question of the security response and compliance
+% basics library, because the ISMS library includes that library. Test home L13
+% (ismsa_1ku9a2jb) answers "yes" to the ISMS.
+
+result("FAIL the ISMS does not include the question of the security response library") :-
+    not ismsa_questionIncluded(ismsa_1ku9a2jb, "centralWork", "the ISMS").
+
+result(("FAIL list added again", Home, Template)) :-
+    ismsa_libraryListToAdd(Home, _, Template),
+    ismsa_evidenceTemplate(Identifier, Template, _),
+    ismsa_identifierInHome(Home, Identifier).
 
 % ismsa_expectReason(HomeId, LibraryTitle, Reason): a reason why the library is required or
 % not needed
@@ -702,7 +744,45 @@ ismsa_expectRoleNeeded("ismsa_test_lib_home-7", "ismsa_role_supplier-security").
 ismsa_expectNoRoleNeeded("ismsa_test_lib_home-6").
 
 ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "owns the document and also reviews it").
-ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "owns the document and also approves it").
+ismsa_expectConflict("Test document L6: the owner approves and reviews it", "conflict-l6@example.com", "approves the document and also reviews it").
+
+% The owner of a document can also approve it (2026-12-22). The test adds a document in Test home L6
+% with the same owner and approver, and another reviewer. It has no conflict of duties, and ismsa
+% does not deny its approval because of the owner.
+ismsa_testOwnerApproval(ismsa_tstownerdoc, ismsa_tstownertask).
+
+projectCard(Card) :- ismsa_testOwnerApproval(Document, Task), Card = (Document; Task).
+field(Document, "cardType", "base/cardTypes/controlledDocument") :- ismsa_testOwnerApproval(Document, _).
+field(Document, "base/fieldTypes/owner", "same@example.com") :- ismsa_testOwnerApproval(Document, _).
+field(Document, "base/fieldTypes/approver", "same@example.com") :- ismsa_testOwnerApproval(Document, _).
+field(Task, "cardType", "base/cardTypes/reviewTask") :- ismsa_testOwnerApproval(_, Task).
+field(Task, "base/fieldTypes/owner", "reviewer@example.com") :- ismsa_testOwnerApproval(_, Task).
+parent(Task, Document) :- ismsa_testOwnerApproval(Document, Task).
+parent(Document, Home) :- ismsa_testOwnerApproval(Document, _), ismsa_testHomeKey("ismsa_test_lib_home-6", Home).
+
+% The same person also has an ordinary task under the document, and the review task of another
+% document. Neither is a review of their own document.
+
+ismsa_testOtherTask(ismsa_tstplaintask, "base/cardTypes/task", ismsa_tstownerdoc).
+ismsa_testOtherTask(ismsa_tstothertask, "base/cardTypes/reviewTask", ismsa_tstotherdoc).
+projectCard(ismsa_tstotherdoc).
+field(ismsa_tstotherdoc, "cardType", "base/cardTypes/controlledDocument").
+projectCard(Task) :- ismsa_testOtherTask(Task, _, _).
+field(Task, "cardType", CardType) :- ismsa_testOtherTask(Task, CardType, _).
+field(Task, "base/fieldTypes/owner", "same@example.com") :- ismsa_testOtherTask(Task, _, _).
+parent(Task, Document) :- ismsa_testOtherTask(Task, _, Document).
+
+result(("FAIL the owner approval is a conflict of duties", Text)) :-
+    ismsa_testOwnerApproval(Document, _),
+    ismsa_dutyConflict(Document, _, Text).
+
+result("FAIL the owner cannot be the approver") :-
+    ismsa_testOwnerApproval(Document, _),
+    transitionDenied(Document, "Approve", "The owner of the document cannot approve it. Set another person in the approver field").
+
+result("FAIL test fixture: the document is not in home L6") :-
+    ismsa_testOwnerApproval(Document, _),
+    not ismsa_inNewHome(Document).
 
 ismsa_expectInheritedOwner("Test incident L6: the owner comes from the home", "home-l6@example.com").
 
@@ -894,7 +974,7 @@ ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "Som
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "A prohibited use of AI is active").
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-assets", "Some AI assets have not been assessed").
 ismsa_expectCheck("ismsa_test_lib_home-8", "ismsa_control_manage-risks", "No risks have been identified").
-ismsa_expectLibControl("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectLibControl("ismsa_test_lib_home-8", "ismsa_control_manage-ai-tools", "notOk", "The activity has failed policy checks", 0).
 
 % The evidence of the AI controls, and where it is created. The training and awareness plan is
 % the evidence of the AI literacy control too.
@@ -997,19 +1077,22 @@ result(("FAIL AI asset is not an asset", Title)) :-
 %
 
 % L5 has the asset and risk management controls. The library is partly added, and the button
-% adds only the registers.
+% adds only the registers and the list Own controls.
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-5", "the asset and risk management library", "ismsa/templates/ownControlList", "ismsa_home").
 
 % L10 has only the AI use basics library. The button of the asset and risk management library
-% adds both parts. The button of AI use basics adds the same two parts, because the library
+% adds its three parts. The button of AI use basics adds the same parts, because the library
 % includes asset and risk management. The NIS2 basics library goes to the compliance register.
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the AI use basics library", "ismsa/templates/ownControlList", "ismsa_home").
 
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the asset and risk management library", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_expectLibraryButton("ismsa_test_lib_home-10", "the NIS2 basics library", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 ismsa_testLibraryButtonChecked("ismsa_test_lib_home-5", "the asset and risk management library").
@@ -1039,6 +1122,7 @@ result(("FAIL library button adds a part", HomeId, Library, Template, Point)) :-
 result(("FAIL part in the button of another library", Home, Library, Template)) :-
     ismsa_libraryButtonPartToAdd(Home, Library, Template, _, _),
     not ismsa_installableExtension(_, Library, Template, _, _),
+    not ismsa_libraryListToAdd(Home, Library, Template),
     not ismsa_testIncludedPart(Library, Template).
 
 ismsa_testIncludedPart(Library, Template) :-
@@ -1057,3 +1141,11 @@ result(("FAIL included library is not required", Home, Library, Included)) :-
     ismsa_libraryRequired(Home, Library),
     ismsa_libraryIncludes(Library, Included),
     not ismsa_libraryRequired(Home, Included).
+
+
+% In a programme without area cards, a list of an area is planned on the programme card, and not
+% in the list Documents. Test homes L7 (ismsa_tunfxhm0) and ismsa_g04dsanv plan the Improvements list.
+
+result(("FAIL the Improvements list is not planned on the programme card", Control, Home)) :-
+    (Control, Home) = ((ismsa_vuwnwbwn, ismsa_tunfxhm0); (ismsa_xrig5uxw, ismsa_g04dsanv)),
+    not ismsa_evidenceTarget(Control, "ismsa_register_improvements", Home).

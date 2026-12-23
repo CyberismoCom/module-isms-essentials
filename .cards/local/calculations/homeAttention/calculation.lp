@@ -7,11 +7,14 @@
 %
 
 % The rules count the same cards as ismsa_homePolicyFailure: the cards that the tree shows, and
-% the cards that it hides for the area pages (ismsa_countedCard in ismsa/calculations/activityStatus).
-% So an export that hides the test content leaves it out of all the counts.
+% the cards that it hides for the area cards and area pages (ismsa_countedCard in
+% ismsa/calculations/activityStatus). So an export that hides the test content leaves it out of all
+% the counts.
 
 % ismsa_homeActivityAttention(Home, Control): the activity Control needs attention. Its
-% assessment is "notOk", and its assessment explanation says why.
+% assessment is "notOk", and its assessment explanation says why. An activity whose own policy
+% check fails is "notOk" also while its evidence is missing (ismsa_activityOwnFailure in
+% ismsa/calculations/internalControl, E20-D30).
 
 ismsa_homeActivityAttention(Home, Control) :-
     ismsa_newHome(Home),
@@ -29,10 +32,17 @@ ismsa_homeOpenIncident(Home, Incident) :-
     ismsa_countedCard(Incident),
     not field(Incident, "workflowStateCategory", "closed").
 
-% ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable): the risk is not closed, and its
-% current level is over the acceptable risk level of the risk list of the home. The current
-% level is the residual risk when the risk has one, and otherwise the initial risk. A risk that
-% the tree hides, for example one of a library that is not used, is not counted.
+% ismsa_homeOpenRisk(Home, Risk): the risk is not closed. The tile Risk management and the card Risk management use the
+% same open risks (ismsa_homeAreaContent in ismsa/calculations/homeSteps).
+
+ismsa_homeOpenRisk(Home, Risk) :-
+    ismsa_newHome(Home),
+    ismsa_homeAreaContent(Home, "risks", Risk),
+    not field(Risk, "workflowStateCategory", "closed").
+
+% ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable): the risk is open, and its current
+% level is over the acceptable risk level of the risk list of the home. The current level is the
+% residual risk when the risk has one, and otherwise the initial risk.
 
 ismsa_riskCurrentLevel(Risk, Level) :-
     base_projectCardType(Risk, "ismsa/cardTypes/risk"),
@@ -44,20 +54,24 @@ ismsa_riskCurrentLevel(Risk, Level) :-
     field(Risk, "ismsa/fieldTypes/riskInitialRisk", Level).
 
 ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable) :-
-    ismsa_newHome(Home),
-    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
-    ismsa_closestHome(Risk, Home),
-    not hiddenInTreeView(Risk),
-    not field(Risk, "workflowStateCategory", "closed"),
+    ismsa_homeOpenRisk(Home, Risk),
     ismsa_riskCurrentLevel(Risk, Level),
     base_projectCardType(Register, "ismsa/cardTypes/riskRegister"),
     ismsa_closestHome(Register, Home),
     field(Register, "ismsa/fieldTypes/acceptableRiskLevel", Acceptable),
     ismsa_riskLessThan(Acceptable, Level).
 
+% ismsa_homeRiskUnassessed(Home, Risk): the risk is open, and it has neither an initial nor a
+% residual risk level. Without this, a programme whose risks are all unassessed would show that no
+% risks are over the acceptable level (2026-12-21, review of Suvi).
+
+ismsa_homeRiskUnassessed(Home, Risk) :-
+    ismsa_homeOpenRisk(Home, Risk),
+    not ismsa_riskCurrentLevel(Risk, _).
+
 % ismsa_homePolicyFailure(Home, Card, Category, Title, Message): a policy check of the card
 % fails. A card can have several failures with the same title and other messages. The cards that
-% the tree hides for the area pages are counted (ismsa_countedCard in
+% the tree hides for the area cards and area pages are counted (ismsa_countedCard in
 % ismsa/calculations/activityStatus). Other hidden cards are not.
 
 ismsa_homePolicyFailure(Home, Card, Category, Title, Message) :-

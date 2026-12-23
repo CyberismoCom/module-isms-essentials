@@ -1,0 +1,13 @@
+{
+    "rank": "0|f",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-18T07:50:40.994Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/statementOfApplicability",
+    "title": "SoA made from the template",
+    "templateCardKey": "ismsa_cy3sijpy",
+    "base/fieldTypes/identifier": "ismsa_document_statement-of-applicability",
+    "lastUpdated": "2026-12-18T07:50:40.996Z",
+    "ismsa/fieldTypes/soaScopeStatement": "Test scope",
+    "ismsa/fieldTypes/soaVersion": 1
+}

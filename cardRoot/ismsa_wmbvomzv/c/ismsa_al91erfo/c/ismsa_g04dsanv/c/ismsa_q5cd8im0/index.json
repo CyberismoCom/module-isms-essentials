@@ -1,0 +1,12 @@
+{
+    "rank": "0|k",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-18T07:07:25.008Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Improvements",
+    "templateCardKey": "ismsa_m4sv1upt",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_register_improvements",
+    "lastUpdated": "2026-12-18T07:07:25.010Z"
+}

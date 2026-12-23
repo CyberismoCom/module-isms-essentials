@@ -1,12 +1,5 @@
 {{#each results}}
 {{#if this.dashboard}}
-{{#if this.notice}}
-{{#report}}
-  "name": "ismsa/reports/homeSetUp",
-  "notice": true
-{{/report}}
-
-{{/if}}
 {{#if this.scopeDescription}}
 {{#field}}
   "field": "ismsa/fieldTypes/homeScopeDescription"
@@ -15,6 +8,13 @@
 {{/if}}
 {{#if this.owner}}
 The owner of this governance programme is {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}.
+
+{{/if}}
+{{#if this.notice}}
+{{#report}}
+  "name": "ismsa/reports/homeSetUp",
+  "notice": true
+{{/report}}
 
 {{/if}}
 {{#report}}
@@ -33,6 +33,31 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
 {{/report}}
 ======
 
+{{#if this.areaCards}}
+.Owners and status
+[%collapsible]
+======
+The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
+
+{{#report}}
+  "name": "ismsa/reports/homeRegisters"
+{{/report}}
+
+This table shows the area cards and the lists at the top of the programme. The row of an area card counts the activities, the documents, and the lists of the area.
+
+{{#report}}
+  "name": "ismsa/reports/dashboard",
+  "onlyWithContent": true
+{{/report}}
+
+The open compliance requirements of the programme, with the reason:
+
+{{#report}}
+  "name": "ismsa/reports/openRequirements"
+{{/report}}
+======
+
+{{/if}}
 {{#report}}
   "name": "ismsa/reports/homeLibrarySection"{{#if this.notice}},
   "collapsed": true{{/if}}
@@ -41,7 +66,11 @@ The owner of this governance programme is {{#field}}"field": "base/fieldTypes/ow
 .What this governance programme covers
 [%collapsible]
 ======
+{{#if this.iso27001Added}}
+This governance programme sets up the security work that is done once for its scope. Its ISO/IEC 27001 library covers the clauses of ISO/IEC 27001 and the controls of Annex A. Certification also needs an audit by a certification body. The programme is not legal advice.
+{{else}}
 This governance programme is a starter kit. It sets up the security work that is done once for its scope, at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
+{{/if}}
 
 [cols="2,5,5"]
 |===
@@ -56,8 +85,13 @@ This governance programme is a starter kit. It sets up the security work that is
 | The duties for each product, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.
 
 | ISO/IEC 27001
+{{#if this.iso27001Added}}
+| The clauses 4 to 10 and the Annex A controls, with the ISO/IEC 27001 library of this programme: the Statement of Applicability, the internal audit, the full management review, and corrective actions
+| The certification audit by a certification body.
+{{else}}
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
 | Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+{{/if}}
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
@@ -72,12 +106,14 @@ This governance programme is a starter kit. It sets up the security work that is
 
 *When you need more*
 
+{{#unless this.iso27001Added}}
 * To get certified to ISO/IEC 27001, add the ISO/IEC 27001 library.
+{{/unless}}
 * To develop products under the CRA, create security projects with the secure development module, and install the EU CRA module.
 * To meet the national law, read the law and the guidance of the authority. For example, in Finland, read the Cybersecurity Act (Kyberturvallisuuslaki) and the recommendations of Traficom.
 ======
 {{else}}
-A governance programme is the place for the security and compliance work of one organisation, or of one part of it. It can hold an information security management system (ISMS) and other work, such as the management of AI use. You start with a few activities, and you add libraries when you need more.
+A governance programme is the place for the security and compliance work of one organisation, or of one part of it. It can hold an information security management system (ISMS) and other work, such as the management of AI use. You start with the area cards and a few lists, and you add libraries for the activities that you need.
 
 *Start with the guided set-up below.* After the last step, this page shows the dashboard of the programme.
 
@@ -93,7 +129,11 @@ A governance programme is the place for the security and compliance work of one 
 .What this governance programme covers
 [%collapsible]
 ======
+{{#if this.iso27001Added}}
+This governance programme sets up the security work that is done once for its scope. Its ISO/IEC 27001 library covers the clauses of ISO/IEC 27001 and the controls of Annex A. Certification also needs an audit by a certification body. The programme is not legal advice.
+{{else}}
 This governance programme is a starter kit. It sets up the security work that is done once for its scope, at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
+{{/if}}
 
 [cols="2,5,5"]
 |===
@@ -108,8 +148,13 @@ This governance programme is a starter kit. It sets up the security work that is
 | The duties for each product, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.
 
 | ISO/IEC 27001
+{{#if this.iso27001Added}}
+| The clauses 4 to 10 and the Annex A controls, with the ISO/IEC 27001 library of this programme: the Statement of Applicability, the internal audit, the full management review, and corrective actions
+| The certification audit by a certification body.
+{{else}}
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
 | Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+{{/if}}
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
@@ -124,7 +169,9 @@ This governance programme is a starter kit. It sets up the security work that is
 
 *When you need more*
 
+{{#unless this.iso27001Added}}
 * To get certified to ISO/IEC 27001, add the ISO/IEC 27001 library.
+{{/unless}}
 * To develop products under the CRA, create security projects with the secure development module, and install the EU CRA module.
 * To meet the national law, read the law and the guidance of the authority. For example, in Finland, read the Cybersecurity Act (Kyberturvallisuuslaki) and the recommendations of Traficom.
 ======

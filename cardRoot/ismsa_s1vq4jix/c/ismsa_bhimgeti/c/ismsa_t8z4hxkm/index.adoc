@@ -4,14 +4,21 @@ Other modules and the rules of this module find cards by the field "Identifier" 
 
 * `ismsa_home`: the start page of the programme.
 * `ismsa_register_processes`: the Documents list.
-* `ismsa_register_central-controls`: the Activities list.
+* `ismsa_register_central-controls`: the list "Activities" of Foundation. The buttons of the libraries create the activities in it, and then move each activity of a step to the list of its area card.
+* `ismsa_register_area-activities`: the list "Activities" of the other area cards.
+* `ismsa_area_foundation`, `ismsa_area_assets`, `ismsa_area_risks`, `ismsa_area_operations`, and `ismsa_area_evaluation`: the area cards Foundation, Asset management, Risk management, Operations, and Evaluation and improvement.
+* `ismsa_area_central`, `ismsa_area_management`, `ismsa_area_assetsRisks`, and `ismsa_area_ai`: the area pages of a development version before 1.17.0. They stay in the old list "Activities" until you remove them.
 * `ismsa_register_incidents`: the Incidents list.
+* `ismsa_register_improvements`: the Improvements list, under the area card Evaluation and improvement.
 * `ismsa_register_compliance`: the Compliance requirements list.
 
 == The lists of the libraries
 
 * `ismsa_register_assets`, `ismsa_register_primary-assets`, `ismsa_register_supporting-assets`, and `ismsa_register_suppliers`: the Assets list and its parts.
 * `ismsa_register_risks`: the Risks list.
+* `ismsa_register_own-controls`: the list Own controls, for the controls that mitigate the risks.
+* `ismsa_register_primary-asset-risks`, `ismsa_register_data-asset-risks`, `ismsa_register_supporting-asset-risks`, `ismsa_register_information-system-risks`, `ismsa_register_device-risks`, `ismsa_register_supplier-risks`, and `ismsa_register_ai-tool-risks`: the parts of the Risks list. The lists of a programme made before version 1.17.0 do not have these identifiers.
+* `ismsa_register_security-roles`: the list Security roles of the security response and compliance basics library.
 * `ismsa_register_security-targets`, `ismsa_register_security-reviews`, and `ismsa_register_isms-tasks`: the lists of the information security management basics library. In the deprecated template (`ismsa/templates/moduleHome`), the task list has the identifier `ismsa_register_tasks`.
 * `ismsa_register_nis2`: the NIS2 requirements.
 * `ismsa_register_ai-tools` and `ismsa_register_ai-act`: the AI tools and the EU AI Act requirements.

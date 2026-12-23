@@ -1,4 +1,17 @@
 {{#each results}}
+{{#if (eq ../register "aiToolRisks")}}
+Record the risks of the AI tools here. An AI tool needs a risk only when its "Risk evaluation needed" is "Yes". A high-risk use always needs one.
+
+{{#createCards}}
+  "template": "ismsa/templates/aiRisk",
+  "buttonLabel": "Add an AI risk"
+{{/createCards}}
+
+{{#report}}
+    "name": "ismsa/reports/risksByAssetType",
+    "assetType": "ismsa/cardTypes/aiAsset"
+{{/report}}
+{{/if}}
 {{#if (eq ../register "aiTools")}}
 This list holds the AI tools and services that the organisation uses, and the AI features in other services. The active AI assets in this list are the approved AI tools of the AI policy. A tool that is not here, or that is a draft, is not approved for work.
 
@@ -21,16 +34,17 @@ Record the AI features of one service as one AI asset, for example one card for 
 
 NOTE: If an AI feature is part of a service that is already in an asset register, add the AI asset here too, and link it to the service.
 
-The activity "Manage the AI tools in use" is in the Activities list. The yearly review of the AI tools is in this list. The activity shows the review, or the button that creates it.
+The activity "Manage the AI tools in use" belongs to the area Asset management. The activity shows the yearly review of the AI tools, or the button that creates it.
 
 {{#report}}
   "name": "base/reports/childrenTable"
 {{/report}}
 {{/if}}
 {{#if (eq ../register "assets")}}
-An asset is anything that has value to the organisation and needs protection. This list holds the assets of the organisation in four subregisters:
+An asset is anything that has value to the organisation and needs protection. This list holds the assets of the organisation in these subregisters:
 
-* Primary assets: the business processes, functions, and services, and the information that they use.
+* Primary assets: the business processes, functions, and services.
+* Data assets: the information and data, for example customer data, personal data, and source code.
 * Supporting assets: the hardware, devices, software, roles, locations, and the organisational infrastructure, such as policies, procedures, and supporting ICT services. The AI tools are supporting assets too. The AI use basics library adds the AI tools list for them.
 * Suppliers: the external providers of products, processes, or services.
 * Security projects: the projects that develop custom software or hardware.
@@ -42,9 +56,18 @@ The subregisters can have more subregisters, if needed.
   "directOnly": true
 {{/report}}
 
+== Criticality of the assets
+
+Each asset needs its overall criticality. Choose here whether the other criticality fields are required too. For a light start, require only the overall criticality. Data assets then still need the criticality of confidentiality, integrity, and availability. You can require all the criticality fields later.
+
+{{#field}}
+  "field": "ismsa/fieldTypes/assetCriticalityRequirement",
+  "display": "row"
+{{/field}}
+
 == Activity and process
 
-The activity "Manage the assets of the organisation" is in the Activities list. The asset management process is in the Documents list. The activity shows the process, or the button that creates it.
+The activity "Manage the assets of the organisation" belongs to the area Asset management. The Documents list shows the asset management process. The activity shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/assetsByOwner"
@@ -64,7 +87,7 @@ Record the risks of the data assets here.
 {{/report}}
 {{/if}}
 {{#if (eq ../register "dataAssets")}}
-Data assets are the sets of information that the organisation must protect, for example customer data, personal data, and source code.
+Data assets are the sets of information that the organisation must protect, for example customer data, personal data, and source code. They have their own list, because the same data can be a primary asset in one organisation and a supporting asset in another.
 
 {{#createCards}}
   "template": "ismsa/templates/assetData",
@@ -127,8 +150,22 @@ Information systems support the primary assets. In addition to the fields that a
 
 NOTE: If an information system is already in another asset register, add a link to it here, and make sure that the other register has the necessary information.
 {{/if}}
+{{#if (eq ../register "ownControls")}}
+This list holds the own controls of the organisation: the measures that lower its risks. The button "Add a control" of a risk creates the control here, and links it to the risk. So the controls are in one place, and one control can lower several risks.
+
+To use a control for another risk too, link the control to that risk with "mitigates". The tasks of a treatment plan stay under their risk.
+
+{{#createCards}}
+  "template": "ismsa/templates/control",
+  "buttonLabel": "Add a control"
+{{/createCards}}
+
+{{#report}}
+  "name": "ismsa/reports/ownControls"
+{{/report}}
+{{/if}}
 {{#if (eq ../register "primaryAssetRisks")}}
-Record the risks of the primary assets here.
+Record the risks of the primary assets here. The risks of the data assets have their own list, "Risks related to data assets".
 
 {{#createCards}}
   "template": "ismsa/templates/risk",
@@ -136,7 +173,7 @@ Record the risks of the primary assets here.
 {{/createCards}}
 {{/if}}
 {{#if (eq ../register "primaryAssets")}}
-Primary assets are the core business processes, functions, and services, and the information that the business processes and activities of the organisation use.
+Primary assets are the core business processes, functions, and services. Record the information that they use in the list Data assets.
 
 The main purpose of asset management is to give the primary assets enough protection.
 
@@ -155,7 +192,7 @@ This list holds the information security risks of the organisation. Risk managem
 
 == Activity and process
 
-The activity "Manage information security risks" is in the Activities list. The risk management process is in the Documents list. The activity shows the process, or the button that creates it.
+The activity "Manage information security risks" belongs to the area Risk management. The Documents list shows the risk management process. The activity shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/riskOverview"

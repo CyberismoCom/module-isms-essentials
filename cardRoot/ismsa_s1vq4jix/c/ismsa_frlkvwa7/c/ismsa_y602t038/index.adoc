@@ -6,10 +6,13 @@ An incident (`ismsa/cardTypes/incident`) is a security event that has an impact 
 
 The workflow of an incident has the states Open, Analysed, Response in progress, Response completed, and Closed. An incident has a severity, a start date and time, and an end date and time.
 
+The incident template (`ismsa/templates/incident`) also creates the tasks "Incident response", "Incident communication", and "Post-incident actions". "Incident communication" has a checklist of the groups to inform, for example the authorities, the customers, and the employees.
+
 == What the rules check
 
-* An incident needs a start date and time.
+* An open incident needs the time "Detected at".
 * "Complete analysis" is denied while the incident has policy check failures.
+* A task of an incident that has a checklist cannot be closed as done until each item has a result, and a comment when the result needs one.
 
 == What you see
 

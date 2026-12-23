@@ -24,15 +24,15 @@ This governance programme has no activities in this area yet. To add them, add a
 [.{{this.tone}}]
 ====
 [discrete#activity_{{this.key}}]
-=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} - [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
 
 {{#if this.nextStep}}
 _The next step of the governance programme._
 
 {{/if}}
-{{this.stepText}}.
+{{#if this.stepText}}{{this.stepText}}.{{else}}{{{this.[base/fieldTypes/description]}}}{{/if}}
 
-{{{this.[base/fieldTypes/assessmentExplanation]}}}
+{{#if this.[base/fieldTypes/assessmentExplanation]}}{{{this.[base/fieldTypes/assessmentExplanation]}}}.{{/if}}
 
 {{#if (eq this.workflowState "Open")}}
 {{#report}}
@@ -52,7 +52,7 @@ _The next step of the governance programme._
 {{/if}}
 {{/each}}
 {{#each this.missing}}
-* [.badge.neutral]*Missing* {{{this.title}}}
+* [.badge.neutral]*Missing* {{{this.title}}}{{#if this.unidentified}}: a card that is made from its template has no identifier. The page of the activity tells what to do.{{/if}}
 {{/each}}
 
 {{#if this.canCreate}}
@@ -82,5 +82,33 @@ _The next step of the governance programme._
 * [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
 {{/each}}
 ====
+{{/if}}
+{{#if this.activityList}}
+
+Add an activity of your own to this area, if needed. Link its evidence to it with the link type "is evidenced by".
+
+{{#createCards}}
+  "template": "ismsa/templates/internalControl",
+  "buttonLabel": "Add an activity",
+  "cardKey": "{{this.activityList}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/if}}
+{{#if this.documents}}
+
+.Documents of this area
+[cols="3,1",options="header"]
+|===
+|Document |State
+{{#each this.documents}}
+|{{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+|{{this.state}}
+{{/each}}
+|===
+{{/if}}
+{{#if this.documentList}}
+
+The documents of all areas are in the list {{#xref}}"cardKey": "{{this.documentList}}"{{/xref}}. A planned document is linked to its activity, so it shows on the card of its area. To write a document that no activity plans, use the buttons of the list.
 {{/if}}
 {{/each}}

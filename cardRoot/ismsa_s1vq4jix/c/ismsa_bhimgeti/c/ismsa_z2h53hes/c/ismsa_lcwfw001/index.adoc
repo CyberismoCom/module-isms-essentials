@@ -1,0 +1,9 @@
+== Parameters
+
+* `ModuleDescription`: the name of the library
+* `Framework`: the framework of `ismsa_frameworkLibrary`, for example "iso27001"
+* `NotCovered`: a text about what the library does not cover, when the programme has the library of the framework
+
+== Description
+
+The section "Libraries" of the start page shows this text in place of the text `NotCovered` of `ismsa_libraryCoverage`, when the programme has the library of the framework. So the start page does not ask to add a library that the programme already has. ismsa gives the texts of its libraries for "iso27001". The ISMS pro module gives the library for "iso27001".

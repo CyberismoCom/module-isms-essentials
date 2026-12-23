@@ -1,0 +1,11 @@
+{
+  "rank": "0|c",
+  "workflowState": "Open",
+  "createdAt": "2026-12-18T07:09:48.898Z",
+  "links": [],
+  "cardType": "base/cardTypes/task",
+  "title": "Post-incident actions",
+  "templateCardKey": "ismsa_qr1ezzp2",
+  "lastUpdated": "2026-12-18T07:09:49.483Z",
+  "base/fieldTypes/owner": null
+}

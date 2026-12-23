@@ -1,0 +1,15 @@
+{
+    "rank": "0|b",
+    "workflowState": "Closed",
+    "createdAt": "2026-12-17T21:22:55.661Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/improvement",
+    "title": "Improvement test: closed nonconformity after its due date",
+    "templateCardKey": "ismsa_f2ne0a16",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-17T21:22:55.663Z",
+    "ismsa/fieldTypes/improvementKind": "nonconformity",
+    "ismsa/fieldTypes/improvementSource": "externalAudit",
+    "base/fieldTypes/dueDate": "2020-01-31",
+    "ismsa/fieldTypes/effectivenessReview": "The corrective action worked."
+}

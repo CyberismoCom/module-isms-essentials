@@ -1,0 +1,18 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-17T14:44:27.424Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "ismsa_lfrehnrd"
+        }
+    ],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "Test document N1: draft in Documents",
+    "templateCardKey": "ismsa_dqfyhzop",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/identifier": "ismsa_document_asset-management-process",
+    "lastUpdated": "2026-12-17T14:44:27.426Z"
+}

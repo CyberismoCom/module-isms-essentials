@@ -1,0 +1,10 @@
+{
+  "rank": "0|a",
+  "workflowState": "Open",
+  "createdAt": "2026-12-18T16:00:00.000Z",
+  "links": [],
+  "cardType": "base/cardTypes/task",
+  "title": "Test task O1: under a task with a stored owner",
+  "lastUpdated": "2026-12-18T16:00:00.000Z",
+  "base/fieldTypes/owner": null
+}

@@ -22,10 +22,10 @@
 %
 % The other homes used here:
 %
-% - L1 has a title, a scope description, an owner, all answers, and all libraries of its time.
-%   It is set up.
+% - L1 has a title, a scope description, an owner, all answers, and all libraries, with the
+%   Improvements list. It is set up.
 % - L6 has a title and an owner, but no scope description, no answers, and no libraries.
-% - L7 has all libraries, but no scope description.
+% - L7 has all libraries of its time, but no scope description and no Improvements list.
 % - L8 answers "no" to NIS2 and the CRA, so no question has a recommended answer.
 % - L5 has a library, but no scope description, one open question, and two library parts that
 %   are not added.
@@ -185,34 +185,35 @@ ismsa_fuIncidentRegister(Home) :-
 % Dashboard (E10-D15)
 %
 
-% L1 has the controls of four areas, and no AI controls.
+% L1 has the controls of the five areas, and no AI controls (E20-D18).
 
-ismsa_fuExpectArea("L1", "central").
-ismsa_fuExpectArea("L1", "management").
-ismsa_fuExpectArea("L1", "assetsRisks").
+ismsa_fuExpectArea("L1", "foundation").
+ismsa_fuExpectArea("L1", "evaluation").
+ismsa_fuExpectArea("L1", "assets").
+ismsa_fuExpectArea("L1", "risks").
 ismsa_fuExpectArea("L1", "operations").
 
 result(("FAIL area missing", Id, Area)) :-
     ismsa_fuExpectArea(Id, Area),
     ismsa_fuHome(Id, Home),
-    not ismsa_homeAreaProgress(Home, Area, _, _, _).
+    not ismsa_homeAreaProgress(Home, Area, _).
 
 result(("FAIL unexpected area", Id, Area)) :-
     ismsa_fuHome(Id, Home),
     Id = "L1",
-    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaProgress(Home, Area, _),
     not ismsa_fuExpectArea(Id, Area).
 
 result(("FAIL area value out of range", Id, Area, Value)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeAreaProgress(Home, Area, _, _, Value),
+    ismsa_homeAreaProgress(Home, Area, Value),
     not 0 <= Value <= 100.
 
 % Each tile opens a control of its area, in the same home.
 
 result(("FAIL tile has no control", Id, Area)) :-
     ismsa_fuHome(Id, Home),
-    ismsa_homeAreaProgress(Home, Area, _, _, _),
+    ismsa_homeAreaProgress(Home, Area, _),
     not ismsa_fuAreaControl(Home, Area).
 
 ismsa_fuAreaControl(Home, Area) :-
@@ -297,7 +298,7 @@ result(("FAIL step group without a rank", Group)) :-
 
 result(("FAIL step group without an area", Group)) :-
     ismsa_homeStepGroup(Group, _, _),
-    not ismsa_homeArea(Group, _, _, _).
+    not ismsa_homeStepGroupArea(Group, _).
 
 result(("FAIL two steps have the same key", K)) :-
     ismsa_homeStepKey(G1, O1, K),
@@ -309,9 +310,9 @@ result(("FAIL two steps have the same key", K)) :-
 %
 
 % L9 answers "yes" to NIS2. NIS2 recommends the four questions about the work. The ISMS includes
-% the asset risks, so that question has no default and shows "Yes, included in the ISMS".
+% the asset risks and the shared work, so these questions have no default and show "Yes, included
+% in the ISMS".
 
-ismsa_fuExpectDefault("L9", "centralWork").
 ismsa_fuExpectDefault("L9", "fullIsms").
 ismsa_fuExpectDefault("L9", "ownServices").
 
@@ -333,6 +334,10 @@ result(("FAIL unexpected default", Id, Question)) :-
 result(("FAIL asset risks should be included", "L9")) :-
     ismsa_fuHome("L9", Home),
     not ismsa_questionIncluded(Home, "assetRisks", _).
+
+result(("FAIL shared work should be included", "L9")) :-
+    ismsa_fuHome("L9", Home),
+    not ismsa_questionIncluded(Home, "centralWork", "the ISMS").
 
 result(("FAIL included question has an answer", "L9")) :-
     ismsa_fuHome("L9", Home),
@@ -380,22 +385,27 @@ result(("FAIL stored answer lost", Id, Question)) :-
 % ismsa_fuExpectAdd(HomeId, Template, IdentifierOfTheTarget)
 %
 
-% L9 needs five libraries and has none. Each of the seven parts has its extension point in the
+% L9 needs five libraries and has none. Each of the ten parts has its extension point in the
 % home, so the first run adds them all: the controls go to the control register, the registers to the
-% home card, and the NIS2 requirements to the compliance register.
+% home card, and the NIS2 requirements to the compliance register. The security roles wait for the
+% second run, because the first run adds their list.
 
 ismsa_fuExpectAdd("L9", "ismsa/templates/securityResponseAndComplianceControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/informationSecurityManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/informationSecurityManagementRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L9", "ismsa/templates/improvementActivity", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L9", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L9", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L9", "ismsa/templates/securityOperations", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L9", "ismsa/templates/securityRoleList", "ismsa_home").
 ismsa_fuExpectAdd("L9", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
-% L5 has the asset and risk management controls. The click adds only the two parts that are
-% missing.
+% L5 has the asset and risk management controls. The click adds only the three parts
+% that are missing.
 
 ismsa_fuExpectAdd("L5", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L5", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L5", "ismsa/templates/nis2Requirements", "ismsa_register_compliance").
 
 % L11 (ismsa_b9ndxx9h, made on 2026-12-02) answers "yes" to AI and to the asset risks, and has no
@@ -404,6 +414,7 @@ ismsa_fuExpectAdd("L5", "ismsa/templates/nis2Requirements", "ismsa_register_comp
 
 ismsa_fuExpectAdd("L11", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L11", "ismsa/templates/assetAndRiskRegisters", "ismsa_home").
+ismsa_fuExpectAdd("L11", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L11", "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L11", "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
 
@@ -413,6 +424,7 @@ ismsa_fuExpectAdd("L11", "ismsa/templates/aiActRequirements", "ismsa_register_co
 % not added again.
 
 ismsa_fuExpectAdd("L12", "ismsa/templates/assetAndRiskManagementControls", "ismsa_register_central-controls").
+ismsa_fuExpectAdd("L12", "ismsa/templates/ownControlList", "ismsa_home").
 ismsa_fuExpectAdd("L12", "ismsa/templates/aiUseControls", "ismsa_register_central-controls").
 ismsa_fuExpectAdd("L12", "ismsa/templates/aiActRequirements", "ismsa_register_compliance").
 ismsa_fuExpectAdd("L12", "ismsa/templates/aiToolRegister", "ismsa_register_supporting-assets").
@@ -420,8 +432,14 @@ ismsa_fuExpectAdd("L12", "ismsa/templates/aiToolRegister", "ismsa_register_suppo
 ismsa_fuHome("L11", ismsa_b9ndxx9h).
 ismsa_fuHome("L12", ismsa_j2whjt1j).
 
-% The homes with expectations get exactly the expected parts. The other homes get no parts: L1,
-% L7, and L8 have all their libraries, so a second click creates nothing, and L6 has no answers.
+% L7 has the activity "Handle nonconformities and improvements", but not the Improvements list
+% that the activity plans as evidence, as a programme that got the activity from the button of the
+% library in version 1.17.0 (E20-D30). The button creates the list on the home card.
+
+ismsa_fuExpectAdd("L7", "ismsa/templates/improvementList", "ismsa_home").
+
+% The homes with expectations get exactly the expected parts. The other homes get no parts: L1
+% and L8 have all their libraries, so a second click creates nothing, and L6 has no answers.
 
 ismsa_fuAdd(Id, Template, Point) :-
     ismsa_fuHome(Id, Home),
@@ -479,13 +497,13 @@ result(("FAIL order of a part", Id, Template, Order)) :-
 
 % The button of one library in the section "Libraries" (ismsa/reports/installLibraries) uses
 % ismsa_libraryPartToAdd/4 without the answers. L6 has no answers and no libraries, so each part
-% that has its extension point in the home can be added with the button of its library: nine
+% that has its extension point in the home can be added with the button of its library: 12
 % parts. The register "AI tools" is not one of them, because L6 has no asset register yet.
 
 result(("FAIL parts of the library buttons of L6", Actual)) :-
     ismsa_fuHome("L6", Home),
     Actual = #count { T : ismsa_libraryPartToAdd(Home, _, T, _) },
-    Actual != 9.
+    Actual != 12.
 
 result(("FAIL the AI tools register of L6 without an asset register")) :-
     ismsa_fuHome("L6", Home),
@@ -502,15 +520,19 @@ result(("FAIL the AI tools register of L6 without an asset register")) :-
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/aiUseControls").
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/aiActRequirements").
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/ownControlList").
 ismsa_fuExpectButton("L11", "the AI use basics library", "ismsa/templates/assetAndRiskRegisters").
 ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/ownControlList").
 ismsa_fuExpectButton("L11", "the asset and risk management library", "ismsa/templates/assetAndRiskRegisters").
 
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiUseControls").
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiActRequirements").
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/aiToolRegister").
 ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L12", "the AI use basics library", "ismsa/templates/ownControlList").
 ismsa_fuExpectButton("L12", "the asset and risk management library", "ismsa/templates/assetAndRiskManagementControls").
+ismsa_fuExpectButton("L12", "the asset and risk management library", "ismsa/templates/ownControlList").
 
 ismsa_fuButton(Id, Library, Template) :-
     ismsa_fuHome(Id, Home),
@@ -568,6 +590,17 @@ ismsa_fuStoredAndIncluded :-
     ismsa_fuHome("L1", Home),
     ismsa_homeAnswer(Home, "assetRisks", _),
     ismsa_questionIncluded(Home, "assetRisks", _).
+
+% The question about ISO/IEC 27001 shows only when a module gives it a library (E20-D22). No
+% module of this project gives one, so the home asks seven questions, and L1 and L8 stay set up.
+% tests/framework-library.lp tests the question with a library.
+
+result(("FAIL ISO/IEC 27001 question without a library")) :-
+    ismsa_homeQuestion("iso27001", _).
+
+result(("FAIL ISO/IEC 27001 question in the set-up without a library", Id)) :-
+    ismsa_fuHome(Id, Home),
+    ismsa_homeQuestionDone(Home, "iso27001").
 
 %
 % The default title of the governance programme (E16-D11)

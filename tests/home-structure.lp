@@ -10,13 +10,15 @@
 % an older programme, and the button of the dashboard has work to do. The activity "Protect
 % records" has a document with a review task under it, as after the move. "Documents" has a
 % review without an identifier, which is not evidence in this programme. The activity "Assign
-% the security roles" is already on its page (Management), as after the move.
+% the security roles" is on the page Management.
 
-% The activities move to the pages of their areas: the activities of the step "Shared work" to
-% Shared work. "Assign the security roles" (the step "Get started") is already on Management, so
-% it does not move.
-ismsa_expectActivityMove(ismsa_m72tyk05, ismsa_8l8xiam4).
-ismsa_expectActivityMove(ismsa_kw2h7vr9, ismsa_8l8xiam4).
+% The activities move to the pages of their areas (E20-D18). The old page "Shared work" is the
+% page of Foundation, and the old page "Management" is the page of Evaluation and improvement.
+% The two activities of notifications go to Operations. "Assign the security roles" (the step
+% "Get started") goes from Management to Foundation.
+ismsa_expectActivityMove(ismsa_m72tyk05, ismsa_f2z31xqc).
+ismsa_expectActivityMove(ismsa_kw2h7vr9, ismsa_f2z31xqc).
+ismsa_expectActivityMove(ismsa_nm6ax9jg, ismsa_8l8xiam4).
 ismsa_expectActivityMove(ismsa_yiikr5w1, ismsa_8l8xiam4).
 ismsa_expectActivityMove(ismsa_wetcdils, ismsa_8l8xiam4).
 ismsa_expectActivityMove(ismsa_rqmg1z45, ismsa_8l8xiam4).
@@ -45,7 +47,7 @@ ismsa_expectCurrentDocumentCount(ismsa_cqt2nqt9, 3).
 ismsa_expectHiddenAndCounted(ismsa_mnxaqf7y).
 ismsa_expectHiddenAndCounted(ismsa_66hp2hjp).
 
-ismsa_expectMoveCount(ismsa_cqt2nqt9, 6).
+ismsa_expectMoveCount(ismsa_cqt2nqt9, 7).
 
 result(("FAIL activity move", Control, Page)) :-
     ismsa_expectActivityMove(Control, Page),
@@ -70,6 +72,21 @@ result(("FAIL move count", Home, N)) :-
         Card : ismsa_evidenceToMove(Home, Card, _)
     },
     N != Expected.
+
+% A new home without area cards has no list "Documents": it keeps the list "Processes" of the
+% older template. Test homes ismsa_g04dsanv and ismsa_qu1v00mj are such homes.
+
+result(("FAIL a home without area cards has a Documents list", Home, Register)) :-
+    Home = (ismsa_g04dsanv; ismsa_qu1v00mj),
+    ismsa_homeDocumentList(Home, Register).
+
+result(("FAIL fixture: the home is not new", Home)) :-
+    Home = (ismsa_g04dsanv; ismsa_qu1v00mj),
+    not ismsa_newHome(Home).
+
+result(("FAIL fixture: the home has area cards", Home)) :-
+    Home = (ismsa_g04dsanv; ismsa_qu1v00mj),
+    ismsa_homeHasAreaCards(Home).
 
 result(("FAIL document list", Home, Register)) :-
     ismsa_expectDocumentList(Home, Register),
@@ -123,10 +140,11 @@ result(("FAIL fixture missing", Card)) :-
 
 % The list "Activities" counts its activities, which the tree hides, and shows their progress
 % (ismsa_internalControlInRegister in ismsa/calculations/centralControls). The list has the six
-% activities of the library and one activity that is in no step.
+% activities of the security response and compliance basics library, the three activities of the
+% asset and risk management library, and one activity that is in no step.
 result(("FAIL activities in the list", N)) :-
     N = #count { C : ismsa_internalControlInRegister(ismsa_9lqq86kd, C) },
-    N != 7.
+    N != 10.
 
 result(("FAIL no progress for the list Activities")) :-
     not field(ismsa_9lqq86kd, "progress", _).
@@ -216,32 +234,29 @@ result(("FAIL list with only a hidden list is not empty", ismsa_st3e400n)) :-
 % activity of the area. The button "Add the area pages" puts them in the list "Activities" of a
 % programme that has activities and no pages, and ranks each page after the page before it.
 
-ismsa_expectAreaTarget(ismsa_cqt2nqt9, "central", ismsa_8l8xiam4).
-ismsa_expectAreaTarget(ismsa_cqt2nqt9, "management", ismsa_ypd84zjk).
-ismsa_expectAreaTarget(ismsa_g04dsanv, "management", ismsa_a5lhc901).
-ismsa_expectAreaTarget(ismsa_g04dsanv, "central", ismsa_owq3iyol).
+ismsa_expectAreaTarget(ismsa_cqt2nqt9, "foundation", ismsa_8l8xiam4).
+ismsa_expectAreaTarget(ismsa_cqt2nqt9, "operations", ismsa_f2z31xqc).
+ismsa_expectAreaTarget(ismsa_g04dsanv, "foundation", ismsa_a5lhc901).
+ismsa_expectAreaTarget(ismsa_g04dsanv, "operations", ismsa_owq3iyol).
 
 result(("FAIL area target", H, A, C)) :-
     ismsa_expectAreaTarget(H, A, C),
     not ismsa_homeAreaTarget(H, A, C).
 
-result(("FAIL area pages target", ismsa_g04dsanv)) :-
-    not ismsa_homeAreaPagesTarget(ismsa_g04dsanv, ismsa_ijixh4rd).
+% The button of the dashboard adds the area cards to the programmes without them: the older
+% programme L1, and S5 with the area pages of a development version before 1.17.0
+% (ismsa_homeNeedsTopAreaCards).
 
-result(("FAIL area pages target in a programme with pages", ismsa_cqt2nqt9)) :-
-    ismsa_homeAreaPagesTarget(ismsa_cqt2nqt9, _).
+result(("FAIL no area cards target", Home)) :-
+    Home = (ismsa_g04dsanv; ismsa_cqt2nqt9),
+    not ismsa_homeNeedsTopAreaCards(Home).
 
-ismsa_expectPageRank(2, ismsa_ypd84zjk, ismsa_8l8xiam4).
-ismsa_expectPageRank(3, ismsa_wcpc9gb4, ismsa_ypd84zjk).
-ismsa_expectPageRank(4, ismsa_f2z31xqc, ismsa_wcpc9gb4).
-ismsa_expectPageRank(5, ismsa_otzz5cyy, ismsa_f2z31xqc).
-
-result(("FAIL page rank", N, C, A)) :-
-    ismsa_expectPageRank(N, C, A),
-    not ismsa_homeAreaPageRank(ismsa_cqt2nqt9, N, C, A).
-
+% The old page Management has no step of Evaluation and improvement in S5. It stays visible
+% without progress while it holds the activity "Assign the security roles", which the button
+% moves to Foundation.
 result(("FAIL no progress on the page", Page)) :-
     ismsa_expectVisiblePage(Page),
+    Page != ismsa_ypd84zjk,
     not field(Page, "progress", _).
 
 % An activity in no step gets the key 100000 for its evidence (ismsa_evidenceActivity in
@@ -273,26 +288,28 @@ result(("FAIL document list progress value", Register, V)) :-
 % does not go under an activity
 result(("FAIL move in a programme without area pages", Home, Card)) :-
     ismsa_activityToMove(Home, Card, _),
-    not ismsa_homeHasAreaPages(Home).
+    not ismsa_homeHasAreaCards(Home).
 
 result(("FAIL move in a programme without area pages", Home, Card)) :-
     ismsa_evidenceToMove(Home, Card, _),
-    not ismsa_homeHasAreaPages(Home).
+    not ismsa_homeHasAreaCards(Home).
 
 result(("FAIL evidence under an activity without area pages", Control, Evidence)) :-
     ismsa_evidenceTarget(Control, Evidence, Card),
     base_projectCardType(Card, "ismsa/cardTypes/internalControl"),
     ismsa_closestHome(Control, Home),
-    not ismsa_homeHasAreaPages(Home).
+    not ismsa_homeHasAreaCards(Home).
 
 
 % The tree hides the page of an area that has no step in the programme (ismsa/calculations/homeSteps).
-% The fixture has only the security response and compliance basics library, so the pages of
-% Assets and risks, Operations, and AI are hidden. The rule must not read the progress of the
-% area: that makes a cycle through hiddenInTreeView, and a large project then takes minutes to
-% calculate.
-ismsa_expectHiddenPage(ismsa_wcpc9gb4).
-ismsa_expectHiddenPage(ismsa_f2z31xqc).
+% The fixture has the security response and compliance basics library and the asset and risk
+% management library. Operations has the two activities of notifications (E20-D18), so its page
+% is visible. The page AI is hidden. The page "Assets and risks"
+% of this older programme is the page of the two areas Assets and Risks, and it is visible. The
+% rule must not read the progress of the area: that makes a cycle through hiddenInTreeView, and
+% a large project then takes minutes to calculate.
+ismsa_expectVisiblePage(ismsa_wcpc9gb4).
+ismsa_expectVisiblePage(ismsa_f2z31xqc).
 ismsa_expectHiddenPage(ismsa_otzz5cyy).
 ismsa_expectVisiblePage(ismsa_8l8xiam4).
 ismsa_expectVisiblePage(ismsa_ypd84zjk).

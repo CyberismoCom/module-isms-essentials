@@ -1,0 +1,13 @@
+{
+    "rank": "0|zk",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-18T07:47:52.408Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_libraryEvidence(EvidenceIdentifier, ModuleDescription)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-18T07:48:06.701Z",
+    "base/fieldTypes/category": "Activities",
+    "base/fieldTypes/briefDescription": "Planned evidence that only a library needs",
+    "lastTransitioned": "2026-12-18T07:48:06.701Z"
+}

@@ -56,14 +56,19 @@ childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures") :-
     ismsa_activity({{cardKey}}),
     base_policyCheckFailure({{cardKey}}, _, Title, Message).
 
-resultField(("ownFailure", Title, Message), "message", Message, "shortText") :-
-    childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures").
+% A check of an empty list has a neutral chip, and other checks a red one
+% (ismsa_activityFailureAssessment in ismsa/calculations/internalControl).
+
+resultFields(("ownFailure", Title, Message),
+    "message", Message, "shortText",
+    "label", Label, "shortText",
+    "tone", Tone, "shortText") :-
+    childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures"),
+    ismsa_activityFailureAssessment({{cardKey}}, Title, Message, Assessment),
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label),
+    ismsa_assessmentTone(Assessment, Tone).
 
 order(2, "ownFailures", 1, "message", "ASC").
-
-resultField({{cardKey}}, "notOkLabel", Label, "shortText") :-
-    ismsa_activity({{cardKey}}),
-    field(("base/fieldTypes/assessment", "notOk"), "enumDisplayValue", Label).
 
 % Evidence that no longer counts, such as an archived document or a superseded review
 
@@ -93,19 +98,42 @@ resultFields(("missing", Identifier),
 
 order(2, "missing", 1, "title", "ASC").
 
+% The cards made from the template of the missing evidence without its identifier
+% (ismsa_activityUnidentifiedEvidence). The block points to them, and the button goes to a
+% collapsible block, so that nobody creates a second card by mistake.
+
+childResultCollection(("missing", Identifier), "unidentified") :-
+    childResult({{cardKey}}, ("missing", Identifier), "missing").
+
+childResult(("missing", Identifier), Card, "unidentified") :-
+    ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, Card).
+
+order(3, "unidentified", 1, "title", "ASC").
+
 % A button for each piece of planned evidence. The page shows the buttons for missing
-% evidence first, and the buttons that replace existing evidence apart, so that the user
-% does not create a duplicate by mistake.
+% evidence and for expired reviews (ismsa_activityReviewExpired) first, and the buttons that replace existing evidence apart, so that the user
+% does not create a duplicate by mistake. A programme has one list of each kind (ismsa_listArea in
+% ismsa/calculations/homeStructure), so a list that exists has no button.
 
 childResultCollection({{cardKey}}, "create") :- ismsa_activity({{cardKey}}).
+childResultCollection({{cardKey}}, "createAnyway") :- ismsa_activity({{cardKey}}).
 childResultCollection({{cardKey}}, "replace") :- ismsa_activity({{cardKey}}).
 
 ismsa_asCreateGroup(Identifier, "create") :-
     ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
-    ismsa_activityMissingEvidence({{cardKey}}, Identifier, _).
+    ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    not ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, _).
+ismsa_asCreateGroup(Identifier, "create") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    ismsa_activityReviewExpired({{cardKey}}, Identifier).
+ismsa_asCreateGroup(Identifier, "createAnyway") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, _).
 ismsa_asCreateGroup(Identifier, "replace") :-
     ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
-    not ismsa_activityMissingEvidence({{cardKey}}, Identifier, _).
+    not ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    not ismsa_activityReviewExpired({{cardKey}}, Identifier),
+    not ismsa_listArea(Identifier, _).
 
 childResult({{cardKey}}, (Group, Identifier), Group) :-
     ismsa_asCreateGroup(Identifier, Group).
@@ -118,4 +146,5 @@ resultFields((Group, Identifier),
     ismsa_activityCreate({{cardKey}}, Identifier, Template, ButtonLabel, Target).
 
 order(2, "create", 1, "buttonLabel", "ASC").
+order(2, "createAnyway", 1, "buttonLabel", "ASC").
 order(2, "replace", 1, "buttonLabel", "ASC").

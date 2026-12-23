@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-17T15:24:02.761Z",
+    "links": [],
+    "cardType": "base/cardTypes/reviewTask",
+    "title": "Test review task N1: under the passed review",
+    "templateCardKey": "base_wp19dy3m",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-17T15:24:02.763Z"
+}

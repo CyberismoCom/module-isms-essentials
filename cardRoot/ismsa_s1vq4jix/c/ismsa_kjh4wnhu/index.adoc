@@ -25,7 +25,7 @@ The start page of a new programme opens with the guided set-up. It has five step
 . Name the governance programme. Change the title "Untitled governance programme", for example to "Security programme of Acme Ltd".
 . Describe the scope.
 . Set the owner of the programme. The owner of the programme is also the owner of its lists, activities, evidence, and records, until someone changes the owner of a card.
-. Answer the seven questions in the section "Libraries".
+. Answer the questions in the section "Libraries".
 . Click "Add the libraries and finish the set-up". The button adds the libraries that you chose.
 
 After the last step, the start page shows the dashboard of the programme. If a step before the libraries is still open, the dashboard shows it as a notice.
@@ -36,7 +36,8 @@ The buttons work in the app. An exported site or document does not show them.
 
 The dashboard shows the progress of each area of work and the next steps. The section "All steps" lists every step of the libraries that you added.
 
-. Open each activity in the Activities list, and create its planned evidence with the button in the activity. See xref:ismsa_9wa36kf7.adoc[Activities].
+. Open each area card, for example Foundation, and create the planned evidence of its activities with the buttons on the card. See xref:ismsa_9wa36kf7.adoc[Activities].
 . Fill in the Assets list and the Risks list, if you added the asset and risk management library. See xref:ismsa_2hdy0zgv.adoc[Assets] and xref:ismsa_tg81fgm1.adoc[Risks].
 . Record incidents and near misses in the Incidents list. See xref:ismsa_y602t038.adoc[Incidents and near misses].
-. Follow the open compliance requirements on the start page. See xref:ismsa_u79kcshn.adoc[Compliance requirements].
+. Follow the open compliance requirements under "Owners and status" on the start page. See xref:ismsa_u79kcshn.adoc[Compliance requirements].
+. Record the nonconformities and the improvement ideas in the Improvements list. See xref:ismsa_4gcya2ii.adoc[Improvements].

@@ -1,8 +1,8 @@
-The Assets list holds what the organisation must protect: the primary assets, such as information and services, and the supporting assets, such as systems, devices, and suppliers.
+The Assets list holds what the organisation must protect: the primary assets, such as business processes and services, the data assets, and the supporting assets, such as systems, devices, and suppliers.
 
 == How the cards work together
 
-The module has these card types for assets: generic asset, information system, data asset, device, supplier, and AI asset. Each asset has an owner, a criticality, and the field "Risk evaluation needed". A risk is linked to its asset, and the graph views `ismsa/graphViews/asset`, `ismsa/graphViews/risk`, and `ismsa/graphViews/control` show how the assets and risks connect with the activities, controls, and security requirements that mitigate the risks.
+The module has these card types for assets: generic asset, information system, data asset, device, supplier, and AI asset. Each asset has an owner, a criticality, and the field "Risk evaluation needed". A risk is linked to its asset. The button of an asset (`ismsa/reports/createAssetRisk`) creates the risk in the matching list of the Risks list, for example "Risks related to devices", and links it to the asset. The graph views `ismsa/graphViews/asset`, `ismsa/graphViews/risk`, and `ismsa/graphViews/control` show how the assets and risks connect with the activities, controls, and security requirements that mitigate the risks.
 
 The workflow of an asset has the states Draft, Active, and Inactive.
 
@@ -12,6 +12,8 @@ An AI asset is an AI tool or service that the organisation uses, or an AI featur
 
 * "Activate" is denied until the asset has an owner.
 * Every asset needs the overall asset criticality and "Risk evaluation needed".
+* An asset with a high overall criticality shows a notification while "Risk evaluation needed" is "No", unless the asset is inactive.
+* The field "Asset criticality requirement" (`ismsa/fieldTypes/assetCriticalityRequirement`) of the Assets list says whether the other criticality fields are required too. With "Overall criticality required", or without a value, only the data assets need more: the criticality of confidentiality, integrity, and availability. With "All criticality fields required", each asset needs all the criticality fields of its card type. "Not applicable" is an accepted answer. You can start with the overall criticality and require the other fields later.
 * An information system also needs access control, backups, security updates, and logging and monitoring. Other card types of assets have required fields of their own.
 * An AI asset needs the fields of its assessment: the information allowed, the training data use, the EU AI Act risk category, and the human oversight. A prohibited use fails a policy check. A high-risk use needs a risk evaluation, and it shows a notification that the management must approve it.
 
@@ -20,3 +22,5 @@ A module can turn off these checks for one asset with `ismsa_disableAssetControl
 == What you see
 
 An asset with a missing required field shows the policy check failure and the error status indicator. The Assets list shows its progress.
+
+The area card Asset management and the tile Asset management of the dashboard show the share of the assets in use that are evaluated. An asset is evaluated when it is classified, it has an owner, and it passes its policy checks. The area card also counts the assets in use by kind, and lists the assets that need work.

@@ -1,0 +1,14 @@
+{
+    "rank": "0|d",
+    "workflowState": "Treatment planned",
+    "createdAt": "2026-12-17T21:50:43.038Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/risk",
+    "title": "Test risk C1: treatment planned, failed checks, over the acceptable level",
+    "templateCardKey": "ismsa_cu9vhbb0",
+    "lastUpdated": "2026-12-17T21:50:43.039Z",
+    "base/fieldTypes/owner": "r@example.com",
+    "ismsa/fieldTypes/riskInitialLikelihood": "high",
+    "ismsa/fieldTypes/riskInitialImpact": "high",
+    "base/fieldTypes/informationClassification": "internal"
+}

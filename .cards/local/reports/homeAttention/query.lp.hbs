@@ -87,24 +87,53 @@ resultField(result, "riskCount", N, "integer") :-
     ismsa_haHome(Home),
     N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) }.
 
+% Open risks without a risk level
+
+childResultCollection(result, "unassessedRisks").
+
+childResult(result, ("unassessedRisk", Risk), "unassessedRisks") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskUnassessed(Home, Risk).
+
+resultField(("unassessedRisk", Risk), "card", Risk, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskUnassessed(Home, Risk).
+
+resultField(("unassessedRisk", Risk), "order", Title, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homeRiskUnassessed(Home, Risk),
+    field(Risk, "title", Title).
+
+resultField(result, "unassessedRiskCount", N, "integer") :-
+    ismsa_haHome(Home),
+    N = #count { Risk : ismsa_homeRiskUnassessed(Home, Risk) }.
+
 % Failed policy checks
 
 childResultCollection(result, "failures").
 
-% One row for each failure, as in the count. A card can have several failures with the same
-% title and other messages, so the row shows the message too.
+% One row for each card, with its failures under it (2026-12-22). A card can have several failures
+% with the same title and other messages, so a failure shows the message too. The count is the
+% number of failures.
 
-childResult(result, ("failure", Card, Category, Title, Message), "failures") :-
+childResult(result, ("failures", Card), "failures") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, _, _, _).
+
+resultFields(("failures", Card),
+    "card", Card, "shortText",
+    "order", CardTitle, "shortText") :-
+    ismsa_haHome(Home),
+    ismsa_homePolicyFailure(Home, Card, _, _, _),
+    field(Card, "title", CardTitle).
+
+childResult(("failures", Card), ("failure", Card, Category, Title, Message), "checks") :-
     ismsa_haHome(Home),
     ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
 
-resultFields(("failure", Card, Category, Title, Message),
-    "card", Card, "shortText",
-    "check", Title, "shortText",
-    "order", CardTitle, "shortText") :-
+resultField(("failure", Card, Category, Title, Message), "check", Title, "shortText") :-
     ismsa_haHome(Home),
-    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
-    field(Card, "title", CardTitle).
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
 
 resultField(("failure", Card, Category, Title, Message), "message", Message, "shortText") :-
     ismsa_haHome(Home),
@@ -148,4 +177,5 @@ order(2, "activities", 1, "order", "ASC").
 order(2, "incidents", 1, "order", "ASC").
 order(2, "risks", 1, "order", "ASC").
 order(2, "failures", 1, "order", "ASC").
+order(3, "checks", 1, "check", "ASC").
 order(2, "reviews", 1, "order", "ASC").

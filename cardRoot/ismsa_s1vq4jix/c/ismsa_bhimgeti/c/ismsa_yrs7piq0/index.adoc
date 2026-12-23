@@ -2,22 +2,42 @@
 
 The assertion tests are in the folder `tests` of the module repository:
 
-* `tests/central-controls.lp`: the shared activities and their evidence.
+* `tests/central-controls.lp`: the shared activities and their evidence, and the calculated owner of the tasks.
 * `tests/activity-status.lp`: the status block of an activity, its evidence, and its buttons.
-* `tests/home-structure.lp`: the area pages, the moves, the Documents list, and what the tree hides and the counts include.
-* `tests/home-attention.lp`: the block "Needs attention" of the dashboard.
+* `tests/home-area-cards.lp`: the area cards at the top of a new programme, the hidden list "Activities" of each area, and the page "Assets and risks" of an older programme.
+* `tests/area-cards-content.lp`: the content measures of the tiles Asset management and Risk management, the same value in the tree, and the place of a new role in a programme with area cards.
+* `tests/area-cards-conditions.lp`: conditions of the rules of the area cards that the test programmes do not reach. The test adds its own cards as facts.
+* `tests/home-structure.lp`: the area pages of a development version before 1.17.0, the moves, the Documents list, and what the tree hides and the counts include.
+* `tests/home-attention.lp`: the block "Needs attention" of the dashboard, the activities whose own policy check fails, the chip of each failed check of an activity, and the open risks without a risk level.
+* `tests/empty-list-checks.lp`: a check of an empty list, such as an empty AI tools list, does not make an activity "Needs attention".
 * `tests/export-counts.lp`: the counts in an export, which leaves out the test content. Run it with `-c exportedSite`.
 * `tests/cra-guidance.lp`: the CRA guidance in the activities.
-* `tests/home-libraries.lp`: the libraries of the governance programme.
+* `tests/home-libraries.lp`: the libraries of the governance programme, and the conflicts of duties of a document.
 * `tests/home-first-use.lp`: the set-up of a new programme, its steps, and its tiles.
-* `tests/home-register-order.lp`: the order of the lists of a programme.
-* `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules.
+* `tests/home-register-order.lp`: the order of the lists of a programme, and of the lists under each area card.
+* `tests/framework-library.lp` and `tests/library-of-another-module.lp`: libraries of other modules, and the question about ISO/IEC 27001.
+* `tests/isms-basics-includes.lp`: the information security management basics library includes the security response and compliance basics library, and a library replaces planned evidence (`ismsa_evidenceReplacedBy`).
+* `tests/library-coverage.lp`: the text "Does not cover" of a library when the programme has the library of a framework, and the reasons "needed by" of a library that is added only because other libraries include it.
 * `tests/ai-tools-register.lp`: the AI tools list.
+* `tests/improvements.lp`: the Improvements list, its assessment, the overdue nonconformities, and the activity "Handle nonconformities and improvements". An empty list, or a list with only improvements without a kind or with the default title, is not evidence of the activity.
 * `tests/internal-control.lp`: the assessment of activities.
 * `tests/security-requirements.lp`: assessed security requirements.
 * `tests/risk-acceptance.lp`: the acceptance of risks.
-* `tests/soa-review.lp`: the review rules of the Statement of Applicability.
+* `tests/risk-status.lp`: the assessment of a risk in each workflow state, with and without a failed policy check, and an overridden assessment.
+* `tests/asset-risk-lists.lp`: the list in which the button of an asset creates its risk, and the list for the risks of the AI tools in the AI use basics library.
+* `tests/own-controls.lp`: the list Own controls, in which the button of a risk creates a control, and the library that adds it.
+* `tests/incident-checklist.lp`: the checklist of the groups to inform about an incident, the template of the incident, and the table of the open tasks and targets. It also loads the query of the report `tasksByOwner`.
+* `tests/security-roles.lp`: the list Security roles, the roles that move to it, and the button for a new review when a review has expired, and the next action of a review.
+* `tests/expired-review-button.lp`: the group of the button for an expired review in the status block. It also loads the query of the report `activityStatus`.
+* `tests/tasks-by-owner.lp`: the table of the open tasks and targets in a governance programme, and the recurring tasks in the progress of a list. It also loads the query of the report `tasksByOwner`.
+* `tests/required-fields.lp`: the required criticality fields of the assets, the notification of a critical asset without a risk evaluation, the due date of a nonconformity, the notification of a risk without an asset, and the target date of a control.
+* `tests/incident-times.lp`: the time fields of an incident. "Detected at" is required, and "Start date and time" is not.
+* `tests/unidentified-evidence.lp`: a document made from the template of planned evidence without its identifier, its notification, the programme that it belongs to, and an activity that is not needed. It also loads the queries of the reports `activityStatus` and `areaPage`, and checks that they have no button for the evidence in the main group.
+* `tests/control-implementation.lp`: the links from the activities to the Annex A controls, and that each mapping names a template of a control and of an activity.
+* `tests/continuity-testing.lp`: the checks of the assets that the organisation tests (a passed test of the right kind from the last 365 days), the check of the continuity activity of the same programme, and the notification of a high-criticality asset without a decision.
+* `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
+* `tests/partial-implementation.lp`: a requirement whose planned activities cover only a part of it (`ismsa_plannedImplementationPartial`).
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.
 * `tests/compliance-score-programme.lp`: the score of the project work for a project that is linked to its governance programme in the same workspace.
 
@@ -28,12 +48,34 @@ cyberismo calc run tests/central-controls.lp
 cyberismo calc run -c exportedSite tests/export-counts.lp
 ----
 
+A test that checks the query of a report has another command on its first line, for example `tests/unidentified-evidence.lp`. The helper `tests/lib/with-report-queries.sh` adds the queries of the reports to the test, with the card key filled in.
+
 The tests pass when the "results" array is empty and "error" is null. Each result is one failed assertion.
 
 The shell test `tests/module-documentation-links.sh` checks that the content of the documentation cards refers only to documentation cards, and not to the test content. Run it from the root of the repository. It passes when it prints "PASS".
 
 ----
 tests/module-documentation-links.sh
+----
+
+The test `tests/improvements-reports.py` renders the reports of the Improvements list and the button "Record an improvement". It passes when it prints "PASS".
+
+The test `tests/area-cards-migration.py` copies the project to a temporary folder and runs the programs of the button "Add the area cards" on two test programmes: S5, with the area pages of a development version before 1.17.0, and L1, an older programme. Then it checks that nothing is left to move, that each activity is in the list of its area, and that the progress, the assessments, and "Needs attention" do not change. It takes a few minutes. It passes when it prints "PASS".
+
+----
+python3 tests/area-cards-migration.py
+----
+
+The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Asset management and Risk management, the summaries on the cards Asset management and Risk management, the documents on an area card, and that the card Documents has the buttons that create documents and the area card has none. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It checks the reason "needed by" in the last step of the guided set-up (programmes L10 and L11), the text "Does not cover" and the coverage section of a programme without the ISO/IEC 27001 library (programme L1), and the chips of the failed checks in the status block of an activity and on the Risks card (programmes N1 and L1). It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
+
+----
+python3 tests/area-cards-reports.py
+----
+
+The test `tests/report-card-keys.py` reads the templates of the reports, and checks that a button in a loop knows its card. The command-line tool does not render buttons, so no other test checks this. It passes when it prints "PASS".
+
+----
+python3 tests/report-card-keys.py
 ----
 
 == Test content

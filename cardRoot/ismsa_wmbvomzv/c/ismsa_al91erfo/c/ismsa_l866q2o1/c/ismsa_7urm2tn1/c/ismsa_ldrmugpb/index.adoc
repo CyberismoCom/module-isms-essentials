@@ -36,7 +36,7 @@ The main services/uses cases of the #add company, system or product# are:
 
 * #add services/use cases#
 
-The stakeholders of the #add company, system or product# with there needs and expectation are listed in the following table.
+The stakeholders of the #add company, system or product# with their needs and expectations are listed in the following table.
 
 [cols="1,2"]
 |===
@@ -440,9 +440,9 @@ This section should define the scope of the information security management syst
 
 [cols="1,1,3"]
 |===============
-|Version {set:cellbgcolor:F4F4F4} | Date | Changes/Author
+|Version {set:cellbgcolor:#F4F4F4} | Date | Changes/Author
 
-| 1.0 {set:cellbgcolor:white}
+| 1.0 {set:cellbgcolor:#FFFFFF}
 | #TODO <add date>#
 | First version created by #N.N#
 
