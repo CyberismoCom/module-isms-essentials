@@ -12,6 +12,8 @@ An approved or archived statement still shows the current data of the controls, 
 
 Deprecated: the template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`). The ISO/IEC 27001 library of ISMS pro 2.0 has the 93 controls with an automatic assessment. Existing lists work as before.
 
+Deprecated: the template "NIS2 basic hygiene practices" (`ismsa/templates/nis2BasicHygiene`) and the report with its button (`ismsa/reports/addControlRegisterNis2`). Only the deprecated ISMS home uses them. In a governance programme, the yearly checklist of the activity "Apply basic security practices" has the same practices, except the asset management, and the incident management and business continuity, which have their own activities. The NIS2 basics library has the requirements of NIS2. Existing lists work as before, and the next major version removes the template and the report.
+
 The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) stay for the own controls of the organisation and for the risk treatment. The statement of ISMS pro reads them.
 
 Changes for modules that extend this one:

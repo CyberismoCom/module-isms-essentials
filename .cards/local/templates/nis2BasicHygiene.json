@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/nis2BasicHygiene",
-    "displayName": "NIS2 basic hygiene practices",
-    "description": "A register with NIS2 basic hygiene practices according to the guidelines of Traficom (Finland), as an example",
-    "category": "Register management"
+    "displayName": "NIS2 basic hygiene practices (deprecated)",
+    "description": "A register with NIS2 basic hygiene practices according to the guidelines of Traficom (Finland), as an example. Deprecated: the activity \"Apply basic security practices\" has a yearly checklist with these practices, and the NIS2 basics library has the requirements of NIS2.",
+    "category": "Deprecated"
 }
