@@ -2,6 +2,10 @@ selectAll.
 
 % The status block of an activity of a governance programme (ismsa/calculations/activityStatus)
 
+% The template has the buttons "Mark as needed" and "Mark as not needed" of an open activity.
+% ismsa/reports/areaPage has a copy of this block, because each nested report with a query is
+% one more solve. Change the block in both places. tests/need-buttons.py compares them.
+
 result({{cardKey}}) :- ismsa_activity({{cardKey}}).
 
 resultField({{cardKey}}, "tone", Tone, "shortText") :-
