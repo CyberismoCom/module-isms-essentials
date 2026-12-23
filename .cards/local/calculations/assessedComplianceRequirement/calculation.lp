@@ -14,8 +14,26 @@
 % predicate at the end of this section.
 %
 
+% ismsa_assessedRequirementCardType(CardType, Noun, Name) registers a card type whose cards are
+% assessed with these rules. Noun is the word for a card in the explanations, for example
+% "requirement". Name is the name of the policy checks. Another module can register its own card
+% type, for example ismsb for the controls of ISO/IEC 27001 Annex A. The card type needs the
+% workflow ismsa/workflows/complianceScoping and the fields of the card type below.
+%
+
+ismsa_assessedRequirementCardType("ismsa/cardTypes/assessedComplianceRequirement", "requirement", "Compliance requirement").
+
 ismsa_assessedRequirement(Requirement) :-
-  base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement").
+  ismsa_assessedRequirementCardType(CardType, _, _),
+  base_projectCardType(Requirement, CardType).
+
+ismsa_assessedRequirementNoun(Requirement, Noun) :-
+  ismsa_assessedRequirementCardType(CardType, Noun, _),
+  base_projectCardType(Requirement, CardType).
+
+ismsa_assessedRequirementName(Requirement, Name) :-
+  ismsa_assessedRequirementCardType(CardType, _, Name),
+  base_projectCardType(Requirement, CardType).
 
 ismsa_assessedRequirementInScope(Requirement) :-
   ismsa_assessedRequirement(Requirement),
@@ -295,23 +313,27 @@ ismsa_requirementFailingDetail(Requirement, @concatenate(": ", Name, " and ", Ot
 
 % Not applicable, because the requirement has been marked out of scope
 
-ismsa_assessedRequirementAssessment(Requirement, "notApplicable", "The requirement has been marked as not needed") :-
+ismsa_assessedRequirementAssessment(Requirement, "notApplicable", @concatenate("The ", Noun, " has been marked as not needed")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementOutOfScope(Requirement).
 
 % Not OK, because the requirement itself has failed policy checks
 
-ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement has failed policy checks") :-
+ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The ", Noun, " has failed policy checks")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   base_policyCheckFailure(Requirement, _, _, _).
 
 % Not OK, because something that implements the requirement is failing
 
-ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The requirement is needed, but the linked implementation is not acceptable", Detail)) :-
+ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The ", Noun, " is needed, but the linked implementation is not acceptable", Detail)) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   ismsa_requirementFailingDetail(Requirement, Detail).
 
-ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is needed, but the linked implementation is not acceptable") :-
+ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The ", Noun, " is needed, but the linked implementation is not acceptable")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   ismsa_requirementImplementationFailing(Requirement, _),
@@ -322,7 +344,8 @@ ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is ne
 % requirement. A requirement in scope is "Open" only when a governance programme
 % in another workspace assesses all of it (see the rule above).
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The requirement is needed, but ", Text)) :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The ", Noun, " is needed, but ", Text)) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -331,14 +354,16 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The
 % Open, because a governance programme in another workspace assesses the whole
 % requirement
 
-ismsa_assessedRequirementAssessment(Requirement, "open", "The requirement is needed. The governance programme in another workspace assesses it") :-
+ismsa_assessedRequirementAssessment(Requirement, "open", @concatenate("The ", Noun, " is needed. The governance programme in another workspace assesses it")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   ismsa_assessedRequirementWhollyExternal(Requirement).
 
 % Not started, because nothing has been linked to the requirement yet
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but nothing has been linked to implement it yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The ", Noun, " is needed, but nothing has been linked to implement it yet")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementation(Requirement, _),
@@ -348,7 +373,8 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
 % In progress, because something has been linked and has started, but it is not
 % ready yet
 
-ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is needed, but the linked implementation is not ready yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "inProgress", @concatenate("The ", Noun, " is needed, but the linked implementation is not ready yet")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -360,7 +386,8 @@ ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement 
 % yet. A new project, where every linked control and security requirement is
 % "Not started", is not shown as in progress.
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but nothing that implements it has started yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The ", Noun, " is needed, but nothing that implements it has started yet")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -370,7 +397,8 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
 
 % Not started, because everything that was linked to the requirement is out of scope itself
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but everything that was linked to it is not needed") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The ", Noun, " is needed, but everything that was linked to it is not needed")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -383,7 +411,8 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
 % In progress, because everything that was linked is ready, but the planned controls
 % cover only a part of the requirement
 
-ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is needed, but the planned activities cover only a part of it. Link the activity or the process that covers the rest") :-
+ismsa_assessedRequirementAssessment(Requirement, "inProgress", @concatenate("The ", Noun, " is needed, but the planned activities cover only a part of it. Link the activity or the process that covers the rest")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -394,7 +423,8 @@ ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement 
 
 % OK, because the requirement is in scope and everything that implements it is ready
 
-ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is needed, and the linked implementation is acceptable") :-
+ismsa_assessedRequirementAssessment(Requirement, "ok", @concatenate("The ", Noun, " is needed, and the linked implementation is acceptable")) :-
+  ismsa_assessedRequirementNoun(Requirement, Noun),
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -437,13 +467,13 @@ fieldCalculated(Requirement, "base/fieldTypes/assessmentExplanation", Explanatio
   ismsa_assessedRequirementExplanation(Requirement, Explanation),
   not fieldOverride(Requirement, "base/fieldTypes/assessment", _).
 
-policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenate("Requirement is acceptable: ", Explanation)) :-
-  ismsa_assessedRequirement(Requirement),
+policyCheckSuccess(Requirement, @concatenate(Name, " assessment"), @concatenate(Name, " is acceptable: ", Explanation)) :-
+  ismsa_assessedRequirementName(Requirement, Name),
   field(Requirement, "base/fieldTypes/assessment", "ok"),
   field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
-policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenate("Requirement is acceptable: ", Explanation)) :-
-  ismsa_assessedRequirement(Requirement),
+policyCheckSuccess(Requirement, @concatenate(Name, " assessment"), @concatenate(Name, " is acceptable: ", Explanation)) :-
+  ismsa_assessedRequirementName(Requirement, Name),
   field(Requirement, "base/fieldTypes/assessment", "notApplicable"),
   field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
@@ -454,18 +484,20 @@ policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenat
 transitionDenied(
   Requirement,
   "Mark as not needed",
-  "To mark this requirement as not needed, you must first provide a justification. Fill in the field 'Justification of the need'."
+  @concatenate("To mark this ", Noun, " as not needed, you must first provide a justification. Fill in the field 'Justification of the need'.")
 ) :-
-    ismsa_assessedRequirement(Requirement),
+    ismsa_assessedRequirementNoun(Requirement, Noun),
     not field(Requirement, "base/fieldTypes/justification", _).
 
 policyCheckFailure(
   Requirement,
-  "Compliance requirement",
+  Name,
   "Justification missing",
-  "A justification of the need is mandatory for requirements that have been marked as not needed. Set this field",
+  @concatenate("A justification of the need is mandatory for a ", Noun, " that has been marked as not needed. Set this field"),
   "base/fieldTypes/justification"
 ) :-
+    ismsa_assessedRequirementNoun(Requirement, Noun),
+    ismsa_assessedRequirementName(Requirement, Name),
     ismsa_assessedRequirementOutOfScope(Requirement),
     not field(Requirement, "base/fieldTypes/justification", _).
 
@@ -478,11 +510,30 @@ policyCheckFailure(
 
 policyCheckFailure(
   Requirement,
-  "Compliance requirement",
+  Name,
   "Assessment explanation not given for overridden assessment",
   "The assessment field has been overridden, but the assessment explanation has not been updated. Explain the assessment by overriding the assessment explanation field.",
   "base/fieldTypes/assessmentExplanation"
 ) :-
-  ismsa_assessedRequirement(Requirement),
+  ismsa_assessedRequirementName(Requirement, Name),
   fieldOverride(Requirement, "base/fieldTypes/assessment", _),
   not fieldOverride(Requirement, "base/fieldTypes/assessmentExplanation", _).
+
+%
+% The summary of a long list on the start page
+%
+% ismsa_openRequirementsSummary(RegisterIdentifier, Items) declares that the start page shows one
+% row for all the requirements under the list with the identifier, and not a row for each one.
+% Items is the word for the requirements of the list, for example "controls". Do not declare the
+% fact for a list that is under another list with the fact.
+%
+% ismsa_requirementInSummary(Requirement, Register, Items): the row of the list Register includes
+% the requirement.
+%
+
+ismsa_requirementInSummary(Requirement, Register, Items) :-
+  ismsa_openRequirementsSummary(Identifier, Items),
+  field(Register, "base/fieldTypes/identifier", Identifier),
+  projectCard(Register),
+  ancestor(Requirement, Register),
+  ismsa_assessedRequirement(Requirement).

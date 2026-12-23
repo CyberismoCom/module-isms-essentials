@@ -10,7 +10,17 @@ Deprecated: the Statement of Applicability. It is a document of ISO/IEC 27001, a
 
 An approved or archived statement still shows the current data of the controls, and the next major version removes its report. If you need an approved statement for an audit, export it as a PDF before you update to the next major version or change the controls.
 
-The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) stay. The statement of ISMS pro reads them.
+Deprecated: the template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`). The ISO/IEC 27001 library of ISMS pro 2.0 has the 93 controls with an automatic assessment. Existing lists work as before.
+
+The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) stay for the own controls of the organisation and for the risk treatment. The statement of ISMS pro reads them.
+
+Changes for modules that extend this one:
+
+* A module can use the assessment of the compliance requirements for its own card type, with the new fact `ismsa_assessedRequirementCardType(CardType, Noun, Name)`. The explanations and the policy checks then name the card with the noun of the module, for example "The control is needed".
+* A long list of requirements can have one row on the start page, with the new fact `ismsa_openRequirementsSummary(RegisterIdentifier, Items)`.
+* The link types `mitigates`, `implements`, and `evidences`, the diagrams of the assets, risks, and controls, and the report `securityRoles` accept the card type "Annex A control" of ISMS pro (`ismsb/cardTypes/annexAControl`).
+
+The score of a register with many compliance requirements in a governance programme needs fewer logic rules, so the pages of a large programme open faster. The scores are the same as before.
 
 == 1.17.0
 

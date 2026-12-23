@@ -15,6 +15,13 @@ a| {{this.explanation}}.
 {{/each}}
 
 {{/each}}
+{{#each this.summaries}}
+| xref:{{this.card}}.adoc[{{this.title}}]
+| xref:{{this.card}}.adoc[{{this.title}}]
+|
+a| Needed {{this.items}} that are OK: {{this.ok}} of {{this.needed}}.{{#if this.notOk}} Needs attention: {{this.notOk}}.{{/if}}{{#if this.inProgress}} In progress: {{this.inProgress}}.{{/if}}{{#if this.notStarted}} Not started: {{this.notStarted}}.{{/if}}{{#if this.open}} Open: {{this.open}}.{{/if}} Open the list to see each of them.
+
+{{/each}}
 |===
 
 To close a requirement, add the library that brings its missing activities, or link your own activity to the requirement with the link type "implements". If a requirement does not apply, mark it as not needed with a justification.

@@ -15,8 +15,14 @@ ismsa_orOpen(Requirement, Assessment) :-
     Assessment != "ok",
     Assessment != "notApplicable".
 
-ismsa_orMissing(Requirement, ControlIdentifier) :-
+% The requirements that have a row of their own
+
+ismsa_orRow(Requirement) :-
     ismsa_orOpen(Requirement, _),
+    not ismsa_requirementInSummary(Requirement, _, _).
+
+ismsa_orMissing(Requirement, ControlIdentifier) :-
+    ismsa_orRow(Requirement),
     field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
     ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
     not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
@@ -24,22 +30,26 @@ ismsa_orMissing(Requirement, ControlIdentifier) :-
 result(result).
 
 childResult(result, Requirement, "requirements") :-
-    ismsa_orOpen(Requirement, _).
+    ismsa_orRow(Requirement).
 
 resultField(Requirement, "explanation", Explanation, "shortText") :-
-    ismsa_orOpen(Requirement, _),
+    ismsa_orRow(Requirement),
     field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
 resultField(Requirement, "assessment", "Not started", "shortText") :-
+    ismsa_orRow(Requirement),
     ismsa_orOpen(Requirement, "notStarted").
 
 resultField(Requirement, "assessment", "In progress", "shortText") :-
+    ismsa_orRow(Requirement),
     ismsa_orOpen(Requirement, "inProgress").
 
 resultField(Requirement, "assessment", "Needs attention", "shortText") :-
+    ismsa_orRow(Requirement),
     ismsa_orOpen(Requirement, "notOk").
 
 resultField(Requirement, "assessment", "Open", "shortText") :-
+    ismsa_orRow(Requirement),
     ismsa_orOpen(Requirement, "open").
 
 childResult(Requirement, ("missing", Requirement, ControlIdentifier), "missing") :-
@@ -71,19 +81,60 @@ resultField(result, "anyRequirement", "yes", "shortText") :-
 % in the order of the tree: by register, and then by their rank in the register.
 
 resultField(Requirement, "register", Title, "shortText") :-
-    ismsa_orOpen(Requirement, _),
+    ismsa_orRow(Requirement),
     parent(Requirement, Register),
     field(Register, "title", Title).
 
 resultField(Requirement, "registerKey", Register, "shortText") :-
-    ismsa_orOpen(Requirement, _),
+    ismsa_orRow(Requirement),
     parent(Requirement, Register).
 
 resultField(Requirement, "registerRank", Rank, "shortText") :-
-    ismsa_orOpen(Requirement, _),
+    ismsa_orRow(Requirement),
     parent(Requirement, Register),
     field(Register, "rank", Rank).
 
 order(2, "requirements", 1, "registerRank", "ASC").
 order(2, "requirements", 2, "rank", "ASC").
 order(3, "missing", 1, "controlTitle", "ASC").
+
+% A long list with the fact ismsa_openRequirementsSummary gets one row with the numbers of its
+% requirements (ismsa_requirementInSummary in ismsa/calculations/assessedComplianceRequirement).
+% The row shows while a requirement of the list is open. The start page and the report
+% openRequirements have the same rules. Change them in both places.
+
+ismsa_orSummary(Register) :-
+    ismsa_orHome(Home),
+    ismsa_orOpen(Requirement, _),
+    ismsa_requirementInSummary(Requirement, Register, _).
+
+childResultCollection(result, "summaries").
+
+childResult(result, ("summary", Register), "summaries") :-
+    ismsa_orSummary(Register).
+
+resultFields(("summary", Register),
+    "card", Register, "shortText",
+    "title", Title, "shortText",
+    "rank", Rank, "shortText") :-
+    ismsa_orSummary(Register),
+    field(Register, "title", Title),
+    field(Register, "rank", Rank).
+
+resultField(("summary", Register), "items", Items, "shortText") :-
+    ismsa_orSummary(Register),
+    ismsa_requirementInSummary(_, Register, Items).
+
+resultField(("summary", Register), "needed", N, "integer") :-
+    ismsa_orSummary(Register),
+    N = #count { R : ismsa_requirementInSummary(R, Register, _), ismsa_assessedRequirementInScope(R) }.
+
+ismsa_orSummaryCount(Register, Assessment, N) :-
+    ismsa_orSummary(Register),
+    Assessment = ("ok"; "notOk"; "inProgress"; "notStarted"; "open"),
+    N = #count { R : ismsa_requirementInSummary(R, Register, _), ismsa_assessedRequirementInScope(R), field(R, "base/fieldTypes/assessment", Assessment) }.
+
+resultField(("summary", Register), Assessment, N, "integer") :-
+    ismsa_orSummaryCount(Register, Assessment, N).
+
+order(2, "summaries", 1, "rank", "ASC").

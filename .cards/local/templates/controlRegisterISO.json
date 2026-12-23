@@ -1,6 +1,6 @@
 {
-    "displayName": "ISO/IEC 27001 Annex A controls",
-    "description": "A list of the Annex A controls of ISO/IEC 27001",
-    "category": "Register management",
+    "displayName": "ISO/IEC 27001 Annex A controls (deprecated)",
+    "description": "A list of the Annex A controls of ISO/IEC 27001. Deprecated: the ISO/IEC 27001 library of the ISMS pro module (ismsb) 2.0 has the controls with an automatic assessment.",
+    "category": "Deprecated",
     "name": "ismsa/templates/controlRegisterISO"
 }

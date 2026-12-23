@@ -941,24 +941,33 @@ ismsa_hcOpenRequirement(Requirement, Assessment) :-
     Assessment != "notApplicable".
 
 ismsa_hcMissingControl(Requirement, ControlIdentifier) :-
-    ismsa_hcOpenRequirement(Requirement, _),
+    ismsa_hcRowRequirement(Requirement),
     field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
     ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
     not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
 
+% The requirements that have a row of their own
+
+ismsa_hcRowRequirement(Requirement) :-
+    ismsa_hcOpenRequirement(Requirement, _),
+    not ismsa_requirementInSummary(Requirement, _, _).
+
 childResult(owners, ("openRequirement", Requirement), "requirements") :-
-    ismsa_hcOpenRequirement(Requirement, _).
+    ismsa_hcRowRequirement(Requirement).
+
+resultField(owners, "anyOpen", "yes", "shortText") :-
+    ismsa_hcOpenRequirement(_, _).
 
 resultFields(("openRequirement", Requirement),
     "card", Requirement, "shortText",
     "title", Title, "shortText",
     "rank", Rank, "shortText") :-
-    ismsa_hcOpenRequirement(Requirement, _),
+    ismsa_hcRowRequirement(Requirement),
     field(Requirement, "title", Title),
     field(Requirement, "rank", Rank).
 
 resultField(("openRequirement", Requirement), "explanation", Explanation, "shortText") :-
-    ismsa_hcOpenRequirement(Requirement, _),
+    ismsa_hcRowRequirement(Requirement),
     field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
 ismsa_hcOpenLabel("notStarted", "Not started").
@@ -967,6 +976,7 @@ ismsa_hcOpenLabel("notOk", "Needs attention").
 ismsa_hcOpenLabel("open", "Open").
 
 resultField(("openRequirement", Requirement), "assessment", Label, "shortText") :-
+    ismsa_hcRowRequirement(Requirement),
     ismsa_hcOpenRequirement(Requirement, Assessment),
     ismsa_hcOpenLabel(Assessment, Label).
 
@@ -997,7 +1007,7 @@ resultFields(("openRequirement", Requirement),
     "registerKey", Register, "shortText",
     "register", Title, "shortText",
     "registerRank", Rank, "shortText") :-
-    ismsa_hcOpenRequirement(Requirement, _),
+    ismsa_hcRowRequirement(Requirement),
     parent(Requirement, Register),
     field(Register, "title", Title),
     field(Register, "rank", Rank).
@@ -1005,6 +1015,47 @@ resultFields(("openRequirement", Requirement),
 order(3, "requirements", 1, "registerRank", "ASC").
 order(3, "requirements", 2, "rank", "ASC").
 order(4, "missing", 1, "controlTitle", "ASC").
+
+% A long list with the fact ismsa_openRequirementsSummary gets one row with the numbers of its
+% requirements (ismsa_requirementInSummary in ismsa/calculations/assessedComplianceRequirement).
+% The row shows while a requirement of the list is open. The start page and the report
+% openRequirements have the same rules. Change them in both places.
+
+ismsa_hcSummary(Register) :-
+    ismsa_hcOwners(Home),
+    ismsa_hcOpenRequirement(Requirement, _),
+    ismsa_requirementInSummary(Requirement, Register, _).
+
+childResultCollection(owners, "summaries").
+
+childResult(owners, ("summary", Register), "summaries") :-
+    ismsa_hcSummary(Register).
+
+resultFields(("summary", Register),
+    "card", Register, "shortText",
+    "title", Title, "shortText",
+    "rank", Rank, "shortText") :-
+    ismsa_hcSummary(Register),
+    field(Register, "title", Title),
+    field(Register, "rank", Rank).
+
+resultField(("summary", Register), "items", Items, "shortText") :-
+    ismsa_hcSummary(Register),
+    ismsa_requirementInSummary(_, Register, Items).
+
+resultField(("summary", Register), "needed", N, "integer") :-
+    ismsa_hcSummary(Register),
+    N = #count { R : ismsa_requirementInSummary(R, Register, _), ismsa_assessedRequirementInScope(R) }.
+
+ismsa_hcSummaryCount(Register, Assessment, N) :-
+    ismsa_hcSummary(Register),
+    Assessment = ("ok"; "notOk"; "inProgress"; "notStarted"; "open"),
+    N = #count { R : ismsa_requirementInSummary(R, Register, _), ismsa_assessedRequirementInScope(R), field(R, "base/fieldTypes/assessment", Assessment) }.
+
+resultField(("summary", Register), Assessment, N, "integer") :-
+    ismsa_hcSummaryCount(Register, Assessment, N).
+
+order(3, "summaries", 1, "rank", "ASC").
 
 %
 % The section "Libraries" (node librarySection): the state of the library choice, the diagram, the

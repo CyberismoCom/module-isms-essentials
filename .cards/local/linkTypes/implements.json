@@ -18,7 +18,8 @@
         "ismsa/cardTypes/control",
         "ismsa/cardTypes/complianceRequirement",
         "ismsa/cardTypes/assessedComplianceRequirement",
-        "ismsa/cardTypes/assessedSecurityRequirement"
+        "ismsa/cardTypes/assessedSecurityRequirement",
+        "ismsb/cardTypes/annexAControl"
     ],
     "enableLinkDescription": false,
     "displayName": "Implements",

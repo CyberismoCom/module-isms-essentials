@@ -1,0 +1,10 @@
+== Parameters
+
+* `RegisterIdentifier`: the identifier of a list of assessed compliance requirements
+* `Items`: the word for the requirements of the list, for example "controls"
+
+== Description
+
+The start page lists each open requirement of the programme. With this fact, the requirements under the list get one row. The row gives the number of the needed requirements that are OK, need attention, are in progress, and are not started. It shows while a requirement of the list is open.
+
+The list also includes the requirements in the lists under it. Do not declare the fact for a list and for a list under it. This module declares no such fact. The ISMS pro module declares it for its Controls list.

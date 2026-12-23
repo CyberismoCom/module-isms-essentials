@@ -2,6 +2,11 @@ select("title").
 
 result(result).
 
+% The word for the card, for example "requirement" (ismsa_assessedRequirementCardType)
+
+resultField(result, "noun", Noun, "shortText") :-
+    ismsa_assessedRequirementNoun({{cardKey}}, Noun).
+
 ismsa_piRequirement(Identifier) :-
     field({{cardKey}}, "base/fieldTypes/identifier", Identifier).
 

@@ -10,7 +10,8 @@
         "base/cardTypes/annualTask",
         "secdeva/cardTypes/requirement",
         "base/cardTypes/task",
-        "ismsa/cardTypes/assessedSecurityRequirement"
+        "ismsa/cardTypes/assessedSecurityRequirement",
+        "ismsb/cardTypes/annexAControl"
     ],
     "destinationCardTypes": [
         "ismsa/cardTypes/risk",

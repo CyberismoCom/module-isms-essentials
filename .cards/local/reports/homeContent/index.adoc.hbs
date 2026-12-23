@@ -382,7 +382,7 @@ This table shows the area cards and the lists at the top of the programme. The r
 
 The open compliance requirements of the programme, with the reason:
 
-{{#if this.requirements}}
+{{#if this.anyOpen}}
 [cols="4,2,1,5"]
 |===
 | Requirement | List | Assessment | Why it is open
@@ -396,6 +396,13 @@ a| {{this.explanation}}.
 
 * {{this.controlTitle}}: not in this programme. It comes from {{this.library}}.
 {{/each}}
+
+{{/each}}
+{{#each this.summaries}}
+| xref:{{this.card}}.adoc[{{this.title}}]
+| xref:{{this.card}}.adoc[{{this.title}}]
+|
+a| Needed {{this.items}} that are OK: {{this.ok}} of {{this.needed}}.{{#if this.notOk}} Needs attention: {{this.notOk}}.{{/if}}{{#if this.inProgress}} In progress: {{this.inProgress}}.{{/if}}{{#if this.notStarted}} Not started: {{this.notStarted}}.{{/if}}{{#if this.open}} Open: {{this.open}}.{{/if}} Open the list to see each of them.
 
 {{/each}}
 |===

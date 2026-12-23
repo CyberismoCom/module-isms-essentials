@@ -57,4 +57,4 @@ The progress in the tree is the total score. When a governance programme in anot
 
 == What you see
 
-The start page lists the open compliance requirements (`ismsa/reports/openRequirements`). The report `ismsa/reports/plannedImplementation` shows the planned activities of a requirement. When the governance programme of the requirement is in another workspace, the report shows them as "In the governance programme in another workspace".
+The start page lists the open compliance requirements (`ismsa/reports/openRequirements`). A long list, such as the Annex A controls of the ISMS pro module, has one row with the numbers of its requirements. The report `ismsa/reports/plannedImplementation` shows the planned activities of a requirement. When the governance programme of the requirement is in another workspace, the report shows them as "In the governance programme in another workspace".

@@ -38,6 +38,7 @@ The assertion tests are in the folder `tests` of the module repository:
 * `tests/soa-review.lp`: the review rules, the assessment, and the identifier of the Statement of Applicability.
 * `tests/compliance-score.lp` and `tests/compliance-score-own-failure.lp`: the compliance scores, requirements with an external part, and "governed by" links.
 * `tests/partial-implementation.lp`: a requirement whose planned activities cover only a part of it (`ismsa_plannedImplementationPartial`).
+* `tests/assessed-card-types.lp`: a card type of another module with the assessment of a compliance requirement (`ismsa_assessedRequirementCardType`), and the row of a long list on the start page (`ismsa_openRequirementsSummary`). It also loads the queries of the reports `homeContent` and `openRequirements`.
 * `tests/programme-external.lp`: the planned activities of a requirement whose governance programme is in another workspace.
 * `tests/compliance-score-programme.lp`: the score of the project work for a project that is linked to its governance programme in the same workspace.
 
