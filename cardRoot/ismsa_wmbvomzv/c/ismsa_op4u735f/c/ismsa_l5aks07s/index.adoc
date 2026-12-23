@@ -1,6 +1,6 @@
-The fixture "Reviewed, test review passed" refines this requirement, and its stage is "OK".
+Facts: the fixture "Reviewed, test review passed" is a part of this requirement, and its stage is "OK". Nothing verifies this requirement itself.
 
-Expected stage: "OK". A refinement that is OK verifies the requirement.
+Expected stage: "To be verified". A part that is OK does not verify the requirement.
 
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"

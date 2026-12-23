@@ -1,0 +1,7 @@
+Facts: the three fixtures "Part cycle" are parts of each other in a cycle. This requirement is a part of requirement C, and requirement A is a part of this requirement. So this requirement is a part of itself.
+
+Expected stage: "Not OK", with the failed policy check "Requirement is a part of itself".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

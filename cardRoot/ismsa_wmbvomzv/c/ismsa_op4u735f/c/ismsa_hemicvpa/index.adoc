@@ -1,0 +1,7 @@
+Facts: the fixture "Reviewed, not verified" is a part of this requirement, with the link "is part of requirement". The stage of that fixture is "Content ready", so the part is not ready.
+
+Expected stage: "Verification in progress". An open part holds the requirement back.
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

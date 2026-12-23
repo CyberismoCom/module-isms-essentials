@@ -4,8 +4,32 @@
     "createdAt": "2026-11-23T10:37:31.208Z",
     "links": [
         {
-            "linkType": "ismsa/linkTypes/refines",
+            "linkType": "ismsa/linkTypes/partOfRequirement",
             "cardKey": "ismsa_l5aks07s"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_kboszr1a"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_digzdi2j"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_cz40pe5t"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_ykemr63a"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_bpehwe22"
+        },
+        {
+            "linkType": "ismsa/linkTypes/partOfRequirement",
+            "cardKey": "ismsa_7iapz215"
         }
     ],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
@@ -16,7 +40,7 @@
     "ismsa/fieldTypes/securityReview": "ok",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-07T22:04:32.245Z",
+    "lastUpdated": "2026-12-21T21:01:42.827Z",
     "base/fieldTypes/identifier": "ismsa_test_sr_review-passed",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",

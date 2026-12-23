@@ -1,0 +1,7 @@
+Facts: two fixtures are parts of this requirement. The stage of "Reviewed, test review passed" is "OK". The stage of "Reviewed, not verified" is "Content ready", so that part is not ready.
+
+Expected stage: "Verification in progress".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
