@@ -1,12 +1,12 @@
 == Task description
 
-Decide for each group below whether it must be informed about the incident, and inform it. The contact details of the authorities are in the authority contacts of the governance programme.
+Decide for each group below whether it must be informed about the incident, and inform it. The reports to the NIS2 and CRA authorities have one item for each deadline, so set the result of an item as soon as its report is sent. The contact details of the authorities are in the authority contacts of the governance programme.
 
 Set the result of each item:
 
-* *OK*: the group is informed. Write the date in the comment.
+* *OK*: the group is informed, or the report is sent. Write the date and the time in the comment.
 * *Deviation*: something went wrong, for example a deadline was missed. Explain it in the comment.
-* *Not applicable*: the group does not need to be informed. Give the reason in the comment.
+* *Not applicable*: the group does not need to be informed, or the report is not required. Give the reason in the comment.
 
 The task cannot be closed as done while an item is open or a required comment is missing.
 

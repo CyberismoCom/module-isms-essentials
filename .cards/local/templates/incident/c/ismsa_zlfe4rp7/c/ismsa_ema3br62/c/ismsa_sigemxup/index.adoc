@@ -1,12 +1,8 @@
-For a manufacturer of products with digital elements (Cyber Resilience Act, Article 14). Report without undue delay:
+For a manufacturer of products with digital elements (Cyber Resilience Act, Article 14). Send the early warning without undue delay, and within 24 hours of becoming aware of one of these:
 
 * a severe incident that has an impact on the security of the product. The incident management process defines when an incident is severe
 * an actively exploited vulnerability in the product.
 
-The steps:
-
-* Early warning: within 24 hours of becoming aware
-* Notification of the incident or the vulnerability: within 72 hours of becoming aware
-* Final report: for a vulnerability, within 14 days after a corrective or mitigating measure is available. For a severe incident, within one month after the notification.
+The deadline starts at the time in the field *Reportable at* of the incident.
 
 Guidelines: link:https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp[ENISA: Single Reporting Platform (SRP)]

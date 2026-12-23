@@ -79,7 +79,8 @@ result(("FAIL the rule applies to the card", Name)) :-
     ismsa_incidentChecklistTask((ismsa_tictask, Name)),
     not ismsa_ticApplies(Name).
 
-% The template: three tasks under the incident, and the eight groups to inform as checklist items
+% The template: three tasks under the incident, and twelve checklist items: six groups to inform, and
+% the three reports to the NIS2 authorities and to the CRA authorities, in the order of the deadlines
 
 result(("FAIL tasks of the template", N)) :-
     N = #count { Task : ancestor(Task, ismsa_zlfe4rp7), field(Task, "cardType", "base/cardTypes/task") },
@@ -87,7 +88,30 @@ result(("FAIL tasks of the template", N)) :-
 
 result(("FAIL checklist items of the template", N)) :-
     N = #count { Item : parent(Item, ismsa_ema3br62), field(Item, "cardType", "base/cardTypes/checklistItem") },
-    N != 8.
+    N != 12.
+
+ismsa_ticReport(1, "CRA: early warning (24 hours)").
+ismsa_ticReport(2, "CRA: notification (72 hours)").
+ismsa_ticReport(3, "CRA: final report").
+ismsa_ticReport(4, "NIS2: early warning (24 hours)").
+ismsa_ticReport(5, "NIS2: incident notification (72 hours)").
+ismsa_ticReport(6, "NIS2: final report (one month)").
+
+ismsa_ticReportItem(N, Item, Rank) :-
+    ismsa_ticReport(N, Title),
+    parent(Item, ismsa_ema3br62),
+    field(Item, "title", Title),
+    field(Item, "base/fieldTypes/checklistResult", "open"),
+    field(Item, "rank", Rank).
+
+result(("FAIL report without an open item in the template", Title)) :-
+    ismsa_ticReport(N, Title),
+    not ismsa_ticReportItem(N, _, _).
+
+result(("FAIL order of the reports in the template", N)) :-
+    ismsa_ticReportItem(N, _, Rank),
+    ismsa_ticReportItem(N + 1, _, Next),
+    Rank >= Next.
 
 % The open tasks and targets
 

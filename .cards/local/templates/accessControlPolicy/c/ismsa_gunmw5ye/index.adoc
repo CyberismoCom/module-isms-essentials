@@ -52,8 +52,8 @@ The owner of the information decides its classification. Documents show their cl
 
 |Paper and removable media
 |No restrictions
-|Not left unattended
-|Only when necessary. Locked away, and removable media is encrypted
+|Not left unattended. Removable media is encrypted
+|Only when necessary. Locked away. Removable media is encrypted
 
 |Disposal
 |No restrictions
@@ -70,18 +70,19 @@ Passwords, keys, and other secrets are kept only in the approved password manage
 * The IT of the organisation is used for work. #TODO: State whether limited personal use is allowed.#
 * Only approved software and cloud services are used for work. AI tools follow the AI policy.
 * Devices are locked when they are left unattended.
-* Removable media, for example USB sticks, are used only when there is no approved service for the need. They are encrypted, and they are erased after use. Removable media from an unknown source is never connected to a device.
-* Lost or stolen devices, suspicious messages, and other security events are reported at once to #TODO: the incident reporting channel#.
+* Removable media, for example USB sticks, holds Internal or Confidential information only when there is no approved service for the need. Such media is encrypted, and it is erased after use. Removable media from an unknown source is never connected to a device.
+* Lost or stolen devices, removable media, and confidential papers are reported at once to #TODO: the incident reporting channel#. Suspicious messages and other security events are reported in the same way.
 * Security controls, for example the antivirus, the updates, and the disk encryption, are not turned off.
 * At the end of the work, the person returns the devices and the information of the organisation.
 
 == Remote work
 
-* The same rules apply at the office, at home, and on a journey.
+* The same rules apply in each place of work, for example at home, in an office, and on a journey.
 * Other people, also family members, do not use the work devices, and they do not see or hear confidential information.
 * In public places, the screen is protected, devices are not left unattended, and confidential matters are not discussed.
+* The home network is protected. The wireless network is encrypted with WPA2 or WPA3 and has a strong password. The default administrator password of the router is changed, and the router is kept up to date.
 * A mobile hotspot is used in place of a public wireless network when possible. #TODO: State whether a VPN is required.#
-* Confidential paper material is taken out of the office only when necessary, and it is not put in household waste.
+* Confidential paper is printed or carried only when necessary, and it is locked away. It is not put in household waste.
 * #TODO: State from which countries remote work is allowed, or who approves work from abroad.#
 
 #TODO: If the programme has the employee security handbook of the ISO/IEC 27001 library, replace the sections "Acceptable use" and "Remote work" with a reference to it.#
