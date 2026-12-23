@@ -2,7 +2,7 @@
     "schemaVersion": 10,
     "cardKeyPrefix": "ismsa",
     "name": "ISMS essentials",
-    "description": "",
+    "description": "Information security management and governance",
     "version": "1.17.0",
     "modules": [
         {
