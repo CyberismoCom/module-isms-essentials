@@ -20,6 +20,7 @@ The structure of the governance programme:
 
 The dashboard:
 
+* The start page renders faster, because one report (`ismsa/reports/homeContent`) has all its content. Before, each block was a report of its own, and each report calculated the whole project again. The area cards, the activity pages, the lists, and the requirements also need fewer calculations. The content of the pages does not change.
 * A tile for each area opens its area card. The tiles of Foundation, Operations, and Evaluation and improvement show the share of the activities that are OK or not needed.
 * The tree and the table "Owners and status" show the value of the tile on each area card. When the tile of Asset management or Risk management shows "No assets" or "No risks", the tree shows no value. A programme whose assets are all inactive, or whose risks are all closed, has nothing to measure, and the tile shows 100%.
 * The tile Asset management shows the share of the assets in use that are evaluated: classified, with an owner, and with no failed policy checks. The tile Risk management shows the share of the open risks that are analysed and have a treatment plan, with no failed policy checks. When open risks are over the acceptable level, the tile Risk management is red and shows their number. The cards Asset management and Risk management show a summary of their content. Another module can give a content measure to another area with `ismsa_measuredArea`.
@@ -123,6 +124,7 @@ Migration:
 * The area pages of a development version before 1.17.0 map to the nearest area until you click "Add the area cards". The empty area pages stay in the hidden old list. You can remove them.
 * A programme of the deprecated template "ISMS home (deprecated)" does not change.
 * A module that adds a list to the programme declares `ismsa_listArea`, so that the buttons move its list under its area card. Without the fact, the list stays on the start page. The module also gives the list a place with `ismsa_homeRegisterOrder`, so that the list has the same place in a new programme and in a moved programme.
+* The reports `homeSetUp`, `homeDashboard`, `gettingStarted`, `homeLibrarySection`, `installLibraries`, and `homeLibraryCoverage` are deprecated, because `homeContent` has their content itself. They still work, and the next major version removes them. If a card of yours uses one of them, use `homeContent` on the start page of the programme.
 * The template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`, earlier "ISO27001 controls") has clean titles. Existing lists keep their titles.
 * `ismsa_homeArea(Group, Area, Rank, Label)` is replaced by two facts: `ismsa_area(Area, Rank, Label)` for each of the five areas, and `ismsa_homeStepGroupArea(Group, Area)` for each group of steps. A module with its own group of steps declares `ismsa_homeStepGroupArea` with one of the five areas. A group without it has no tile and no area card.
 * In a programme without area cards, Documents stays the first list. The library buttons do not move it.

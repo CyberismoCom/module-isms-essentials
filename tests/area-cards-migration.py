@@ -6,7 +6,7 @@ Run from the project root:
     python3 tests/area-cards-migration.py
 
 The test copies the project to a temporary folder. For each test programme, it
-runs the programs of the button of the dashboard (ismsa/reports/homeDashboard)
+runs the programs of the button of the dashboard (ismsa/reports/homeContent)
 one after the other, as the app does, and applies their effects with the
 cyberismo command-line tool. Then it checks the programme:
 
@@ -113,7 +113,7 @@ def results(project, program, home):
 
 
 def button_programs(project):
-    text = open(os.path.join(project, '.cards/local/reports/homeDashboard/index.adoc.hbs')).read()
+    text = open(os.path.join(project, '.cards/local/reports/homeContent/index.adoc.hbs')).read()
     start = text.index('"buttonLabel": "%s"' % BUTTON)
     block = text[start:text.index('{{/action}}', start)]
     return re.findall(r'\{\{#quoted\}\}(.*?)\{\{/quoted\}\}', block, re.S)

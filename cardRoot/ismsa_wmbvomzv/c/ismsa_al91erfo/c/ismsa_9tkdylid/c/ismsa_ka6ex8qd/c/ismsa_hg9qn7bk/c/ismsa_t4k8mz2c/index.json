@@ -1,0 +1,15 @@
+{
+    "rank": "0|a",
+    "workflowState": "Not needed",
+    "createdAt": "2026-12-22T08:00:00.000Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 23: Reporting obligations",
+    "templateCardKey": "ismsa_jxr24t5y",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "ismsa_nis2_art-23",
+    "ismsa/fieldTypes/requirementOrigin": "NIS2 (Directive (EU) 2022/2555)",
+    "base/fieldTypes/adoptionStep": "step2",
+    "lastUpdated": "2026-12-22T08:00:00.000Z",
+    "base/fieldTypes/justification": "Test: this requirement is not needed, so it is not open."
+}

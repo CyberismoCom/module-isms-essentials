@@ -18,7 +18,7 @@
 % A programme of a development version before 1.17.0 has area pages under the list
 % "Activities", and the activities are under the pages. An older programme has neither. Both keep
 % their structure until the button of the dashboard adds the area cards
-% (ismsa/reports/homeDashboard). The button also moves the cards.
+% (ismsa/reports/homeContent). The button also moves the cards.
 %
 
 %
@@ -26,9 +26,8 @@
 %
 % ismsa_activityToMove(Home, Activity, Parent): the activity of a step is not under Parent, the list
 % "Activities" of its area card or its area page (ismsa_activityParent in
-% ismsa/calculations/homeSteps). The button of the dashboard, the button that finishes the set-up
-% (ismsa/reports/homeSetUp), and the buttons of the libraries (ismsa/reports/installLibraries) move
-% it there. A library creates its activities in the list "Activities", because one library can
+% ismsa/calculations/homeSteps). The button of the dashboard, the button that finishes the set-up,
+% and the buttons of the libraries (ismsa/reports/homeContent) move it there. A library creates its activities in the list "Activities", because one library can
 % have activities of more than one area.
 %
 

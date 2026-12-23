@@ -60,16 +60,28 @@ tests/module-documentation-links.sh
 
 The test `tests/improvements-reports.py` renders the reports of the Improvements list and the button "Record an improvement". It passes when it prints "PASS".
 
+The test `tests/report-solves.py` checks that the start page, the area cards, and the status block of an activity do not nest a report with a query, directly or through another report. Each such report calculates the whole project again. The status block has one exception: for a control outside a governance programme, it nests the report `internalControlAssessment`, which nests `evidenceAssessments`. The test passes when it prints "PASS".
+
+----
+python3 tests/report-solves.py
+----
+
 The test `tests/area-cards-migration.py` copies the project to a temporary folder and runs the programs of the button "Add the area cards" on two test programmes: S5, with the area pages of a development version before 1.17.0, and L1, an older programme. Then it checks that nothing is left to move, that each activity is in the list of its area, and that the progress, the assessments, and "Needs attention" do not change. It takes a few minutes. It passes when it prints "PASS".
 
 ----
 python3 tests/area-cards-migration.py
 ----
 
-The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Asset management and Risk management, the summaries on the cards Asset management and Risk management, the documents on an area card, and that the card Documents has the buttons that create documents and the area card has none. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It checks the reason "needed by" in the last step of the guided set-up (programmes L10 and L11), the text "Does not cover" and the coverage section of a programme without the ISO/IEC 27001 library (programme L1), and the chips of the failed checks in the status block of an activity and on the Risks card (programmes N1 and L1). It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
+The test `tests/area-cards-reports.py` renders reports of the test programmes N1 and C1, which have area cards, and checks their text: the notice of the button "Move the cards", an activity in no step and the button "Add an activity" on an area card, the row of an area card in "Owners and status", the activity and the area of a document in the Documents list, the tiles Asset management and Risk management, the summaries on the cards Asset management and Risk management, the documents on an area card, and that the card Documents has the buttons that create documents and the area card has none. It renders the area of each step in "All steps", and the notice of a library that is partly added, also while a question is open (programmes L5 and L7). It checks the reason "needed by" in the last step of the guided set-up (programmes L10 and L11), the text "Does not cover" and the coverage section of a programme without the ISO/IEC 27001 library (programme L1), and the chips of the failed checks in the status block of an activity and on the Risks card (programmes N1 and L1). It checks the table of open requirements in "Owners and status" with an open requirement (programme C1), with only a requirement that is not needed (programme I1), and with an empty list (programme N1). It has a check for each block of the start page. The test content has no library of another module, and no open activity with a justification, so the test adds them to a temporary copy of the project. It also checks that the reports have no errors. It does not change the project. It passes when it prints "PASS".
 
 ----
 python3 tests/area-cards-reports.py
+----
+
+The test `tests/need-buttons.py` reads the templates of the area card and of the status block of an activity, and checks the buttons "Mark as needed" and "Mark as not needed": the transition of each button, and that the second button needs a justification. Both reports have the same block, and the test fails when the two blocks differ. It passes when it prints "PASS".
+
+----
+python3 tests/need-buttons.py
 ----
 
 The test `tests/report-card-keys.py` reads the templates of the reports, and checks that a button in a loop knows its card. The command-line tool does not render buttons, so no other test checks this. It passes when it prints "PASS".

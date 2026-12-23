@@ -61,7 +61,7 @@ The programme of a project can also be in another workspace. Then the other work
 
 "Content ready" on the start page is denied until the programme has a name, the scope description and the owner are set, and all questions in the section "Libraries" are answered. The title "Untitled governance programme" does not count as a name. Neither does the old default title "ISMS home for (scope)".
 
-The section "All steps" (`ismsa/reports/gettingStarted`) lists the steps of the libraries that the programme has, in groups in the order of the work. Each step names the area card of its activity, and ticks itself when its activity is OK or not needed.
+The section "All steps" lists the steps of the libraries that the programme has, in groups in the order of the work. Each step names the area card of its activity, and ticks itself when its activity is OK or not needed.
 
 An activity is "Needs attention" when a policy check of the activity itself fails, also while its evidence is missing. For example, "Manage information security risks" needs attention while a risk is not analysed. A check of an empty list, for example "No risks have been identified", is not counted in this way. An empty list means that the work has not started, so the activity stays "Not started" or "In progress" until its evidence is there. The area card, the block "Needs attention" of the dashboard, and the compliance requirements show the same state. The status block of the activity and the area card show the check of an empty list with the chip "Not started", and the other failed checks of the activity with the chip "Needs attention".
 

@@ -2,6 +2,10 @@ selectAll.
 
 result(result).
 
+% The template has the buttons "Mark as needed" and "Mark as not needed" of an open activity.
+% ismsa/reports/activityStatus has a copy of this block, because each nested report with a query is
+% one more solve. Change the block in both places. tests/need-buttons.py compares them.
+
 % The area of this page (ismsa_homeAreaCard/3 in ismsa/calculations/homeSteps)
 
 ismsa_apArea(Home, Area) :-
