@@ -6,7 +6,9 @@ Deprecated: the Statement of Applicability. It is a document of ISO/IEC 27001, a
 
 * The card type `ismsa/cardTypes/statementOfApplicability` and its field types `ismsa/fieldTypes/soaScopeStatement` and `ismsa/fieldTypes/soaVersion`.
 * The template and the report `statementOfApplicability`, and the calculation `ismsa/calculations/soaControl`.
-* The report `ismsa/reports/addControlRegisterISO`, which only the deprecated ISMS home uses.
+* The report `ismsa/reports/addControlRegisterISO`. It offers the list of the Annex A controls, and then the deprecated statement. In this module, only the deprecated ISMS home uses it. The ISO/IEC 27001 library of ISMS pro replaces both buttons.
+
+An approved or archived statement still shows the current data of the controls, and the next major version removes its report. If you need an approved statement for an audit, export it as a PDF before you update to the next major version or change the controls.
 
 The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) stay. The statement of ISMS pro reads them.
 

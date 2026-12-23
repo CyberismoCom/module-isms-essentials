@@ -2,7 +2,9 @@ The Statement of Applicability is a document of ISO/IEC 27001 (clause 6.1.3). It
 
 The ISMS pro module (ismsb) 2.0 has the Statement of Applicability, as a part of its ISO/IEC 27001 library. The statement of this module is deprecated since version 1.18.0, and the next major version removes it. This applies to the card type, the template, and the report `statementOfApplicability`, the field types `soaScopeStatement` and `soaVersion`, and the calculation `soaControl`. Existing statements work as before.
 
-To replace an existing statement, make its next version with the ISMS pro module, and archive the old one when the new one is approved.
+To replace an existing statement, make its next version with the ISMS pro module: use the button of the activity "Manage information security risks" in a governance programme that aims for ISO/IEC 27001 certification. Archive the old statement when the new one is approved.
+
+IMPORTANT: The tables of a statement show the current data of the controls, also when the statement is approved or archived. If you need an approved statement for an audit, export it as a PDF. Do this before you change the controls, and before you update to the next major version, which removes the report of the tables.
 
 == What the rules check in the deprecated statement
 
