@@ -16,18 +16,26 @@
 # selectAll. A test runs it like this:
 #
 #     cyberismo calc run "$(tests/lib/with-report-queries.sh tests/x.lp activityStatus:ismsa_abc)"
+#
+# The names go into sed and perl code, so the helper accepts only letters, digits, "_", and "-" in
+# them. It writes no program when an argument is not valid.
 
 set -euo pipefail
 
 test_file="$1"
 shift
+for arg in "$@"; do
+    # [[ =~ ]] matches the whole argument, also when it has line breaks
+    [[ "$arg" =~ ^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$ ]] || { echo "Not <report>:<cardKey>: $arg" >&2; exit 1; }
+    query=".cards/local/reports/${arg%%:*}/query.lp.hbs"
+    [ -f "$query" ] || { echo "No query: $query" >&2; exit 1; }
+done
 out="$(mktemp "${TMPDIR:-/tmp}/ismsa-report-query-XXXXXX")"
 cat "$test_file" > "$out"
 for arg in "$@"; do
     report="${arg%%:*}"
     card="${arg#*:}"
     query=".cards/local/reports/$report/query.lp.hbs"
-    [ -f "$query" ] || { echo "No query: $query" >&2; exit 1; }
     printf '\n%% Query of the report %s for %s\n' "$report" "$card" >> "$out"
     sed "s/{{cardKey}}/$card/g" "$query" | perl -pe '
         s/\bselectAll\b/ismsa_testQuerySelectAll("'"$report"'")/g;

@@ -5,10 +5,11 @@ Run from the project root:
 
     python3 tests/area-cards-migration.py
 
-The test copies the project to a temporary folder. For each test programme, it
-runs the programs of the button of the dashboard (ismsa/reports/homeContent)
-one after the other, as the app does, and applies their effects with the
-cyberismo command-line tool. Then it checks the programme:
+The test copies the cards and the resources of the project to a temporary
+folder. For each test programme, it runs the programs of the button of the
+dashboard (ismsa/reports/homeContent) one after the other, as the app does, and
+applies their effects with the cyberismo command-line tool. Then it checks the
+programme:
 
 - the programme has five area cards (E20-D18), and nothing is left to move or to rank
 - each activity of a step is in the list "Activities" of its area, and these
@@ -102,10 +103,11 @@ def run(cmd, cwd):
 
 
 def results(project, program, home):
-    with tempfile.NamedTemporaryFile('w', suffix='.lp', delete=False) as f:
-        f.write(program.replace('HOME', home))
-    out = run(['cyberismo', 'calc', 'run', f.name], project)
-    os.unlink(f.name)
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, 'program.lp')
+        with open(path, 'w') as f:
+            f.write(program.replace('HOME', home))
+        out = run(['cyberismo', 'calc', 'run', path], project)
     data = json.loads(out)
     if data.get('error'):
         raise RuntimeError(data['error'])
@@ -144,10 +146,10 @@ def click(project, home):
 
 def main():
     failed = False
-    tmp = tempfile.mkdtemp(prefix='ismsa-migration-')
-    project = os.path.join(tmp, 'project')
-    shutil.copytree(os.getcwd(), project, ignore=shutil.ignore_patterns('.git'))
-    try:
+    with tempfile.TemporaryDirectory(prefix='ismsa-migration-') as folder:
+        project = os.path.join(folder, 'project')
+        for name in ('.cards', 'cardRoot'):
+            shutil.copytree(name, os.path.join(project, name))
         for home, name in HOMES.items():
             before = results(project, SNAPSHOT, home)
             if not any(k.startswith('(progress') for k in before):
@@ -161,8 +163,6 @@ def main():
             for key in results(project, INVARIANTS, home):
                 print(f'FAIL {name}: {key}')
                 failed = True
-    finally:
-        shutil.rmtree(tmp)
     print('FAIL' if failed else 'PASS')
     return 1 if failed else 0
 
