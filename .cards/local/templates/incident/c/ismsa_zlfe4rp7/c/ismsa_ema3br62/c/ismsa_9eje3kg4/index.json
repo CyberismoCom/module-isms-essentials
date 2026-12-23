@@ -1,9 +1,9 @@
 {
-    "title": "NIS2 authorities",
+    "title": "NIS2: early warning (24 hours)",
     "cardType": "base/cardTypes/checklistItem",
     "workflowState": "",
     "links": [],
     "rank": "0|an",
-    "lastUpdated": "2026-12-22T15:20:00.000Z",
+    "lastUpdated": "2026-12-23T06:40:00.000Z",
     "base/fieldTypes/checklistResult": "open"
 }
