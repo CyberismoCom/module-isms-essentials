@@ -16,8 +16,8 @@ The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Ap
 
 Changes for modules that extend this one:
 
-* A module can use the assessment of the compliance requirements for its own card type, with the new fact `ismsa_assessedRequirementCardType(CardType, Noun, Name)`. The explanations and the policy checks then name the card with the noun of the module, for example "The control is needed".
-* A long list of requirements can have one row on the start page, with the new fact `ismsa_openRequirementsSummary(RegisterIdentifier, Items)`.
+* A module can use the assessment of the compliance requirements for its own card type, with the new fact `ismsa_assessedRequirementCardType(CardType, Noun, Category)`. The explanations and the policy checks then name the card with the noun of the module, for example "The control is needed".
+* A long list of requirements can have one row on the start page, with the new fact `ismsa_homeRequirementsSummary(RegisterIdentifier, PluralNoun)`.
 * The link types `mitigates`, `implements`, and `evidences`, the diagrams of the assets, risks, and controls, and the report `securityRoles` accept the card type "Annex A control" of ISMS pro (`ismsb/cardTypes/annexAControl`).
 
 The score of a register with many compliance requirements in a governance programme needs fewer logic rules, so the pages of a large programme open faster. The scores are the same as before.

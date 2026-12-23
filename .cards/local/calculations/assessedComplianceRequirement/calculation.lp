@@ -14,9 +14,9 @@
 % predicate at the end of this section.
 %
 
-% ismsa_assessedRequirementCardType(CardType, Noun, Name) registers a card type whose cards are
+% ismsa_assessedRequirementCardType(CardType, Noun, Category) registers a card type whose cards are
 % assessed with these rules. Noun is the word for a card in the explanations, for example
-% "requirement". Name is the name of the policy checks. Another module can register its own card
+% "requirement". Category is the category of the policy checks. Another module can register its own card
 % type, for example ismsb for the controls of ISO/IEC 27001 Annex A. The card type needs the
 % workflow ismsa/workflows/complianceScoping and the fields of the card type below.
 %
@@ -31,8 +31,8 @@ ismsa_assessedRequirementNoun(Requirement, Noun) :-
   ismsa_assessedRequirementCardType(CardType, Noun, _),
   base_projectCardType(Requirement, CardType).
 
-ismsa_assessedRequirementName(Requirement, Name) :-
-  ismsa_assessedRequirementCardType(CardType, _, Name),
+ismsa_assessedRequirementCheckCategory(Requirement, Category) :-
+  ismsa_assessedRequirementCardType(CardType, _, Category),
   base_projectCardType(Requirement, CardType).
 
 ismsa_assessedRequirementInScope(Requirement) :-
@@ -467,13 +467,13 @@ fieldCalculated(Requirement, "base/fieldTypes/assessmentExplanation", Explanatio
   ismsa_assessedRequirementExplanation(Requirement, Explanation),
   not fieldOverride(Requirement, "base/fieldTypes/assessment", _).
 
-policyCheckSuccess(Requirement, @concatenate(Name, " assessment"), @concatenate(Name, " is acceptable: ", Explanation)) :-
-  ismsa_assessedRequirementName(Requirement, Name),
+policyCheckSuccess(Requirement, @concatenate(Category, " assessment"), @concatenate(Category, " is acceptable: ", Explanation)) :-
+  ismsa_assessedRequirementCheckCategory(Requirement, Category),
   field(Requirement, "base/fieldTypes/assessment", "ok"),
   field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
-policyCheckSuccess(Requirement, @concatenate(Name, " assessment"), @concatenate(Name, " is acceptable: ", Explanation)) :-
-  ismsa_assessedRequirementName(Requirement, Name),
+policyCheckSuccess(Requirement, @concatenate(Category, " assessment"), @concatenate(Category, " is acceptable: ", Explanation)) :-
+  ismsa_assessedRequirementCheckCategory(Requirement, Category),
   field(Requirement, "base/fieldTypes/assessment", "notApplicable"),
   field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
@@ -491,13 +491,13 @@ transitionDenied(
 
 policyCheckFailure(
   Requirement,
-  Name,
+  Category,
   "Justification missing",
-  @concatenate("A justification of the need is mandatory for a ", Noun, " that has been marked as not needed. Set this field"),
+  @concatenate("A justification of the need is mandatory when the ", Noun, " has been marked as not needed. Set this field"),
   "base/fieldTypes/justification"
 ) :-
     ismsa_assessedRequirementNoun(Requirement, Noun),
-    ismsa_assessedRequirementName(Requirement, Name),
+    ismsa_assessedRequirementCheckCategory(Requirement, Category),
     ismsa_assessedRequirementOutOfScope(Requirement),
     not field(Requirement, "base/fieldTypes/justification", _).
 
@@ -510,29 +510,29 @@ policyCheckFailure(
 
 policyCheckFailure(
   Requirement,
-  Name,
+  Category,
   "Assessment explanation not given for overridden assessment",
   "The assessment field has been overridden, but the assessment explanation has not been updated. Explain the assessment by overriding the assessment explanation field.",
   "base/fieldTypes/assessmentExplanation"
 ) :-
-  ismsa_assessedRequirementName(Requirement, Name),
+  ismsa_assessedRequirementCheckCategory(Requirement, Category),
   fieldOverride(Requirement, "base/fieldTypes/assessment", _),
   not fieldOverride(Requirement, "base/fieldTypes/assessmentExplanation", _).
 
 %
 % The summary of a long list on the start page
 %
-% ismsa_openRequirementsSummary(RegisterIdentifier, Items) declares that the start page shows one
-% row for all the requirements under the list with the identifier, and not a row for each one.
-% Items is the word for the requirements of the list, for example "controls". Do not declare the
-% fact for a list that is under another list with the fact.
+% ismsa_homeRequirementsSummary(RegisterIdentifier, PluralNoun) declares that the start page shows
+% one row for all the requirements under the list with the identifier, and not a row for each one.
+% PluralNoun is the word for the requirements of the list, for example "controls". Do not declare
+% the fact for a list that is under another list with the fact.
 %
-% ismsa_requirementInSummary(Requirement, Register, Items): the row of the list Register includes
+% ismsa_requirementInSummary(Requirement, Register, PluralNoun): the row of the list Register includes
 % the requirement.
 %
 
-ismsa_requirementInSummary(Requirement, Register, Items) :-
-  ismsa_openRequirementsSummary(Identifier, Items),
+ismsa_requirementInSummary(Requirement, Register, PluralNoun) :-
+  ismsa_homeRequirementsSummary(Identifier, PluralNoun),
   field(Register, "base/fieldTypes/identifier", Identifier),
   projectCard(Register),
   ancestor(Requirement, Register),

@@ -672,7 +672,7 @@ ismsa_homeRequirementsRegister(Home, Identifier, Register) :-
 ismsa_homeRequirementsRequirement(Home, Identifier, Requirement) :-
     ismsa_homeRequirementsRegister(Home, Identifier, Register),
     parent(Requirement, Register),
-    base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement").
+    ismsa_assessedRequirement(Requirement).
 
 % ismsa_homeRequirementsProgress(Home, RegisterIdentifier, Value): the share of the requirements in
 % scope that are OK, in per cent.

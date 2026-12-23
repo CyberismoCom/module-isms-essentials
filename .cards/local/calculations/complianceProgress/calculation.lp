@@ -228,22 +228,19 @@ ismsa_scoreProgrammePartCount(Card, Count) :-
 % A requirement of a governance programme has no programme part, because the
 % programme is its own home. The grounder does not see that, and it grounds the
 % score for each pair of Counted and Ok: a register with 93 requirements gets
-% thousands of rules. This fact depends only on the links and the tree, so
-% Counted is one number for the registers of a programme.
-
-ismsa_requirementOutsideHome(Requirement) :-
-    ismsa_assessedRequirementInScope(Requirement),
-    not ismsa_closestHome(Requirement, _).
+% thousands of rules. So Counted has a part for the requirements inside a
+% programme, which depends only on the tree. Counted is then one number for the
+% registers of a programme.
 
 ismsa_scoreProjectWork(Card, 100 * Ok / Counted) :-
     ismsa_scoredCard(Card),
     Counted = #count {
         Requirement :
         ismsa_scoredRequirement(Card, Requirement),
-        not ismsa_requirementOutsideHome(Requirement);
+        ismsa_closestHome(Requirement, _);
         Requirement :
         ismsa_scoredRequirement(Card, Requirement),
-        ismsa_requirementOutsideHome(Requirement),
+        not ismsa_closestHome(Requirement, _),
         not ismsa_assessedRequirementWhollyProgramme(Requirement)
     },
     Counted > 0,

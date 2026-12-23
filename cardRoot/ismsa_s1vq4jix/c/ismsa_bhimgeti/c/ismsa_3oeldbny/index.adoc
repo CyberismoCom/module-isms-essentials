@@ -65,7 +65,7 @@ A module that has its own rules for missing evidence declares `ismsa_internalCon
 
 A module that maps its own cards to the compliance requirements of ismsa declares `ismsa_missingImplementation` for each mapped card that is missing. The requirement is then not "OK" and not "In progress" until the card is in place.
 
-A module can use the same assessment for its own card type with `ismsa_assessedRequirementCardType`. When the module has a long list of requirements, `ismsa_openRequirementsSummary` gives the list one row on the start page, in place of a row for each open requirement.
+A module can use the same assessment for its own card type with `ismsa_assessedRequirementCardType`. When the module has a long list of requirements, `ismsa_homeRequirementsSummary` gives the list one row on the start page, in place of a row for each open requirement.
 
 == A governance programme in another workspace
 

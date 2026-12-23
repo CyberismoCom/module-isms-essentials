@@ -1,7 +1,7 @@
 == Parameters
 
 * `RegisterIdentifier`: the identifier of a list of assessed compliance requirements
-* `Items`: the word for the requirements of the list, for example "controls"
+* `PluralNoun`: the word for the requirements of the list, for example "controls"
 
 == Description
 
