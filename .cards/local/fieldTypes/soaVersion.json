@@ -1,6 +1,6 @@
 {
     "name": "ismsa/fieldTypes/soaVersion",
-    "displayName": "Version",
+    "displayName": "Version (deprecated)",
     "dataType": "number",
-    "description": "Version number of the Statement of Applicability"
+    "description": "Version number of the Statement of Applicability. Deprecated: use ismsb/fieldTypes/soaVersion of the ISMS pro module."
 }

@@ -1,6 +1,10 @@
-The Statement of Applicability (`ismsa/cardTypes/statementOfApplicability`) is a formal document that lists the security controls of the organisation, as ISO/IEC 27001 requires. The report `ismsa/reports/statementOfApplicability` lists the controls.
+The Statement of Applicability is a document of ISO/IEC 27001 (clause 6.1.3). It lists the security controls of the organisation, and tells whether each one applies and why.
 
-== What the rules check
+The ISMS pro module (ismsb) 2.0 has the Statement of Applicability, as a part of its ISO/IEC 27001 library. The statement of this module is deprecated since version 1.18.0, and the next major version removes it. This applies to the card type, the template, and the report `statementOfApplicability`, the field types `soaScopeStatement` and `soaVersion`, and the calculation `soaControl`. Existing statements work as before.
+
+To replace an existing statement, make its next version with the ISMS pro module, and archive the old one when the new one is approved.
+
+== What the rules check in the deprecated statement
 
 The statement has an approval workflow, like the controlled documents of the base module. "Approve" is denied until:
 

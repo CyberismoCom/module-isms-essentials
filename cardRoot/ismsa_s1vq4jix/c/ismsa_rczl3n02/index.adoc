@@ -1,5 +1,15 @@
 The changes in each version, newest first.
 
+== Unreleased (1.18.0)
+
+Deprecated: the Statement of Applicability. It is a document of ISO/IEC 27001, and the ISMS pro module (ismsb) 2.0 has its own as a part of the ISO/IEC 27001 library. Existing statements work as before, and no migration is needed for this version. The next major version of this module removes the deprecated resources:
+
+* The card type `ismsa/cardTypes/statementOfApplicability` and its field types `ismsa/fieldTypes/soaScopeStatement` and `ismsa/fieldTypes/soaVersion`.
+* The template and the report `statementOfApplicability`, and the calculation `ismsa/calculations/soaControl`.
+* The report `ismsa/reports/addControlRegisterISO`, which only the deprecated ISMS home uses.
+
+The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) stay. The statement of ISMS pro reads them.
+
 == 1.17.0
 
 This version needs Cyberismo 1.7.0 or later, because the module is now at schema version 10. It needs base 1.16.0 or later.
