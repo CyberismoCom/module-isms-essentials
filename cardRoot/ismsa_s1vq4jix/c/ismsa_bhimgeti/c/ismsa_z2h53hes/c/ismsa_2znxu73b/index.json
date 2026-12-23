@@ -1,0 +1,13 @@
+{
+    "rank": "0|zm",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-23T10:21:19.890Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_assessedRequirementCardType(CardType, Noun, Category)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-23T10:21:19.894Z",
+    "base/fieldTypes/category": "Compliance requirements",
+    "base/fieldTypes/briefDescription": "A card type with the assessment of a compliance requirement",
+    "lastTransitioned": "2026-12-23T10:21:19.890Z"
+}

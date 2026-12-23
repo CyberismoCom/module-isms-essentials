@@ -1,0 +1,13 @@
+{
+    "rank": "0|zn",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-23T10:21:24.622Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "ismsa_homeRequirementsSummary(RegisterIdentifier, PluralNoun)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-23T10:21:24.625Z",
+    "base/fieldTypes/category": "Governance programme start page",
+    "base/fieldTypes/briefDescription": "One row on the start page for a long list of requirements",
+    "lastTransitioned": "2026-12-23T10:21:24.622Z"
+}

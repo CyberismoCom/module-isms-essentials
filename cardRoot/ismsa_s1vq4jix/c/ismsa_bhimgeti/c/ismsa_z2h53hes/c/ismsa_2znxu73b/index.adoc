@@ -1,0 +1,17 @@
+== Parameters
+
+* `CardType`: the full name of a card type
+* `Noun`: the word for a card in the explanations, in lower case, for example "requirement" or "control"
+* `Category`: the category of the policy checks of the card, for example "Compliance requirement"
+
+== Description
+
+The cards of the card type get the assessment, the explanation, the policy checks, and the compliance score of an assessed compliance requirement. The dashboard tile of their list (`ismsa_homeRequirementsTile`) counts them too. This module declares `ismsa_assessedRequirementCardType("ismsa/cardTypes/assessedComplianceRequirement", "requirement", "Compliance requirement").` The ISMS pro module declares its card type for the controls of ISO/IEC 27001 Annex A.
+
+The card type needs:
+
+* the workflow `ismsa/workflows/complianceScoping`
+* the calculated fields `base/fieldTypes/assessment` and `base/fieldTypes/assessmentExplanation`, both with an override
+* the fields `base/fieldTypes/justification` and `base/fieldTypes/identifier`
+
+The link types `ismsa/linkTypes/implements` and `ismsa/linkTypes/evidences` list the card types that they accept. A new card type needs a place in both lists, so the module that owns it needs a change in this module too.

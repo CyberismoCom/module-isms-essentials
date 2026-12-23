@@ -2,7 +2,7 @@ The ISMS essentials module has the building blocks of an information security ma
 
 The centre of the module is the governance programme. A programme is the place for the security and compliance work of one organisation, or of one part of it. It starts with five area cards in the order of the work, a few lists under them, and no activities. You answer seven questions about the work of the programme, and the programme offers the libraries that the answers need. When the ISMS pro module is installed, an eighth question about ISO/IEC 27001 certification offers its ISO/IEC 27001 library. A library adds activities, lists, and processes. Each activity knows its planned evidence, and the module calculates the assessment of the activity from that evidence.
 
-The module also has the card types for assets, risks, incidents, near misses, compliance requirements, security requirements, and the Statement of Applicability. The secure development essentials module and the EU CRA module build on it.
+The module also has the card types for assets, risks, incidents, near misses, compliance requirements, and security requirements. It also has the deprecated Statement of Applicability, which the ISMS pro module replaces. The secure development essentials module and the EU CRA module build on it.
 
 The names that users see changed in version 1.15.0. The identifiers, predicates, and enum keys keep the old words. For example, an activity has the card type `ismsa/cardTypes/internalControl`, and the start page of a programme has the identifier `ismsa_home`.
 

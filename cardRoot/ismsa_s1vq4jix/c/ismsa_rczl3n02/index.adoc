@@ -1,5 +1,29 @@
 The changes in each version, newest first.
 
+== Unreleased (1.18.0)
+
+Deprecated: the Statement of Applicability. It is a document of ISO/IEC 27001, and the ISMS pro module (ismsb) 2.0 has its own as a part of the ISO/IEC 27001 library. Existing statements work as before, and no migration is needed for this version. The next major version of this module removes the deprecated resources:
+
+* The card type `ismsa/cardTypes/statementOfApplicability` and its field types `ismsa/fieldTypes/soaScopeStatement` and `ismsa/fieldTypes/soaVersion`.
+* The template and the report `statementOfApplicability`, and the calculation `ismsa/calculations/soaControl`.
+* The report `ismsa/reports/addControlRegisterISO`. It offers the list of the Annex A controls, and then the deprecated statement. In this module, only the deprecated ISMS home uses it. The ISO/IEC 27001 library of ISMS pro replaces both buttons.
+
+An approved or archived statement still shows the current data of the controls, and the next major version removes its report. If you need an approved statement for an audit, export it as a PDF before you update to the next major version or change the controls.
+
+Deprecated: the template "ISO/IEC 27001 Annex A controls" (`ismsa/templates/controlRegisterISO`). The ISO/IEC 27001 library of ISMS pro 2.0 has the 93 controls with an automatic assessment. Existing lists work as before.
+
+Deprecated: the template "NIS2 basic hygiene practices" (`ismsa/templates/nis2BasicHygiene`) and the report with its button (`ismsa/reports/addControlRegisterNis2`). Only the deprecated ISMS home uses them. In a governance programme, the yearly checklist of the activity "Apply basic security practices" has the same practices, except the asset management, and the incident management and business continuity, which have their own activities. The NIS2 basics library has the requirements of NIS2. Existing lists work as before, and the next major version removes the template and the report.
+
+The card type Control (`ismsa/cardTypes/control`) and its field "Statement of Applicability" (`ismsa/fieldTypes/controlSoaScope`) stay for the own controls of the organisation and for the risk treatment. The statement of ISMS pro reads them.
+
+Changes for modules that extend this one:
+
+* A module can use the assessment of the compliance requirements for its own card type, with the new fact `ismsa_assessedRequirementCardType(CardType, Noun, Category)`. The explanations and the policy checks then name the card with the noun of the module, for example "The control is needed".
+* A long list of requirements can have one row on the start page, with the new fact `ismsa_homeRequirementsSummary(RegisterIdentifier, PluralNoun)`.
+* The link types `mitigates`, `implements`, and `evidences`, the diagrams of the assets, risks, and controls, and the report `securityRoles` accept the card type "Annex A control" of ISMS pro (`ismsb/cardTypes/annexAControl`).
+
+The score of a register with many compliance requirements in a governance programme needs fewer logic rules, so the pages of a large programme open faster. The scores are the same as before.
+
 == 1.17.0
 
 This version needs Cyberismo 1.7.0 or later, because the module is now at schema version 10. It needs base 1.16.0 or later.

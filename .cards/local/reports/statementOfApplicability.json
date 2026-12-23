@@ -1,6 +1,6 @@
 {
-    "displayName": "Statement of Applicability (SoA)",
-    "description": "A table of ISO27001 controls and other relevant controls",
-    "category": "ISMS report",
+    "displayName": "Statement of Applicability (SoA) (deprecated)",
+    "description": "A table of ISO27001 controls and other relevant controls. Deprecated: the ISMS pro module (ismsb) 2.0 has the Statement of Applicability, with ismsb/reports/statementOfApplicability.",
+    "category": "Deprecated",
     "name": "ismsa/reports/statementOfApplicability"
 }

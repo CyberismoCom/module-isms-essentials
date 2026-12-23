@@ -1,6 +1,6 @@
 {{#each results}}
 {{#if this.planned}}
-These activities are planned to implement this requirement. A planned activity is linked to the requirement automatically when it is in this governance programme.
+These activities are planned to implement this {{this.noun}}. A planned activity is linked to the {{this.noun}} automatically when it is in this governance programme.
 
 [cols="4,4,2"]
 |===
@@ -14,9 +14,9 @@ These activities are planned to implement this requirement. A planned activity i
 |===
 
 {{#if this.missing}}
-NOTE: The requirement cannot be assessed as OK until all the planned activities are in this programme. If a planned activity does not apply, add its library and mark the activity as not needed with a justification.
+NOTE: The {{this.noun}} cannot be assessed as OK until all the planned activities are in this programme. If a planned activity does not apply, add its library and mark the activity as not needed with a justification.
 {{/if}}
 {{else}}
-No activity of the governance programme libraries is planned for this requirement. Link your own activity to this requirement with the link type "implements".
+No activity of the governance programme libraries is planned for this {{this.noun}}. Link your own activity to this {{this.noun}} with the link type "implements".
 {{/if}}
 {{/each}}

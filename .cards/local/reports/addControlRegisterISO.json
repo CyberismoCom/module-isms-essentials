@@ -1,6 +1,6 @@
 {
-    "displayName": "Add ISO27001 Control Register",
-    "description": "Show a button to add an ISO27001 control register ",
-    "category": "Register management",
+    "displayName": "Add ISO27001 Control Register (deprecated)",
+    "description": "Show a button to add an ISO27001 control register or, when the register exists, a button to add the Statement of Applicability. Deprecated: the ISO/IEC 27001 library of the ISMS pro module (ismsb) 2.0 replaces both buttons.",
+    "category": "Deprecated",
     "name": "ismsa/reports/addControlRegisterISO"
 }

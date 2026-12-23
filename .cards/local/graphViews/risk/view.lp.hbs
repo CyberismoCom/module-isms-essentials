@@ -8,6 +8,10 @@ visible(Control) :-
     link(Control, {{cardKey}}, "ismsa/linkTypes/mitigates").
 
 visible(Control) :-
+    field(Control, "cardType", "ismsb/cardTypes/annexAControl"),
+    link(Control, {{cardKey}}, "ismsa/linkTypes/mitigates").
+
+visible(Control) :-
     field(Control, "cardType", "ismsa/cardTypes/internalControl"),
     link(Control, {{cardKey}}, "ismsa/linkTypes/mitigates").
 

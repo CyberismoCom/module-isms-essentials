@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/statementOfApplicability",
-    "displayName": "Statement of Applicability",
-    "description": "A formal document that lists the current cybersecurity controls.",
-    "category": "Cybersecurity management"
+    "displayName": "Statement of Applicability (deprecated)",
+    "description": "A formal document that lists the current cybersecurity controls. Deprecated: the ISMS pro module (ismsb) 2.0 has the Statement of Applicability, with ismsb/templates/statementOfApplicability.",
+    "category": "Deprecated"
 }

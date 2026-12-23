@@ -15,7 +15,8 @@
         "base/cardTypes/quarterlyTask",
         "base/cardTypes/task",
         "base/cardTypes/monthlyTask",
-        "ismsa/cardTypes/assessedSecurityRequirement"
+        "ismsa/cardTypes/assessedSecurityRequirement",
+        "ismsb/cardTypes/annexAControl"
     ],
     "enableLinkDescription": false,
     "category": "Cybersecurity management",

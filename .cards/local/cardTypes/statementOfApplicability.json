@@ -45,6 +45,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "displayName": "Statement of applicability",
-    "description": "A formal document listing applicable cybersecurity controls"
+    "displayName": "Statement of applicability (deprecated)",
+    "description": "A formal document listing applicable cybersecurity controls. Deprecated: the ISMS pro module (ismsb) 2.0 has the Statement of Applicability, with ismsb/cardTypes/statementOfApplicability."
 }

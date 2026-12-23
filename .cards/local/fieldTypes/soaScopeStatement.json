@@ -1,6 +1,6 @@
 {
     "name": "ismsa/fieldTypes/soaScopeStatement",
-    "displayName": "Scope statement",
+    "displayName": "Scope statement (deprecated)",
     "dataType": "longText",
-    "description": "Scope of the Statement of Applicability"
+    "description": "Scope of the Statement of Applicability. Deprecated: use ismsb/fieldTypes/soaScopeStatement of the ISMS pro module."
 }
